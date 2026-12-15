@@ -1,0 +1,23 @@
+{
+ "gate": {
+  "rule": "Base rates are always available (no gate); ML model gate: Stage-A model is shown only if CRPS skill vs climatology has CI95 lower bound > 0 AND Brier skill for gain>0 has CI95 lower bound > 0 (online walk-forward 2015-2023).",
+  "passed": true,
+  "criteria": [
+   {
+    "name": "crps_skill_ci_low",
+    "value": -0.057,
+    "threshold": "> 0",
+    "passed": false
+   },
+   {
+    "name": "brier_skill_gain_gt_0_ci_low",
+    "value": -0.177,
+    "threshold": "> 0",
+    "passed": false
+   }
+  ]
+ },
+ "metrics": {
+  "model_gate_passed": false
+ }
+}

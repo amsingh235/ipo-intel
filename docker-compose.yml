@@ -1,0 +1,33 @@
+# Local stack: Postgres + API + web terminal.  Not tested in the build container (no Docker daemon there);
+# the tested path is scripts/dev_up.sh.  Secrets come from your shell environment, never from this file.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ipo
+      POSTGRES_PASSWORD: ipo            # local-only default; change for any shared deployment
+      POSTGRES_DB: ipo_intel
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipo -d ipo_intel"]
+      interval: 5s
+      retries: 20
+  api:
+    build: {context: ., dockerfile: deploy/backend.Dockerfile}
+    depends_on: {db: {condition: service_healthy}}
+    environment:
+      IPO_DATABASE_URL: postgresql+psycopg://ipo:ipo@db:5432/ipo_intel
+      IPO_CORS_ORIGINS: http://localhost:3000
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # optional; without it LLM tasks are honestly 'blocked'
+    volumes: ["./data:/app/data"]
+    ports: ["8000:8000"]
+  web:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+      args: {NEXT_PUBLIC_API_BASE: "http://localhost:8000"}
+    depends_on: [api]
+    ports: ["3000:3000"]
+volumes:
+  pgdata:

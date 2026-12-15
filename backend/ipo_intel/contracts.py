@@ -196,6 +196,7 @@ class GMPView(BaseModel):
     probabilities: dict[str, float] = Field(default_factory=dict)
     track_record: dict[str, Any] = Field(default_factory=dict)   # {"n", "mae", "coverage80", "period"}
     stale_days: int | None = None
+    tracker: str | None = None                        # tracker name(s) behind the latest quote, comma-joined
     warnings: list[str] = Field(default_factory=list)
 
 

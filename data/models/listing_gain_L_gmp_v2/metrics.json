@@ -1,0 +1,70 @@
+{
+ "gate": {
+  "rule": "Stage-L GMP distribution is served only if pooled 80% coverage on 2022-2024 is within [0.70, 0.90].",
+  "passed": true,
+  "criteria": [
+   {
+    "name": "coverage80_2022_2024",
+    "value": 0.859,
+    "threshold": "[0.70, 0.90]",
+    "passed": true
+   }
+  ]
+ },
+ "metrics": {
+  "coverage": {
+   "0.5": 0.659,
+   "0.8": 0.859,
+   "0.9": 0.956
+  },
+  "probabilities": {
+   "gain_gt_0": {
+    "brier_skill": 0.332,
+    "ci95": [
+     0.209,
+     0.443
+    ],
+    "ece": 0.05
+   },
+   "gain_gt_10": {
+    "brier_skill": 0.656,
+    "ci95": [
+     0.539,
+     0.761
+    ],
+    "ece": 0.083
+   },
+   "gain_gt_20": {
+    "brier_skill": 0.697,
+    "ci95": [
+     0.582,
+     0.805
+    ],
+    "ece": 0.07
+   },
+   "gain_gt_30": {
+    "brier_skill": 0.712,
+    "ci95": [
+     0.606,
+     0.815
+    ],
+    "ece": 0.057
+   }
+  },
+  "crps": {
+   "n": 135,
+   "crps": 0.0516,
+   "crps_climatology": 0.1225,
+   "crps_skill": 0.579,
+   "crps_skill_ci95": [
+    0.508,
+    0.642
+   ]
+  },
+  "point": {
+   "n": 135,
+   "mae_median": 0.0928,
+   "mae_point": 0.0926
+  }
+ }
+}

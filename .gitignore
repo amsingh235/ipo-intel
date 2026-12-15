@@ -6,3 +6,11 @@ catboost_info/
 data/raw/
 data/processed/*.parquet
 data/reports/*.parquet
+data/models/**/*.joblib
+data/documents/
+data/runtime_settings.json
+frontend/node_modules/
+frontend/.next/
+frontend/tsconfig.tsbuildinfo
+.run/
+backend/.env

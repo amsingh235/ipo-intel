@@ -116,7 +116,9 @@ def expected_listing_value(pred: PredictionOut, *, lot_size: int, issue_price: f
 SECTORS: dict[str, list[str]]; def canonical_sector(raw: str | None) -> str | None
 # assessments.py
 def assess_axes(ctx: IssueContext, valuation: ValuationResult | None, flags: list[RedFlag]) -> list[AxisAssessment]
-    # axes: business_quality, financial_quality, valuation, governance, issue_structure, demand (rule-based, rule_version)
+    # axes = contracts.AxisAssessment.axis literal: business_quality (incl. financial quality), valuation,
+    # governance_forensics, listing_outlook (demand/subscription + prediction if given), post_listing_outlook
+    # (insufficient_evidence until post-listing data exists), summary (derived last). Rule-based, rule_version.
 ```
 
 ### 4.3 ML: `ipo_intel.ml.service` (integrator)

@@ -1,235 +1,478 @@
--- Indian IPO Intelligence Platform: target PostgreSQL 16 schema (+ pgvector).
--- Design rules
---  1. Point-in-time: every fact carries available_at (when it became public) so features can be
---     rebuilt "as of" any cut-off. retrieved_at is when *we* fetched it. They are different things.
---  2. Provenance: every fact carries source_id + data_class; document-derived facts carry page + quote.
---  3. Append-only for anything that feeds models or the audit trail (events, predictions, facts).
---     Corrections are new rows that supersede old ones (superseded_by), never in-place edits.
---  4. Derived numbers are recomputed by code (formula_version), never typed in by an LLM.
+-- GENERATED from backend/ipo_intel/db/models.py (SQLAlchemy ORM is the source of truth).
+-- Regenerate: python -c 'see docs/RUNBOOK.md'.  Do not edit by hand.
 
-CREATE EXTENSION IF NOT EXISTS vector;
-
-CREATE TYPE data_class AS ENUM ('official','third_party','derived','ai_interpretation','estimate','unverified');
-CREATE TYPE reliability AS ENUM ('A','B','C','D');
-CREATE TYPE board AS ENUM ('mainboard','sme');
-CREATE TYPE ipo_status AS ENUM ('drhp_filed','sebi_observation','rhp_filed','open','closed','listed','withdrawn','lapsed');
-
--- ------------------------------------------------------------------ source registry
-CREATE TABLE source (
-  source_id      text PRIMARY KEY,
-  name           text NOT NULL,
-  publisher      text NOT NULL,
-  url            text,
-  data_class     data_class NOT NULL,
-  reliability    reliability NOT NULL,
-  license        text NOT NULL,
-  published_at   timestamptz,
-  retrieved_at   timestamptz NOT NULL,
-  sha256         text,
-  upstream       text[] DEFAULT '{}',
-  notes          text
-);
-
--- ------------------------------------------------------------------ entities
 CREATE TABLE company (
-  company_id     bigserial PRIMARY KEY,
-  legal_name     text NOT NULL,
-  cin            text UNIQUE,                 -- MCA corporate identity number
-  isin           text UNIQUE,
-  sector         text, industry text,
-  incorporated_on date,
-  promoter_group text,
-  created_at     timestamptz DEFAULT now()
+	id BIGSERIAL NOT NULL, 
+	legal_name TEXT NOT NULL, 
+	short_name TEXT, 
+	nse_symbol VARCHAR(40), 
+	bse_code VARCHAR(20), 
+	isin VARCHAR(12), 
+	cin VARCHAR(21), 
+	sector TEXT, 
+	industry TEXT, 
+	website TEXT, 
+	description TEXT, 
+	PRIMARY KEY (id)
+);
+CREATE INDEX ix_company_legal_name ON company (legal_name);
+CREATE INDEX ix_company_nse_symbol ON company (nse_symbol);
+
+CREATE TABLE model_version (
+	model_id VARCHAR(80) NOT NULL, 
+	task VARCHAR(40) NOT NULL, 
+	stage VARCHAR(8) NOT NULL, 
+	trained_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	train_start DATE, 
+	train_end DATE, 
+	feature_names JSONB NOT NULL, 
+	metrics JSONB NOT NULL, 
+	artifact_path TEXT, 
+	role VARCHAR(12) NOT NULL, 
+	card_markdown TEXT, 
+	PRIMARY KEY (model_id)
 );
 
-CREATE TABLE instrument (                       -- equities and indices share the price table
-  instrument_id  bigserial PRIMARY KEY,
-  kind           text NOT NULL CHECK (kind IN ('equity','index')),
-  company_id     bigint REFERENCES company,
-  name           text NOT NULL
-);
-
-CREATE TABLE symbol_history (                   -- renames / exchange moves; join prices by date
-  instrument_id  bigint REFERENCES instrument,
-  exchange       text NOT NULL CHECK (exchange IN ('NSE','BSE')),
-  symbol         text NOT NULL,
-  valid_from     date NOT NULL,
-  valid_to       date,
-  source_id      text REFERENCES source,
-  PRIMARY KEY (instrument_id, exchange, valid_from)
+CREATE TABLE source (
+	source_id VARCHAR(120) NOT NULL, 
+	name TEXT NOT NULL, 
+	publisher TEXT NOT NULL, 
+	url TEXT, 
+	data_class VARCHAR(24) NOT NULL, 
+	reliability VARCHAR(1) NOT NULL, 
+	license TEXT NOT NULL, 
+	published_at VARCHAR(40), 
+	retrieved_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	sha256 VARCHAR(64), 
+	upstream JSONB NOT NULL, 
+	notes TEXT, 
+	PRIMARY KEY (source_id)
 );
 
 CREATE TABLE ipo (
-  ipo_id               bigserial PRIMARY KEY,
-  company_id           bigint NOT NULL REFERENCES company,
-  board                board NOT NULL,
-  status               ipo_status NOT NULL,
-  issue_type           text CHECK (issue_type IN ('book_built','fixed_price')),
-  drhp_filed_on        date, sebi_observation_on date, rhp_filed_on date,
-  price_band_announced_on date, anchor_on date,
-  open_date            date, close_date date, allotment_date date, listing_date date,
-  price_band_low       numeric, price_band_high numeric, issue_price numeric,
-  employee_discount    numeric, lot_size int, face_value numeric,
-  issue_size_cr        numeric, fresh_issue_cr numeric, ofs_cr numeric,
-  pre_issue_shares     bigint, post_issue_shares bigint,
-  promoter_holding_pre numeric, promoter_holding_post numeric,
-  book_running_lead_managers text[], registrar text,
-  source_id            text NOT NULL REFERENCES source,
-  data_class           data_class NOT NULL
+	id BIGSERIAL NOT NULL, 
+	company_id BIGINT NOT NULL, 
+	external_key VARCHAR(80), 
+	board VARCHAR(12) NOT NULL, 
+	status VARCHAR(20) NOT NULL, 
+	issue_type VARCHAR(16), 
+	exchanges VARCHAR(40), 
+	drhp_filed_on DATE, 
+	rhp_filed_on DATE, 
+	price_band_announced_on DATE, 
+	anchor_on DATE, 
+	open_date DATE, 
+	close_date DATE, 
+	allotment_date DATE, 
+	listing_date DATE, 
+	price_band_low FLOAT, 
+	price_band_high FLOAT, 
+	issue_price FLOAT, 
+	lot_size INTEGER, 
+	face_value FLOAT, 
+	issue_size_cr FLOAT, 
+	fresh_issue_cr FLOAT, 
+	ofs_cr FLOAT, 
+	ofs_fraction FLOAT, 
+	pre_issue_shares BIGINT, 
+	post_issue_shares BIGINT, 
+	promoter_holding_pre FLOAT, 
+	promoter_holding_post FLOAT, 
+	retail_min_amount FLOAT, 
+	lead_managers JSONB NOT NULL, 
+	registrar TEXT, 
+	sector TEXT, 
+	industry TEXT, 
+	prospectus_url TEXT, 
+	source_id VARCHAR(120) NOT NULL, 
+	data_class VARCHAR(24) NOT NULL, 
+	quality_flags JSONB NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	updated_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(company_id) REFERENCES company (id), 
+	UNIQUE (external_key), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
-CREATE INDEX ON ipo (listing_date);
+CREATE INDEX ix_ipo_close_date ON ipo (close_date);
+CREATE INDEX ix_ipo_company_id ON ipo (company_id);
+CREATE INDEX ix_ipo_listing_date ON ipo (listing_date);
+CREATE INDEX ix_ipo_open_date ON ipo (open_date);
+CREATE INDEX ix_ipo_status ON ipo (status);
 
-CREATE TABLE ipo_offer_category (               -- reservation by category (QIB/NII/bNII/sNII/retail/employee/shareholder)
-  ipo_id bigint REFERENCES ipo, category text, reserved_pct numeric, shares_offered bigint,
-  source_id text REFERENCES source, PRIMARY KEY (ipo_id, category)
-);
-
-CREATE TABLE subscription_snapshot (             -- point-in-time demand; one row per publication
-  ipo_id bigint REFERENCES ipo, as_of timestamptz NOT NULL, issue_day smallint,
-  category text NOT NULL, times_subscribed numeric, shares_bid bigint, applications bigint,
-  is_final boolean NOT NULL DEFAULT false,
-  source_id text REFERENCES source, data_class data_class NOT NULL,
-  PRIMARY KEY (ipo_id, category, as_of)
-);
-
-CREATE TABLE anchor_allocation (
-  ipo_id bigint REFERENCES ipo, investor text, investor_type text, shares bigint, amount_cr numeric,
-  available_at timestamptz NOT NULL, source_id text REFERENCES source
-);
-
-CREATE TABLE listing_outcome (
-  ipo_id bigint REFERENCES ipo, exchange text, listing_price numeric,  -- special pre-open discovered price
-  open numeric, high numeric, low numeric, close numeric, volume bigint,
-  source_id text REFERENCES source, data_class data_class NOT NULL, PRIMARY KEY (ipo_id, exchange)
+CREATE TABLE market_series (
+	series_id VARCHAR(60) NOT NULL, 
+	obs_date DATE NOT NULL, 
+	available_at DATE NOT NULL, 
+	value FLOAT NOT NULL, 
+	source_id VARCHAR(120) NOT NULL, 
+	PRIMARY KEY (series_id, obs_date, available_at), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
 
 CREATE TABLE price_daily (
-  instrument_id bigint REFERENCES instrument, trade_date date, open numeric, high numeric, low numeric,
-  close numeric, volume bigint, adj_factor numeric DEFAULT 1, source_id text REFERENCES source,
-  PRIMARY KEY (instrument_id, trade_date)
+	symbol VARCHAR(40) NOT NULL, 
+	trade_date DATE NOT NULL, 
+	open FLOAT, 
+	high FLOAT, 
+	low FLOAT, 
+	close FLOAT, 
+	volume BIGINT, 
+	adj_factor FLOAT NOT NULL, 
+	source_id VARCHAR(120) NOT NULL, 
+	PRIMARY KEY (symbol, trade_date), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
 
-CREATE TABLE corporate_action (
-  instrument_id bigint REFERENCES instrument, ex_date date, action text, ratio numeric, cash numeric,
-  source_id text REFERENCES source
+CREATE TABLE anchor_allocation (
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT NOT NULL, 
+	investor TEXT NOT NULL, 
+	investor_type VARCHAR(40), 
+	shares BIGINT, 
+	amount_cr FLOAT, 
+	available_at DATE, 
+	source_id VARCHAR(120) NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
+CREATE INDEX ix_anchor_allocation_ipo_id ON anchor_allocation (ipo_id);
 
-CREATE TABLE delisting_event (                  -- survivorship: returns end at the delisting value, not "missing"
-  instrument_id bigint REFERENCES instrument, delisted_on date, reason text, terminal_price numeric,
-  source_id text REFERENCES source
-);
-
--- ------------------------------------------------------------------ documents & extracted facts
 CREATE TABLE document (
-  document_id bigserial PRIMARY KEY, company_id bigint REFERENCES company, ipo_id bigint REFERENCES ipo,
-  doc_type text NOT NULL,          -- DRHP | RHP | prospectus | addendum | anchor | basis_of_allotment | annual_report | presentation
-  url text, published_on date, retrieved_at timestamptz NOT NULL, sha256 text NOT NULL, n_pages int,
-  storage_key text NOT NULL, source_id text REFERENCES source
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT, 
+	company_id BIGINT, 
+	doc_type VARCHAR(30) NOT NULL, 
+	title TEXT, 
+	url TEXT, 
+	published_on DATE, 
+	retrieved_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	sha256 VARCHAR(64) NOT NULL, 
+	n_pages INTEGER, 
+	storage_key TEXT, 
+	status VARCHAR(20) NOT NULL, 
+	source_id VARCHAR(120), 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(company_id) REFERENCES company (id), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
+CREATE INDEX ix_document_ipo_id ON document (ipo_id);
+CREATE INDEX ix_document_sha256 ON document (sha256);
 
-CREATE TABLE document_page (
-  document_id bigint REFERENCES document, page_no int, text text, ocr boolean DEFAULT false,
-  PRIMARY KEY (document_id, page_no)
+CREATE TABLE gmp_observation (
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT, 
+	company_name TEXT NOT NULL, 
+	nse_symbol VARCHAR(40), 
+	observed_on DATE, 
+	timing VARCHAR(24) NOT NULL, 
+	gmp_low FLOAT, 
+	gmp_high FLOAT, 
+	gmp_mid FLOAT, 
+	issue_price_ref FLOAT, 
+	tracker TEXT, 
+	source_id VARCHAR(120) NOT NULL, 
+	data_class VARCHAR(24) NOT NULL, 
+	notes TEXT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
+CREATE INDEX ix_gmp_observation_ipo_id ON gmp_observation (ipo_id);
 
-CREATE TABLE document_chunk (
-  chunk_id bigserial PRIMARY KEY, document_id bigint REFERENCES document, section text,
-  page_start int, page_end int, text text NOT NULL, embedding vector(1024)
-);
-
-CREATE TABLE financial_line (                   -- restated statements, one value per line item per period
-  company_id bigint REFERENCES company, ipo_id bigint REFERENCES ipo, document_id bigint REFERENCES document,
-  period_end date NOT NULL, period_months smallint NOT NULL, consolidated boolean NOT NULL, restated boolean,
-  statement text CHECK (statement IN ('pl','bs','cf')), line_item text NOT NULL,   -- canonical taxonomy
-  value numeric, unit text NOT NULL, page int, quote text,
-  data_class data_class NOT NULL, extraction_method text, verified_by text, available_at date NOT NULL,
-  superseded_by bigint
-);
-
-CREATE TABLE extracted_fact (                    -- anything an agent reads out of a document or page
-  fact_id bigserial PRIMARY KEY, ipo_id bigint REFERENCES ipo, field text NOT NULL, value jsonb NOT NULL,
-  unit text, document_id bigint REFERENCES document, page int, quote text,
-  data_class data_class NOT NULL, confidence numeric, extracted_by text,           -- model id or parser
-  verification text CHECK (verification IN ('unverified','quote_matched','recomputed','human_verified','failed')),
-  run_id bigint, created_at timestamptz DEFAULT now(), superseded_by bigint
+CREATE TABLE listing_outcome (
+	ipo_id BIGINT NOT NULL, 
+	exchange VARCHAR(8) NOT NULL, 
+	listing_price FLOAT, 
+	open FLOAT, 
+	high FLOAT, 
+	low FLOAT, 
+	close FLOAT, 
+	volume BIGINT, 
+	source_id VARCHAR(120) NOT NULL, 
+	data_class VARCHAR(24) NOT NULL, 
+	PRIMARY KEY (ipo_id, exchange), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
 
 CREATE TABLE peer_mapping (
-  ipo_id bigint REFERENCES ipo, peer_company_id bigint REFERENCES company,
-  origin text CHECK (origin IN ('rhp_basis_for_issue_price','analyst','model')), rationale text
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT NOT NULL, 
+	peer_name TEXT NOT NULL, 
+	peer_symbol VARCHAR(40), 
+	origin VARCHAR(30) NOT NULL, 
+	metrics JSONB NOT NULL, 
+	page INTEGER, 
+	rationale TEXT, 
+	source_id VARCHAR(120), 
+	data_class VARCHAR(24) NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
+CREATE INDEX ix_peer_mapping_ipo_id ON peer_mapping (ipo_id);
 
-CREATE TABLE valuation_snapshot (
-  ipo_id bigint REFERENCES ipo, as_of date, basis text,        -- 'upper_band' | 'issue_price' | 'listing_close'
-  metric text, value numeric, peer_median numeric, premium_pct numeric, formula_version text,
-  inputs jsonb, data_class data_class NOT NULL DEFAULT 'derived'
-);
-
-CREATE TABLE news_item (
-  news_id bigserial PRIMARY KEY, company_id bigint REFERENCES company, url text, publisher text,
-  published_at timestamptz, retrieved_at timestamptz, title text, summary text,
-  claim_type text CHECK (claim_type IN ('verified_fact','reported_claim','opinion','speculation')),
-  sentiment numeric, source_id text REFERENCES source
-);
-
--- ------------------------------------------------------------------ market context (point-in-time)
-CREATE TABLE macro_series (
-  series_id text, obs_date date, value numeric, available_at timestamptz NOT NULL,
-  source_id text REFERENCES source, PRIMARY KEY (series_id, obs_date, available_at)   -- vintages kept
-);
-
-CREATE TABLE market_regime (
-  as_of date, model_version text, regime text, probabilities jsonb, features jsonb,
-  PRIMARY KEY (as_of, model_version)
-);
-
--- ------------------------------------------------------------------ research runs & live agent trail
 CREATE TABLE research_run (
-  run_id bigserial PRIMARY KEY, ipo_id bigint REFERENCES ipo, requested_at timestamptz DEFAULT now(),
-  status text NOT NULL, plan jsonb, budget_usd numeric, cost_usd numeric DEFAULT 0, finished_at timestamptz
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT, 
+	query TEXT NOT NULL, 
+	mode VARCHAR(16) NOT NULL, 
+	status VARCHAR(16) NOT NULL, 
+	plan JSONB, 
+	budget_usd FLOAT NOT NULL, 
+	cost_usd FLOAT NOT NULL, 
+	input_tokens BIGINT NOT NULL, 
+	output_tokens BIGINT NOT NULL, 
+	error TEXT, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	started_at TIMESTAMP WITH TIME ZONE, 
+	finished_at TIMESTAMP WITH TIME ZONE, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id)
 );
+CREATE INDEX ix_research_run_ipo_id ON research_run (ipo_id);
+
+CREATE TABLE subscription_snapshot (
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT NOT NULL, 
+	as_of TIMESTAMP WITH TIME ZONE, 
+	issue_day INTEGER, 
+	category VARCHAR(16) NOT NULL, 
+	times_subscribed FLOAT, 
+	applications BIGINT, 
+	is_final BOOLEAN NOT NULL, 
+	source_id VARCHAR(120) NOT NULL, 
+	data_class VARCHAR(24) NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
+);
+CREATE INDEX ix_subscription_snapshot_ipo_id ON subscription_snapshot (ipo_id);
 
 CREATE TABLE agent_task (
-  task_id bigserial PRIMARY KEY, run_id bigint REFERENCES research_run, role text NOT NULL,
-  task_type text NOT NULL, objective text, depends_on bigint[] DEFAULT '{}', executor text NOT NULL,  -- model id or 'code'
-  status text NOT NULL CHECK (status IN ('queued','running','succeeded','failed','skipped','stalled','cancelled')),
-  attempt smallint DEFAULT 1, started_at timestamptz, finished_at timestamptz, envelope jsonb   -- agent report
+	id BIGSERIAL NOT NULL, 
+	run_id BIGINT NOT NULL, 
+	key VARCHAR(40) NOT NULL, 
+	role VARCHAR(40) NOT NULL, 
+	task_type VARCHAR(60) NOT NULL, 
+	title TEXT NOT NULL, 
+	objective TEXT, 
+	depends_on JSONB NOT NULL, 
+	executor VARCHAR(20) NOT NULL, 
+	model VARCHAR(60), 
+	status VARCHAR(16) NOT NULL, 
+	progress FLOAT NOT NULL, 
+	weight FLOAT NOT NULL, 
+	attempt INTEGER NOT NULL, 
+	started_at TIMESTAMP WITH TIME ZONE, 
+	finished_at TIMESTAMP WITH TIME ZONE, 
+	last_heartbeat_at TIMESTAMP WITH TIME ZONE, 
+	envelope JSONB, 
+	error TEXT, 
+	PRIMARY KEY (id), 
+	UNIQUE (run_id, key), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id)
+);
+CREATE INDEX ix_agent_task_run_id ON agent_task (run_id);
+
+CREATE TABLE assessment (
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT NOT NULL, 
+	run_id BIGINT, 
+	axis VARCHAR(30) NOT NULL, 
+	score FLOAT, 
+	label VARCHAR(40) NOT NULL, 
+	rule_version VARCHAR(20) NOT NULL, 
+	rationale TEXT, 
+	evidence JSONB NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id)
+);
+CREATE INDEX ix_assessment_ipo_id ON assessment (ipo_id);
+
+CREATE TABLE document_page (
+	document_id BIGINT NOT NULL, 
+	page_no INTEGER NOT NULL, 
+	text TEXT NOT NULL, 
+	ocr BOOLEAN NOT NULL, 
+	PRIMARY KEY (document_id, page_no), 
+	FOREIGN KEY(document_id) REFERENCES document (id)
 );
 
-CREATE TABLE agent_event (                       -- the only thing the live UI renders from
-  event_id bigserial PRIMARY KEY, run_id bigint REFERENCES research_run, task_id bigint REFERENCES agent_task,
-  ts timestamptz DEFAULT clock_timestamp(), type text NOT NULL, payload jsonb NOT NULL
+CREATE TABLE document_section (
+	id BIGSERIAL NOT NULL, 
+	document_id BIGINT NOT NULL, 
+	key VARCHAR(60) NOT NULL, 
+	title TEXT NOT NULL, 
+	page_start INTEGER NOT NULL, 
+	page_end INTEGER NOT NULL, 
+	confidence FLOAT NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(document_id) REFERENCES document (id)
 );
-CREATE INDEX ON agent_event (run_id, event_id);
+CREATE INDEX ix_document_section_document_id ON document_section (document_id);
 
-CREATE TABLE llm_call (
-  call_id bigserial PRIMARY KEY, run_id bigint, task_id bigint, model text NOT NULL, effort text,
-  input_tokens int, output_tokens int, cache_read_tokens int, cache_write_tokens int,
-  cost_usd numeric, latency_ms int, stop_reason text, request_sha256 text, created_at timestamptz DEFAULT now()
+CREATE TABLE financial_line (
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT, 
+	company_id BIGINT, 
+	document_id BIGINT, 
+	period_label VARCHAR(40), 
+	period_end DATE, 
+	period_months INTEGER, 
+	period_index INTEGER, 
+	consolidated BOOLEAN, 
+	statement VARCHAR(4), 
+	line_item VARCHAR(60) NOT NULL, 
+	value FLOAT, 
+	unit VARCHAR(40) NOT NULL, 
+	page INTEGER, 
+	quote TEXT, 
+	data_class VARCHAR(24) NOT NULL, 
+	extraction_method VARCHAR(60), 
+	verification VARCHAR(20) NOT NULL, 
+	available_at DATE, 
+	source_id VARCHAR(120), 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(company_id) REFERENCES company (id), 
+	FOREIGN KEY(document_id) REFERENCES document (id), 
+	FOREIGN KEY(source_id) REFERENCES source (source_id)
 );
+CREATE INDEX ix_financial_line_ipo_id ON financial_line (ipo_id);
 
--- ------------------------------------------------------------------ models, predictions, assessments
-CREATE TABLE model_version (
-  model_id text PRIMARY KEY, task text NOT NULL,          -- listing_gain_stage_A | listing_gain_stage_B | bhar_12m ...
-  trained_at timestamptz, train_window daterange, feature_set_sha text, code_sha text,
-  metrics jsonb, artifact_key text, role text CHECK (role IN ('champion','challenger','retired'))
+CREATE TABLE news_item (
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT, 
+	run_id BIGINT, 
+	url TEXT NOT NULL, 
+	publisher TEXT, 
+	published_at VARCHAR(40), 
+	retrieved_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	title TEXT, 
+	summary TEXT, 
+	claim_type VARCHAR(20), 
+	sentiment FLOAT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id)
 );
+CREATE INDEX ix_news_item_ipo_id ON news_item (ipo_id);
 
 CREATE TABLE prediction (
-  prediction_id bigserial PRIMARY KEY, ipo_id bigint REFERENCES ipo, model_id text REFERENCES model_version,
-  stage text NOT NULL, cutoff timestamptz NOT NULL, created_at timestamptz DEFAULT now(),
-  point numeric, quantiles jsonb, probabilities jsonb, explanation jsonb, inputs_sha256 text,
-  evidence_status text CHECK (evidence_status IN ('sufficient','insufficient'))
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT NOT NULL, 
+	run_id BIGINT, 
+	model_id VARCHAR(80) NOT NULL, 
+	stage VARCHAR(8) NOT NULL, 
+	cutoff TIMESTAMP WITH TIME ZONE, 
+	payload JSONB NOT NULL, 
+	evidence_status VARCHAR(14) NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id)
 );
-
-CREATE TABLE assessment (                        -- the separate axes; never collapsed into one number
-  ipo_id bigint REFERENCES ipo, run_id bigint REFERENCES research_run,
-  axis text CHECK (axis IN ('business_quality','valuation','governance_forensics','listing_outlook','post_listing_outlook')),
-  score numeric, label text, rule_version text, rationale text, evidence_fact_ids bigint[],
-  PRIMARY KEY (ipo_id, run_id, axis)
-);
+CREATE INDEX ix_prediction_ipo_id ON prediction (ipo_id);
 
 CREATE TABLE report (
-  report_id bigserial PRIMARY KEY, run_id bigint REFERENCES research_run, version int, markdown text,
-  pdf_key text, created_at timestamptz DEFAULT now()
+	id BIGSERIAL NOT NULL, 
+	run_id BIGINT, 
+	ipo_id BIGINT, 
+	version INTEGER NOT NULL, 
+	title TEXT NOT NULL, 
+	sections JSONB NOT NULL, 
+	markdown TEXT, 
+	html TEXT, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id)
 );
+CREATE INDEX ix_report_ipo_id ON report (ipo_id);
+CREATE INDEX ix_report_run_id ON report (run_id);
+
+CREATE TABLE valuation_snapshot (
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT NOT NULL, 
+	run_id BIGINT, 
+	basis VARCHAR(20) NOT NULL, 
+	metric VARCHAR(20) NOT NULL, 
+	value FLOAT, 
+	peer_median FLOAT, 
+	premium_pct FLOAT, 
+	formula_version VARCHAR(20) NOT NULL, 
+	inputs JSONB NOT NULL, 
+	data_class VARCHAR(24) NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id)
+);
+CREATE INDEX ix_valuation_snapshot_ipo_id ON valuation_snapshot (ipo_id);
+
+CREATE TABLE agent_event (
+	id BIGSERIAL NOT NULL, 
+	run_id BIGINT NOT NULL, 
+	task_id BIGINT, 
+	ts TIMESTAMP WITH TIME ZONE NOT NULL, 
+	type VARCHAR(40) NOT NULL, 
+	payload JSONB NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id), 
+	FOREIGN KEY(task_id) REFERENCES agent_task (id)
+);
+CREATE INDEX ix_agent_event_run_id_id ON agent_event (run_id, id);
+
+CREATE TABLE extracted_fact (
+	id BIGSERIAL NOT NULL, 
+	ipo_id BIGINT, 
+	run_id BIGINT, 
+	task_id BIGINT, 
+	field VARCHAR(80) NOT NULL, 
+	value JSONB, 
+	unit VARCHAR(40), 
+	document_id BIGINT, 
+	page INTEGER, 
+	quote TEXT, 
+	data_class VARCHAR(24) NOT NULL, 
+	confidence FLOAT, 
+	extracted_by VARCHAR(60) NOT NULL, 
+	verification VARCHAR(20) NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	superseded_by BIGINT, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(ipo_id) REFERENCES ipo (id), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id), 
+	FOREIGN KEY(task_id) REFERENCES agent_task (id), 
+	FOREIGN KEY(document_id) REFERENCES document (id)
+);
+CREATE INDEX ix_extracted_fact_ipo_id ON extracted_fact (ipo_id);
+CREATE INDEX ix_extracted_fact_run_id ON extracted_fact (run_id);
+
+CREATE TABLE llm_call (
+	id BIGSERIAL NOT NULL, 
+	run_id BIGINT, 
+	task_id BIGINT, 
+	model VARCHAR(60) NOT NULL, 
+	effort VARCHAR(10), 
+	input_tokens INTEGER NOT NULL, 
+	output_tokens INTEGER NOT NULL, 
+	cache_read_tokens INTEGER NOT NULL, 
+	cache_write_tokens INTEGER NOT NULL, 
+	web_search_requests INTEGER NOT NULL, 
+	cost_usd FLOAT NOT NULL, 
+	latency_ms INTEGER, 
+	stop_reason VARCHAR(30), 
+	request_sha256 VARCHAR(64), 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(run_id) REFERENCES research_run (id), 
+	FOREIGN KEY(task_id) REFERENCES agent_task (id)
+);
+CREATE INDEX ix_llm_call_run_id ON llm_call (run_id);
