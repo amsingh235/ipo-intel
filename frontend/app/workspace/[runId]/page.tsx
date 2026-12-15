@@ -94,7 +94,9 @@ export default function RunPage() {
               </div>
               {cancelMsg && <div className="text-muted">{cancelMsg}</div>}
               {streamErr && <div className="rounded border border-warn/50 bg-warn/10 p-2 text-warn">{streamErr}</div>}
-              {r.error && <div role="alert" className="rounded-md border-2 border-neg bg-neg/10 p-3 font-medium text-neg">Run error: {r.error}</div>}
+              {r.error && (r.status === "partial" && !r.tasks.some((t) => ["failed", "stalled"].includes(t.status))
+                ? <div role="status" className="rounded-md border-2 border-warn bg-warn/10 p-3 font-medium text-warn">Run completed with gaps: {r.error}. Skipped tasks lacked input data; see each task for the reason.</div>
+                : <div role="alert" className="rounded-md border-2 border-neg bg-neg/10 p-3 font-medium text-neg">Run error: {r.error}</div>)}
               {external && (
                 <div className="rounded border-2 border-info bg-info/10 p-3" data-testid="external-banner">
                   <div className="font-semibold text-info">External worker mode: LLM tasks are performed by a Claude Code session.</div>
