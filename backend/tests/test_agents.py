@@ -927,3 +927,14 @@ def test_external_cancel_covers_awaiting_tasks(ipo_id):
     run, tasks, _ = run_rows(rid)
     assert run.status == "cancelled"
     assert not any(t.status in ("queued", "running") or (t.error or "").startswith("awaiting") for t in tasks.values())
+
+
+def test_system_citation_requires_every_number_to_trace_to_the_code_output():
+    """LLM workers may cite platform outputs as system://<task>; numbers they did not get from it are caught."""
+    from ipo_intel.agents.verify import _numbers, _untraced_number
+    out = {"stages": ["A"], "predictions": {"A": {"probabilities": {"gain_gt_0": 0.7427, "loss": 0.2184},
+                                                  "quantiles": {"q50": 0.0983}, "track_record": {"n_history": 102}}}}
+    vals = _numbers(out, [])
+    assert _untraced_number("Computed by the prediction service: P(gain) 74.3%, loss 21.8%, median +9.8%, "
+                            "from 102 IPOs listed 20 Dec 2021 to 29 Dec 2023 (stage A, Q1).", vals) is None
+    assert _untraced_number("Computed by the prediction service: P(gain) 81% from 102 IPOs.", vals) == "81%"

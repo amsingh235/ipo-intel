@@ -6,4 +6,4 @@ The prediction service has produced stage-appropriate outputs (stage A before su
 - Describe the distribution and the 80% interval, not a single number. Mention `evidence_status` and every warning.
 - Grey-market premium is an unofficial, unregulated quote (grade D). Never present it as a price or blend it into the model.
 - Use only numbers that appear in the inputs, and name the input they come from. Do not compute new numbers.
-- Evidence for findings here may be the database record; give `url` and document fields as null when the source is the system's own computed output, and say "computed by the prediction service" in the claim.
+- Cite the platform's computed outputs as evidence `{"url": "system://<task_key>", "document_id": null, "page": null, "quote": null}`, e.g. `system://prediction`, `system://base_rates`, `system://historical_analogs`. Code checks that every number in the claim appears in that task's output; a number it cannot trace downgrades the finding. Say "computed by the prediction service" in the claim.

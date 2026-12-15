@@ -259,13 +259,16 @@ def claim(run_id: int, key: str, *, retry: bool = False, db_url: str | None = No
     with session_scope(db_url) as s:
         t = s.get(AgentTask, rec.id)
         claimable = t.status == "blocked" and t.error == AWAITING_WORKER
-        if retry and t.status in ("stalled", "failed"):
+        run_open = s.get(ResearchRun, run_id).status not in ("succeeded", "partial", "failed", "cancelled", "blocked")
+        # --retry: a stalled/failed task, or a succeeded LLM task the worker wants to correct while the run is
+        # still open (a new attempt; the earlier submission stays in the event log).
+        if retry and (t.status in ("stalled", "failed") or (t.status == "succeeded" and run_open)):
             claimable = True
         if not claimable:
             raise ExternalError(f"task {key!r} is {t.status}" + (f" ({t.error})" if t.error else "")
                                 + "; only tasks awaiting a worker can be claimed"
                                 + ("" if retry else " (use --retry for a stalled or failed task)"))
-        attempt = (t.attempt or 1) + (1 if t.status in ("stalled", "failed") else 0)
+        attempt = (t.attempt or 1) + (1 if t.status in ("stalled", "failed", "succeeded") else 0)
         n = s.execute(update(AgentTask).where(AgentTask.id == t.id, AgentTask.status == t.status).values(
             status="running", started_at=now, last_heartbeat_at=now, finished_at=None, error=None,
             model=EXTERNAL_MODEL, attempt=attempt, progress=0.0)).rowcount

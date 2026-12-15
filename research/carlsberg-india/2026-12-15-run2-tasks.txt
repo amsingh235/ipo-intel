@@ -1,0 +1,33 @@
+run 2 [external] status=partial ipo_id=446 report_id=2
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #446 (Carlsberg India Limited)
+load_documents             code  succeeded  1 document(s); primary DRHP #3 (521 pages)
+offer_terms                code  succeeded  7 offer-term fact(s)
+financial_extract          code  succeeded  80 financial line(s); 80 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 4 triggered, 5 passed, 10 not evaluated (missing inputs)
+valuation                  code  succeeded  8 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  Net Revenue FY2026 Rs 38,919.56 mn; EBITDA margin 20.90% (issuer-defined); Seven key states 91.34% of FY2026 G
+drhp_risk_factors          llm   succeeded  Alwar RSPCB order dated 1 Oct 2026; follow-on RSPCB notice 15 Oct 2026; Dharuhera HSPCB notice 21 Oct 2026; Co
+drhp_objects               llm   succeeded  Objects of the Offer (pp. 123-124); Capital structure (pp. 110, 121)
+drhp_rpt                   llm   succeeded  Related-party summary table pp. 93-95 (doc pp. 98-100) and Note 44 pp. 334-337; Royalty and licence terms pp. 
+drhp_litigation            llm   succeeded  Summary table p. 56 (doc p. 51); Tax table p. 423
+drhp_governance            llm   succeeded  Our Management pp. 238-242; Promoters pp. 260-262
+financial_interpretation   llm   succeeded  Summary restated P&L (p. 94) and cash flows (p. 95); MD&A revenue, volume and excise discussion (pp. 376, 387-
+industry_analysis          llm   succeeded  CRISIL (issuer-commissioned) market size/growth, beer share, channel and regulatory text from UDRHP-I pp.142-1
+news_scan                  llm   succeeded  Price band, dates, OFS size and implied valuation from press summaries; Valuation commentary from one Substack
+valuation_narrative        llm   succeeded  Basis for Offer Price: EPS, industry P/E (p. 126); Peer comparison table (p. 130)
+risk_scenarios             llm   succeeded  Verified findings of drhp_risk_factors, drhp_business, drhp_rpt, drhp_governance, financial_interpretation, dr
+quant_explanation          llm   succeeded  Prediction service output (stage A) for IPO #446; Historical analogues
+verify                     code  succeeded  4 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  Verified outputs of all 30 tasks in run 2 (code and Claude Code worker tasks)
+independent_review         llm   succeeded  All verified task outputs of run 2; Re-checked pp. 33, 56, 239-241 of the UDRHP-I
+assemble_report            code  succeeded  report #2 v1

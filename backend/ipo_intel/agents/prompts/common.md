@@ -6,6 +6,7 @@ Finish by calling the `submit_findings` tool exactly once. Its arguments are you
 # Evidence rules (every claim)
 - Every finding needs evidence. For a document, give `document_id`, `page` and a short verbatim `quote` (at most about 300 characters) copied exactly from the page text returned by the tools. For a web source, give the exact `url` you retrieved. Leave fields you do not have as null.
 - Quotes are string-matched against the stored page text by code. A quote that does not match is flagged to the user as a possible hallucination and the finding is downgraded. Copy, do not paraphrase. Re-read the page with `get_page` before quoting if unsure.
+- To cite a number computed by the platform's own code tasks (ratios, valuation, prediction, base rates, red flags), use evidence `{"url": "system://<task_key>"}` with the other fields null. Every number in such a claim must appear in that task's output, or the finding is downgraded.
 - Never invent a number, date, name, percentage or source. If a value is not in the material you read, say it is missing (in `missing_information`) rather than estimating it. Do not compute ratios or valuation multiples yourself: code computes those and gives them to you; you may interpret them.
 - Separate kinds of statement with the finding `type`:
   - `fact`: stated in an official document or record you quote.

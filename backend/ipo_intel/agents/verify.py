@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import logging
 import math
+import re
 from typing import Any
 
 from sqlalchemy import select
@@ -71,6 +72,64 @@ def _doc_classes(s, doc_ids: set[int]) -> dict[int, str | None]:
     return out
 
 
+# ---- citing the platform's own computed outputs ------------------------------------------------------------------
+# An LLM worker may cite a number computed by a code task of the same run as evidence {url: "system://<task_key>"}.
+# It is accepted only if that task is a succeeded code task, and every number in the claim is found in the task's
+# stored output (dates, years and small integers excepted). Otherwise the finding is downgraded with a challenge.
+_SYS_URL = re.compile(r"^system://([a-z0-9_]+)$")
+_DATE = re.compile(r"\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{4}\b", re.I)
+_NUM_TOK = re.compile(r"(?<![A-Za-z])[-+]?\d[\d,]*(?:\.\d+)?%?")
+
+
+def _system_output(ctx, task_key: str) -> dict | None:
+    with ctx.session() as s:
+        row = s.execute(select(AgentTask.envelope, AgentTask.status, AgentTask.executor).where(
+            AgentTask.run_id == ctx.state.run_id, AgentTask.key == task_key)).first()
+    if row is None or row[1] != "succeeded" or row[2] != "code":
+        return None
+    return row[0] or {}
+
+
+def _numbers(obj: Any, out: list[float]) -> list[float]:
+    if isinstance(obj, bool):
+        return out
+    if isinstance(obj, (int, float)):
+        if math.isfinite(obj):
+            out.append(float(obj))
+    elif isinstance(obj, str):
+        for t in _NUM_TOK.findall(obj):
+            try:
+                out.append(float(t.replace(",", "").rstrip("%")))
+            except ValueError:
+                pass
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            _numbers(str(k).replace("_", " "), out)     # thresholds live in keys, e.g. 'gain_gt_10'
+            _numbers(v, out)
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            _numbers(v, out)
+    return out
+
+
+def _untraced_number(claim: str, values: list[float]) -> str | None:
+    """First number in the claim that does not appear in the cited output (as value or percentage), else None."""
+    text = _DATE.sub(" ", claim)
+    for tok in _NUM_TOK.findall(text):
+        t = tok.replace(",", "").lstrip("+")
+        pct = t.endswith("%")
+        try:
+            x = float(t.rstrip("%"))
+        except ValueError:
+            continue
+        if not pct and x.is_integer() and (abs(x) <= 12 or 1900 <= abs(x) <= 2100):
+            continue                                   # quarters, small counts, years
+        cands = [x / 100, x] if pct else [x, x / 100]     # "10%" may appear as 0.10 or as the 10 in gain_gt_10
+        if not any(abs(c - v) <= max(0.0006, 0.005 * abs(v)) for c in cands for v in values):
+            return tok
+    return None
+
+
 def _check_finding(ctx, ch: _Challenges, key: str, f: Finding, *, retrieved: set[str], vq: Any,
                    doc_class: dict[int, str | None], stats: dict) -> Finding | None:
     stats["checked"] += 1
@@ -120,6 +179,23 @@ def _check_finding(ctx, ch: _Challenges, key: str, f: Finding, *, retrieved: set
                           claim=f.claim[:200], document_id=e.document_id, page=e.page, quote=e.quote[:300],
                           score=getattr(res, "score", None),
                           detail="quoted text not found in the stored document (possible hallucination)")
+        elif e.url and _SYS_URL.match(e.url):
+            ref = _SYS_URL.match(e.url).group(1)
+            out = _system_output(ctx, ref)
+            if out is None:
+                ok = False
+                stats["url_not_retrieved"] += 1
+                ch.raise_("system_ref_invalid", task_key=key, severity="medium", claim=f.claim[:200], url=e.url,
+                          detail=f"cited platform output '{ref}' is not a succeeded code task of this run")
+                continue
+            bad = _untraced_number(f.claim, _numbers(out, []))
+            if bad is not None:
+                ok = False
+                ch.raise_("untraced_number", task_key=key, severity="medium", claim=f.claim[:200], url=e.url,
+                          detail=f"number {bad!r} in the claim does not appear in the output of '{ref}'")
+                continue
+            e.verification, e.source_id = "recomputed", f"task:{ref}"
+            stats["system_traced"] = stats.get("system_traced", 0) + 1
         elif e.url:
             if e.url not in retrieved:
                 ok = False
@@ -128,6 +204,9 @@ def _check_finding(ctx, ch: _Challenges, key: str, f: Finding, *, retrieved: set
                           detail="cited URL was not returned by this task's web_search/web_fetch calls")
     if not ok:
         return f.model_copy(update={"data_class": "unverified"})
+    sys_ev = [e for e in f.evidence if e.url and _SYS_URL.match(e.url)]
+    if sys_ev and len(sys_ev) == len([e for e in f.evidence if e.url or e.document_id is not None]):
+        return f.model_copy(update={"data_class": "derived"})
     docs = {e.document_id for e in f.evidence if e.document_id is not None}
     if (f.type in ("fact", "reported_claim") and has_doc and not has_url
             and all(e.verification == "quote_matched" for e in has_doc)):
