@@ -252,6 +252,12 @@ _BRLM_HDR = re.compile(r"^\s*(?:ALL\s+)?BOOK\s*RUNNING\s*LEAD\s*MANAGERS?(?:\s*\
 _REG_HDR = re.compile(r"^\s*REGISTRAR\s+TO\s+THE\s+(?:ISSUE|OFFER)(?:\s*\([^)]*\))?\s*[:\-]?\s*$", re.I)
 # SEBI registration number of a Registrar to an Issue (e.g. INR000004058); BRLMs hold INM… numbers.
 _INR_NO = re.compile(r"\bINR\s?\d{9}\b")
+# SEBI-registered Registrars to an Issue that commonly appear in mainboard offer documents. Used only to rank
+# candidates; an unlisted registrar is still extracted.
+_KNOWN_RTA = re.compile(r"kfin|karvy|link\s*intime|mufg\s*intime|bigshare|cameo\s+corporate|skyline\s+financial|purva\s+sharegistry|"
+                        r"maashitla|integrated\s+(?:registry|enterprises)|alankit|satellite\s+corporate|beetal|datamatics|"
+                        r"sharex|adroit\s+corporate|mas\s+services|niche\s+technologies|cil\s+securities|"
+                        r"venture\s+capital\s+and\s+corporate|intime\s+spectrum", re.I)
 _ORG_NAME = re.compile(r"((?:[A-Z][A-Za-z0-9.&'\-]*\s+(?:(?:and|of|&)\s+)?){1,7}(?:Private\s+Limited|Limited|Ltd\.?))")
 _STOP_HDR = re.compile(r"^\s*(?:REGISTRAR|SYNDICATE|LEGAL|BANKER|STATEMENT|INDEPENDENT|AUDITOR|ESCROW|SPONSOR|BID/|SELF|ISSUER|"
                        r"DESIGNATED|ADVISOR|COMPLIANCE|COMPANY SECRETARY|CHIEF FINANCIAL|BOOK BUILDING|REFUND|PUBLIC OFFER|"
@@ -312,32 +318,39 @@ def _intermediaries(pages: list[str], limit_pages: int) -> list[TermHit]:
     # with a BRLM; anchoring on the INR number avoids that. The name is the last organisation name between
     # the previous registration number and this one.
     brlm_names = {h.value.lower() for h in out if h.field == "book_running_lead_manager"}
+    inr: list[tuple[str, int]] = []          # (name, page) candidates anchored on an INR registration number
     for i in range(min(len(pages), limit_pages)):
         t = _clean_page(pages[i])
         for m in _INR_NO.finditer(t):
             prev = max(t.rfind("INM", 0, m.start()), t.rfind("INR", 0, m.start()), m.start() - 900, 0)
-            cands = [c for c in _ORG_NAME.findall(t[prev:m.start()]) if not _NOT_ORG.search(c)]
-            cands = [c.strip() for c in cands if c.strip().lower() not in brlm_names]
-            if cands:
-                name = cands[-1]
-                out.append(TermHit("registrar", name, i + 1, name, None, 0.85))
-                break
-        if any(h.field == "registrar" for h in out):
+            for c in _ORG_NAME.findall(t[prev:m.start()]):
+                c = c.strip()
+                if c and not _NOT_ORG.search(c) and c.lower() not in brlm_names:
+                    inr.append((c, i + 1))
+        if inr:
             break
     # Rule 2: the block after the "REGISTRAR TO THE OFFER" header, skipping names that are BRLMs.
+    blk_c: list[tuple[str, int]] = []
     for pg, blk, _ in _block_after(pages, _REG_HDR, limit_pages, max_lines=14):
-        if any(h.field == "registrar" for h in out):
+        blk_c = [(n, pg) for n in _org_names(blk) if n.lower() not in brlm_names]
+        if blk_c:
             break
-        names = [n for n in _org_names(blk) if n.lower() not in brlm_names]
-        if names:
-            out.append(TermHit("registrar", names[0], pg, names[0], None, 0.75))
+    # Choose: a recognised Registrar-to-an-Issue firm is preferred (a prior, not a filter), then the INR anchor,
+    # then the header block. A lead manager's name is never accepted.
+    known_inr = [c for c in inr if _KNOWN_RTA.search(c[0])]
+    known_blk = [c for c in blk_c if _KNOWN_RTA.search(c[0])]
+    for cands, pick, conf in ((known_inr, -1, 0.9), (known_blk, 0, 0.85), (inr, -1, 0.8), (blk_c, 0, 0.7)):
+        if cands:
+            name, pg = cands[pick]
+            out.append(TermHit("registrar", name, pg, name, None, conf))
             break
     if not any(h.field == "registrar" for h in out):
         pat = re.compile(r"REGISTRAR\s+TO\s+THE\s+(?:ISSUE|OFFER)\s*[:\-]?\s*((?:[A-Z][A-Za-z.&\-']*\s+){1,6}(?:Limited|Ltd\.?|Private Limited|LLP))", re.I)
         for i in range(min(len(pages), limit_pages)):
             t = _clean_page(pages[i])
             m = pat.search(t)
-            if m and not _NOT_ORG.search(m.group(1)) and len(re.findall(r"Limited|Ltd", m.group(1))) == 1:
+            if m and not _NOT_ORG.search(m.group(1)) and len(re.findall(r"Limited|Ltd", m.group(1))) == 1 \
+                    and m.group(1).strip().lower() not in brlm_names:
                 out.append(TermHit("registrar", m.group(1).strip(), i + 1, _quote(t, m.start(), m.end(), 0, 0), None, 0.7))
                 break
     return out

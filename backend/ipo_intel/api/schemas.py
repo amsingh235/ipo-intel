@@ -341,7 +341,7 @@ class RunIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     query: str = Field(min_length=1, max_length=4000)
     ipo_id: int | None = None
-    mode: Literal["full", "code_only"] = "full"
+    mode: Literal["full", "code_only", "external"] = "full"   # external: LLM tasks wait for a Claude Code worker
     budget_usd: float | None = Field(None, gt=0)
 
 

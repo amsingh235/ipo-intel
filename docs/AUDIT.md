@@ -90,6 +90,28 @@ The runtime builder stopped at a usage limit. It was resumed after this audit.
 | Can agents execute independent tasks and communicate through the runtime? | **No, not yet.** No executor exists, so no task has ever run. **No `ANTHROPIC_API_KEY` exists in this environment, so LLM execution can only be verified with an injected fake client. A real Claude run needs your key (D3).** |
 | Unreviewed-code check | No outbound calls besides the SDK. The key is never read or logged. Document and web text is wrapped as untrusted data, and prompts tell the model not to follow embedded instructions |
 
+### 5a. Resolution (after the audit)
+- **The runtime is complete:**
+  - planner: LLM, with a deterministic rules fallback;
+  - DAG executor: heartbeats, stall watchdog, budget cut-off, cancellation, skip-on-failed-dependency;
+  - `runtime.py`, `verify.py` (quote match plus recompute), `synthesis.py` (16 sections), discovery;
+  - **external-worker mode**: a Claude Code session on the user's own account does the LLM tasks through `python -m ipo_intel.agents.external`, so no API key is needed.
+- **Tests:** 29 runtime tests; 180 backend tests in total.
+- **Integrator end-to-end check on the product DB, Dreamfolks Services (2022, real RHP text, 347 pages):**
+  - 13 code tasks succeeded with real outputs:
+    - offer terms: 15 quote-matched facts; price band ₹308–326, lot 46 and face value ₹2 match the record;
+    - forecasts: A (base rates), B, L;
+    - red flags: OFS share;
+    - plus GMP view, allotment EV and axis ratings.
+  - The financial-table tasks were `skipped` with the reason: no table was parsed and the dataset has no lines for this issue.
+  - I then acted as the external worker on `drhp_objects`: 6 findings, **7/7 quotes matched verbatim**, recorded with executor `claude-code-session`.
+  - The other LLM tasks were failed with an explicit reason. `finish` assembled a 16-section report whose section statuses (complete / partial / not_run) match what actually ran.
+- **Integrator fixes:**
+  - External workers get a 15-minute stall window (`external_stall_seconds`). Before, 90 s risked discarding real work.
+  - The API accepts `mode="external"`.
+  - A `blocked` run is terminal for SSE.
+  - Viewing an external run sweeps its stalled tasks.
+
 ## 6. Live progress events
 - **Transport — verified.** SSE reads the append-only `agent_event` table, with `Last-Event-ID` resume, ping, and close on `run.completed` / `run.failed`. 36 API tests insert real rows and read the stream.
 - **No event producer exists yet** (executor missing), so the workspace cannot show a run today. Nothing is simulated in its place.
@@ -122,7 +144,13 @@ The runtime builder stopped at a usage limit. It was resumed after this audit.
   - Upload now also runs the deterministic extraction and reports how many facts were quote-matched.
 - **Defect found by the integrator.** The registrar was mis-assigned to a lead manager, because two-column cover tables interleave in text extraction. Quote matching cannot catch this: the text exists, it is just the wrong field.
   - Fix: anchor on the SEBI registration number (`INR…` = Registrar to an Issue, `INM…` = merchant banker), and never accept a lead-manager name as the registrar.
-  - Before the fix (413 open-dataset documents): 392 extracted; 329 a known registrar firm; **35 identical to a lead manager**.
+  - Results on 413 open-dataset documents:
+
+    | Measure | Before the fix | After the fix |
+    |---|---|---|
+    | Registrar extracted | 392 | 395 |
+    | Known registrar firm | 329 | **362** |
+    | Identical to a lead manager | **35** | **0** |
 - **Still open:**
   - Financial-table extraction from PDFs yielded 0 lines in the integrator test (layout-dependent). Real SEBI PDFs have not been tested in this environment.
   - No OCR, so scanned PDFs return `failed:no_text_layer`.

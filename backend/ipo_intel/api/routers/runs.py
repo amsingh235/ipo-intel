@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import importlib
 import logging
 from typing import Any, AsyncIterator
 
@@ -24,7 +25,7 @@ router = APIRouter(prefix="/api", tags=["runs"])
 POLL_SECONDS = 0.5          # module-level so tests can speed it up
 PING_SECONDS = 15
 TERMINAL_EVENTS = {"run.completed", "run.failed"}
-TERMINAL_RUN_STATUS = {"succeeded", "failed", "cancelled", "partial"}
+TERMINAL_RUN_STATUS = {"succeeded", "failed", "cancelled", "partial", "blocked"}
 
 
 def _need_run(db: Session, run_id: int) -> m.ResearchRun:
@@ -63,8 +64,14 @@ def list_runs(limit: int = Query(100, ge=1, le=500), db: Session = Depends(get_d
 
 
 @router.get("/runs/{run_id}", response_model=RunDetail)
-def get_run(run_id: int, db: Session = Depends(get_db)) -> RunDetail:
+def get_run(run_id: int, db: Session = Depends(get_db), db_url: str = Depends(get_db_url)) -> RunDetail:
     r = _need_run(db, run_id)
+    if r.mode == "external" and r.status not in TERMINAL_RUN_STATUS:
+        try:  # claimed external tasks whose worker went silent are shown as stalled, never as running
+            importlib.import_module("ipo_intel.agents.external").sweep_stalled(run_id, db_url)
+            db.expire_all()
+        except Exception as e:  # noqa: BLE001
+            log.warning("external stall sweep skipped: %s", e)
     base = queries.run_summaries(db, [r])[0]
     tasks = db.execute(select(m.AgentTask).where(m.AgentTask.run_id == run_id).order_by(m.AgentTask.id)).scalars().all()
     tasks_out = []

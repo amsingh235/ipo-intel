@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     monthly_budget_usd: float = 100.0     # soft cap, surfaced in Settings
     enable_web_research: bool = True      # Claude server-side web_search/web_fetch for news/industry/upcoming IPOs
     task_stall_seconds: int = 90          # no heartbeat for this long -> task marked 'stalled'
+    external_stall_seconds: int = 900     # external Claude Code workers think between CLI calls; longer window
 
     cors_origins: str = "http://localhost:3000"
 
