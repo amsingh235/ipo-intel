@@ -1,0 +1,212 @@
+"""Documents module tests. Synthetic PDF for company TEST_Acme (no real data is fabricated: all text is test-only);
+regex tests use short real snippets quoted from the open Ghosh/SEBI-filed texts."""
+from __future__ import annotations
+
+from pathlib import Path
+from types import SimpleNamespace
+
+import pymupdf
+import pytest
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import sessionmaker
+
+from ipo_intel.db.models import Base, Document, DocumentPage, DocumentSection
+from ipo_intel.documents import offer_terms, service
+from ipo_intel.documents.financials import extract_tables
+from ipo_intel.documents.segmenter import segment_pages
+from ipo_intel.documents.verify import verify_in_pages
+
+COMPANY = "TEST_ACME LIMITED"
+
+
+def _page_texts() -> list[str]:
+    filler = "The company operates in a competitive market and may face supply disruptions. " * 6
+    return [
+        f"RED HERRING PROSPECTUS\nDated March 1, 2024\n{COMPANY}\nPRICE BAND: Rs. 100 TO Rs. 105 PER EQUITY SHARE OF FACE VALUE OF Rs. 10 EACH\n"
+        "BID/OFFER OPENS ON: Monday, March 11, 2024\nBID/OFFER CLOSES ON: Wednesday, March 13, 2024\n"
+        "Bids can be made for a minimum of 142 Equity Shares and in multiples of 142 Equity Shares thereafter.",
+        "TABLE OF CONTENTS\nDEFINITIONS AND ABBREVIATIONS ........ 1\nRISK FACTORS ........ 3\nTHE OFFER ........ 5\n"
+        "OBJECTS OF THE OFFER ........ 6\nBASIS FOR OFFER PRICE ........ 8\nOUR BUSINESS ........ 9\nFINANCIAL INFORMATION ........ 10\n"
+        "OFFER PROCEDURE ........ 12\nDECLARATION ........ 13",
+        "SECTION I: GENERAL\nDEFINITIONS AND ABBREVIATIONS\nThis Red Herring Prospectus uses certain definitions.\n" + filler,
+        "SECTION II: RISK FACTORS\n1. We depend on a single supplier. Loss of this supplier may adversely affect us.\n" + filler,
+        "RISK FACTORS\n2. Our promoter will continue to hold approximately 61.25% of our post-Offer equity share capital.\n" + filler,
+        "THE OFFER\nFresh Issue of up to 2,000,000 Equity Shares aggregating up to ₹ 500 million.\n" + filler,
+        "OBJECTS OF THE OFFER\n(₹ in million)\nParticulars Amount\n1. Repayment of borrowings availed by our Company 300.00\n"
+        "2. General corporate purposes 200.00\nTotal 500.00\n" + filler,
+        filler + "\nThe invest-\nment decision rests with the bidder.",
+        "BASIS FOR OFFER PRICE\nQualitative factors. Price/Earning ratio is shown below.\n" + filler,
+        "OUR BUSINESS\nWe make test widgets.\n" + filler,
+        "SECTION V: FINANCIAL INFORMATION\nRESTATED FINANCIAL INFORMATION\n(₹ in million)\nParticulars For the year ended March 31, 2024 March 31, 2023\n"
+        "Revenue from operations 1,200.50 1,000.25\nTotal income 1,250.00 1,040.00\nProfit for the year 120.10 (30.00)\n",
+        filler,
+        "OFFER PROCEDURE\nBidders must use ASBA.\n" + filler,
+        "DECLARATION\nWe hereby certify that all disclosures are true.",
+    ]
+
+
+@pytest.fixture()
+def session(tmp_path, monkeypatch):
+    monkeypatch.setattr(service, "settings", lambda: SimpleNamespace(documents_dir=tmp_path / "docs"))
+    eng = create_engine("sqlite://", future=True)
+    Base.metadata.create_all(eng)
+    with sessionmaker(bind=eng, expire_on_commit=False)() as s:
+        yield s
+
+
+@pytest.fixture()
+def pdf_path(tmp_path) -> Path:
+    doc = pymupdf.open()
+    for t in _page_texts():
+        page = doc.new_page()
+        page.insert_textbox(pymupdf.Rect(40, 40, 555, 800), t, fontsize=9)
+    p = tmp_path / "test_acme_rhp.pdf"
+    doc.save(p)
+    doc.close()
+    return p
+
+
+def test_pdf_page_extraction_and_dedupe(session, pdf_path, tmp_path):
+    d1 = service.ingest_pdf(session, ipo_id=None, path=pdf_path, doc_type="RHP")
+    assert d1.status == "parsed" and d1.n_pages == 14
+    assert (tmp_path / "docs" / f"{d1.sha256}.pdf").exists()
+    pages = session.scalars(select(DocumentPage).where(DocumentPage.document_id == d1.id).order_by(DocumentPage.page_no)).all()
+    assert [p.page_no for p in pages] == list(range(1, 15))
+    assert COMPANY in service.get_page_text(session, d1.id, 1)
+    assert service.get_page_text(session, d1.id, 99) is None
+    d2 = service.ingest_pdf(session, ipo_id=None, path=pdf_path, doc_type="RHP")
+    assert d2.id == d1.id and session.scalar(select(Document.id).where(Document.sha256 == d1.sha256).limit(2)) == d1.id
+    assert len(session.scalars(select(Document)).all()) == 1
+
+
+def test_text_ingest_dedupe_and_empty(session):
+    a = service.ingest_text_pages(session, ipo_id=None, pages=_page_texts(), doc_type="RHP")
+    b = service.ingest_text_pages(session, ipo_id=None, pages=_page_texts(), doc_type="RHP")
+    assert a.id == b.id and a.n_pages == 14
+    e = service.ingest_text_pages(session, ipo_id=None, pages=[], doc_type="other")
+    assert e.status.startswith("failed")
+
+
+def test_segmentation_sections_and_toc_offset(session):
+    spans = {s.key: s for s in segment_pages(_page_texts())}
+    assert spans["risk_factors"].page_start == 4 and spans["risk_factors"].page_end == 5
+    assert spans["objects_of_the_offer"].page_start == 7
+    assert spans["basis_for_offer_price"].page_start == 9
+    assert spans["restated_financials"].page_start == 11
+    assert spans["declaration"].page_start == 14
+    assert "toc" in spans["risk_factors"].signals           # printed page 3 + offset 1 = pdf page 4
+    assert all(0 <= s.confidence <= 1 for s in spans.values())
+    starts = [s.page_start for s in sorted(spans.values(), key=lambda s: s.page_start)]
+    assert starts == sorted(starts)
+
+
+def test_old_issue_wording_and_section_prefix():
+    pages = ["PROSPECTUS"] + ["x"] * 3 + ["SECTION III – RISK FACTORS\nbody"] + ["y"] * 3 + ["OBJECTS OF THE ISSUE\nz"] + ["w"] * 3 + ["BASIS FOR ISSUE PRICE\nq"]
+    keys = {s.key: s.page_start for s in segment_pages(pages)}
+    assert keys["risk_factors"] == 5 and keys["objects_of_the_offer"] == 9 and keys["basis_for_offer_price"] == 13
+
+
+def test_section_text_search_and_markers(session):
+    d = service.ingest_text_pages(session, ipo_id=None, pages=_page_texts(), doc_type="RHP")
+    txt, a, b = service.section_text(session, d.id, "risk_factors")
+    assert (a, b) == (4, 5) and "[[page 4]]" in txt and "[[page 5]]" in txt and "single supplier" in txt
+    assert service.section_text(session, d.id, "mdna") is None
+    hits = service.search(session, d.id, "repayment of borrowings")
+    assert hits and hits[0].page_no == 7 and "borrowings" in hits[0].snippet.lower()
+    assert service.search(session, d.id, "zzzzqqqq") == []
+
+
+def test_verify_quote_tiers(session):
+    pages = {1: "Price Band: Rs. 30 to Rs. 36 per Equity Share of face value of ₹ 10 each", 2: "Risk of invest-\nment in the “Company” is high",
+             3: "Neighbour page text about warrants"}
+    assert verify_in_pages(pages, 1, "Price Band: Rs. 30 to Rs. 36").method == "exact"
+    q = verify_in_pages(pages, 2, "price band: INR 30 to ₹36 per equity share")
+    assert q.found and q.method == "normalized" and q.page_no == 1        # found on the other page, reported there
+    q = verify_in_pages(pages, 1, 'investment in the "Company" is high')
+    assert q.found and q.page_no == 2
+    q = verify_in_pages(pages, 1, "price band rs 30 to rs 36 per equitty share of face value")
+    assert q.found and q.method == "fuzzy" and q.score >= 0.9
+    assert not verify_in_pages(pages, 1, "Price Band: Rs. 30 to Rs. 38").found           # a changed figure never verifies
+    assert not verify_in_pages(pages, 1, "completely unrelated sentence about shipping").found
+    assert not verify_in_pages(pages, 1, "").found
+
+
+def test_verify_quote_service(session):
+    d = service.ingest_text_pages(session, ipo_id=None, pages=_page_texts(), doc_type="RHP")
+    assert service.verify_quote(session, d.id, 1, "PRICE BAND: Rs. 100 TO Rs. 105").found
+    assert not service.verify_quote(session, d.id, 1, "PRICE BAND: Rs. 100 TO Rs. 150").found
+
+
+def test_offer_terms_pipeline(session):
+    d = service.ingest_text_pages(session, ipo_id=None, pages=_page_texts(), doc_type="RHP")
+    facts = {f.field: f for f in service.extract_offer_terms(session, d.id) if f.field != "object_of_issue"}
+    assert facts["price_band"].value == {"low": 100.0, "high": 105.0} and facts["price_band"].page == 1
+    assert facts["face_value"].value == 10.0 and facts["lot_size"].value == 142
+    assert facts["bid_open_date"].value == "2024-03-11" and facts["bid_close_date"].value == "2024-03-13"
+    assert facts["fresh_issue_cr"].value == 50.0 and facts["promoter_holding_post_pct"].value == 61.25
+    assert facts["document_kind"].value == "RHP"
+    for f in facts.values():
+        assert f.verification == "quote_matched" and f.data_class == "official" and f.extracted_by == "rules:v1" and f.quote
+    objs = [f for f in session.scalars(select(type(facts["price_band"])).where(type(facts["price_band"]).field == "object_of_issue"))]
+    assert {o.value["purpose"] for o in objs} == {"Repayment of borrowings availed by our Company", "General corporate purposes"}
+    assert sorted(o.value["amount_cr"] for o in objs) == [20.0, 30.0]
+    again = service.extract_offer_terms(session, d.id)               # re-run supersedes the old rows
+    assert again and session.scalar(select(type(facts["price_band"]).id).where(type(facts["price_band"]).superseded_by.is_not(None)).limit(1))
+
+
+@pytest.mark.parametrize("snippet,expected", [
+    ("PRICE BAND: RS. 30 TO RS. 36 PER EQUITY SHARE OF FACE VALUE OF RS. 10 EACH. THE FLOOR PRICE IS 3 TIMES", (30.0, 36.0)),
+    ("PRICE BAND: ` 61/- TO ` 65/- PER EQUITY SHARE OF FACE VALUE OF ` 10 EACH.", (61.0, 65.0)),
+    ("The price band ranging from the Floor Price of ₹ 1,026 per Equity Share to the Cap Price of ₹ 1,080 per Equity Share", (1026.0, 1080.0)),
+    ("Price band of a minimum price of ₹695 per Equity Share (Floor Price) and the maximum price of ₹720 per Equity Share", (695.0, 720.0)),
+])
+def test_price_band_real_snippets(snippet, expected):
+    hits = [h for h in offer_terms.extract_terms([snippet]) if h.field == "price_band"]
+    assert hits and (hits[0].value["low"], hits[0].value["high"]) == expected
+
+
+def test_price_band_placeholders_and_examples_not_extracted():
+    assert not [h for h in offer_terms.extract_terms(["PRICE BAND: RS. [●] TO RS. [●] PER EQUITY SHARE OF FACE VALUE RS. 10 EACH"]) if h.field == "price_band"]
+    ex = "For instance, assume a price band of Rs. 20 to Rs. 24 per share, issue size of Rs. 200 million"
+    assert not [h for h in offer_terms.extract_terms([ex]) if h.field == "price_band"]
+
+
+def test_lot_and_fresh_ofs_real_snippets():
+    lot = ["Application Form or the ASBA Form, as the context requires Bid Lot 78 Equity Shares and in multiples of 78 Equity Shares thereafter"]
+    assert [h.value for h in offer_terms.extract_terms(lot) if h.field == "lot_size"] == [78]
+    t = ["(“OFFER”) COMPRISING A FRESH ISSUE OF 38,157,894 EQUITY SHARES AGGREGATING TO `7,250 MILLION (“FRESH ISSUE”) AND AN OFFER FOR SALE OF "
+         "13,428,251 EQUITY SHARES BY OUR PROMOTER AGGREGATING TO `2,550 MILLION"]
+    v = {h.field: h.value for h in offer_terms.extract_terms(t)}
+    assert v["fresh_issue_shares"] == 38157894 and v["fresh_issue_cr"] == 725.0 and v["ofs_shares"] == 13428251 and v["ofs_cr"] == 255.0
+
+
+def test_promoter_holding_excludes_minimum_contribution():
+    t = ["Promoters have given consent to include such number of Equity Shares held by them as constitute 20% of the post-Offer paid-up Equity Share capital for lock-in."]
+    assert not [h for h in offer_terms.extract_terms(t) if h.field.startswith("promoter_holding")]
+    t2 = ["Promoter and members of our Promoter Group will continue to hold approximately 33.06% of our post-Offer Equity Share capital"]
+    assert [h.value for h in offer_terms.extract_terms(t2) if h.field == "promoter_holding_post_pct"] == [33.06]
+
+
+def test_financial_tables_units_and_no_guessing(session):
+    d = service.ingest_text_pages(session, ipo_id=None, pages=_page_texts(), doc_type="RHP")
+    lines = service.extract_financial_tables(session, d.id)
+    by = {(l.line_item, l.period_index): l for l in lines}
+    assert by[("revenue_from_operations", 0)].value == 1200.50 and by[("revenue_from_operations", 0)].unit == "INR million"
+    assert by[("pat", 1)].value == -30.0 and by[("pat", 0)].period_label == "FY2024"
+    assert all(l.verification == "quote_matched" and l.quote and l.page == 11 for l in lines)
+    # column count != header count -> row skipped, never padded
+    pages = ["x", "(₹ in million)\nParticulars March 31, 2024 March 31, 2023 March 31, 2022\nTotal income 1,250.00 1,040.00\n"]
+    hits, stats = extract_tables(pages, segment_pages(["x"]) and [])  # no sections -> nothing scanned
+    assert hits == []
+    from ipo_intel.documents.types import SectionSpan
+    hits, stats = extract_tables(pages, [SectionSpan(key="restated_financials", title="t", page_start=2, page_end=2, confidence=1)])
+    assert hits == [] and stats["skipped_column_mismatch"] == 1
+    unitless = ["Particulars March 31, 2024 March 31, 2023\nTotal assets 10.00 9.00"]
+    hits, _ = extract_tables(unitless, [SectionSpan(key="restated_financials", title="t", page_start=1, page_end=1, confidence=1)])
+    assert hits and {h.unit for h in hits} == {"unknown"}
+
+
+def test_open_texts_page_flattening():
+    from ipo_intel.documents.open_texts import pages_from_json
+    raw = {"Page_1": [["B text \n"], [[9.0, "Times"]]], "Page_0": [["A line \n", "image", "table"], [[9.96, "Times-Bold"]], [], ["A line \n"]]}
+    assert pages_from_json(raw) == ["A line", "B text"]

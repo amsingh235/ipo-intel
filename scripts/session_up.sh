@@ -12,7 +12,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MODE="${1:-}"
 VENV="${IPO_VENV:-$ROOT/.venv}"
-PGDATA="${IPO_PGDATA:-$ROOT/.pgdata}"
+# Outside the checkout: the postgres user must be able to traverse every parent directory.
+PGDATA="${IPO_PGDATA:-/var/lib/postgresql/ipo-intel}"
 PGPORT="${IPO_PGPORT:-5432}"
 PGBIN="$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1 || true)"
 DB_URL="postgresql+psycopg://ipo:ipo@localhost:${PGPORT}/ipo_intel"
@@ -42,7 +43,7 @@ id postgres >/dev/null 2>&1 || useradd -r -m postgres
 as_pg() { if [[ "$(id -un)" == "postgres" ]]; then bash -c "$1"; else su postgres -c "$1"; fi; }
 if [[ ! -f "$PGDATA/PG_VERSION" ]]; then
   log "initdb $PGDATA"
-  mkdir -p "$PGDATA" && chown postgres "$PGDATA"
+  mkdir -p "$PGDATA" && chown postgres "$(dirname "$PGDATA")" "$PGDATA"
   as_pg "$PGBIN/initdb -D '$PGDATA' -U postgres --auth=trust >/dev/null"
 fi
 pg_running() { "$PGBIN/pg_isready" -h localhost -p "$PGPORT" >/dev/null 2>&1; }

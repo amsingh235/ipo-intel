@@ -223,11 +223,26 @@ def upload_document(ipo_id: int, file: UploadFile = File(...), doc_type: str = F
         db.commit()
     if str(doc.status).startswith("failed"):
         raise HTTPException(422, f"document ingestion failed: {doc.status}")
+    # Deterministic extraction right away, so the DRHP/RHP tab is populated without a research run.
+    n_facts = n_matched = n_lines = None
+    err = None
+    try:
+        svc = __import__("ipo_intel.documents.service", fromlist=["extract_offer_terms"])
+        facts = svc.extract_offer_terms(db, doc.id)
+        lines = svc.extract_financial_tables(db, doc.id)
+        db.commit()
+        n_facts, n_lines = len(facts), len(lines)
+        n_matched = sum(1 for f in facts if f.verification == "quote_matched")
+    except Exception as e:  # the document stays stored; the failure is reported, never hidden
+        db.rollback()
+        log.warning("extraction failed for document %s: %s", doc.id, e)
+        err = f"{type(e).__name__}: {e}"
     secs = db.execute(select(m.DocumentSection).where(m.DocumentSection.document_id == doc.id)
                       .order_by(m.DocumentSection.page_start, m.DocumentSection.id)).scalars().all()
     return UploadOut(document_id=doc.id, n_pages=doc.n_pages,
                      sections=[SectionOut(key=s.key, title=s.title, page_start=s.page_start, page_end=s.page_end)
-                               for s in secs])
+                               for s in secs], facts_extracted=n_facts, facts_quote_matched=n_matched,
+                     financial_lines_extracted=n_lines, extraction_error=err)
 
 
 # ------------------------------------------------------------------ analytics-backed

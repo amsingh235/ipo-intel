@@ -174,6 +174,10 @@ class UploadOut(BaseModel):
     document_id: int
     n_pages: int | None = None
     sections: list[SectionOut] = Field(default_factory=list)
+    facts_extracted: int | None = None             # extension: offer-term facts (with page + quote)
+    facts_quote_matched: int | None = None
+    financial_lines_extracted: int | None = None
+    extraction_error: str | None = None            # set when extraction failed; the document is still stored
 
 
 class PeerOut(BaseModel):

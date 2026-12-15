@@ -85,3 +85,4 @@ uvloop==0.24.0
 watchfiles==1.3.0
 websockets==17.4
 xgboost==3.4.1
+RapidFuzz==3.14.7

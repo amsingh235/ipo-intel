@@ -102,6 +102,31 @@ The runtime builder stopped at a usage limit. It was resumed after this audit.
 | Missing | `service.py` (the interface the API and agents call: `ingest_pdf`, `segment`, `search`, `verify_quote`, `extract_*`), real-document validation, tests |
 | Upload path | `POST /api/ipos/{id}/documents` returns 503. **There was no upload control in the UI (fixed during audit).** |
 
+### 7a. Resolution (after the audit)
+- **`service.py` is complete (the BUILD_PLAN §4.1 interface). 17 tests.**
+- **Measured by the builder on 207 real offer documents:**
+  - Section detection: risk factors 206, objects 206, restated financials 207, basis of offer price 207.
+  - Offer terms against dataset ground truth (158 documents):
+
+    | Field | Present | Extracted | Correct |
+    |---|---|---|---|
+    | Price band | 157 | 83 | 81 |
+    | Lot size | 158 | 58 | 58 |
+    | Face value | 158 | 155 | 154 |
+    | Offer size | 158 | 54 | 50 |
+
+    Precision is high. Recall is low wherever the document prints `[●]`, and those values correctly stay null.
+- **Integrator re-test through the API:** a real 2022 RHP, rebuilt as a PDF with every character kept (test-only).
+  - Upload: 201. Pages stored: 401.
+  - Sections found: risk factors p27–63, objects p85–100, basis of price p101–103, restated financials p217–271.
+  - Upload now also runs the deterministic extraction and reports how many facts were quote-matched.
+- **Defect found by the integrator.** The registrar was mis-assigned to a lead manager, because two-column cover tables interleave in text extraction. Quote matching cannot catch this: the text exists, it is just the wrong field.
+  - Fix: anchor on the SEBI registration number (`INR…` = Registrar to an Issue, `INM…` = merchant banker), and never accept a lead-manager name as the registrar.
+  - Before the fix (413 open-dataset documents): 392 extracted; 329 a known registrar firm; **35 identical to a lead manager**.
+- **Still open:**
+  - Financial-table extraction from PDFs yielded 0 lines in the integrator test (layout-dependent). Real SEBI PDFs have not been tested in this environment.
+  - No OCR, so scanned PDFs return `failed:no_text_layer`.
+
 ## 8. Integrations and tests
 - **Tests at audit:** 133 passed, 0 failed (M1 18, analytics 42, API 36, ingest 25, ML 12). There are no tests for agents or documents, because their modules were incomplete.
 
