@@ -2,6 +2,17 @@
 
 > Research and education only. Not investment advice. The platform never executes trades.
 
+## 0. Cloud sessions (Claude Code on the web)
+Start sessions on the personal cloud environment **`ipo-intel`**. Its setup script runs `scripts/session_up.sh --prepare`, which:
+- installs the pinned dependencies;
+- loads the vendored open data into a local Postgres;
+- trains the models;
+- builds the web app.
+
+Its network also allows `www.sebi.gov.in`, for official RHP PDFs.
+
+Then type `/research-ipo <company name>` (`.claude/skills/research-ipo/SKILL.md`). The research is done by that Claude Code session on your own account, so no API key is needed, and the report is committed to `research/`.
+
 ## 1. Start everything
 
 **Prerequisites:**

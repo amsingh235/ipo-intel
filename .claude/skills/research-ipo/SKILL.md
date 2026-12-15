@@ -51,7 +51,7 @@ scripts/session_up.sh --api-only
      -d '{"observed_on":"YYYY-MM-DD","gmp_low":<x>,"gmp_high":<y>,"tracker":"<site>","timing":"bidding|post_close|listing_eve"}'
    ```
    Record one row per tracker. Never average trackers yourself.
-5. **RHP:** if the user attached the PDF, or a public official PDF URL downloads with a plain request (no cookies or spoofed headers), upload it:
+5. **RHP:** SEBI publishes offer documents at https://www.sebi.gov.in/filings/public-issues.html (reachable in the `ipo-intel` cloud environment). If the user attached the PDF, or SEBI's (or another official) PDF downloads with a plain request (no cookies or spoofed headers), upload it:
    ```bash
    curl -s -F file=@rhp.pdf -F doc_type=RHP http://127.0.0.1:8000/api/ipos/<id>/documents
    ```
