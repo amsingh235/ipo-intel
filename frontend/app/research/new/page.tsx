@@ -13,7 +13,7 @@ export default function NewResearch() {
   const health = useApi<Health>("/api/health");
   const [query, setQuery] = useState("");
   const [ipo, setIpo] = useState<IPOSummary | null>(null);
-  const [mode, setMode] = useState<"full" | "code_only">("full");
+  const [mode, setMode] = useState<"full" | "code_only" | "external">("full");
   const [budget, setBudget] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -60,8 +60,8 @@ export default function NewResearch() {
         </div>
         <Card title="Options">
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Mode" hint={mode === "code_only" ? "Deterministic tasks only; no LLM spend." : "Code tasks plus LLM agents where the API is configured."}>
-              <Select value={mode} onChange={(e) => setMode(e.target.value as "full" | "code_only")} className="w-full"><option value="full">full</option><option value="code_only">code_only</option></Select>
+            <Field label="Mode" hint={mode === "code_only" ? "Deterministic tasks only; no LLM spend." : mode === "external" ? "Code tasks run now; LLM tasks wait for a Claude Code session (/research-ipo) to work them." : "Code tasks plus LLM agents where the API is configured."}>
+              <Select value={mode} onChange={(e) => setMode(e.target.value as "full" | "code_only" | "external")} className="w-full"><option value="full">full</option><option value="code_only">code_only</option><option value="external">external (Claude Code worker)</option></Select>
             </Field>
             <Field label="Budget (USD, optional)" hint="Leave blank to use the backend default.">
               <Input type="number" min="0" step="0.01" value={budget} onChange={(e) => setBudget(e.target.value)} />

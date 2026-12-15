@@ -14,7 +14,7 @@ import { subscribeRunEvents, type StreamMode } from "@/lib/sse";
 import type { Health, RunDetail, RunEvent } from "@/lib/types";
 import { ageSeconds, datetime, int, pct, usd, isNum } from "@/lib/format";
 
-const TERMINAL_RUN = ["completed", "failed", "cancelled", "succeeded"];
+const TERMINAL_RUN = ["completed", "failed", "cancelled", "succeeded", "partial", "blocked"];
 
 export default function RunPage() {
   const { runId } = useParams<{ runId: string }>();
@@ -77,7 +77,8 @@ export default function RunPage() {
           const loudTasks = r.tasks.filter((t) => LOUD.includes(t.status));
           const selTask = r.tasks.find((t) => t.key === sel) ?? null;
           const finished = TERMINAL_RUN.includes(r.status);
-          const noLlm = health.data && !health.data.llm_configured;
+          const external = r.mode === "external";   // LLM tasks are done by a Claude Code session, not the API
+          const noLlm = !external && health.data && !health.data.llm_configured;
           return (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
@@ -94,6 +95,12 @@ export default function RunPage() {
               {cancelMsg && <div className="text-muted">{cancelMsg}</div>}
               {streamErr && <div className="rounded border border-warn/50 bg-warn/10 p-2 text-warn">{streamErr}</div>}
               {r.error && <div role="alert" className="rounded-md border-2 border-neg bg-neg/10 p-3 font-medium text-neg">Run error: {r.error}</div>}
+              {external && (
+                <div className="rounded border-2 border-info bg-info/10 p-3" data-testid="external-banner">
+                  <div className="font-semibold text-info">External worker mode: LLM tasks are performed by a Claude Code session.</div>
+                  <p className="text-fg/80">A task shows RUNNING only after the worker claims it; it is BLOCKED (awaiting worker) until then and STALLED if the worker goes silent. Every submitted quote is string-matched against the stored page text. Token usage of the Claude Code session is not metered by the platform.</p>
+                </div>
+              )}
               {(blockedLlm.length > 0 || noLlm) && (
                 <div role="alert" className="rounded border-2 border-warn bg-warn/10 p-3" data-testid="llm-banner">
                   <div className="font-semibold text-warn">{noLlm ? "Claude API not configured — code-only tasks ran." : `${blockedLlm.length} LLM task(s) blocked.`}</div>
@@ -110,9 +117,15 @@ export default function RunPage() {
                     <div className="h-1.5 rounded bg-pos" style={{ width: `${(frac ?? 0) * 100}%` }} /></div>
                   <div className="mt-1 text-[11px] text-muted">{r.tasks.filter((t) => t.status === "failed").length} failed · {r.tasks.filter((t) => t.status === "blocked").length} blocked · {r.tasks.filter((t) => t.status === "stalled").length} stalled</div>
                 </div>
-                <Stat label="Cost" value={usd(r.cost_usd)} sub={isNum(r.budget_usd) ? `budget ${usd(r.budget_usd, 2)}` : "no budget recorded"} />
-                <Stat label="Tokens in" value={int(r.input_tokens)} />
-                <Stat label="Tokens out" value={int(r.output_tokens)} />
+                {external ? (<>
+                  <Stat label="API cost" value={<span className="text-muted" title="LLM work in this run was done by a Claude Code session; its usage is not metered by the platform.">not metered</span>} sub="Claude Code session (external worker)" />
+                  <Stat label="Tokens in" value={<span className="text-muted">—</span>} sub="not metered" />
+                  <Stat label="Tokens out" value={<span className="text-muted">—</span>} sub="not metered" />
+                </>) : (<>
+                  <Stat label="Cost" value={usd(r.cost_usd)} sub={isNum(r.budget_usd) ? `budget ${usd(r.budget_usd, 2)}` : "no budget recorded"} />
+                  <Stat label="Tokens in" value={int(r.input_tokens)} />
+                  <Stat label="Tokens out" value={int(r.output_tokens)} />
+                </>)}
               </div>
 
               {loudTasks.length > 0 && (
@@ -141,7 +154,7 @@ export default function RunPage() {
                   {r.usage_by_model && Object.keys(r.usage_by_model).length ? (
                     <table className="dense w-full text-xs"><thead><tr className="text-left text-[11px] uppercase text-muted"><th>Model</th><th className="text-right">Calls</th><th className="text-right">In</th><th className="text-right">Out</th><th className="text-right">Cost</th></tr></thead>
                       <tbody>{Object.entries(r.usage_by_model).map(([m, u]) => <tr key={m} className="border-t border-border/50"><td className="mono">{m}</td><td className="mono text-right">{int(u.calls)}</td><td className="mono text-right">{int(u.input_tokens)}</td><td className="mono text-right">{int(u.output_tokens)}</td><td className="mono text-right">{usd(u.cost_usd)}</td></tr>)}</tbody></table>
-                  ) : <p className="text-muted">No LLM calls recorded for this run{noLlm ? " (Claude API not configured)" : ""}.</p>}
+                  ) : <p className="text-muted">No LLM API calls recorded for this run{external ? " (LLM tasks were done by an external Claude Code worker; not metered)" : noLlm ? " (Claude API not configured)" : ""}.</p>}
                   <div className="mt-2 text-[11px] text-muted">Created {datetime(r.created_at)} · started {datetime(r.started_at)} · finished {datetime(r.finished_at)}</div>
                 </Card>
               </div>
