@@ -534,7 +534,7 @@ def test_runs_start_list_detail_cancel(client, agents, db_url):
     assert set(d) >= {"plan", "planner", "tasks", "usage_by_model", "budget_usd", "error"} and d["planner"] == "rules"
     t = {x["key"]: x for x in d["tasks"]}
     assert set(t["t1"]) == {"id", "key", "role", "task_type", "title", "objective", "depends_on", "executor", "model", "status", "progress",
-                            "weight", "attempt", "started_at", "finished_at", "error", "envelope"}
+                            "weight", "attempt", "started_at", "finished_at", "heartbeat_at", "error", "envelope"}
     assert t["t1"]["envelope"]["findings"][0]["claim"] == "TEST finding" and t["t2"]["status"] == "blocked" and t["t2"]["error"] == "no key"
     assert t["t2"]["depends_on"] == ["t1"] and d["usage_by_model"]["test-model"]["calls"] == 3
     assert client.post(f"/api/runs/{rid}/cancel").json() == {"status": "cancelling"}

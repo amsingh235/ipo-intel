@@ -5,7 +5,7 @@ import { ProvenanceChip } from "../provenance";
 import { datetime, humanAge, int, usd, isNum } from "@/lib/format";
 import { LOUD, STATUS_META } from "./status";
 
-export function AgentPanel({ task, lastEventAgeSec }: { task: TaskOut | null; lastEventAgeSec: number | null }) {
+export function AgentPanel({ task, lastEventAgeSec, heartbeatAgeSec }: { task: TaskOut | null; lastEventAgeSec: number | null; heartbeatAgeSec: number | null }) {
   if (!task) return <Card title="Agent"><Empty title="No task selected" why="Click a node in the graph or a task key in the timeline." /></Card>;
   const m = STATUS_META[task.status];
   const env = task.envelope;
@@ -28,7 +28,9 @@ export function AgentPanel({ task, lastEventAgeSec }: { task: TaskOut | null; la
           ["Weight", String(task.weight)],
           ["Started", datetime(task.started_at)],
           ["Finished", datetime(task.finished_at)],
-          ["Last event age", task.status === "running" || task.status === "stalled" ? humanAge(lastEventAgeSec) : "—"],
+          ["Heartbeat age", task.status === "running" || task.status === "stalled"
+            ? (heartbeatAgeSec !== null ? humanAge(heartbeatAgeSec) : `no heartbeat recorded (last event ${humanAge(lastEventAgeSec)})`)
+            : "—"],
           ["Depends on", task.depends_on.length ? task.depends_on.join(", ") : "none"],
         ]} />
         {task.objective && <p className="text-muted">{task.objective}</p>}

@@ -357,7 +357,9 @@ class PredictionService:
             rep = r["stage_B"]["methods"]["lean_ens|normalised"]
             p0 = next(x for x in rep["probabilities"] if x["event"] == "gain_gt_0")
             return {"period": "online walk-forward 2015-2023", "n": rep["crps"]["n"],
+                    "coverage50": next(c["empirical"] for c in rep["coverage"] if c["nominal"] == 0.5),
                     "coverage80": next(c["empirical"] for c in rep["coverage"] if c["nominal"] == 0.8),
+                    "coverage90": next(c["empirical"] for c in rep["coverage"] if c["nominal"] == 0.9),
                     "brier_skill_gain_gt_0": p0["brier_skill"], "brier_skill_ci95": p0["brier_skill_ci95"],
                     "mae_median": rep["point"]["mae_median"], "gate_passed": r["stage_B"]["gate"]["passed"]}
         if stage == "L":

@@ -1,11 +1,11 @@
 FROM python:3.13-slim
 WORKDIR /app
+# Pinned versions: saved model artefacts (joblib) are tied to the library versions that trained them.
+COPY backend/requirements.lock backend/requirements.lock
+RUN pip install --no-cache-dir -r backend/requirements.lock
 COPY backend/pyproject.toml backend/pyproject.toml
 COPY backend/ipo_intel backend/ipo_intel
-RUN pip install --no-cache-dir -e "backend" \
-    fastapi "uvicorn[standard]" "sqlalchemy>=2" "psycopg[binary]" pydantic pydantic-settings anthropic pymupdf httpx \
-    sse-starlette python-multipart jinja2 markdown pandas numpy scikit-learn lightgbm xgboost catboost shap scipy \
-    pyarrow openpyxl joblib rapidfuzz
+RUN pip install --no-cache-dir --no-deps -e "backend"
 COPY scripts scripts
 COPY docs docs
 # data/ (processed parquet, trained models, reports) is mounted as a volume, never baked into the image.

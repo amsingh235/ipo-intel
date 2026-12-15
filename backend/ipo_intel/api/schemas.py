@@ -357,6 +357,7 @@ class TaskOut(BaseModel):
     attempt: int | None = None
     started_at: datetime | None = None
     finished_at: datetime | None = None
+    heartbeat_at: datetime | None = None               # extension: last heartbeat written by a live worker
     error: str | None = None
     envelope: AgentEnvelope | None = None
 

@@ -126,7 +126,8 @@ export default function RunPage() {
                     <TaskGraph tasks={r.tasks} selected={sel} onSelect={setSel} />
                     <div className="flex flex-wrap gap-3 text-[11px] text-muted"><Legend /></div>
                   </div>
-                  <AgentPanel task={selTask} lastEventAgeSec={selTask ? ageSeconds(lastEventByTask.get(selTask.key) ?? null, now) : null} />
+                  <AgentPanel task={selTask} lastEventAgeSec={selTask ? ageSeconds(lastEventByTask.get(selTask.key) ?? null, now) : null}
+                    heartbeatAgeSec={selTask?.heartbeat_at ? ageSeconds(selTask.heartbeat_at, now) : null} />
                 </div>
               )}
 

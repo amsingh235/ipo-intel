@@ -79,7 +79,7 @@ def get_run(run_id: int, db: Session = Depends(get_db)) -> RunDetail:
                                  objective=t.objective, depends_on=[str(x) for x in (t.depends_on or [])],
                                  executor=t.executor, model=t.model, status=t.status, progress=num(t.progress),
                                  weight=num(t.weight), attempt=t.attempt, started_at=t.started_at,
-                                 finished_at=t.finished_at, error=t.error, envelope=env))
+                                 finished_at=t.finished_at, heartbeat_at=t.last_heartbeat_at, error=t.error, envelope=env))
     plan = None
     planner = None
     if r.plan:
