@@ -210,3 +210,46 @@ def test_open_texts_page_flattening():
     from ipo_intel.documents.open_texts import pages_from_json
     raw = {"Page_1": [["B text \n"], [[9.0, "Times"]]], "Page_0": [["A line \n", "image", "table"], [[9.96, "Times-Bold"]], [], ["A line \n"]]}
     assert pages_from_json(raw) == ["A line", "B text"]
+
+
+def test_truncated_pdf_is_refused(tmp_path):
+    """A cut-off download keeps the page tree but loses page contents: it must be refused, not half-ingested."""
+    import pymupdf
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session
+    from ipo_intel.db.models import Base
+    from ipo_intel.documents import service
+    p = tmp_path / "cut.pdf"
+    d = pymupdf.open()
+    for i in range(10):
+        pg = d.new_page()
+        if i < 4:                       # 6 of 10 pages keep no content stream, as in a truncated file
+            pg.insert_text((72, 72), f"TEST_page {i} RISK FACTORS text")
+    d.save(p)
+    eng = create_engine("sqlite://")
+    Base.metadata.create_all(eng)
+    with Session(eng) as s:
+        doc = service.ingest_pdf(s, ipo_id=None, path=p, doc_type="RHP")
+        assert doc.status == "failed:truncated_pdf" and doc.n_pages == 10
+
+
+def test_vertical_table_fallback_reads_one_cell_per_line_layout():
+    """PyMuPDF often yields one cell per line; rows must map to the right statement and period length."""
+    from ipo_intel.analytics.taxonomy import LINE_ITEMS, canonical_line_item
+    from ipo_intel.documents.vertical_tables import extract
+    pl = ("SUMMARY OF RESTATED CONSOLIDATED STATEMENT OF PROFIT AND LOSS\n(in ₹ million, except as otherwise stated)\n"
+          "Particulars\nThree month\nperiod ended\nJune 30, 2026\nFiscal ended\nMarch 31,\n2026\nFiscal ended\nMarch 31,\n2025\n"
+          "Revenue from operations\n30,137.26\n87,087.90\n89,064.95\n"
+          "Restated profit before tax (V - VI = VII)\n2,123.32\n7,174.18\n5,933.69\n"
+          "Restated profit for the period/year (VII + VIII = IX)\n1,582.31\n5,345.07\n4,379.43\n")
+    cf = ("SUMMARY OF RESTATED CONSOLIDATED STATEMENT OF CASH FLOWS\n(in ₹ million)\nThree month\nperiod ended\nJune 30, 2026\n"
+          "Fiscal ended\nMarch 31,\n2026\nFiscal ended\nMarch 31,\n2025\nInventories\n116.27\n(613.21)\n48.69\n"
+          "Net cash inflow from operating activities (A)\n6,071.22\n3,011.53\n4,820.55\n")
+    hits = extract([pl, cf], (1, 2), canonical_line_item, lambda it: LINE_ITEMS.get(it, ("?",))[0])
+    got = {(h.statement, canonical_line_item(h.line_item), h.period_months): h.value for h in hits}
+    assert got[("pl", "revenue_from_operations", 12)] == 87087.90
+    assert got[("pl", "pbt", 12)] == 7174.18 and got[("pl", "pat", 12)] == 5345.07
+    assert got[("pl", "revenue_from_operations", 3)] == 30137.26          # stub period labelled 3 months
+    assert got[("cf", "cfo", 12)] == 3011.53
+    assert not any(k[1] == "inventories" for k in got)                     # a cash-flow movement is not a balance
+    assert all(h.unit == "million" for h in hits)

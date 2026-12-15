@@ -73,6 +73,16 @@ def ingest_pdf(session, *, ipo_id: int | None, path: Path, doc_type: str, url: s
             shutil.copyfile(path, dest)
         with pymupdf.open(path) as pdf:
             pages = [p.get_text("text") for p in pdf]
+            # A cut-off download keeps the page tree but loses page contents: refuse it rather than ingest a
+            # half-empty document whose missing sections would silently look "not found".
+            no_content = sum(1 for p in pdf if not p.get_contents())
+        if pages and no_content / len(pages) > 0.25:
+            doc.n_pages = len(pages)
+            doc.status = "failed:truncated_pdf"
+            session.add(doc)
+            session.flush()
+            log.warning("PDF %s: %d of %d pages have no content stream (truncated download?)", path, no_content, len(pages))
+            return doc
     except Exception as e:  # noqa: BLE001
         doc.status = f"failed:{type(e).__name__}"[:20]
         session.add(doc)
@@ -198,9 +208,24 @@ def extract_financial_tables(session, document_id: int) -> list[FinancialLine]:
     if doc is None or not pmap:
         return []
     pages = [pmap[i] for i in sorted(pmap)]
-    hits, _stats = extract_tables(pages, _sections(session, document_id))
+    secs = _sections(session, document_id)
+    hits, _stats = extract_tables(pages, secs)
+    method = RULES_VERSION
+    if not hits:
+        # Fallback for layouts extracted one cell per line (see vertical_tables.py). Statement-aware: an item is
+        # read only from its own statement; period lengths are recorded so stub periods are never annualised.
+        from ..analytics.taxonomy import LINE_ITEMS, canonical_line_item
+        from .vertical_tables import extract as vextract
+        by = {x.key: x for x in secs}
+        ranges = [(by[k].page_start, min(by[k].page_end, by[k].page_start + (40 if k == "summary" else 45)))
+                  for k in ("summary", "restated_financials") if k in by]
+        for a, b in ranges:
+            hits = vextract(pages, (a, b), canonical_line_item, lambda it: LINE_ITEMS.get(it, ("?",))[0])
+            if hits:
+                break
+        method = "rules:v1+vertical"
     for old in session.scalars(select(FinancialLine).where(FinancialLine.document_id == document_id,
-                                                           FinancialLine.extraction_method == RULES_VERSION)):
+                                                           FinancialLine.extraction_method.in_((RULES_VERSION, "rules:v1+vertical")))):
         session.delete(old)
     rows: list[FinancialLine] = []
     for h in hits:
@@ -209,7 +234,8 @@ def extract_financial_tables(session, document_id: int) -> list[FinancialLine]:
         r = FinancialLine(ipo_id=doc.ipo_id, document_id=document_id, period_label=h.period_label, period_end=h.period_end,
                           period_index=h.period_index, consolidated=h.consolidated, statement=h.statement,
                           line_item=h.line_item, value=h.value, unit=h.unit, page=h.page, quote=h.quote,
-                          data_class="official" if ok else "unverified", extraction_method=RULES_VERSION,
+                          period_months=getattr(h, "period_months", None),
+                          data_class="official" if ok else "unverified", extraction_method=method,
                           verification="quote_matched" if ok else "unverified", source_id=doc.source_id)
         session.add(r)
         rows.append(r)

@@ -439,3 +439,11 @@ def test_load_issue_context_sqlite():
         assert retail_allotment_probability(ctx.retail_times) == 1.0
         with pytest.raises(LookupError):
             load_issue_context(s, 9999)
+
+
+def test_pre_tax_profit_is_never_mapped_to_pat():
+    from ipo_intel.analytics.taxonomy import canonical_line_item as c
+    assert c("Restated profit before tax (V - VI = VII)") == "pbt"
+    assert c("Restated profit for the period/year (VII + VIII = IX)") == "pat"
+    assert c("Restated profit before exceptional item and tax (III + IV = V)") is None
+    assert c("Total income (I)") == "total_income"

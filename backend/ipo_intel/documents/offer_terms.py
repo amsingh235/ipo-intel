@@ -323,9 +323,14 @@ def _intermediaries(pages: list[str], limit_pages: int) -> list[TermHit]:
         t = _clean_page(pages[i])
         for m in _INR_NO.finditer(t):
             prev = max(t.rfind("INM", 0, m.start()), t.rfind("INR", 0, m.start()), m.start() - 900, 0)
-            for c in _ORG_NAME.findall(t[prev:m.start()]):
-                c = c.strip()
-                if c and not _NOT_ORG.search(c) and c.lower() not in brlm_names:
+            window = t[prev:m.start()]
+            for om in _ORG_NAME.finditer(window):
+                c = re.sub(r"^IN[MR]\s?\d{6,}\s+", "", om.group(1).strip())   # drop the previous entity's SEBI number
+                # "(formerly Link Intime India Private Limited)" is a former name, not the registrar's name.
+                before = window[max(0, om.start() - 25):om.start()].lower()
+                if not c or re.match(r"(?i)formerly\b", c) or "formerly" in before or "erstwhile" in before:
+                    continue
+                if not _NOT_ORG.search(c) and c.lower() not in brlm_names:
                     inr.append((c, i + 1))
         if inr:
             break
@@ -339,7 +344,7 @@ def _intermediaries(pages: list[str], limit_pages: int) -> list[TermHit]:
     # then the header block. A lead manager's name is never accepted.
     known_inr = [c for c in inr if _KNOWN_RTA.search(c[0])]
     known_blk = [c for c in blk_c if _KNOWN_RTA.search(c[0])]
-    for cands, pick, conf in ((known_inr, -1, 0.9), (known_blk, 0, 0.85), (inr, -1, 0.8), (blk_c, 0, 0.7)):
+    for cands, pick, conf in ((known_inr, 0, 0.9), (known_blk, 0, 0.85), (inr, 0, 0.8), (blk_c, 0, 0.7)):
         if cands:
             name, pg = cands[pick]
             out.append(TermHit("registrar", name, pg, name, None, conf))

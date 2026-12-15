@@ -190,3 +190,19 @@ def test_listed_ipo_without_oos_forecast_is_insufficient(session):
     b = PredictionService().predict(session, ipo.id)["B"]
     assert b.evidence_status == "insufficient" and b.median_gain is None
     assert "in-sample" in b.insufficient_reasons[0]
+
+
+@needs_artifacts
+def test_stage_l_pre_open_quote_is_not_a_forecast(session):
+    """A grey-market quote taken before bidding is outside the listing-eve calibration: shown, never forecast."""
+    from ipo_intel.db.models import GMPObservation
+    from ipo_intel.ml.service import PredictionService
+    ipo = _ipo(session, open_date=date.today() + timedelta(days=2), close_date=date.today() + timedelta(days=6),
+               listing_date=date.today() + timedelta(days=9), price_band_low=95, price_band_high=100, issue_size_cr=500)
+    session.add(GMPObservation(ipo_id=ipo.id, company_name="TEST_Co", observed_on=date.today(), timing="pre_open",
+                               gmp_mid=20.0, issue_price_ref=100, tracker="TEST tracker", source_id="test_src"))
+    session.flush()
+    lp = PredictionService().predict(session, ipo.id)["L"]
+    assert lp.evidence_status == "insufficient" and lp.point_forecast_shown is False
+    assert any("pre_open" in r for r in lp.insufficient_reasons)
+    assert lp.gmp.available and lp.gmp.grade == "D"          # the quote itself is still shown, labelled

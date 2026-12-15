@@ -438,6 +438,13 @@ class PredictionService:
             reasons.append("Stage-L calibration failed its coverage gate.")
         if ctx["is_sme"]:
             reasons.append("SME issue (calibration is mainboard-only).")
+        # The calibration covers quotes taken on the eve of listing (2026 holdout: median 5 days early). A quote
+        # taken before or during bidding, or more than 7 days before listing, is outside it: shown, not forecast.
+        if q["timing"] in ("pre_open", "bidding"):
+            reasons.append(f"GMP quote timing is '{q['timing']}': calibration covers listing-eve quotes only; "
+                           "re-run after the issue closes with a fresh quote.")
+        elif gv.stale_days is not None and gv.stale_days > 7:
+            reasons.append(f"GMP quote is {gv.stale_days} days before listing (calibration covers listing-eve quotes).")
         tr = dict(base["track_record"])
         if ctx["listed"]:
             end = self.art_l.get("train_end")

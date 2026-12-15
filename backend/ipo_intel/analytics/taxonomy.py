@@ -69,6 +69,7 @@ _ALIASES: dict[str, list[str]] = {
 def _norm(label: str) -> str:
     s = label.lower().replace("₹", " ").replace("&", " and ")
     s = re.sub(r"\(\s*(?:rs\.?|inr|amount|in)[^)]*\)", " ", s)      # drop '(₹ in million)' style suffixes
+    s = re.sub(r"\(\s*[ivx]+(?:\s*[-+=]\s*[ivx]+)*\s*\)", " ", s)     # drop table numbering '(I)', '(VII + VIII = IX)'
     s = re.sub(r"[^a-z0-9/'(), -]", " ", s)
     return re.sub(r"\s+", " ", s).strip(" :-,.")
 
@@ -83,7 +84,7 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"^restated (profit|loss|profit/\(loss\)|profit / \(loss\)).*(year|period|tax)"), "pat"),
     (re.compile(r"^(net )?cash.*operating activities"), "cfo"),
     (re.compile(r"^profit.*before.*tax"), "pbt"),
-    (re.compile(r"^(total )?equity|^net worth"), "net_worth"),
+    (re.compile(r"^(total )?equity( attributable to [a-z ]+)?$|^net worth"), "net_worth"),
 ]
 
 
@@ -99,6 +100,12 @@ def canonical_line_item(label: str | None) -> str | None:
     n2 = n.replace("_", " ")
     if n2 in ALIAS_MAP:
         return ALIAS_MAP[n2]
+    # Pre-tax lines must never be read as profit after tax. "Before exceptional items (and tax)" variants are
+    # intermediate subtotals: left unmapped rather than guessed.
+    if re.search(r"\bbefore\b", n) and re.search(r"\bexceptional\b", n):
+        return None
+    if re.search(r"\bbefore\b.*\btax\b", n):
+        return "pbt"
     for pat, c in _PATTERNS:
         if pat.search(n):
             return c
