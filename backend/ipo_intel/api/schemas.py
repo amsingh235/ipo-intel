@@ -301,6 +301,7 @@ class GMPIn(BaseModel):
     gmp_high: float | None = None
     tracker: str = Field(min_length=1)
     timing: Literal["pre_open", "bidding", "post_close", "listing_eve", "unknown"] = "unknown"
+    issue_price_ref: float | None = Field(None, gt=0)   # price the quote is against (upper band before pricing)
     notes: str | None = None
 
 

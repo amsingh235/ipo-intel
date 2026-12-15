@@ -17,9 +17,9 @@ export default function Company() {
       {(d) => (
         <div className="space-y-3">
           <PageHeader title={<>{d.company_name} {d.nse_symbol && <span className="mono text-muted">{d.nse_symbol}</span>}</>}
-            subtitle={<span className="flex items-center gap-2">{d.status && <Badge>{d.status}</Badge>}{d.sector ?? "sector unclassified"} · <Link className="text-info underline" href={`/research/new`}>research this IPO</Link></span>} />
+            subtitle={<span className="flex items-center gap-2">{d.status && <Badge>{d.status}</Badge>}{d.sector ?? "sector unclassified"} · <Link className="text-info underline" href={`/research/new?ipo=${d.id}`}>research this IPO</Link></span>} />
           <Tabs tabs={COMPANY_TABS.map(([i, l]) => ({ id: i, label: l }))} value={tab} onChange={setTab} />
-          <TabBody tab={tab} d={d} />
+          <TabBody tab={tab} d={d} onSaved={st.reload} />
         </div>
       )}
     </Async>

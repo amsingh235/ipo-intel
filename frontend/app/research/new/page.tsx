@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Play } from "lucide-react";
 import { Button, Card, Field, Input, PageHeader, Select, Badge } from "@/components/ui";
@@ -18,6 +18,14 @@ export default function NewResearch() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const llm = health.data?.llm_configured;
+
+  // "research this IPO" links pass ?ipo=<id>; load that IPO so the run is tied to it (read once on mount).
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("ipo");
+    const n = raw ? Number(raw) : NaN;
+    if (!Number.isInteger(n)) return;
+    api<IPOSummary>(`/api/ipos/${n}`).then((x) => { setIpo(x); setQuery((q) => q || x.company_name); }).catch(() => undefined);
+  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -156,6 +156,20 @@ class ManualGMP(BaseModel):
         return self
 
 
+def derive_ofs_fraction(fresh_issue_cr: float | None, ofs_cr: float | None,
+                        issue_size_cr: float | None) -> float | None:
+    """OFS share of the issue from the amounts entered; None when it cannot be derived (never guessed).
+    Fresh + OFS is preferred; OFS / total issue size is used when the fresh amount is absent."""
+    if ofs_cr is None:
+        return 0.0 if fresh_issue_cr is not None and fresh_issue_cr > 0 and issue_size_cr is not None \
+            and abs(fresh_issue_cr - issue_size_cr) <= 0.01 * issue_size_cr else None
+    if fresh_issue_cr is not None and fresh_issue_cr + ofs_cr > 0:
+        return round(ofs_cr / (fresh_issue_cr + ofs_cr), 6)
+    if issue_size_cr:
+        return round(min(1.0, ofs_cr / issue_size_cr), 6)
+    return None
+
+
 def create_upcoming(session: Session, payload: dict[str, Any], *, today: date | None = None) -> IPO:
     """Create an IPO from a manual payload. Status is derived from the dates; data_class is 'unverified'."""
     data = ManualIPO.model_validate(payload)
@@ -176,6 +190,7 @@ def create_upcoming(session: Session, payload: dict[str, Any], *, today: date | 
         listing_date=data.listing_date, price_band_low=data.price_band_low, price_band_high=data.price_band_high,
         issue_price=data.issue_price, lot_size=data.lot_size, face_value=data.face_value,
         issue_size_cr=data.issue_size_cr, fresh_issue_cr=data.fresh_issue_cr, ofs_cr=data.ofs_cr,
+        ofs_fraction=derive_ofs_fraction(data.fresh_issue_cr, data.ofs_cr, data.issue_size_cr),
         lead_managers=list(data.lead_managers), registrar=data.registrar, sector=data.sector,
         industry=data.industry, prospectus_url=data.prospectus_url, source_id=MANUAL_SOURCE_ID,
         data_class="unverified",

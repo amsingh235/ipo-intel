@@ -100,9 +100,20 @@ def _link_gmp(rec: dict[str, Any], issues: list[dict[str, Any]]) -> int | None:
         hits = [i for i in issues if i["listing_date"] == ld and i["nse_symbol"] == sym]
         if len(hits) == 1:
             return hits[0]["id"]
-    hits = [i for i in issues if i["listing_date"] == ld and i["norm_name"] == _norm_name(rec.get("name"))]
+    nn = _norm_name(rec.get("name"))
+    hits = [i for i in issues if i["listing_date"] == ld and i["norm_name"] == nn]
     if len(hits) == 1:
         return hits[0]["id"]
+    # Tier 3: trackers use short brand names ("Burger King" vs "Burger King India Limited") and the listing
+    # date can be off by a day. Require ALL of: listing within 3 days, issue price within 2%, and the
+    # tracker's normalised name being a prefix of the legal name (or vice versa). Still unique-or-nothing.
+    px = opt_float(rec.get("issue_price"))
+    if px and nn:
+        hits = [i for i in issues if i["listing_date"] is not None and abs((i["listing_date"] - ld).days) <= 3
+                and i.get("issue_price") and abs(i["issue_price"] - px) <= 0.02 * px
+                and i["norm_name"] and (i["norm_name"].startswith(nn[:8]) or nn.startswith(i["norm_name"][:8]))]
+        if len(hits) == 1:
+            return hits[0]["id"]
     return None
 
 
@@ -169,7 +180,7 @@ def load_ghosh(session: Session, processed_dir: Path | None = None) -> dict[str,
         )
         counts["ipo"] += 1
         link_index.append({"id": ipo.id, "listing_date": listing_date, "nse_symbol": clean_symbol(r["nse_symbol"]),
-                           "norm_name": _norm_name(r["company_name"])})
+                           "norm_name": _norm_name(r["company_name"]), "issue_price": opt_float(r["issue_price"])})
 
         clear_rows(session, SubscriptionSnapshot, ipo.id, GHOSH_MAIN)
         for s in subs_by_id.get(key, []):

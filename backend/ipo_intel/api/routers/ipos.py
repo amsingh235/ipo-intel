@@ -165,6 +165,9 @@ def patch_ipo(ipo_id: int, patch: IPOPatch, db: Session = Depends(get_db)) -> IP
     changes = patch.model_dump(exclude_unset=True)
     for k, v in changes.items():
         setattr(ipo, k, v)
+    if {"fresh_issue_cr", "ofs_cr", "issue_size_cr"} & set(patch.model_dump(exclude_unset=True)):
+        from ipo_intel.ingest.manual import derive_ofs_fraction
+        ipo.ofs_fraction = derive_ofs_fraction(ipo.fresh_issue_cr, ipo.ofs_cr, ipo.issue_size_cr)
     db.commit()
     return build_detail(db, ipo_id)
 

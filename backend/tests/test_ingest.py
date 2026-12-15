@@ -440,3 +440,12 @@ def test_vendor_requires_licence_note(sf, tmp_path):
     folder = _vendor_folder(tmp_path)
     with sf() as s, pytest.raises(ValueError):
         import_vendor_csv(s, folder, vendor="Test Vendor", license_note="  ")
+
+
+def test_derive_ofs_fraction_never_guesses():
+    from ipo_intel.ingest.manual import derive_ofs_fraction
+    assert derive_ofs_fraction(200.0, 300.0, 500.0) == 0.6
+    assert derive_ofs_fraction(None, 300.0, 500.0) == 0.6
+    assert derive_ofs_fraction(500.0, None, 500.0) == 0.0          # pure fresh issue
+    assert derive_ofs_fraction(None, None, 500.0) is None          # nothing entered -> unknown
+    assert derive_ofs_fraction(200.0, None, 500.0) is None         # OFS amount missing -> unknown, not 0

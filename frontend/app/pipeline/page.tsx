@@ -32,7 +32,7 @@ function Discover() {
   );
 }
 
-const EMPTY = { company_name: "", board: "mainboard", sector: "", status: "upcoming", open_date: "", close_date: "", listing_date: "", price_band_low: "", price_band_high: "", issue_size_cr: "", lot_size: "", fresh_issue_cr: "", ofs_cr: "" };
+const EMPTY = { company_name: "", board: "mainboard", sector: "", open_date: "", close_date: "", listing_date: "", price_band_low: "", price_band_high: "", issue_size_cr: "", lot_size: "", fresh_issue_cr: "", ofs_cr: "" };
 
 function Manual({ onDone }: { onDone: () => void }) {
   const [f, setF] = useState(EMPTY);
@@ -59,7 +59,7 @@ function Manual({ onDone }: { onDone: () => void }) {
       <form onSubmit={submit} className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <div className="col-span-2"><Field label="Company name *"><Input required value={f.company_name} onChange={set("company_name")} /></Field></div>
         <Field label="Board"><Select value={f.board} onChange={set("board")} className="w-full"><option>mainboard</option><option>sme</option></Select></Field>
-        <Field label="Status"><Select value={f.status} onChange={set("status")} className="w-full">{["drhp_filed", "rhp_filed", "upcoming", "open", "closed"].map((s) => <option key={s}>{s}</option>)}</Select></Field>
+        <Field label="Status" hint="derived by the server from the dates you enter"><span className="block py-1 text-muted">automatic</span></Field>
         <Field label="Sector"><Input value={f.sector} onChange={set("sector")} /></Field>
         <Field label="Open date"><Input type="date" value={f.open_date} onChange={set("open_date")} /></Field>
         <Field label="Close date"><Input type="date" value={f.close_date} onChange={set("close_date")} /></Field>

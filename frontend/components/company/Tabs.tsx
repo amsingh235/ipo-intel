@@ -6,6 +6,7 @@ import { DynTable } from "../DynTable";
 import { PredictionView, flatten } from "../prediction/PredictionView";
 import { ProvenanceChip } from "../provenance";
 import { FinalVerdict } from "./FinalVerdict";
+import { DataEntry } from "./DataEntry";
 import { useApi } from "@/lib/hooks";
 import type { Analog, AxisAssessment, DocumentOut, FinancialsOut, Finding, IPODetail, PredictionsByStage, RedFlag, RiskOut, RunDetail, ValuationOut } from "@/lib/types";
 import { crore, date, DASH, gainClass, inr, int, isNum, pct, times, num } from "@/lib/format";
@@ -176,10 +177,11 @@ function RiskTab({ id }: { id: number }) {
 export const COMPANY_TABS = [
   ["overview", "Overview"], ["business", "Business"], ["financials", "Financials"], ["docs", "DRHP/RHP"], ["valuation", "Valuation"], ["industry", "Industry"],
   ["news", "News"], ["comparables", "Historical Comparables"], ["predictions", "Predictions"], ["risk", "Risk"], ["verdict", "Final Verdict"],
+  ["data", "Add data"],
 ] as const;
 export type CompanyTab = (typeof COMPANY_TABS)[number][0];
 
-export function TabBody({ tab, d }: { tab: CompanyTab; d: IPODetail }) {
+export function TabBody({ tab, d, onSaved }: { tab: CompanyTab; d: IPODetail; onSaved: () => void }) {
   const id = d.id;
   switch (tab) {
     case "overview": return <Overview d={d} />;
@@ -193,5 +195,6 @@ export function TabBody({ tab, d }: { tab: CompanyTab; d: IPODetail }) {
     case "predictions": return <Predictions id={id} />;
     case "risk": return <RiskTab id={id} />;
     case "verdict": return <FinalVerdict assessments={d.assessments as AxisAssessment[] | undefined} />;
+    case "data": return <DataEntry d={d} onSaved={onSaved} />;
   }
 }

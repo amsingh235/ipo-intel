@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T05:17:37.094270+00:00",
+ "generated_at": "2026-12-15T05:22:27.912824+00:00",
  "gates": {
   "A_model": "Stage-A model is shown only if CRPS skill vs climatology has CI95 lower bound > 0 AND Brier skill for gain>0 has CI95 lower bound > 0 (online walk-forward 2015-2023).",
   "B_serve": "Stage-B lean model is served only if Brier skill for gain>0 vs climatology has CI95 lower bound > 0 AND pooled 80% interval coverage is within [0.75, 0.85].",
@@ -3291,7 +3291,7 @@
    "GMP is an unofficial, unregulated quote (grade D)."
   ]
  },
- "runtime_s": 63.1,
+ "runtime_s": 34.6,
  "models": [
   {
    "model_id": "listing_gain_B_lean_v2",
