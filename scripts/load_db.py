@@ -17,7 +17,7 @@ from ipo_intel.config import settings
 from ipo_intel.db import create_all, session_scope
 from ipo_intel.ingest import import_vendor_csv, load_ghosh, load_iposcouter
 
-IPOSCOUTER_DEFAULT = Path("/home/user/iposcouter/india-ipo-gmp-vs-listing/ipo_gmp_vs_listing_2026.csv")
+IPOSCOUTER_DEFAULT = Path(__file__).resolve().parents[1] / "data" / "external" / "iposcouter" / "ipo_gmp_vs_listing_2026.csv"
 
 
 def main(argv: list[str] | None = None) -> int:

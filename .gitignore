@@ -4,7 +4,6 @@ __pycache__/
 .pytest_cache/
 catboost_info/
 data/raw/
-data/processed/*.parquet
 data/reports/*.parquet
 data/models/**/*.joblib
 data/documents/
@@ -14,3 +13,4 @@ frontend/.next/
 frontend/tsconfig.tsbuildinfo
 .run/
 backend/.env
+.pgdata/

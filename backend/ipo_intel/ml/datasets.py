@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 PROC = ROOT / "data" / "processed"
-ISC_CSV = Path("/home/user/iposcouter/india-ipo-gmp-vs-listing/ipo_gmp_vs_listing_2026.csv")
+ISC_CSV = ROOT / "data" / "external" / "iposcouter" / "ipo_gmp_vs_listing_2026.csv"
 ISC_ATTRIBUTION = "Source: IPO Scouter (iposcouter.com) — https://iposcouter.com/ipo-gmp-vs-listing-price/ (CC BY 4.0)"
 
 # Stage-B features that can actually be observed for a live IPO from the offer document + the

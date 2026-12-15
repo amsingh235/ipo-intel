@@ -24,7 +24,7 @@ from ipo_intel.ingest.vendor import COLUMNS
 
 REPO = Path(__file__).resolve().parents[2]
 PROCESSED = REPO / "data" / "processed"
-ISC_CSV = Path("/home/user/iposcouter/india-ipo-gmp-vs-listing/ipo_gmp_vs_listing_2026.csv")
+ISC_CSV = REPO / "data" / "external" / "iposcouter" / "ipo_gmp_vs_listing_2026.csv"
 ATTRIBUTION = "Source: IPO Scouter (iposcouter.com) — https://iposcouter.com/ipo-gmp-vs-listing-price/"
 TODAY = date(2026, 12, 15)
 
