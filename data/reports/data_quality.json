@@ -1,0 +1,67 @@
+{
+  "n_ipos": 418,
+  "close_year_range": [
+    2009,
+    2023
+  ],
+  "ipos_per_close_year": {
+    "2009": 20,
+    "2010": 56,
+    "2011": 31,
+    "2012": 9,
+    "2013": 3,
+    "2014": 5,
+    "2015": 21,
+    "2016": 26,
+    "2017": 38,
+    "2018": 24,
+    "2019": 15,
+    "2020": 14,
+    "2021": 62,
+    "2022": 37,
+    "2023": 57
+  },
+  "flag_counts": {
+    "price_outside_band": 1,
+    "missing_price_band": 0,
+    "bad_date_order": 0,
+    "listing_gap_gt_30d": 3,
+    "missing_dates": 0,
+    "implausible_listing_gain": 0,
+    "open_equals_issue_price": 28,
+    "ohlc_inconsistent": 4,
+    "nse_bse_close_diverge_gt5pct": 6,
+    "duplicate_symbol": 0,
+    "missing_final_subscription": 0,
+    "daywise_series_incomplete": 413,
+    "missing_revenue": 92,
+    "missing_pat": 91,
+    "missing_ofs_split": 199
+  },
+  "daywise_last_day_distribution": {
+    "1": 2,
+    "2": 338,
+    "3": 63,
+    "4": 5,
+    "5": 9,
+    "6": 1
+  },
+  "listing_gain_open": {
+    "count": 418.0,
+    "mean": 0.16614424971673813,
+    "std": 0.31288949174599956,
+    "min": -0.31224489795918364,
+    "25%": 0.0,
+    "50%": 0.049294552396930924,
+    "75%": 0.21934057971014487,
+    "max": 2.496932515337423
+  },
+  "known_gaps": [
+    "Universe completeness unverified: 418 IPOs vs an exchange master list (needs NSE/BSE/SEBI or licensed list).",
+    "No 2024-2026 IPOs: the dataset stops at 2023 close dates.",
+    "Final-day category-wise (QIB/NII/retail) subscription absent for most IPOs; only final total exists.",
+    "No shares-outstanding / post-issue market cap / EPS: valuation multiples cannot be computed from this source.",
+    "No post-listing price history: 1M-12M returns need a price source (decision D1).",
+    "Financial statement units not stated upstream; only unit-free ratios are used in models."
+  ]
+}
