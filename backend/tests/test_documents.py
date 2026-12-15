@@ -246,10 +246,11 @@ def test_vertical_table_fallback_reads_one_cell_per_line_layout():
           "Fiscal ended\nMarch 31,\n2026\nFiscal ended\nMarch 31,\n2025\nInventories\n116.27\n(613.21)\n48.69\n"
           "Net cash inflow from operating activities (A)\n6,071.22\n3,011.53\n4,820.55\n")
     hits = extract([pl, cf], (1, 2), canonical_line_item, lambda it: LINE_ITEMS.get(it, ("?",))[0])
-    got = {(h.statement, canonical_line_item(h.line_item), h.period_months): h.value for h in hits}
-    assert got[("pl", "revenue_from_operations", 12)] == 87087.90
-    assert got[("pl", "pbt", 12)] == 7174.18 and got[("pl", "pat", 12)] == 5345.07
-    assert got[("pl", "revenue_from_operations", 3)] == 30137.26          # stub period labelled 3 months
-    assert got[("cf", "cfo", 12)] == 3011.53
+    got = {(h.statement, canonical_line_item(h.line_item), h.period_index, h.period_months): h.value for h in hits}
+    assert got[("pl", "revenue_from_operations", 1, 12)] == 87087.90      # FY26 column
+    assert got[("pl", "revenue_from_operations", 2, 12)] == 89064.95      # FY25 column
+    assert got[("pl", "pbt", 1, 12)] == 7174.18 and got[("pl", "pat", 1, 12)] == 5345.07
+    assert got[("pl", "revenue_from_operations", 0, 3)] == 30137.26       # stub period labelled 3 months
+    assert got[("cf", "cfo", 1, 12)] == 3011.53
     assert not any(k[1] == "inventories" for k in got)                     # a cash-flow movement is not a balance
     assert all(h.unit == "million" for h in hits)
