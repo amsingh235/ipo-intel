@@ -1,0 +1,138 @@
+{
+  "n_gmp": 207,
+  "n_matched_with_model": 151,
+  "years_gmp": {
+    "2020": 11,
+    "2021": 61,
+    "2022": 38,
+    "2023": 59,
+    "2024": 38
+  },
+  "years_matched": {
+    "2020": 7,
+    "2021": 53,
+    "2022": 34,
+    "2023": 57
+  },
+  "E1_bias": {
+    "mean_gmp_minus_actual": -0.0001695394918016529,
+    "median_gmp_minus_actual": 2.7755575615628914e-17,
+    "ols_intercept": -0.02866744456616039,
+    "ols_slope": 1.1109106931965789,
+    "ols_slope_ci95": [
+      0.9460566944432045,
+      1.2773721102845519
+    ],
+    "by_gmp_bucket": [
+      {
+        "gmp_implied_gain": "<=0",
+        "n": 41,
+        "mean_gmp": -0.022,
+        "mean_actual": -0.039,
+        "share_listed_below_gmp": 0.585
+      },
+      {
+        "gmp_implied_gain": "0-10%",
+        "n": 47,
+        "mean_gmp": 0.053,
+        "mean_actual": 0.031,
+        "share_listed_below_gmp": 0.574
+      },
+      {
+        "gmp_implied_gain": "10-30%",
+        "n": 51,
+        "mean_gmp": 0.189,
+        "mean_actual": 0.175,
+        "share_listed_below_gmp": 0.51
+      },
+      {
+        "gmp_implied_gain": "30-60%",
+        "n": 36,
+        "mean_gmp": 0.417,
+        "mean_actual": 0.421,
+        "share_listed_below_gmp": 0.417
+      },
+      {
+        "gmp_implied_gain": ">60%",
+        "n": 32,
+        "mean_gmp": 0.861,
+        "mean_actual": 0.935,
+        "share_listed_below_gmp": 0.375
+      }
+    ]
+  },
+  "E2_recalibrated_gmp": {
+    "n": 135,
+    "mae_base": 0.09256615726039451,
+    "mae_challenger": 0.09802812416737265,
+    "improvement": -0.005461966906978138,
+    "improvement_ci95": [
+      -0.013480697017025759,
+      0.00256064821295409
+    ],
+    "test_years": [
+      2022,
+      2023,
+      2024
+    ],
+    "fitted_slopes": {
+      "2022": 1.23,
+      "2023": 1.192,
+      "2024": 1.156
+    }
+  },
+  "E3_encompassing": {
+    "lambda": -0.31816225771611345,
+    "lambda_ci95": [
+      -0.611248304503843,
+      0.00319023311842083
+    ],
+    "reading": "lambda > 0 with CI above 0 => model adds information GMP lacks"
+  },
+  "E4_combination": {
+    "vs_raw_gmp": {
+      "n": 91,
+      "mae_base": 0.08260655770739642,
+      "mae_challenger": 0.08876245403078653,
+      "improvement": -0.00615589632339009,
+      "improvement_ci95": [
+        -0.01643901139834356,
+        0.0039174453982893966
+      ]
+    },
+    "vs_recalibrated_gmp": {
+      "n": 91,
+      "mae_base": 0.09230903161422774,
+      "mae_challenger": 0.08876245403078653,
+      "improvement": 0.003546577583441215,
+      "improvement_ci95": [
+        -0.0033916119498872866,
+        0.010242276495892455
+      ]
+    },
+    "model_alone_vs_raw_gmp": {
+      "n": 91,
+      "mae_base": 0.08260655770739642,
+      "mae_challenger": 0.12681286255227087,
+      "improvement": -0.04420630484487443,
+      "improvement_ci95": [
+        -0.06781721287158617,
+        -0.02110658725614855
+      ]
+    },
+    "weights_by_year": {
+      "2022": {
+        "w_gmp": 1.443,
+        "w_model": -0.304
+      },
+      "2023": {
+        "w_gmp": 1.404,
+        "w_model": -0.286
+      }
+    },
+    "test_years": [
+      2022,
+      2023
+    ]
+  }
+}
