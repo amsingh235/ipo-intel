@@ -13,6 +13,17 @@ Its network also allows `www.sebi.gov.in`, for official RHP PDFs.
 
 Then type `/research-ipo <company name>` (`.claude/skills/research-ipo/SKILL.md`). The research is done by that Claude Code session on your own account, so no API key is needed, and the report is committed to `research/`.
 
+**Launcher page (name in, research out).** A private claude.ai page, "IPO Intel launcher", has one name box.
+- **What Start does:** it fires the scheduled task "IPO Intel: research an IPO" through the Claude Code Remote connector. That task starts a fresh session on this environment, on Sonnet 5.5. The task is fire-only (no schedule) and sends a push notification when the run ends.
+- **What the session does:**
+  - clones the repo itself, because scheduled sessions start without a checkout, so the environment's setup script has nothing to prepare;
+  - runs the skill;
+  - pushes the report to a `research/<company>-<date>` branch.
+- **Models:** the skill escalates to Opus 5.5 at low effort only in the cases listed under "Models" in the skill.
+- **Self-test:** type `selftest` instead of a name. The session then only checks clone, bring-up, health and push access.
+- **Model labels:** each worker task records the model that did it, `claude-code-session/<model>[@effort]`. The worker reports this label itself.
+
+
 ## 1. Start everything
 
 **Prerequisites:**
