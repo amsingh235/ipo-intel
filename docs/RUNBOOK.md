@@ -19,6 +19,7 @@ Then type `/research-ipo <company name>` (`.claude/skills/research-ipo/SKILL.md`
   - clones the repo itself, because scheduled sessions start without a checkout, so the environment's setup script has nothing to prepare;
   - runs the skill;
   - pushes the report to a `research/<company>-<date>` branch.
+- **Pushing is blocked for now.** Verified by the self-test of 2026-12-16: the git proxy refuses the push because the repository is not in the scheduled session's sources, and `add_repo` is not callable there. Until the repo is attached to the scheduled task, the session keeps the report another way: the whole report goes in its final reply, plus a private page if it can publish one.
 - **Models:** the skill escalates to Opus 5.5 at low effort only in the cases listed under "Models" in the skill.
 - **Self-test:** type `selftest` instead of a name. The session then only checks clone, bring-up, health and push access.
 - **Model labels:** each worker task records the model that did it, `claude-code-session/<model>[@effort]`. The worker reports this label itself.
