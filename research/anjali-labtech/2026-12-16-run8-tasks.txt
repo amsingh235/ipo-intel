@@ -1,0 +1,34 @@
+run 8 [external] status=partial ipo_id=448 report_id=3
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #448 (Anjali Labtech Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #5 (574 pages)
+offer_terms                code  succeeded  12 offer-term fact(s)
+financial_extract          code  succeeded  76 financial line(s); 76 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 1 triggered, 2 passed, 16 not evaluated (missing inputs)
+valuation                  code  succeeded  0 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  Segment, geography, customer concentration, capacity utilisation, KPI table (pp 29-38, 76, 247-249)
+drhp_risk_factors          llm   succeeded  Risk factors pp 27-92 selectively, cash flow MD&A pp 443-444, contract balances p378
+drhp_objects               llm   succeeded  Objects of the offer pp 135-153, OFS details p1
+drhp_rpt                   llm   succeeded  RPT summary pp 54, 102-105; Note 41 pp 386-389
+drhp_litigation            llm   succeeded  Outstanding litigation pp 451-456
+drhp_governance            llm   succeeded  Management pp 307-326, capital structure pp 116-118, auditor change p108
+financial_interpretation   llm   succeeded  RHP MD&A pages 413-445 (results of operations, liquidity and cash flows); RHP KPI table (page 418) and working
+industry_analysis          llm   succeeded  RHP industry section (Wazir report, doc 5 pp.179–198): global and Indian LGD trade, production, exports, retai
+news_scan                  llm   succeeded  Issue size and split in media (₹1,225 cr: ₹925 cr fresh, ₹300 cr OFS); Bidding dates per ipowatch (18–22 Dec 2
+valuation_narrative        llm   succeeded  Platform valuation task output (all price-based metrics null); RHP Basis for Offer Price pages 155-166: peer c
+risk_scenarios             llm   succeeded  Forensic findings from drhp_business, drhp_risk_factors, drhp_objects, drhp_rpt, drhp_litigation, drhp_governa
+quant_explanation          llm   succeeded  system://prediction stage A output; system://base_rates
+verify                     code  succeeded  1 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  Outputs of all code tasks and LLM tasks in run 8; RHP pages quoted in the linked tasks
+independent_review         llm   succeeded  Spot-checks held verbatim: p248, p375, p377, p452, p453; Advances figure is on p377 (one prior citation used p
+assemble_report            code  succeeded  report #3 v1
