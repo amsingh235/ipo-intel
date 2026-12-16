@@ -85,12 +85,17 @@ fi
 port_up() { curl -s -o /dev/null "http://127.0.0.1:$1" 2>/dev/null; }
 if ! port_up 8000; then
   log "starting API on :8000"
-  (cd "$ROOT/backend" && IPO_DATABASE_URL="$DB_URL" nohup "$PY" -m uvicorn ipo_intel.api.main:app --host 127.0.0.1 --port 8000 \
-     > "$RUN/api.log" 2>&1 & echo $! > "$RUN/api.pid")
+  # exec + redirect on the subshell itself: the server inherits no caller stdout (a `| tail` would never end)
+  # and the pid file holds the server's own pid.
+  (cd "$ROOT/backend" && export IPO_DATABASE_URL="$DB_URL" \
+     && exec nohup "$PY" -m uvicorn ipo_intel.api.main:app --host 127.0.0.1 --port 8000) \
+     > "$RUN/api.log" 2>&1 < /dev/null &
+  echo $! > "$RUN/api.pid"
   for _ in $(seq 1 60); do curl -sf http://127.0.0.1:8000/api/health >/dev/null && break; sleep 1; done
 fi
 if [[ "$MODE" != "--api-only" && -z "${IPO_SKIP_WEB:-}" ]] && ! port_up 3000; then
   log "starting web terminal on :3000"
-  (cd "$ROOT/frontend" && nohup npx next start -p 3000 > "$RUN/web.log" 2>&1 & echo $! > "$RUN/web.pid")
+  (cd "$ROOT/frontend" && exec nohup npx next start -p 3000) > "$RUN/web.log" 2>&1 < /dev/null &
+  echo $! > "$RUN/web.pid"
 fi
 log "API $(curl -sf http://127.0.0.1:8000/api/health >/dev/null && echo up || echo DOWN) http://127.0.0.1:8000  | logs: $RUN"
