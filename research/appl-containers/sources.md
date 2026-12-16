@@ -16,3 +16,12 @@ Third party (search snippets, unverified, entered as manual_entry)
 - https://www.ipoji.com/ipo/appl-containers-ipo , https://flattrade.in/kosh/appl-containers-ipo/ : dates and lot.
 
 Not yet cross-checked against the RHP text: all offer terms above, exchanges (NSE, BSE as given by the task), lead managers, registrar.
+
+## Capital structure (from the RHP)
+Document 4 (RHP). Page numbers are stored page numbers (document_page.page_no); printed numbers are 4 lower.
+- pre_issue_shares = 13,728,570 (p.82): "1,37,28,570 Equity Shares of face value of ₹10 each"
+- face_value = 10 (p.82): same quote.
+- Fresh Issue share count = 1,230,000 (p.82): "Up to 12,30,000 Equity Shares of face value of ₹10 each"
+- post_issue_shares = 14,958,570 (derived: pre-issue 13,728,570 + stated fresh-issue 1,230,000; RHP shows post-Offer shares as [●], "To be updated upon the finalisation of the Offer Price")
+- promoter_holding_pre = 0.9612 (p.123): "constituting 96.12% of our issued, subscribed and paid-up Equity Share"
+- Not stated in the RHP (left null): promoter_holding_post (post-Offer % is [●]), fresh_issue_cr / ofs_cr / issue_size_cr (amounts are "aggregating up to ₹ [●] lakhs"; only share counts given: Offer up to 37,45,000, OFS up to 25,15,000), lot_size (Bid Lot is [●]).
