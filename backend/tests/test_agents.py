@@ -893,10 +893,21 @@ def test_external_worker_lifecycle(monkeypatch, ipo_with_doc, capsys):
     _, tasks, _ = run_rows(rid)
     assert tasks["verify"].status == "succeeded"
     assert tasks["synthesis"].status == "blocked" and tasks["synthesis"].error == AWAITING_WORKER
-    external.claim(rid, "synthesis", db_url=URL)
+    with pytest.raises(external.ExternalError):
+        external.claim(rid, "synthesis", model="gpt", db_url=URL)          # unknown model label
+    with pytest.raises(external.ExternalError):
+        external.claim(rid, "synthesis", effort="low", db_url=URL)         # effort without a model
+    assert external.claim(rid, "synthesis", model="opus", effort="low", db_url=URL)["model"] \
+        == "claude-code-session/opus@low"
     syn = {**_envelope(doc_id, "derives 64.5% of its revenue", "no such text anywhere"),
            "verdict_markdown": "TEST verdict narrative."}
     external.submit(rid, "synthesis", syn, db_url=URL)
+    _, tasks, evs = run_rows(rid)
+    assert tasks["synthesis"].model == "claude-code-session/opus@low"
+    assert tasks["synthesis"].envelope["executor"] == {"kind": "llm", "model": "claude-code-session/opus@low",
+                                                       "effort": "low"}
+    st = [e for e in evs if e.type == "task.started" and e.task_id == tasks["synthesis"].id][-1]
+    assert st.payload["model_label"] == "self-reported"
     assert "independent_review" in [c["key"] for c in external.pending(rid, URL)["claimable"]]
 
     st = external.finish(rid, db_url=URL)

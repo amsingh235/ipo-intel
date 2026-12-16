@@ -108,7 +108,7 @@ $X status RUN_ID [--json]
 ```
 How submissions and liveness are handled:
 - **Envelope:** `ENVELOPE.json` follows the `submit_findings` schema shown by `pending` / `context`. It may also carry `sources: [{url, title}]` for web pages the worker read.
-- **Model:** `Executor.model` is `"claude-code-session"`.
+- **Model:** `Executor.model` is `"claude-code-session"`. With `claim --model sonnet|opus|haiku [--effort low|medium|high]` it is `"claude-code-session/<model>[@effort]"`, for example `claude-code-session/opus@low`. The worker reports this label itself; the platform cannot check it, and the workspace says so.
 - **Usage is unknown, not zero:** no `llm_call` row is written, event `usage` is null and `envelope.output.usage_known` is false. `contracts.Usage` cannot hold null, so its zero counts mean only "no API calls by this system".
 - **Stalls:** a claimed task with no heartbeat for `task_stall_seconds` becomes `stalled`. This is checked on every CLI call and by `recover_stalled()`. Use `claim --retry` to start a new attempt.
 - **Errors:** errors are printed as JSON on stderr with exit code 2, and nothing is changed.

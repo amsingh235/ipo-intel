@@ -23,7 +23,7 @@ export function AgentPanel({ task, lastEventAgeSec, heartbeatAgeSec }: { task: T
         <KV rows={[
           ["Role", task.role.replace(/_/g, " ")],
           ["Task type", task.task_type],
-          ["Executor", task.executor === "llm" ? `LLM · ${task.model ?? "model not recorded"}` : "code (no LLM)"],
+          ["Executor", task.executor === "llm" ? `LLM · ${task.model ?? "model not recorded"}${task.model?.startsWith("claude-code-session/") ? " (label reported by the Claude Code worker)" : ""}` : "code (no LLM)"],
           ["Attempt", isNum(task.attempt) ? String(task.attempt) : "—"],
           ["Weight", String(task.weight)],
           ["Started", datetime(task.started_at)],

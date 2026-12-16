@@ -18,6 +18,22 @@ NOT_CONFIGURED = "Claude API not configured (set ANTHROPIC_API_KEY)"
 AWAITING_WORKER = "awaiting external Claude Code worker"
 NO_WORKER = "no worker submitted"
 EXTERNAL_MODEL = "claude-code-session"
+# Optional, self-reported label of the Claude model a Claude Code worker used for a task (claim --model/--effort).
+# Stored as e.g. "claude-code-session/sonnet" or "claude-code-session/opus@low"; the platform cannot verify it.
+WORKER_MODELS = ("sonnet", "opus", "haiku")
+WORKER_EFFORTS = ("low", "medium", "high")
+
+
+def external_model(model: str | None = None, effort: str | None = None) -> str:
+    if model is None:
+        if effort is not None:
+            raise ValueError("--effort needs --model")
+        return EXTERNAL_MODEL
+    if model not in WORKER_MODELS:
+        raise ValueError(f"unknown worker model {model!r}; one of {list(WORKER_MODELS)}")
+    if effort is not None and effort not in WORKER_EFFORTS:
+        raise ValueError(f"unknown effort {effort!r}; one of {list(WORKER_EFFORTS)}")
+    return f"{EXTERNAL_MODEL}/{model}" + (f"@{effort}" if effort else "")
 
 
 class TaskOutcome(Exception):

@@ -10,7 +10,8 @@ of a research run, through this CLI. Nothing is simulated:
   (tasks_llm.build_request); document and web text stays wrapped as untrusted data.
 - Submissions are validated with the same pydantic schema as API worker output and pass the same verifier
   (quote match -> downgrade + review.challenge; evidence-less claims dropped/downgraded).
-- Executor.model is "claude-code-session". Token usage and cost are unknown to this system: no LLMCall row is
+- Executor.model is "claude-code-session", or "claude-code-session/<model>[@effort]" when the worker labels the
+  model it used (claim --model sonnet|opus|haiku [--effort low|medium|high]); the label is self-reported. Token usage and cost are unknown to this system: no LLMCall row is
   written, events carry usage null, and envelope.output.usage_known is false (contracts.Usage cannot hold null;
   its zero counts mean "no API calls made by this system", see README).
 - `finish` marks every LLM task never submitted as blocked "no worker submitted", runs verify + report
@@ -37,7 +38,8 @@ from ..db import session_scope
 from ..db.models import AgentTask, NewsItem, ResearchRun
 from . import tasks_llm, tools
 from .context import TaskContext
-from .errors import AWAITING_WORKER, EXTERNAL_MODEL, NO_WORKER, DependencyUnavailable, TaskFailed
+from .errors import (AWAITING_WORKER, EXTERNAL_MODEL, NO_WORKER, DependencyUnavailable, TaskFailed,
+                     external_model)
 from .events import emit
 from .executor import TERMINAL, RunExecutor, TaskRec
 from .util import aware, truncate, utcnow
@@ -249,7 +251,12 @@ def brief(run_id: int, key: str, db_url: str | None = None) -> dict:
                 "Quotes are string-matched against the stored pages: copy them exactly.")}
 
 
-def claim(run_id: int, key: str, *, retry: bool = False, db_url: str | None = None) -> dict:
+def claim(run_id: int, key: str, *, retry: bool = False, model: str | None = None, effort: str | None = None,
+          db_url: str | None = None) -> dict:
+    try:
+        worker_model = external_model(model, effort)
+    except ValueError as e:
+        raise ExternalError(str(e)) from None
     sweep_stalled(run_id, db_url)
     ex = _load(run_id, db_url)
     _require_external(ex)
@@ -271,14 +278,15 @@ def claim(run_id: int, key: str, *, retry: bool = False, db_url: str | None = No
         attempt = (t.attempt or 1) + (1 if t.status in ("stalled", "failed", "succeeded") else 0)
         n = s.execute(update(AgentTask).where(AgentTask.id == t.id, AgentTask.status == t.status).values(
             status="running", started_at=now, last_heartbeat_at=now, finished_at=None, error=None,
-            model=EXTERNAL_MODEL, attempt=attempt, progress=0.0)).rowcount
+            model=worker_model, attempt=attempt, progress=0.0)).rowcount
         if not n:
             raise ExternalError(f"task {key!r} changed state concurrently; try again")
         emit(s, run_id, EventType.TASK_STARTED, task_id=t.id, payload={
-            "status": "running", "executor": "claude_code", "model": EXTERNAL_MODEL,
-            "task_type": rec.spec.task_type, "attempt": attempt})
+            "status": "running", "executor": "claude_code", "model": worker_model,
+            "model_label": "self-reported" if model else None, "task_type": rec.spec.task_type,
+            "attempt": attempt})
     _refresh_status(run_id, db_url)
-    return {"run_id": run_id, "task_key": key, "status": "running", "attempt": attempt,
+    return {"run_id": run_id, "task_key": key, "status": "running", "attempt": attempt, "model": worker_model,
             "heartbeat_every_s": max(10, settings().external_stall_seconds // 3)}
 
 
@@ -335,7 +343,10 @@ def submit(run_id: int, key: str, payload: dict, *, db_url: str | None = None) -
     if news is not None:
         extra["news_items"] = news
     env = tasks_llm.build_envelope(ctx, sub, doc_id=doc_id, extra_output=extra, emit_findings=False)
-    env.executor = Executor(kind="llm", model=EXTERNAL_MODEL, effort=None)
+    with session_scope(db_url) as s:
+        worker_model = s.get(AgentTask, rec.id).model or EXTERNAL_MODEL
+    env.executor = Executor(kind="llm", model=worker_model,
+                            effort=worker_model.split("@", 1)[1] if "@" in worker_model else None)
     env.output.update({"usage_known": False, "usage_note": USAGE_NOTE, "worker": "claude_code",
                        "web_sources_declared_by_worker": sorted(urls)})
     try:
@@ -355,7 +366,7 @@ def submit(run_id: int, key: str, payload: dict, *, db_url: str | None = None) -
         if not n:
             raise ExternalError(f"task {key!r} is no longer running (stalled or cancelled); submission not stored")
         emit(s, run_id, EventType.TASK_COMPLETED, task_id=rec.id, payload={
-            "status": "succeeded", "executor": "claude_code", "model": EXTERNAL_MODEL, "usage": None,
+            "status": "succeeded", "executor": "claude_code", "model": worker_model, "usage": None,
             "findings": len(env.findings), "verification": env.output.get("verification")})
     status = advance(run_id, db_url)
     return {"run_id": run_id, "task_key": key, "status": "succeeded", "findings": len(env.findings),
@@ -489,6 +500,9 @@ def _parser() -> argparse.ArgumentParser:
     a.add_argument("run_id", type=int)
     a.add_argument("task_key")
     a.add_argument("--retry", action="store_true", help="re-claim a stalled or failed task (new attempt)")
+    a.add_argument("--model", default=None, choices=["sonnet", "opus", "haiku"],
+                   help="label the Claude model doing this task (self-reported; shown in the workspace)")
+    a.add_argument("--effort", default=None, choices=["low", "medium", "high"], help="effort label, with --model")
     a = sub.add_parser("heartbeat", help="report liveness (and optional real progress) for a claimed task")
     a.add_argument("run_id", type=int)
     a.add_argument("task_key")
@@ -544,7 +558,8 @@ def main(argv: list[str] | None = None) -> int:
                                  + json.dumps(b["envelope_schema"], indent=1) + "\n\n=== HOW TO WORK ===\n"
                                  + b["external_instructions"] + "\n")
         elif args.cmd == "claim":
-            _print(claim(args.run_id, args.task_key, retry=args.retry, db_url=db))
+            _print(claim(args.run_id, args.task_key, retry=args.retry, model=args.model, effort=args.effort,
+                         db_url=db))
         elif args.cmd == "heartbeat":
             _print(heartbeat(args.run_id, args.task_key, note=args.note, done=args.done, total=args.total,
                              unit=args.unit, db_url=db))
