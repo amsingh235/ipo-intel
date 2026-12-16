@@ -816,7 +816,19 @@ def test_external_worker_lifecycle(monkeypatch, ipo_with_doc, capsys):
     assert run.mode == "external" and run.status == "awaiting_worker" and run.plan["planner"] == "rules"
     from ipo_intel.agents.visual import build_visual
     snap = build_visual(rid, URL)                                          # mid-run snapshot page
-    assert "In progress: snapshot at" in snap and "drhp_risk_factors" in snap and "<script" not in snap
+    import html as _html
+    import json as _json
+    import re as _re
+
+    def blob(page):                                                        # the embedded run data, one JSON blob
+        m = _re.search(r'<script type="application/json" id="data">(.*?)</script>', page, _re.S)
+        assert m and "</" not in m.group(1) and "<" not in m.group(1)       # every "<" is written as \u003c
+        return _json.loads(m.group(1))
+    d0 = blob(snap)
+    assert "In progress: snapshot at" in snap and "In progress: snapshot at" in d0["state"]
+    assert "drhp_risk_factors" in [t["key"] for t in d0["agents"]["tasks"]]
+    assert _html.escape(d0["hero"]["line"]) in snap and d0["hero"]["line"].startswith("Verdict: ")
+    assert snap.count('<script') == 2 and snap.index('<script>') > snap.index('</main>')   # data blob + one inline script, last
     assert "The 16-section report is assembled when the run finishes." in snap
     assert tasks["load_documents"].status == "succeeded" and tasks["resolve_ipo"].status == "succeeded"
     t = tasks["drhp_risk_factors"]
@@ -922,8 +934,12 @@ def test_external_worker_lifecycle(monkeypatch, ipo_with_doc, capsys):
     assert md.rstrip().splitlines()[-1] == f"**{st['verdict']}**"        # it is the report's last line
     page = build_visual(rid, URL)
     import html as _html
-    assert "Finished (partial)" in page and '<article class="report">' in page
-    assert page.rstrip().endswith(f'<p class="last">{_html.escape(st["verdict"])}</p>\n</main></body></html>')
+    d1 = blob(page)
+    assert "Finished (partial)" in page and "Finished (partial)" in d1["state"]
+    assert page.count('<details class="sec">') == 16 and '<div class="report">' in page
+    assert {"drhp_risk_factors", "synthesis", "assemble_report"} <= {t["key"] for t in d1["agents"]["tasks"]}
+    assert f'<p class="last">{_html.escape(st["verdict"])}</p>\n</main>' in page and d1["hero"]["line"] == st["verdict"]
+    assert page.rstrip().endswith("</script>\n</body></html>")
     run, tasks, evs = run_rows(rid)
     assert tasks["independent_review"].status == "blocked" and tasks["independent_review"].error == NO_WORKER
     assert tasks["assemble_report"].status == "succeeded"
