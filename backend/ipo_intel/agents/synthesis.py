@@ -315,6 +315,64 @@ def axes_summary_label(env: dict) -> str | None:
     return None
 
 
+STRUCTURE_SENTENCE = {
+    "strong": "This is a strong IPO with good structure",
+    "adequate": "This is a moderate IPO with mixed structure",
+    "weak": "This is a weak IPO with poor structure",
+}
+
+
+def verdict(tasks: dict[str, AgentTask]) -> dict:
+    """The report's closing line, in the user's fixed format, built only from code outputs:
+    - structure: the rule-based summary axis label (analytics.assessments), never an LLM opinion;
+    - confidence: P(listing-day open > issue price) from the prediction service. The latest stage that passed its
+      gate is used (L, then B). Otherwise the Stage A base rate is used, labelled as such: it is not an IPO-specific
+      forecast. With no probability the line says so; nothing is filled in.
+    The direction follows the probability (positive if P >= 50%, else negative with 1 - P)."""
+    label = None
+    ax = tasks.get("axis_assessment")
+    if ax is not None and ax.status == "succeeded" and ax.envelope:
+        label = next((a.get("label") for a in (ax.envelope.get("output") or {}).get("axes") or []
+                      if a.get("axis") == "summary"), None)
+    structure = STRUCTURE_SENTENCE.get(label or "", "There is not enough verified evidence to rate this IPO's structure")
+    stage = p = basis = None
+    reason = "the prediction task did not run"
+    pt = tasks.get("prediction")
+    if pt is not None and pt.status == "succeeded" and pt.envelope:
+        preds = (pt.envelope.get("output") or {}).get("predictions") or {}
+        reason = "no prediction stage produced a probability"
+        for st in ("L", "B"):
+            pr = preds.get(st) or {}
+            g = (pr.get("probabilities") or {}).get("gain_gt_0")
+            if g is not None and pr.get("evidence_status") == "sufficient":
+                stage, p = st, float(g)
+                basis = (f"Basis: stage {st} calibrated model `{pr.get('model_id')}`: probability that the listing-day "
+                         f"open is above the issue price.")
+                break
+        if stage is None:
+            pr = preds.get("A") or {}
+            g = (pr.get("probabilities") or {}).get("gain_gt_0")
+            if g is not None:
+                stage, p = "A", float(g)
+                tr = pr.get("track_record") or {}
+                basis = (f"Basis: stage A base rate: {round(p * 100)}% of the {tr.get('n_history', 'n/a')} mainboard "
+                         f"IPOs in the trailing window ({tr.get('period', 'n/a')}) opened above their issue price. "
+                         f"This is not a forecast specific to this IPO. Before subscription closes the models show "
+                         f"no out-of-sample skill, so a stage B forecast is possible only after the final "
+                         f"subscription figures.")
+    tag = {"A": "stage A base rate", "B": "stage B model", "L": "stage L model"}.get(stage or "", "")
+    if p is None:
+        line = f"Verdict: {structure}; my confidence of it opening positive cannot be stated, because {reason}."
+    elif p >= 0.5:
+        line = (f"Verdict: {structure}; my confidence of it opening positive (above the issue price) is "
+                f"{round(p * 100)}% ({tag}).")
+    else:
+        line = (f"Verdict: {structure}; my confidence of it opening negative (at or below the issue price) is "
+                f"{round((1 - p) * 100)}% ({tag}).")
+    return {"line": line, "basis": basis, "structure_label": label, "stage": stage,
+            "p_open_above_issue": None if p is None else round(p, 4)}
+
+
 RENDER: dict[tuple[str, str], Callable[[dict], str]] = {
     ("issue_snapshot", "resolve_ipo"): r_resolve, ("issue_snapshot", "offer_terms"): r_offer_terms,
     ("objects", "offer_terms"): r_offer_terms, ("financials", "financial_extract"): r_fin_extract,
@@ -408,6 +466,9 @@ def _section(key: str, tasks: dict[str, AgentTask], mode: str, rejected: dict[st
         if lab:
             parts.append(lab)
         parts.append(f"---\n\n**Disclaimer.** {esc(DISCLAIMER)}")
+        v = verdict(tasks)
+        tail = ([esc(v["basis"])] if v["basis"] else []) + [f"**{esc(v['line'])}**"]
+        return status, "\n\n".join(parts + not_run + tail)
     return status, "\n\n".join(parts + not_run)
 
 
@@ -470,7 +531,7 @@ def build_report(ctx) -> AgentEnvelope:
                         confidence=1.0, missing=[f"{counts['not_run']} section(s) not run"] if counts["not_run"] else [],
                         output={"report_id": report_id, "version": version, "section_status": counts,
                                 "sections": [{"key": x["key"], "status": x["status"]} for x in sections],
-                                "untraced_numbers": untraced})
+                                "untraced_numbers": untraced, "verdict": verdict(tasks)})
 
 
 def section_payload(report: Report) -> list[dict]:

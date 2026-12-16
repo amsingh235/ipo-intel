@@ -132,19 +132,53 @@ X finish <run_id>
 ```
 Sections whose task was not run say "Not run: <reason>".
 
-## 3. Save and show
-1. Export the report:
+## 3. Show the run as it builds, then save
+The user follows the run on one visual page. It has:
+- the verdict with a probability meter;
+- the base-rate distribution, the probability ladder and the closest analogs;
+- financials from the RHP, valuation, axis ratings, red flags, subscription and GMP;
+- the agent workspace timeline, with every task, its model, its timing and its findings;
+- the full report.
+
+Code builds it from the database; you never write its numbers.
+
+1. **Publish the page as the run progresses**, at these points:
+   - right after `X start` (the code engines' charts are ready);
+   - after each wave of submissions;
+   - after `X finish`.
+
+   Each time:
+   ```bash
+   X visual <run_id>          # writes .run/visual/run<run_id>.html (prints the path)
+   ```
+   - Publish that file as a private page with the Artifact tool, if this session has one. Create it once, titled `<Company>: IPO research (run <run_id>)`, then republish the same artifact each time.
+   - Put the link in your first progress message and in the final reply.
+   - If there is no Artifact tool, send the HTML file itself, if you can send files.
+
+   Until `finish`, the page says "In progress: snapshot at ...". Never describe a snapshot as final.
+2. **Export the report:**
    ```bash
    curl -s http://127.0.0.1:8000/api/reports/<report_id>
    ```
-   Write `.markdown` to `research/<company-slug>/<YYYY-MM-DD>-run<run_id>.md`, plus the run's task table (`X status <run_id>`). Commit with a short message and push the current branch, so the report outlives the session.
-2. Screenshot what the user would see. Start the web app with `scripts/session_up.sh` (no flag). Screenshot `/company/<id>` (Predictions tab), `/workspace/<run_id>` and `/reports/<report_id>` with Playwright at deviceScaleFactor 2. Send the screenshots and the report file to the user.
-3. Reply briefly:
+   - Write `.markdown` to `research/<company-slug>/<YYYY-MM-DD>-run<run_id>.md`, plus the run's task table (`X status <run_id>`) and the final visual page (`.run/visual/run<run_id>.html` copied to `research/<company-slug>/<YYYY-MM-DD>-run<run_id>.html`).
+   - Commit with a short message and push the current branch, so the report outlives the session.
+3. **Reply briefly:**
+   - the visual page link;
    - what stage the forecast is at (A, B or L) and what that means;
    - the calibrated median and 80% range, only if the stage shows one;
    - the top red flags;
    - the four axis ratings, with the summary label last;
    - the main data gaps;
+   - which tasks, if any, used Opus, and why;
    - the disclaimer.
 
    Never say buy, sell, subscribe or avoid.
+4. **The last line of the reply is always the verdict line**, copied exactly from the line starting with `Verdict:` that `X status <run_id>` prints under its first line. The same line ends the report and the visual page. Its form is:
+
+   `Verdict: This is a strong IPO with good structure; my confidence of it opening positive (above the issue price) is 74% (stage A base rate).`
+
+   - Code builds it from two things:
+     - the rule-based summary label (strong, adequate or weak; or "not enough verified evidence");
+     - the prediction service's probability that the listing-day open is above the issue price. This is the latest stage that passed its gate; otherwise the stage A base rate, which is labelled as such.
+   - When that probability is under 50%, the line states the confidence of opening negative instead.
+   - Never reword the line, round it differently, change its number or add a different verdict of your own after it.

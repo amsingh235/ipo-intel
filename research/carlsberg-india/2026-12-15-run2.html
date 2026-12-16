@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlsberg India Limited: IPO research (run 2)</title>
+<meta name="claude:search" content="An IPO research run page: the verdict with a probability meter, listing-day base rates and analogs, financials from the offer document, valuation, axis ratings, red flags, the agent workspace timeline and the full report. Dark plum report page with bar charts. Also called an IPO research dashboard or IPO report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d9cfe0;--dusk:#8f7aa8;--rose:#ff8fa3;--mint:#7ee0b5;--amber:#f0c36d;--line:#3a2742;--field:#24162b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,4vw,48px) clamp(16px,4vw,40px) 64px}
+h1{font:300 clamp(30px,6vw,52px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+h2{font:500 22px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 12px}
+h4{margin:14px 0 6px;font-size:15px;color:var(--soft)}
+a{color:var(--rose)}
+.state{color:var(--soft);margin:0 0 22px}
+.hero{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);margin-bottom:22px}
+.kicker{margin:0 0 6px;color:var(--dusk);font-size:14px}
+.vline{font:300 clamp(22px,3.4vw,34px)/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 18px}
+.meter{position:relative;height:18px;border-radius:999px;background:#2f1f38;overflow:hidden}
+.mfill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--rose),var(--mint))}
+.mmark{position:absolute;top:0;bottom:0;width:2px;background:var(--bg)}
+.mscale{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--dusk);margin:6px 0 12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 26px}
+.fig{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fig span{display:block;font-size:13px;color:var(--dusk)}.fig b{font-size:19px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(16px,3vw,28px)}
+section.card{border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.brow,.trow{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.trow{grid-template-columns:minmax(0,30%) minmax(0,1fr) minmax(0,32%)}
+.blab,.tlab{font-size:14px;overflow-wrap:anywhere}
+.note{display:block;font-size:12.5px;color:var(--dusk)}
+.track{position:relative;height:14px;background:#2a1b31;border-radius:7px}
+.zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--dusk)}
+.fill{position:absolute;top:0;bottom:0;border-radius:7px}
+.ok{background:var(--mint);color:#0d2a1f}.bad{background:var(--rose);color:#2a0d16}.warn{background:var(--amber);color:#2a1d05}
+.run{background:#9fb4ff;color:#101a3a}.mute{background:var(--dusk);color:#1a0f1f}
+.val{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tmeta{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;margin:2px 2px 2px 0}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dusk)}
+.hist{display:flex;align-items:flex-end;gap:3px;height:150px;margin:10px 0 4px;padding-bottom:22px;position:relative}
+.hcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.hbar{width:100%;border-radius:4px 4px 0 0;display:block}
+.hx{position:absolute;bottom:-20px;font-size:10.5px;color:var(--dusk);white-space:nowrap}
+.hcol:nth-child(even) .hx{visibility:hidden}
+.flag{margin:8px 0}
+.small{font-size:13.5px;color:var(--soft)}.na{color:var(--dusk);font-size:14px}.warn-t{color:var(--amber);font-size:13.5px;margin:4px 0}
+.report{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,28px);overflow-wrap:break-word}
+.report table{border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto;max-width:100%}
+.report td,.report th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.report h1{font-size:28px}.report h2{margin-top:28px}
+.last{margin-top:28px;font:500 clamp(18px,2.6vw,24px)/1.35 "Inter Tight",Inter,sans-serif}
+@media(max-width:600px){.brow{grid-template-columns:1fr auto}.brow .track{grid-column:1/-1;grid-row:2}
+.trow{grid-template-columns:1fr}.axisrow{display:none}}
+</style></head><body><main>
+<h1>Carlsberg India Limited</h1>
+<p class="state">IPO research · run 2 · mode external · Finished (partial). Generated 2026-12-16 05:38 UTC.</p>
+<section class="hero"><p class="kicker">Verdict</p><p class="vline">Verdict: This is a weak IPO with poor structure; my confidence of it opening positive (above the issue price) is 74% (stage A base rate).</p><div class="meter"><span class="mfill" style="width:74.3%"></span><span class="mmark" style="left:50%"></span></div><div class="mscale"><span>0%</span><span>50%</span><span>100%: chance the listing-day open is above the issue price</span></div><p class="small">Structure rating: <span class="chip bad">weak</span> (rule-based summary of the axis ratings below). Basis: stage A base rate: 74% of the 102 mainboard IPOs in the trailing window (2021-12-20..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.</p></section>
+<div class="figs"><div class="fig"><span>Price band</span><b>₹404–425</b></div><div class="fig"><span>Issue size</span><b>₹3,673 cr</b></div><div class="fig"><span>Offer for sale</span><b>100%</b></div><div class="fig"><span>P/E (low)</span><b>43.5×</b></div><div class="fig"><span>P/E (high)</span><b>45.8×</b></div><div class="fig"><span>P/B (high)</span><b>11.0×</b></div><div class="fig"><span>ROE</span><b>23.8%</b></div><div class="fig"><span>ROCE</span><b>32.5%</b></div><div class="fig"><span>PAT CAGR</span><b>29.0%</b></div><div class="fig"><span>Bidding</span><b>2026-12-17 to 2026-12-21</b></div></div>
+<div class="grid">
+<section class="card"><h2>How IPOs like this opened</h2><p class="small">Stage A · Base rates: empirical listing-gain distribution of 102 mainboard IPOs listed 2021-12-20..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.</p><div class="hist"><div class="hcol" title="-40%: 0.0%"><span class="hbar bad" style="height:0.0%"></span><span class="hx">-40%</span></div><div class="hcol" title="-25%: 1.0%"><span class="hbar bad" style="height:5.6%"></span><span class="hx">-25%</span></div><div class="hcol" title="-15%: 2.9%"><span class="hbar bad" style="height:16.7%"></span><span class="hx">-15%</span></div><div class="hcol" title="-8%: 10.8%"><span class="hbar bad" style="height:61.1%"></span><span class="hx">-8%</span></div><div class="hcol" title="-2%: 6.9%"><span class="hbar bad" style="height:38.9%"></span><span class="hx">-2%</span></div><div class="hcol" title="2%: 17.6%"><span class="hbar ok" style="height:100.0%"></span><span class="hx">2%</span></div><div class="hcol" title="8%: 11.8%"><span class="hbar ok" style="height:66.7%"></span><span class="hx">8%</span></div><div class="hcol" title="15%: 12.7%"><span class="hbar ok" style="height:72.2%"></span><span class="hx">15%</span></div><div class="hcol" title="25%: 6.9%"><span class="hbar ok" style="height:38.9%"></span><span class="hx">25%</span></div><div class="hcol" title="40%: 13.7%"><span class="hbar ok" style="height:77.8%"></span><span class="hx">40%</span></div><div class="hcol" title="62%: 8.8%"><span class="hbar ok" style="height:50.0%"></span><span class="hx">62%</span></div><div class="hcol" title="88%: 5.9%"><span class="hbar ok" style="height:33.3%"></span><span class="hx">88%</span></div><div class="hcol" title="125%: 1.0%"><span class="hbar ok" style="height:5.6%"></span><span class="hx">125%</span></div><div class="hcol" title="225%: 0.0%"><span class="hbar ok" style="height:0.0%"></span><span class="hx">225%</span></div></div><p class="small">Quantiles of listing-day open vs issue price: q05 -9% · q10 -6% · q25 0% · q50 10% · q75 36% · q90 60% · q95 77%</p><div class="brow"><span class="blab">Opens above issue</span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:74.27%"></span></span><span class="val">74%</span></div><div class="brow"><span class="blab">Gain &gt; 10%</span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:49.03%"></span></span><span class="val">49%</span></div><div class="brow"><span class="blab">Gain &gt; 20%</span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:36.41%"></span></span><span class="val">36%</span></div><div class="brow"><span class="blab">Gain &gt; 30%</span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:29.61%"></span></span><span class="val">30%</span></div><div class="brow"><span class="blab">Opens below issue</span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill bad" style="left:0.00%;width:21.84%"></span></span><span class="val">22%</span></div><p class="warn-t">Final issue price not yet set; the upper end of the price band is used as the reference.</p><p class="warn-t">Base-rate history ends 2023-12-29; listings after that are not in the licensed historical dataset yet.</p></section>
+<section class="card"><h2>Closest historical analogs</h2><p class="small">similarity = same sector (1) + exp(-|log size ratio|) + 0.25*exp(-years/5); only IPOs listed before the target&#x27;s open date (point-in-time); listing gain = listing price / issue price - 1. Median open gain 5.3%; 70% opened above issue.</p><div class="brow"><span class="blab">Campus Activewear Limited (2022)<span class="note">similarity 1.48</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill ok" style="left:10.01%;width:23.32%"></span></span><span class="val">23.3%</span></div><div class="brow"><span class="blab">Go Fashion (India) Limited (2021)<span class="note">similarity 1.37</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill ok" style="left:10.01%;width:89.99%"></span></span><span class="val">89.9%</span></div><div class="brow"><span class="blab">TCNS Clothing Co. Limited (2018)<span class="note">similarity 1.35</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill bad" style="left:10.01%;width:0.60%"></span></span><span class="val">0.0%</span></div><div class="brow"><span class="blab">Bikaji Foods International Limited (2022)<span class="note">similarity 1.35</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill ok" style="left:10.01%;width:7.61%"></span></span><span class="val">7.6%</span></div><div class="brow"><span class="blab">Varun Beverages Ltd (2016)<span class="note">similarity 1.34</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill bad" style="left:6.64%;width:3.38%"></span></span><span class="val">-3.4%</span></div><div class="brow"><span class="blab">Galaxy Surfactants Limited (2018)<span class="note">similarity 1.30</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill ok" style="left:10.01%;width:3.04%"></span></span><span class="val">3.0%</span></div><div class="brow"><span class="blab">Parag Milk Foods Ltd (2016)<span class="note">similarity 1.23</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill ok" style="left:10.01%;width:1.16%"></span></span><span class="val">1.2%</span></div><div class="brow"><span class="blab">Dodla Dairy Limited (2021)<span class="note">similarity 1.23</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill ok" style="left:10.01%;width:28.55%"></span></span><span class="val">28.5%</span></div><div class="brow"><span class="blab">Mrs. Bectors Food Specialities Limited (2020)<span class="note">similarity 1.22</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill ok" style="left:10.01%;width:73.72%"></span></span><span class="val">73.6%</span></div><div class="brow"><span class="blab">Future Ventures India Ltd (2011)<span class="note">similarity 1.22</span></span><span class="track"><span class="zero" style="left:10.01%"></span><span class="fill bad" style="left:0.00%;width:10.01%"></span></span><span class="val">-10.0%</span></div></section>
+<section class="card"><h2>Financials from the offer document</h2><p class="small">Annual figures extracted from the offer document (₹ crore), page-cited. Each line item has its own scale.</p><h4>Revenue from operations</h4><div class="brow"><span class="blab">FY March 31, 2024<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:89.18%"></span></span><span class="val">₹7,942 cr</span></div><div class="brow"><span class="blab">FY March 31, 2025<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:100.00%"></span></span><span class="val">₹8,906 cr</span></div><div class="brow"><span class="blab">FY March 31, 2026<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:97.78%"></span></span><span class="val">₹8,709 cr</span></div><h4>Profit before tax</h4><div class="brow"><span class="blab">FY March 31, 2024<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:57.60%"></span></span><span class="val">₹413 cr</span></div><div class="brow"><span class="blab">FY March 31, 2025<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:82.71%"></span></span><span class="val">₹593 cr</span></div><div class="brow"><span class="blab">FY March 31, 2026<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:100.00%"></span></span><span class="val">₹717 cr</span></div><h4>Profit after tax</h4><div class="brow"><span class="blab">FY March 31, 2024<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:60.06%"></span></span><span class="val">₹321 cr</span></div><div class="brow"><span class="blab">FY March 31, 2025<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:81.93%"></span></span><span class="val">₹438 cr</span></div><div class="brow"><span class="blab">FY March 31, 2026<span class="note">RHP p.94</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:100.00%"></span></span><span class="val">₹535 cr</span></div><h4>Cash from operations</h4><div class="brow"><span class="blab">FY March 31, 2024<span class="note">RHP p.95</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:34.65%"></span></span><span class="val">₹167 cr</span></div><div class="brow"><span class="blab">FY March 31, 2025<span class="note">RHP p.95</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:100.00%"></span></span><span class="val">₹482 cr</span></div><div class="brow"><span class="blab">FY March 31, 2026<span class="note">RHP p.95</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill ok" style="left:0.00%;width:62.47%"></span></span><span class="val">₹301 cr</span></div></section>
+<section class="card"><h2>Valuation at the price band</h2><div class="brow"><span class="blab">P/E at price band<span class="note">43.5× to 45.8×</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill run" style="left:0.00%;width:90.91%"></span></span><span class="val">45.8×</span></div><div class="brow"><span class="blab">P/B at price band<span class="note">10.5× to 11.0×</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill run" style="left:0.00%;width:21.83%"></span></span><span class="val">11.0×</span></div><div class="brow"><span class="blab">PEG at price band<span class="note">1.5× to 1.6×</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill run" style="left:0.00%;width:3.13%"></span></span><span class="val">1.6×</span></div><p class="small">Peers with comparable multiples in the database: 0.</p></section>
+<section class="card"><h2>Axis ratings</h2><div class="brow"><span class="blab">Business quality<span class="note">adequate</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill warn" style="left:0.00%;width:66.70%"></span></span><span class="val">0.67</span></div><div class="brow"><span class="blab">Valuation<span class="note">insufficient_evidence</span></span><span class="na">not available</span></div><div class="brow"><span class="blab">Governance &amp; forensics<span class="note">weak</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill bad" style="left:0.00%;width:5.00%"></span></span><span class="val">0.05</span></div><div class="brow"><span class="blab">Listing outlook<span class="note">insufficient_evidence</span></span><span class="na">not available</span></div><div class="brow"><span class="blab">Post-listing outlook<span class="note">insufficient_evidence</span></span><span class="na">not available</span></div><div class="brow"><span class="blab">Summary<span class="note">weak</span></span><span class="track"><span class="zero" style="left:0.00%"></span><span class="fill bad" style="left:0.00%;width:35.90%"></span></span><span class="val">0.36</span></div><p class="small">Scores are rule outputs (strong ≥ 0.67, adequate ≥ 0.40), not probabilities. "not available" means too few checks could be computed.</p></section>
+<section class="card"><h2>Red flags (rule engine)</h2><div class="flag"><span class="chip bad">concern</span> <b>Offer for sale dominates the issue</b><br><span class="small">Offer for sale is 100% of the issue: most proceeds go to selling shareholders, not the company.</span></div><div class="flag"><span class="chip bad">concern</span> <b>Weak cash conversion over three years</b><br><span class="small">Three-year cumulative CFO/EBITDA is 0.48: profits convert poorly into cash.</span></div><div class="flag"><span class="chip warn">watch</span> <b>Small fresh issue, large exit</b><br><span class="small">Fresh issue is only Rs 0 cr against an OFS of Rs 3673 cr.</span></div><div class="flag"><span class="chip warn">watch</span> <b>Revenue declined in latest year</b><br><span class="small">Revenue fell 2% in the latest year.</span></div><p class="small">4 triggered · 5 passed · 10 not evaluated (inputs missing).</p></section>
+<section class="card"><h2>Subscription demand</h2><p class="na">Not available: no subscription data recorded for this IPO (post-subscription inputs unavailable).</p></section>
+<section class="card"><h2>Grey-market view (unofficial)</h2><p class="na">Not available: no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers).</p></section>
+</div>
+<section class="card"><h2>Agent workspace: every task in this run</h2><p><span class="chip warn">skipped 3</span> <span class="chip ok">succeeded 27</span></p><p class="small">Code tasks run instantly; tasks marked <i>claude-code-session</i> were worked by a Claude Code session, and the model label after the slash is reported by that worker. 3 quote(s) matched the RHP text · 0 mismatched · 34 calculation(s) recomputed · 0 number conflict(s).</p><div class="trow axisrow"><span></span><span class="axis"><span>run start</span><span>10.3 min</span></span><span></span></div><div class="trow"><span class="tlab"><b>resolve_ipo</b><span class="note">orchestrator · code engine</span></span><span class="track"><span class="fill ok" style="left:0.20%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s</span></div><div class="trow"><span class="tlab"><b>load_documents</b><span class="note">drhp_forensic_analyst · code engine</span></span><span class="track"><span class="fill ok" style="left:0.21%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s</span></div><div class="trow"><span class="tlab"><b>offer_terms</b><span class="note">drhp_forensic_analyst · code engine</span></span><span class="track"><span class="fill ok" style="left:0.24%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 2 s</span></div><div class="trow"><span class="tlab"><b>financial_extract</b><span class="note">financial_analyst · code engine</span></span><span class="track"><span class="fill ok" style="left:0.37%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 2 s</span></div><div class="trow"><span class="tlab"><b>ratios</b><span class="note">financial_analyst · code engine</span></span><span class="track"><span class="fill ok" style="left:0.62%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s</span></div><div class="trow"><span class="tlab"><b>red_flags</b><span class="note">risk_analyst · code engine</span></span><span class="track"><span class="fill ok" style="left:0.63%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s · 4 finding(s)</span></div><div class="trow"><span class="tlab"><b>valuation</b><span class="note">valuation_analyst · code engine</span></span><span class="track"><span class="fill ok" style="left:0.63%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s</span></div><div class="trow"><span class="tlab"><b>historical_analogs</b><span class="note">historical_researcher · code engine</span></span><span class="track"><span class="fill ok" style="left:0.21%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 1 s</span></div><div class="trow"><span class="tlab"><b>base_rates</b><span class="note">historical_researcher · code engine</span></span><span class="track"><span class="fill ok" style="left:0.21%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 2 s</span></div><div class="trow"><span class="tlab"><b>subscription_demand</b><span class="note">quant_analyst · code engine</span></span><span class="track"><span class="fill warn" style="left:0.21%;width:0.80%"></span></span><span class="tmeta"><span class="chip warn">skipped</span> 2 s · no subscription data recorded for this IPO (post-subscription inputs unavailable)</span></div><div class="trow"><span class="tlab"><b>prediction</b><span class="note">quant_analyst · code engine</span></span><span class="track"><span class="fill ok" style="left:0.53%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s</span></div><div class="trow"><span class="tlab"><b>gmp_view</b><span class="note">quant_analyst · code engine</span></span><span class="track"><span class="fill warn" style="left:0.61%;width:0.80%"></span></span><span class="tmeta"><span class="chip warn">skipped</span> 0 s · no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)</span></div><div class="trow"><span class="tlab"><b>allotment_ev</b><span class="note">quant_analyst · code engine</span></span><span class="track"></span><span class="tmeta"><span class="chip warn">skipped</span> not started · dependency &#x27;subscription_demand&#x27; skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</span></div><div class="trow"><span class="tlab"><b>axis_assessment</b><span class="note">orchestrator · code engine</span></span><span class="track"><span class="fill ok" style="left:0.64%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s</span></div><div class="trow"><span class="tlab"><b>drhp_business</b><span class="note">drhp_forensic_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:8.39%;width:33.94%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 3.5 min · 11 finding(s)</span></div><div class="trow"><span class="tlab"><b>drhp_risk_factors</b><span class="note">drhp_forensic_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:16.53%;width:39.42%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 4.1 min · 11 finding(s)</span></div><div class="trow"><span class="tlab"><b>drhp_objects</b><span class="note">drhp_forensic_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:8.00%;width:8.30%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 51 s · 8 finding(s)</span></div><div class="trow"><span class="tlab"><b>drhp_rpt</b><span class="note">drhp_forensic_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:8.23%;width:19.30%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 2.0 min · 9 finding(s)</span></div><div class="trow"><span class="tlab"><b>drhp_litigation</b><span class="note">drhp_forensic_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:8.35%;width:19.35%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 2.0 min · 8 finding(s)</span></div><div class="trow"><span class="tlab"><b>drhp_governance</b><span class="note">drhp_forensic_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:8.47%;width:19.42%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 2.0 min · 8 finding(s)</span></div><div class="trow"><span class="tlab"><b>financial_interpretation</b><span class="note">financial_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:16.96%;width:12.61%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 1.3 min · 9 finding(s)</span></div><div class="trow"><span class="tlab"><b>industry_analysis</b><span class="note">industry_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:8.18%;width:14.62%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 1.5 min · 10 finding(s)</span></div><div class="trow"><span class="tlab"><b>news_scan</b><span class="note">news_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:8.30%;width:14.64%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 1.5 min · 6 finding(s)</span></div><div class="trow"><span class="tlab"><b>valuation_narrative</b><span class="note">valuation_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:32.35%;width:8.40%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 52 s · 6 finding(s)</span></div><div class="trow"><span class="tlab"><b>risk_scenarios</b><span class="note">risk_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:74.88%;width:5.49%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 34 s · 7 finding(s)</span></div><div class="trow"><span class="tlab"><b>quant_explanation</b><span class="note">quant_analyst · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:73.75%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 1 s · 20 finding(s)</span></div><div class="trow"><span class="tlab"><b>verify</b><span class="note">independent_reviewer · code engine</span></span><span class="track"><span class="fill ok" style="left:80.37%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s</span></div><div class="trow"><span class="tlab"><b>synthesis</b><span class="note">orchestrator · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:81.33%;width:10.86%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 1.1 min</span></div><div class="trow"><span class="tlab"><b>independent_review</b><span class="note">independent_reviewer · claude-code-session</span></span><span class="track"><span class="fill ok" style="left:92.37%;width:7.45%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 46 s</span></div><div class="trow"><span class="tlab"><b>assemble_report</b><span class="note">orchestrator · code engine</span></span><span class="track"><span class="fill ok" style="left:99.20%;width:0.80%"></span></span><span class="tmeta"><span class="chip ok">succeeded</span> 0 s</span></div></section>
+<section class="card"><h2>Full report</h2><p><span class="chip ok">Executive summary</span> <span class="chip ok">Issue snapshot</span> <span class="chip ok">Business overview</span> <span class="chip ok">Industry &amp; competition</span> <span class="chip ok">Financial analysis</span> <span class="chip ok">DRHP/RHP forensic findings</span> <span class="chip ok">Promoters, management &amp; governance</span> <span class="chip ok">Objects of the issue &amp; offer structure</span> <span class="chip ok">Valuation &amp; peers</span> <span class="chip ok">Historical comparables &amp; base rates</span> <span class="chip warn">Market regime &amp; demand (subscription)</span> <span class="chip mute">Grey-market view (unofficial, grade D)</span> <span class="chip warn">Prediction &amp; probabilities</span> <span class="chip ok">Risks &amp; red flags</span> <span class="chip ok">Independent review: unresolved challenges &amp; data gaps</span> <span class="chip ok">Research verdict &amp; disclaimer</span></p><article class="report"><h1>Carlsberg India Limited: IPO research report (run 2)</h1>
+<p><em>Run 2 · mode external · planner rules. Research and education only.</em></p>
+<h2>1. Executive summary</h2>
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Carlsberg India Limited</strong> (Carlsberg Group) offers up to 86,418,887 shares (about 15% of 576,125,910) entirely as an <strong>offer for sale by its parent</strong>; the company receives no proceeds (drhp_objects). At the reported ₹404–425 band, market capitalisation is ₹23,275–24,485 crore and P/E 43.5–45.8x FY2026 restated profit (valuation), versus 52.01x–92.14x for the issuer-selected peers (valuation_narrative).</p>
+<p><strong>Business quality:</strong> Net Revenue grew 13.20% in FY2026 to ₹38,919.56 million on 8.40% volume growth (financial_interpretation); ROE 23.8% and ROCE 32.5% (ratios). Offsets: three-year CFO/EBITDA of 0.48 (red flag), Tuborg Strong at 72.60% of gross sales, seven states at about 91% of gross sales, and state-controlled pricing and excise (drhp_business, drhp_risk_factors).</p>
+<p><strong>Governance and forensics:</strong> core brands are licensed from the promoter group (effective 1.8% royalty under a five-year side letter; termination on change of control); the financials were restated for free group services and GST (prior-period error); four criminal, 41 tax and 12 regulatory matters are outstanding; all four independent directors joined on 29 April 2026 (drhp_rpt, drhp_litigation, drhp_governance).</p>
+<p><strong>Materialised risk:</strong> Rajasthan's pollution board revoked the Alwar brewery's consent to operate on 1 October 2026 (drhp_risk_factors).</p>
+<p><strong>Listing outlook:</strong> Stage A only. Base rates, not a forecast: 74.3% of 102 recent mainboard IPOs opened above issue (quant_explanation). The source is the UDRHP-I of 27 October 2026; the final RHP was not yet on SEBI's list.</p>
+<p>Missing information: Subscription and anchor data (bidding opens 17 Dec 2026).; Final RHP (12 Dec 2026) not available on SEBI's RHP listing at research time; UDRHP-I used.; Peer multiples not loaded into the platform's peer table, so the valuation axis is unscored.; Total borrowings and cash not parsed, so EV multiples and debt/equity are not computed.; Current status of the Alwar brewery consent.</p>
+<p>Contradiction (ratios): The issuer cites a 14.6% revenue CAGR for FY2024-26 (CRISIL, drhp_business, p.187), while code computes a 4.7% gross revenue CAGR. The gap reflects excise inside gross revenue (Uttar Pradesh excise change), not an arithmetic error.</p>
+<h2>2. Issue snapshot</h2>
+<p><strong>Resolve the IPO</strong> (<code>resolve_ipo</code>, code)</p>
+<p>Source: Manual entry (operator) (data class <strong>unverified</strong>, reliability D). Missing values are shown as not available.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>company_name</td>
+<td>Carlsberg India Limited</td>
+</tr>
+<tr>
+<td>status</td>
+<td>upcoming</td>
+</tr>
+<tr>
+<td>board</td>
+<td>mainboard</td>
+</tr>
+<tr>
+<td>exchanges</td>
+<td>BSE, NSE</td>
+</tr>
+<tr>
+<td>open_date</td>
+<td>2026-12-17</td>
+</tr>
+<tr>
+<td>close_date</td>
+<td>2026-12-21</td>
+</tr>
+<tr>
+<td>listing_date</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td>price_band_low</td>
+<td>404</td>
+</tr>
+<tr>
+<td>price_band_high</td>
+<td>425</td>
+</tr>
+<tr>
+<td>issue_price</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>lot_size</td>
+<td>35</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>1</td>
+</tr>
+<tr>
+<td>issue_size_cr</td>
+<td>3,673</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ofs_cr</td>
+<td>3,673</td>
+</tr>
+<tr>
+<td>ofs_fraction</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>promoter_holding_pre</td>
+<td>100</td>
+</tr>
+<tr>
+<td>promoter_holding_post</td>
+<td>85</td>
+</tr>
+<tr>
+<td>lead_managers</td>
+<td>["Kotak Mahindra Capital Company Limited", "Citigroup Global Markets India Private Limited", "J.P. Morgan India Private Limited"]</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+</tr>
+<tr>
+<td>sector</td>
+<td>Consumer Non-Durables</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>DRHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>1</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>ofs_shares</td>
+<td>86418887</td>
+<td>76</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Kotak Mahindra Capital Company Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Citigroup Global Markets India Private Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>J.P. Morgan India Private Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Business overview</h2>
+<p><strong>Business overview (RHP)</strong> (<code>drhp_business</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Carlsberg India: business (UDRHP-I, 27 Oct 2026; research and education only).</strong>
+- Beer maker with seven owned breweries and nine co-manufacturers; brands Carlsberg, Tuborg, 1664 Blanc (Kronenbourg 1664), with Holsten planned. Net Revenue Rs 38,919.56 mn in FY2026.
+- Does not own brand IP: licensed from Carlsberg Group entities; effective royalty 1.8% (CSAPL), 7% on 1664; licensor can terminate on change of control; yeast supplied by group with no alternate.
+- Seven states are about 91% of Gross Sales; Tuborg Strong is 72.60% of FY2026 Gross Sales.
+- State-run distribution (Telangana, Karnataka, Odisha, Rajasthan and others): corporation model 39.89% of FY2026 volume; Rs 848.32 mn overdue from one state corporation at 30 Jun 2026.
+- Prices and excise are state-controlled; excise and fees 55.31% of revenue from operations in FY2026.
+- Co-manufacturers 42.42% of FY2026 volume (30.83% FY2024). Maharashtra and Alwar breweries near or above 100% utilisation.
+- Market position figures are issuer-commissioned CRISIL claims.</p>
+<ul>
+<li><strong>[official · fact · high]</strong> The company does not own the core brand IP: it uses Carlsberg, Tuborg and Holsten under an India Sub-License Agreement with Carlsberg South Asia Pte. Ltd. (CSAPL, a Promoter Group member) and Kronenbourg 1664 under a licence from Carlsberg Breweries A/S. The CSAPL agreement runs five years from 1 April 2026 and the 1664 licence to 31 Dec 2030, so the whole portfolio rests on renewable related-party licences. — doc 3 p.217 “We do not own any intellectual property36 and have entered into the India Sub-License Agreement with CSAPL for the use of” <em>(quote_matched)</em>; doc 3 p.217 “Agreement shall expire automatically at the end of 5 years from its effective date i.e., April 1, 2026, unless extended in writing” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[official · fact · high]</strong> Royalty to the Carlsberg Group: the headline CSAPL royalty rates are suspended by a side letter and an effective 1.8% of net ex-brewery turnover applies from 1 April 2026; the company also owes CSAPL 45% of any royalty it receives from sub-licensees, and 7% on Kronenbourg 1664 after a one-year waiver. Royalty expense was 2.31% of Net Revenue in FY2026 per the issuer's table. The rate is set by the promoter side, so it is a related-party cost lever. — doc 3 p.235 “In terms of the Side-Letter to India Sub-License Agreement, we are required to pay a royalty of 1.8% per calendar quarter on” <em>(quote_matched)</em>; doc 3 p.236 “a royalty of 7% per calendar quarter on the net ex-” <em>(quote_matched)</em>; doc 3 p.29 “Royalty expense as a % of Net Revenue(3) (C) =” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> The licensor holds unilateral termination rights, including on a change of control of the company, and the licences restrict new breweries and exports without licensor consent; the company also relies on CSAPL for yeast cultures with no alternate arrangement. — doc 3 p.30 “or if there is a change of control in our Company.” <em>(quote_matched)</em>; doc 3 p.30 “we do not have any alternate arrangements for the procurement of yeast cultures.” <em>(quote_matched)</em>; doc 3 p.235 “The Company also required to seek prior written consent from the” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> Revenue is concentrated in seven states (Maharashtra, Rajasthan, Karnataka, Uttar Pradesh, Haryana, West Bengal, Odisha) which were about 91% of Gross Sales in FY2026; the issuer also states that 92.2% of FY2026 sales volume came from 16 key states and union territories. — doc 3 p.37 “We depend on sales of our products in key states such as Maharashtra, Rajasthan, Karnataka, Uttar Pradesh, Haryana,” <em>(quote_matched)</em>; doc 3 p.187 “and 92.2% of our sales volume in FY2026 (source: CRISIL Report).” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[official · fact · high]</strong> Route to market is state-controlled in many states: where states run distribution the company sells exclusively to state depots or corporations, bears bottling and transit risk and any difference from price or duty revisions. The corporation model was 39.89% of FY2026 sales volume, and a corporation customer owed Rs 848.32 million overdue at 30 June 2026. — doc 3 p.211 “this model, the state acts as the sole distributor, purchasing alcobev products from producers and selling them through” <em>(quote_matched)</em>; doc 3 p.380 “States and union territories following a corporation model, in which we sell exclusively to state-controlled depots, typically” <em>(quote_matched)</em>; doc 3 p.380 “of June 30, 2026, we had overdue trade receivables in the amount of ₹848.32 million from one of the state-owned” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> Pricing and excise are set by state governments, not the company: ex-brewery price changes need excise-department approval at its discretion, and excise duty and fees were 55.31% of revenue from operations in FY2026. This limits cost pass-through and makes revenue from operations less comparable than Net Revenue. — doc 3 p.212 “Prices of alcobev products in India are controlled by the respective state or union territory governments, with varying tax” <em>(quote_matched)</em>; doc 3 p.212 “Price revisions are subject to approval” <em>(quote_matched)</em>; doc 3 p.31 “Excise duty and fees as a % of revenue from” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> Production is increasingly outsourced: co-manufacturers supplied 42.42% of sales volume in FY2026 and 45.17% in the quarter to 30 June 2026, up from 30.83% in FY2024, with seven owned breweries and nine co-manufacturers. Quality and excise-licence responsibility sits partly with third parties. — doc 3 p.46 “our co-manufacturers contributed 45.17%, 41.84%, 42.42%, 39.01%, and 30.83% to” <em>(quote_matched)</em>; doc 3 p.203 “we operate through a network of seven owned breweries across” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> Owned breweries in Maharashtra (Chhatrapati Sambhajinagar) and Rajasthan (Alwar) ran at or near full utilisation, while the Hyderabad brewery was at 43.79% in the June 2026 quarter per the issuer's capacity table. Growth in the high-utilisation states needs new capacity (a 1,000 kHL greenfield in Maharashtra, 600 kHL at Mysuru targeted FY2029), which is not yet built. — doc 3 p.380 “Capacity utilizations at our own breweries in Chhatrapati Sambhajinagar, Maharashtra and Alwar, Rajasthan were 100.09%” <em>(quote_matched)</em>; doc 3 p.197 “setting up a 600 kHL brownfield expansion in Mysuru, targeting completion in FY2029.” <em>(quote_matched)</em>; doc 3 p.205 “The following table describes installed capacity, licensed capacity, actual production, and capacity utilization for each of our” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · high]</strong> Brand and product mix: the issuer discloses Tuborg Strong (a Mainstream strong beer) as 72.60% of FY2026 Gross Sales (76.54% in FY2024); Premium and Super-Premium rose to 24.72% of Net Revenue from beer in FY2026 from 21.30% in FY2024 per its own tables. The business remains concentrated in one mass-market brand. — doc 3 p.33 “We derive a majority of our revenue from the sale of Tuborg Strong (sale of Tuborg Strong accounted for 69.91%,” <em>(quote_matched)</em>; doc 3 p.198 “Premium and Super-” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · reported_claim · medium]</strong> Market position claims (21.9% share in 16 key states and union territories, 14.6% revenue CAGR FY2024-26 versus 9.5% for the industry) come from the CRISIL report commissioned by the issuer and are not independently verified. — doc 3 p.187 “brands, brand strength, and brew quality allowed us to achieve a market share of 21.9% in 16 key states and union territories12” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Opinion: the model is high-margin and growing on the reported figures, but its economics depend on three external levers it does not control (promoter licence and royalty terms, state pricing and excise policy, and state-run distribution and payment), plus capacity limits in its two biggest breweries. These are structural dependencies rather than one-off items. — doc 3 p.217 “We do not own any intellectual property36 and have entered into the India Sub-License Agreement with CSAPL for the use of” <em>(quote_matched)</em>; doc 3 p.212 “Price revisions are subject to approval” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Customer concentration (top distributors/state corporations by revenue) not read beyond the corporation-model split; Pages 207-210 and 213-230 (sustainability, properties, regulations) not read in full; Per-state sales volumes and market-share tables from the CRISIL report not independently checked; Royalty impact if the suspended headline rates (5%/4%/3.5%) were reinstated not quantified in the text read</p>
+<h2>4. Industry &amp; competition</h2>
+<p><strong>Industry &amp; competition</strong> (<code>industry_analysis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Industry view. CRISIL's report is <strong>issuer-commissioned</strong> (engagement letter 11 Dec 2025, paid for by Carlsberg India), so all its figures are <code>reported_claim</code>. It projects Indian alcobev value CAGR 8.5-9.5% and volume CAGR 4-5% for FY2026-30, with beer (33-35% of FY2026 volume) the fastest-growing category at 6-7% volume CAGR. Independent context: beer is a concentrated market led by United Breweries (Heineken) with AB InBev and Carlsberg, though local craft/regional brands are taking some share; UBL reported strong Q2 FY27 premium-beer growth; regulation is state-by-state (excise, pricing, distribution), and 2026 state tax changes (Karnataka alcohol-in-beverage system; Maharashtra hiking spirits but not beer) have been shifting demand toward beer. Policy and tax exposure is high and can move quickly in either direction. Note: page fetching was blocked in this session (hosts did not resolve), so web items rest on WebSearch result summaries, not on full page text; web quotes are therefore left null and figures should be re-checked against the pages.</p>
+<ul>
+<li><strong>[official · fact · high]</strong> The industry overview is a CRISIL report commissioned and paid for by the issuer for this Offer; its market data should be read as issuer-commissioned and not independently verified. — doc 3 p.142 “exclusively commissioned by us in connection with the Offer, pursuant to an engagement letter dated December 11, 2025.” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[official · reported_claim · high]</strong> Issuer-commissioned CRISIL projects the Indian alcoholic beverage market to grow 8.5-9.5% in value and 4-5% in volume (CAGR, FY2026-FY2030). — doc 3 p.152 “Indian alcoholic beverage market expected to log value growth at a CAGR of 8.5% to 9.5% and volume growth of” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · reported_claim · high]</strong> Per the issuer-commissioned CRISIL report, beer was 33-35% of FY2026 alcoholic beverage volume and is projected as the fastest-growing category (6-7% volume CAGR FY2026-30), with beer's volume share nearing IMFL's by FY2030. The projection rests on a single commissioned source. — doc 3 p.153 “Beer comprised 33% to 35% of the total alcoholic beverage sales volume in FY2026 and is expected to be” <em>(quote_matched)</em>; doc 3 p.153 “the fastest-growing alcoholic beverage category in India, with a projected CAGR of 6% to 7% in volume terms between” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · reported_claim · high]</strong> Alcohol is a state subject and priced/regulated state by state; excluded from GST, taxed by state excise, with pricing approved by states and reviewed annually. This creates multi-state, policy-driven cost and price exposure (CRISIL's description of the framework). — doc 3 p.158 “Alcohol for human consumption is classified as a state subject under the Constitution” <em>(quote_matched)</em>; doc 3 p.159 “Alcohol for human consumption is excluded from the goods and services tax” <em>(quote_matched)</em>; doc 3 p.159 “Alcoholic beverage pricing is regulated or approved by the respective state authorities, and, in several states, retail” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[official · reported_claim · medium]</strong> Route to market differs by state (government corporation, wholesale, or exclusive-distributor models). CRISIL's example of the exclusive-distributor model names Carlsberg India directly, so the company depends on state-specific distribution arrangements. — doc 3 p.159 “Distributor (exclusive partnership) model: The product is sent from the brewery/distillery to exclusive distributors, who exclusively stock products” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · reported_claim · low]</strong> CRISIL describes India's on-trade segment as significantly underdeveloped versus global markets and projects modern on-trade/off-trade growing fastest; this is a growth-driver claim from the commissioned report. — doc 3 p.153 “significantly underdeveloped. This disparity suggests that there is considerable room for expansion in India's on-trade” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> Independent estimates indicate a concentrated beer market: one report citing IWSR data says UB and AB InBev combined share fell to 67.8% in 2023 from 71.9% in 2022 as regional/craft brands gained; another (undated, secondary) says UBL, AB InBev and Carlsberg together hold roughly 80-85% by volume with Kingfisher first and Tuborg second. Figures are inconsistent across sources and no authoritative 2025-26 share table was found. — <a href="https://www.foodbusinessmea.com/indian-beer-giants-lose-market-share-to-emerging-local-brands/">https://www.foodbusinessmea.com/indian-beer-giants-lose-market-share-to-emerging-local-brands/</a> <em>(unverified)</em>; <a href="https://ipocentral.in/best-beer-brands-in-india/">https://ipocentral.in/best-beer-brands-in-india/</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> United Breweries (Heineken group; the largest listed competitor) reported Q2 FY27 (quarter to 30 Sep 2026) beer volume up 16% and premium portfolio volume up 38%, revenue up about 24%, with management guiding to 6-7% volume growth in coming quarters. This is evidence of strong premium demand, and of competition for the same segment. — <a href="https://www.foodbusinessmea.com/united-breweries-q2-profit-jumps-191-on-premium-beer-demand/">https://www.foodbusinessmea.com/united-breweries-q2-profit-jumps-191-on-premium-beer-demand/</a> <em>(unverified)</em>; <a href="https://bwretailworld.com/food-beverage/united-breweries-q2-profit-jumps-190-on-premium-beer-sales-cost-controls">https://bwretailworld.com/food-beverage/united-breweries-q2-profit-jumps-190-on-premium-beer-sales-cost-controls</a> <em>(unverified)</em>; <a href="https://www.sahi.com/news/united-breweries-expects-6-7-sales-volume-growth-in-upcoming-quarters">https://www.sahi.com/news/united-breweries-expects-6-7-sales-volume-growth-in-upcoming-quarters</a> <em>(unverified)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> State excise changes in 2026 are shifting demand toward beer: Karnataka moved to an alcohol-in-beverage excise structure from 11 May 2026 (UBL said Karnataka beer sales rose about 55% in the first month), Maharashtra raised duty on IMFL and country liquor but spared beer, and the brewers' association (BAI) reported Apr-Jun quarter beer sales up 42% in Maharashtra and 35% in Karnataka. Part of recent beer growth may be a tax-driven shift that could reverse if states change policy. — <a href="https://www.business-standard.com/india-news/karnataka-introduces-aib-based-excise-system-revises-liquor-rates-126051700225_1.html">https://www.business-standard.com/india-news/karnataka-introduces-aib-based-excise-system-revises-liquor-rates-126051700225_1.html</a> <em>(unverified)</em>; <a href="https://www.goodreturns.in/news/karnataka-new-excise-policy-first-state-to-adopt-alcohol-in-beverage-liquor-tax-system-1507689.html">https://www.goodreturns.in/news/karnataka-new-excise-policy-first-state-to-adopt-alcohol-in-beverage-liquor-tax-system-1507689.html</a> <em>(unverified)</em>; <a href="https://www.outlookbusiness.com/news/taxes-on-beer-already-very-high-compared-to-imfl-whisky-in-maharashtra-brewers-association">https://www.outlookbusiness.com/news/taxes-on-beer-already-very-high-compared-to-imfl-whisky-in-maharashtra-brewers-association</a> <em>(unverified)</em>; <a href="https://www.vinetur.com/en/20260907106704/indias-beer-sales-rose-more-than-17-in-the-april-june-quarter-after-states-made-spirits-costlier.html">https://www.vinetur.com/en/20260907106704/indias-beer-sales-rose-more-than-17-in-the-april-june-quarter-after-states-made-spirits-costlier.html</a> <em>(unverified)</em>; <a href="https://www.vinetur.com/en/amp/karnatakas-tax-overhaul-lifted-beer-sales-55-in-one-month-brewer-says.html">https://www.vinetur.com/en/amp/karnatakas-tax-overhaul-lifted-beer-sales-55-in-one-month-brewer-says.html</a> <em>(unverified)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Inference: with excise set annually by each state, beer's recent relative-price advantage over spirits is policy-dependent, and BAI has objected to beer duty increases in Karnataka; any reversal or new beer duties would affect volume and margin assumptions that rely on CRISIL's 6-7% beer volume CAGR. — <a href="https://www.business-standard.com/india-news/karnataka-introduces-aib-based-excise-system-revises-liquor-rates-126051700225_1.html">https://www.business-standard.com/india-news/karnataka-introduces-aib-based-excise-system-revises-liquor-rates-126051700225_1.html</a> <em>(unverified)</em>; doc 3 p.159 “typically reviewed and revised annually as part of the state excise policy.” <em>(quote_matched)</em> (confidence 0.5)</li>
+</ul>
+<p>Missing information: Carlsberg India's own market share by volume/value (not found in the CRISIL section read; no authoritative independent figure); Absolute market size in INR/litres for beer from CRISIL (charts were not text-extractable); Primary state excise notifications for Karnataka/Maharashtra/Telangana (only press summaries seen); AB InBev and Bira 91 current financials/market share; Web page full text could not be fetched; quotes for web items not supplied</p>
+<p>Contradiction (n/a): Market-share sources disagree: IWSR-based figure puts UB+AB InBev at 67.8% (2023) while a secondary site puts UBL+AB InBev+Carlsberg at 80-85%; definitions and years differ.</p>
+<h2>5. Financial analysis</h2>
+<p><strong>Extract restated financials</strong> (<code>financial_extract</code>, code)</p>
+<p>80 financial line(s); periods: Fiscal ended March 31, 2024, Fiscal ended March 31, 2025, Fiscal ended March 31, 2026, Three month period ended June 30, 2025, Three month period ended June 30, 2026; units: million.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Line item</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Inventories</td>
+<td>5,243</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Total assets</td>
+<td>3.779e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Other Equity</td>
+<td>2.302e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Total equity</td>
+<td>2.36e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Total current liabilities</td>
+<td>1.403e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Revenue from operations</td>
+<td>3.014e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Other income</td>
+<td>207</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Total income (I)</td>
+<td>3.034e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Cost of materials consumed</td>
+<td>6,587</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Employee benefits expense</td>
+<td>1,039</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Finance costs</td>
+<td>19.08</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Depreciation and amortization expense</td>
+<td>235.6</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Restated profit before tax (V - VI = VII)</td>
+<td>2,123</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Current tax</td>
+<td>-603.1</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Restated profit for the period/year (VII + VIII = IX)</td>
+<td>1,582</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2026</td>
+<td>Net cash inflow from operating activities (A)</td>
+<td>6,071</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Inventories</td>
+<td>4,567</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Total assets</td>
+<td>3.62e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Other Equity</td>
+<td>2.388e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Total equity</td>
+<td>2.446e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Total current liabilities</td>
+<td>1.168e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Revenue from operations</td>
+<td>2.547e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Other income</td>
+<td>343.4</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Total income (I)</td>
+<td>2.582e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Cost of materials consumed</td>
+<td>5,790</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Employee benefits expense</td>
+<td>825.5</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Finance costs</td>
+<td>43.05</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Depreciation and amortization expense</td>
+<td>215.2</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Restated profit before tax (V - VI = VII)</td>
+<td>2,222</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Three month period ended June 30, 2025</td>
+<td>Current tax</td>
+<td>-547.1</td>
+<td>million</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p>… 50 more line(s) in the task output.</p>
+<p><strong>Compute financial ratios</strong> (<code>ratios</code>, code)</p>
+<p>Ratios computed by <code>analytics.ratios</code> (data class derived):</p>
+<table>
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Period</th>
+<th>Missing inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>roe</td>
+<td>23.8%</td>
+<td>fraction</td>
+<td>pat / average(net_worth[latest], net_worth[prior])  (closing net worth if prior unavailable)</td>
+<td>Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>roce</td>
+<td>32.5%</td>
+<td>fraction</td>
+<td>(pbt + finance_costs) / capital_employed; capital_employed = total_assets - current_liabilities, else net_worth + total_borrowings</td>
+<td>Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_cagr</td>
+<td>29.0%</td>
+<td>fraction</td>
+<td>(pat[latest]/pat[oldest])^(1/n_years) - 1</td>
+<td>Fiscal ended March 31, 2024-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_pat</td>
+<td>0.5634</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 1 annual period(s)</td>
+<td>Fiscal ended March 31, 2026-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_margin</td>
+<td>6.1%</td>
+<td>fraction</td>
+<td>pat / revenue</td>
+<td>Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pbt_margin</td>
+<td>8.2%</td>
+<td>fraction</td>
+<td>pbt / revenue</td>
+<td>Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>payable_days</td>
+<td>not available</td>
+<td>days</td>
+<td>trade_payables / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>Fiscal ended March 31, 2026</td>
+<td>trade_payables</td>
+</tr>
+<tr>
+<td>revenue_cagr</td>
+<td>4.7%</td>
+<td>fraction</td>
+<td>(revenue[latest]/revenue[oldest])^(1/n_years) - 1</td>
+<td>Fiscal ended March 31, 2024-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_ebitda</td>
+<td>0.3741</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 1 annual period(s)</td>
+<td>Fiscal ended March 31, 2026-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_pat_3y</td>
+<td>0.7347</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 3 annual period(s)</td>
+<td>Fiscal ended March 31, 2024-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>ebitda_margin</td>
+<td>9.2%</td>
+<td>fraction</td>
+<td>ebitda / revenue</td>
+<td>Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>asset_turnover</td>
+<td>2.646</td>
+<td>x</td>
+<td>revenue / average(total_assets[latest], total_assets[prior])  (closing if prior unavailable)</td>
+<td>Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>debt_to_equity</td>
+<td>not available</td>
+<td>x</td>
+<td>total_borrowings / net_worth</td>
+<td>Fiscal ended March 31, 2026</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>interest_cover</td>
+<td>73.72</td>
+<td>x</td>
+<td>(pbt + finance_costs) / finance_costs</td>
+<td>Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>inventory_days</td>
+<td>99.92</td>
+<td>days</td>
+<td>inventories / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_growth_yoy</td>
+<td>22.0%</td>
+<td>fraction</td>
+<td>pat[latest]/pat[prior] - 1</td>
+<td>Fiscal ended March 31, 2025-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>receivable_days</td>
+<td>not available</td>
+<td>days</td>
+<td>trade_receivables / revenue * 365  (closing balance, annual periods)</td>
+<td>Fiscal ended March 31, 2026</td>
+<td>trade_receivables</td>
+</tr>
+<tr>
+<td>cfo_to_ebitda_3y</td>
+<td>0.4777</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 3 annual period(s)</td>
+<td>Fiscal ended March 31, 2024-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>ebitda_growth_yoy</td>
+<td>17.9%</td>
+<td>fraction</td>
+<td>ebitda[latest]/ebitda[prior] - 1</td>
+<td>Fiscal ended March 31, 2025-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>revenue_growth_yoy</td>
+<td>-2.2%</td>
+<td>fraction</td>
+<td>revenue[latest]/revenue[prior] - 1</td>
+<td>Fiscal ended March 31, 2025-&gt;Fiscal ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>working_capital_trend</td>
+<td>not available</td>
+<td>days</td>
+<td>cash_conversion_cycle[latest] - cash_conversion_cycle[oldest]; ccc = receivable_days + inventory_days - payable_days</td>
+<td>Fiscal ended March 31, 2026</td>
+<td>trade_receivables, inventories, trade_payables, cost_of_materials over &gt;=2 periods</td>
+</tr>
+<tr>
+<td>receivable_days_change</td>
+<td>not available</td>
+<td>fraction</td>
+<td>(receivable_days[latest] - receivable_days[oldest]) / receivable_days[oldest]</td>
+<td>Fiscal ended March 31, 2026</td>
+<td>receivable_days: need &gt;=2 annual periods with trade_receivables and revenue</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Financial interpretation</strong> (<code>financial_interpretation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Code-computed FY2026 ratios on <strong>gross</strong> revenue (which includes state excise) show modest margins (EBITDA 9.2%, PAT 6.1%) and a -2.2% revenue decline, but the MD&amp;A explains that gross revenue is distorted by excise: after Uttar Pradesh moved excise collection to customers (Dec 2024), reported revenue fell while <strong>Net Revenue</strong> (revenue less excise and fees) grew 13.2% to ₹38,919.56 million on 8.4% volume growth plus price and mix. Profitability is strong on the company's own net-revenue basis (EBITDA 20.90%, PAT 13.73%, both company-defined) and on code-computed returns (ROE 23.8%, ROCE 32.5%; PAT CAGR FY24-26 29.0%; interest cover 73.7x, i.e. negligible debt cost). The weak spot is <strong>cash conversion</strong>: CFO/EBITDA 0.37 in FY2026 and 0.48 over three years (a triggered red flag), which the MD&amp;A attributes mainly to advance excise duty paid across states; operating cash flow rebounded to ₹6,071.22 million in Q1 FY2027. Q1 FY2027 PAT (₹1,582.31 million) was below Q1 FY2026 (₹1,646.33 million) despite higher revenue; the driver was not identified in this review.</p>
+<ul>
+<li><strong>[official · fact · high]</strong> Net Revenue (revenue from operations less excise duty and fees, as defined by the company) grew 13.20% from ₹34,382.59 million in FY2025 to ₹38,919.56 million in FY2026. — doc 3 p.387 “Our Net Revenue increased by 13.20% from ₹34,382.59 million in FY2025 to ₹38,919.56 million in FY2026” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[official · fact · high]</strong> Sales volume rose 8.40% from 5,880.62 kHL in FY2025 to 6,374.86 kHL in FY2026, alongside price increases and a more favourable brand/state mix. — doc 3 p.387 “from kHL 5,880.62 in FY2025 to kHL 6,374.86 in FY2026, or an 8.40% increase” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[official · fact · high]</strong> The code-computed -2.2% decline in gross revenue from operations in FY2026 reflects an excise collection change, not weaker demand: after Uttar Pradesh's December 2024 excise policy change, excise is paid directly by customers rather than by the company, so it no longer passes through reported revenue. — doc 3 p.387 “change in the Uttar Pradesh excise policy that became effective in December 2024, pursuant to which excise duty is” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · reported_claim · medium]</strong> On its own net-revenue basis the company reports FY2026 EBITDA and PAT margins of 20.90% and 13.73%. These are company-defined measures; code-computed margins on gross revenue (incl. excise) are 9.2% (EBITDA) and 6.1% (PAT). Both describe the same profits on different denominators. — doc 3 p.376 “achieving EBITDA and profit after tax margins of 20.90% and 13.73%, respectively, in FY2026” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> Restated profit grew from ₹3,210.25 million (FY2024) to ₹5,345.07 million (FY2026); code computes a 29.0% PAT CAGR, ROE of 23.8% and ROCE of 32.5% for FY2026, with interest cover of 73.7x (finance costs ₹98.66 million in FY2026). — doc 3 p.94 “Restated profit for the period/year (VII + VIII = IX) 1,582.31 1,646.33 5,345.07 4,379.43 3,210.25” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Cash conversion is weak: code-computed CFO/EBITDA was 0.37 in FY2026 and 0.48 cumulatively over FY2024-FY2026 (red flag triggered). The MD&amp;A attributes the FY2026 shortfall mainly to an increase in other assets of ₹2,129.71 million from disproportionately high advance excise duty across states. — doc 3 p.393 “assets of ₹2,129.71 million primarily due to disproportionately high advance excise duty across states” <em>(quote_matched)</em>; doc 3 p.95 “Net cash inflow from operating activities (A) 6,071.22 3,055.27 3,011.53 4,820.55 1,670.53” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · medium]</strong> Q1 FY2027 restated profit (₹1,582.31 million) was lower than Q1 FY2026 (₹1,646.33 million) while revenue from operations rose (₹30,137.26 million vs ₹25,471.67 million); the reason was not established in this review. — doc 3 p.94 “Revenue from operations 30,137.26 25,471.67 87,087.90 89,064.95 79,424.91” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · low]</strong> Inventory days near 100 (code) are consistent with the MD&amp;A's explanation of pre-building finished beer ahead of the peak season. — doc 3 p.388 “higher pre-build-up of finished goods (i.e., beer) in FY2026 compared to FY2025 to service higher demand for our peak season” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Opinion: the earnings trend (volume, premiumisation, price) looks genuine, but reported revenue is policy-sensitive and working capital is exposed to state excise advances and state-corporation receivables, so cash conversion and state excise policy are the key financial variables to monitor. — doc 3 p.393 “assets of ₹2,129.71 million primarily due to disproportionately high advance excise duty across states” <em>(quote_matched)</em> (confidence 0.65)</li>
+</ul>
+<p>Missing information: Reason for lower Q1 FY2027 PAT versus Q1 FY2026 not established.; Total borrowings, cash and trade receivables balances were not parsed from the summary balance sheet, so debt/equity and receivable days are not computed.; State-wise revenue concentration was not quantified in this task (business worker).</p>
+<h2>6. DRHP/RHP forensic findings</h2>
+<p><strong>Risk factors (RHP)</strong> (<code>drhp_risk_factors</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Carlsberg India: risk factors (UDRHP-I pp. 28-90; research and education only).</strong>
+- Materialised: Alwar brewery consent to operate revoked 1 Oct 2026 (closure order; no fresh consent at filing); Dharuhera brewery faces a pollution-board show cause notice after a CPCB closure recommendation.
+- Parent dependence: brand licences, yeast, R&amp;D and IT from the Carlsberg Group; royalty revisable; licensor can terminate on change of control.
+- Governance: prior period error restatement for free group services and unpaid GST; internal control deficiencies cited by the issuer.
+- State dependence: state-controlled pricing, excise and distribution; seven states about 91% of Gross Sales; Rs 848.32 mn overdue from a state corporation.
+- Concentration: Tuborg Strong 72.60% of FY2026 Gross Sales; top 10 suppliers 68.64%; co-manufacturers 42.42% of volume.
+- Tax and litigation: unprovided contingent liabilities led by state excise Rs 790.91 mn; CCPA show cause notice; ROC compounding matters.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Risk that has materialised: the Rajasthan State Pollution Control Board revoked the consent to operate of the Alwar brewery on 1 October 2026 and directed its closure and disconnection of electricity; fresh brewing was suspended and, at the filing date, no fresh consent had been received. Alwar ran at 96.69% utilisation in the June 2026 quarter and Rajasthan was 19.08% of FY2026 Gross Sales. — doc 3 p.43 “the RSPCB, by way of its order dated October 1, 2026 (“Order”), revoked the consent to operate of our” <em>(quote_matched)</em>; doc 3 p.43 “we have not received such permission or fresh consent to operate from the RSPCB for our Alwar Brewery.” <em>(quote_matched)</em>; doc 3 p.44 “that a fresh consent to operate will be granted in a timely manner or at all” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> The same CPCB drive recommended closure action against the Dharuhera (Haryana) brewery too; the Haryana board issued a show cause notice on 21 October 2026 on real-time emission data transmission, and had taken no adverse action at the filing date. Two of seven owned breweries are therefore under pollution-regulator action. — doc 3 p.43 “Further, our brewery situated at Dharuhera (“Dharuhera Brewery”) was inspected under the same drive on July 20, 2026 and” <em>(quote_matched)</em>; doc 3 p.44 “Company had responded to Dharuhera SCN on October 26, 2026, seeking withdrawal of the Dharuhera SCN on the grounds” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> Heavy dependence on the Carlsberg Group: brand licences (Carlsberg, Tuborg, Holsten via CSAPL; Kronenbourg 1664 via Carlsberg Breweries A/S), yeast, R&amp;D, IT and support services. The issuer says royalty rates may be revised and it cannot assure CSAPL will not raise them; the licence has a 5-year term and unilateral termination rights including on change of control; new breweries need licensor approval. — doc 3 p.29 “Side Letter are valid for five years, we cannot assure you that CSAPL will not increase royalty rates in the future, which may” <em>(quote_matched)</em>; doc 3 p.30 “or if there is a change of control in our Company.” <em>(quote_matched)</em>; doc 3 p.30 “we do not have any alternate arrangements for the procurement of yeast cultures.” <em>(quote_matched)</em>; doc 3 p.30 “we do not have our own research and development unit and are reliant on entities forming part of the Carlsberg” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Related-party governance issue: the company received IT licences and business support services from Carlsberg entities free of charge in earlier years, was not charging GST on them, and restated FY2024 and FY2025 for a material prior period error (GST and interest provisions of Rs 98.63 mn on opening retained earnings, Rs 65.90 mn FY2025, Rs 48.69 mn FY2024). The issuer links this to past internal control deficiencies. — doc 3 p.51 “During the FY25-26, the Company identified that it had received certain free-of-cost services, including in earlier years, from” <em>(quote_matched)</em>; doc 3 p.51 “The Restated Consolidated Financial Information includes certain adjustments on account of material prior period error, as” <em>(quote_matched)</em>; doc 3 p.65 “Certain internal control deficiencies in earlier years led to non-identification of certain free-” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> State-policy dependence: prices are controlled by state governments, the ex-brewery price needs excise-department approval and cannot be revised frequently, and the company has already faced a state policy change (Karnataka excise methodology revision reduced the maximum retail price of its beer). The Bihar prohibition in 2016 caused an impairment and receivable provision aggregating Rs 1,589.86 mn. — doc 3 p.32 “In the alcobev industry in India, prices of alcobev products are controlled by respective state or union territory” <em>(quote_matched)</em>; doc 3 p.32 “it effectively becomes a rigid regulatory price and cannot be revised” <em>(quote_matched)</em>; doc 3 p.32 “and provision for doubtful receivables aggregating to ₹1,589.86 million.” <em>(quote_matched)</em>; doc 3 p.37 “the Karnataka state government recently revised its excise policy with respect to the” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> Geographic and channel concentration: seven states were 91.34% of FY2026 Gross Sales, and in Telangana, Karnataka, Odisha and Rajasthan beer is supplied exclusively to state-owned corporations. One state corporation owed an overdue Rs 848.32 million at 30 June 2026. — doc 3 p.37 “We depend on sales of our products in key states such as Maharashtra, Rajasthan, Karnataka, Uttar Pradesh, Haryana,” <em>(quote_matched)</em>; doc 3 p.37 “In certain states, including Telangana, Karnataka, Odisha and Rajasthan, the distribution of beer is implemented through a” <em>(quote_matched)</em>; doc 3 p.38 “For instance, as of June 30, 2026, we have an outstanding overdue trade receivables of ₹848.32 million from one of the state-” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[official · fact · medium]</strong> Brand concentration: Tuborg Strong accounted for 72.60% of FY2026 Gross Sales (76.54% in FY2024). Supplier concentration: top 10 suppliers were 68.64% of FY2026 purchases, with a single exclusive can supplier, a single main malted barley supplier and pull-off caps from a 33.33% joint venture, with no alternate arrangements for caps or yeast. — doc 3 p.33 “We derive a majority of our revenue from the sale of Tuborg Strong (sale of Tuborg Strong accounted for 69.91%,” <em>(quote_matched)</em>; doc 3 p.34 “our top 10 suppliers of raw materials and packing and other materials accounted for 69.84%, 69.76%, 68.64%, 66.53%,” <em>(quote_matched)</em>; doc 3 p.35 “Moreover, we have an exclusive long-term contract” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> Co-manufacturer risk: co-manufacturers were 42.42% of FY2026 sales volume (45.17% in Q1 FY2027). The company terminated one co-manufacturer and sub-licensee in FY2024 after a government agency raised allegations of irregular practices, with claims and counterclaims pending; an Odisha co-manufacturer's brewery was suspended for about two months in FY2026 over low quality scores; in Rajasthan a co-manufacturer brews under the company's own excise licence. — doc 3 p.46 “our co-manufacturers contributed 45.17%, 41.84%, 42.42%, 39.01%, and 30.83% to” <em>(quote_matched)</em>; doc 3 p.46 “we unilaterally terminated our sub-licensing” <em>(quote_matched)</em>; doc 3 p.47 “operations at the brewery of one of our co-manufacturers in Odisha were suspended for approximately two months due to” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> Tax and regulatory exposures: contingent liabilities not provided for at 30 June 2026 include state excise Rs 790.91 mn, sales and entry tax Rs 618.88 mn, service tax Rs 353.85 mn, income tax Rs 254.90 mn and GST Rs 167.53 mn; a GST search at three breweries in July 2020 over spent grain led to Rs 34.71 mn paid under protest; a CCPA show cause notice (9 Aug 2024) alleges misleading and surrogate advertising. — doc 3 p.97 “SUMMARY OF CONTINGENT LIABILITIES” <em>(quote_matched)</em>; doc 3 p.32 “In July 2020, the Directorate General of GST Intelligence conducted” <em>(quote_matched)</em>; doc 3 p.34 “we have received a show cause notice from the CCPA, dated August 9, 2024,” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Corporate-governance housekeeping: the auditors' emphasis of matter notes an Assistant Registrar of Companies direction to compound deposit-related defaults for FY2018-19 to FY2019-20 (writ petition pending in the Delhi High Court); board meeting delay on 23 Sept 2025; and certain allotment challans and filings are not traceable. — doc 3 p.51 “Assistant Registrar of Companies, Ministry of Corporate Affairs, directing the Company to compound defaults/violations under” <em>(quote_matched)</em>; doc 3 p.47 “certain corporate records and regulatory filings of our Company in relation to the allotment of Equity Shares of” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Opinion: the Alwar closure order is the most time-sensitive item for near-term operations, because it sits on top of a near-full-capacity brewery in a top-three state; the promoter licence/royalty dependence and the prior period error on free group services are the main structural governance items. — doc 3 p.43 “the RSPCB, by way of its order dated October 1, 2026 (“Order”), revoked the consent to operate of our” <em>(quote_matched)</em>; doc 3 p.51 “The Restated Consolidated Financial Information includes certain adjustments on account of material prior period error, as” <em>(quote_matched)</em> (confidence 0.65)</li>
+</ul>
+<p>Missing information: Risk factors 22-34 and 36-90 (pp. 45-90 mostly) read only selectively; remaining items such as litigation counts, promoter/director matters and objects-of-offer risks not fully reviewed; Quantified financial impact of the Alwar closure on volumes or revenue is not disclosed in the pages read; Outcome or status of Alwar fresh consent after the filing date unknown; Litigation totals are for the litigation task; not computed here</p>
+<p><strong>Related-party transactions (RHP)</strong> (<code>drhp_rpt</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Related-party flows are dominated by trademark royalty to Carlsberg South Asia Pte Limited (a Promoter Group member) and purchases of packing material from the NCC Crowns joint venture. A new India Sub-License Agreement dated June 12, 2026 sets effective royalty at 1.8% of net ex-brewery turnover from April 1, 2026. The company states related-party transactions were on an arm's length basis except for free-of-charge IT licences and support services from the Carlsberg Group, which led to a GST and interest restatement of FY2025 and FY2024. Amounts are in Rs million as stated in the document.</p>
+<ul>
+<li><strong>[official · fact · high]</strong> Royalty expense to Carlsberg South Asia Pte Limited, Singapore (intermediate holding company) is the largest disclosed related-party item: Rs 261.14 million for the three months to June 30, 2026, 223.43 million for the three months to June 30, 2025, 768.01 million in FY2026, 679.91 million in FY2025 and 550.00 million in FY2024 (Rs million, excluding GST). — doc 3 p.98 “Carlsberg South Asia Pte Limited, Singapore Royalty expense (excluding goods and services tax) 261.14” <em>(quote_matched)</em>; doc 3 p.334 “Carlsberg South Asia Pte Limited, Singapore
+Royalty expense (excluding goods and services tax)” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> Under the India Sub-License Agreement the nominal royalties are 5% (Carlsberg), 4% (Tuborg) and 3.5% (Holsten) of net ex-brewery sales turnover, but a Side Letter suspends these and sets an effective 1.8% from April 1, 2026. The licensor, CSAPL, is itself a Promoter Group member, so the rate is set between related parties; the document says the rates may be subject to revision. — doc 3 p.29 “we are required to pay a royalty of: (i) 5% of the net ex-brewery sales turnover1 for the products sold under the Carlsberg trademark” <em>(quote_matched)</em>; doc 3 p.29 “we are currently required to pay, on a calendar quarter basis, an effective royalty of 1.8% for products under the Carlsberg, Tuborg, and Holsten brands” <em>(quote_matched)</em>; doc 3 p.235 “CSAPL, one of the members of our Promoter Group (“Licensor”)” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> Kronenbourg 1664 is licensed from Carlsberg Breweries A/S with a royalty waiver for the first year from December 1, 2024, then 7% of net ex-brewery sales turnover of that brand per calendar quarter. Royalty expense of Rs 0.57 million in FY2026 and Rs 2.50 million in the three months to June 30, 2026 is booked against Carlsberg Breweries A/S. — doc 3 p.29 “we were granted a waiver from paying royalties during the first year of the license from the effective date, i.e., December 1, 2024” <em>(quote_matched)</em>; doc 3 p.29 “we were required to pay a royalty of 7% of the net ex-brewery sales turnover of the products sold under the Kronenbourg 1664 brand in each calendar quarter” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · medium]</strong> Purchases of packing material from the joint venture NCC Crowns Private Limited (33.33% held by the company) were Rs 152.40 million in the three months to June 30, 2026, 454.07 million in FY2026, 433.87 million in FY2025 and 419.39 million in FY2024 (Rs million). The document also records rent income and support services with this entity. — doc 3 p.335 “NCC Crowns Private Limited, India” <em>(quote_matched)</em>; doc 3 p.334 “NCC Crowns Private Limited, India (held 33.33% by the Company)” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · medium]</strong> Dependence on the Carlsberg Group beyond royalties: the company relies on related parties for product development, yeast, IT systems, branding and technical know-how; yeast slants are supplied via Carlsberg Breweries A/S under its guidelines. No separate purchase amount for yeast was identified in the related-party table. — doc 3 p.64 “We depend on certain of our related parties for various aspects of our business, including product development, the provision of yeast, our IT systems, branding of our products, and related technical know-how, among others.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Not all related-party dealings were arm's length: IT licences, IT-related services and support in marketing, legal and procurement were received free of charge from the Carlsberg Group. The company paid GST under reverse charge with interest on delayed payment and restated FY2025 and FY2024 financials. From April 1, 2026 it provides for IT licence costs payable to the third-party provider or reimbursable to the Carlsberg Group (Rs 48.31 million IT licence cost to Carlsberg Integrated Information Technology A/S in the three months to June 30, 2026). — doc 3 p.64 “We received IT licenses, IT-related services, and other support services in the areas of marketing, legal, and procurement, among others, from the Carlsberg Group free of charge.” <em>(quote_matched)</em>; doc 3 p.64 “Accordingly, we have restated our financial statements for FY2025 and FY2024 to reflect the GST liability and related interest arising from such transactions.” <em>(quote_matched)</em>; doc 3 p.335 “Carlsberg Integrated Information Technology” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · reported_claim · medium]</strong> Arm's length statement by the company: all related-party transactions in the three months to June 30, 2026 and FY2024-FY2026, other than the items noted above and in Note 55, were conducted on an arm's length basis and not prejudicial to the company. The company itself cautions it cannot assure that future transactions will be arm's length. This is an issuer assertion, not independently verified here. — doc 3 p.64 “were conducted on an arm’s length basis, were in compliance with applicable law, and were not prejudicial to the interests of our Company” <em>(quote_matched)</em>; doc 3 p.337 “are made on terms equivalent to those that prevail in arm's length transactions except otherwise stated” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[official · fact · medium]</strong> Capital-related flows with the holding company South Asian Breweries Pte. Limited in FY2026: dividend paid Rs 6,279.77 million, redemption of 2% optionally convertible redeemable cumulative preference shares Rs 245.11 million, and interest expense on those preference shares Rs 88.54 million in FY2025 and Rs 4.35 million in FY2026. Carlsberg A/S share-based payment expense was Rs 87.33 million in FY2026. — doc 3 p.335 “Dividend paid” <em>(quote_matched)</em>; doc 3 p.335 “Redemption of 2% optionally convertible” <em>(quote_matched)</em>; doc 3 p.98 “Share based payment expense” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Opinion: because the royalty licensor (CSAPL), the holding company and the Promoters are all Carlsberg Group entities and the company is wholly owned pre-Offer, the royalty rate and the free-of-charge services were set without independent minority counterparty negotiation; post-listing approval by the Audit Committee and shareholders will apply. Offer-price and returns implications are not assessed here. — doc 3 p.64 “All related party transactions that we may enter into post-listing will be subject to approvals from the Audit Committee, Board and/or Shareholders” <em>(quote_matched)</em> (confidence 0.6)</li>
+</ul>
+<p>Missing information: No loans to or from Carlsberg Group entities identified in the note pages read (only preference share redemption/interest); no management fee line identified.; No separate yeast purchase amount found in the related-party table.; Royalty as a share of revenue not computed (ratios are computed by code); revenue figure not read in this task.; Royalty expense table on p. 30 and Note 55 (p. 352) not read in full.</p>
+<p><strong>Outstanding litigation (RHP)</strong> (<code>drhp_litigation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Per the document's own summary table (Rs million): against the company 4 criminal matters, 41 tax matters, 12 regulatory actions (counted as one RoC-linked matter group), aggregate amount 1,782.95; by the company 34 criminal matters (33 are Negotiable Instruments Act s.138 recovery cheques) amount 196.00. Against Promoters: nil in every category. Against Directors 1 criminal and 1 regulatory, Rs 1.75 million. No material civil litigation against the company. No outstanding litigation involving Group Companies.</p>
+<ul>
+<li><strong>[official · fact · high]</strong> Summary table: litigation against the company comprises 4 criminal proceedings, 41 tax matters and 12 regulatory actions, with aggregate amount involved of Rs 1,782.95 million. Litigation by the company: 34 criminal matters (including 33 cheque-dishonour cases under s.138 NI Act) with amount Rs 196.00 million. No material civil litigation as per the Materiality Policy is shown for any party. — doc 3 p.56 “Against our Company 4(2)(3) 41 12(4)” <em>(quote_matched)</em>; doc 3 p.56 “1,782.95” <em>(quote_matched)</em>; doc 3 p.56 “Includes 33 cases filed by our Company pending before various forums across India for alleged violation of section 138 of Negotiable Instruments Act” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> Tax claims against the company: 10 direct tax cases (Rs 196.58 million) and 31 indirect tax cases (Rs 965.55 million), to the extent quantifiable. Promoters and Directors have nil tax litigation. — doc 3 p.423 “Direct tax 10 196.58” <em>(quote_matched)</em>; doc 3 p.423 “Indirect tax 31 965.55” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Regulatory: following a RoC letter dated May 25, 2026 on alleged non-compliances, the company has filed eleven compounding and adjudication applications (one compounding application dismissed with liberty to file for adjudication) and one writ petition before the High Court of Delhi; treated as a single matter in the table. Alleged defaults include trade-discount books of account (FY2015-16 to 2019-20), non-disclosure of related-party transactions in financial statements, and director appointments above the articles limit. — doc 3 p.56 “a total of eleven compounding applications and adjudication applications have been filed with the RoC” <em>(quote_matched)</em>; doc 3 p.415 “on account of alleged non-disclosure of related party transactions in the financial statements for the financial years 2015-16” <em>(quote_matched)</em>; doc 3 p.415 “on account of alleged non-maintenance of books of accounts and documents relating to trade discount and sales promotion schemes” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> The RoC inspection traces to a 2019 complaint by erstwhile directors representing a former joint-venture partner, a statutory auditor report under s.143(12), and allegations including misappropriation of Rs 10.50 million by a former employee. The statutory auditor resigned on November 2, 2020. — doc 3 p.414 “misappropriation of funds aggregating to ₹10.50 million by a former employee” <em>(quote_matched)</em>; doc 3 p.414 “The statutory auditor resigned on November 2, 2020.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · medium]</strong> Criminal matters against the company include a Tripura complaint (Monju Gopal Das, filed January 19, 2024) under IPC ss. 211, 409, 420 and 34 against the company and employees, and a Factories Act complaint against a member of Senior Management as occupier of the Dharuhera brewery; matters are pending, some stayed by High Courts. Footnotes disclose further matters without summons found via public search. — doc 3 p.413 “alleging misappropriation of two blank cheques and false implication upon bouncing of such cheques” <em>(quote_matched)</em>; doc 3 p.414 “for alleged violation of certain provisions of the Factories Act, 1948 and Punjab Factories Rules, 1952. The matter is currently pending.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · medium]</strong> Promoters and Group: no criminal, tax, regulatory, SEBI/exchange disciplinary or material civil matters against Promoters (all nil/dash in the table), and no outstanding litigation involving Group Companies. Materiality threshold for the company is Rs 215.58 million; for listed Promoter Carlsberg A/S civil matters DKK 550 million (Rs 8,001.00 million). — doc 3 p.423 “there are no outstanding litigation involving our Group Companies.” <em>(quote_matched)</em>; doc 3 p.412 “being ₹215.58 million (“Materiality Threshold”)” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · low]</strong> Material creditors: as of June 30, 2026 trade creditors total 990 with Rs 6,515.46 million outstanding, including 2 material creditors owed Rs 3,275.12 million (above the Rs 453.31 million threshold). — doc 3 p.423 “Material Creditors 2 3,275.12” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Opinion: tax and RoC compounding matters are quantifiable and moderate relative to the disclosed materiality threshold individually, but the RoC matters concern past accounting and related-party disclosure lapses and sit alongside the GST restatement in the RPT task; the outcome of adjudication is unknown. — doc 3 p.56 “Our Company has made provisions for certain disputed matters, as may be required.” <em>(quote_matched)</em> (confidence 0.55)</li>
+</ul>
+<p>Missing information: Individual tax case details not read.; Outcome and penalty quantum of RoC compounding/adjudication not disclosed in pages read.; Directors' one criminal and one regulatory matter (p. 416-418) not read in detail.; Amounts for regulatory actions not separately quantified in the summary table.</p>
+<h2>7. Promoters, management &amp; governance</h2>
+<p><strong>Promoters, management &amp; governance (RHP)</strong> (<code>drhp_governance</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Pre-Offer, South Asian Breweries Pte. Ltd (a Singapore entity wholly owned by Carlsberg South Asia Pte. Ltd) holds 100% of the company; Carlsberg A/S, itself 77.53% voting-controlled by the Carlsberg Foundation, is the co-Promoter. The board has eight directors (1 MD, 3 non-executive, 4 independent) with all four independents appointed on April 29, 2026, shortly before listing. No pre-IPO transfers; the Offer is 100% offer for sale by the Promoter.</p>
+<ul>
+<li><strong>[official · fact · high]</strong> Promoter structure: the Promoters are South Asian Breweries Pte. Ltd and Carlsberg A/S. South Asian Breweries holds 576,125,910 Equity Shares (100%, including nominee shares). It is wholly owned by Carlsberg South Asia Pte. Ltd (513,114,998 shares, 100%). Carlsberg A/S is listed on NASDAQ Copenhagen and the London Stock Exchange; there are no natural-person controllers. — doc 3 p.260 “South Asian Breweries Pte. Ltd; and” <em>(quote_matched)</em>; doc 3 p.260 “which constitutes 100% of the issued, subscribed and paid-up Equity” <em>(quote_matched)</em>; doc 3 p.260 “Carlsberg South Asia Pte. Ltd.  513,114,998” <em>(quote_matched)</em>; doc 3 p.262 “There are no natural persons in control of Carlsberg A/S.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> The Carlsberg Foundation holds 77.53% of voting power in Carlsberg A/S as of December 31, 2025, so ultimate control sits with a Danish foundation. — doc 3 p.262 “the Carlsberg Foundation which holds 77.53% of voting power in Carlsberg A/S” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> Board composition: eight directors - one Managing Director (Nilesh Patel), three Non-Executive Directors (Chairman Nikolaos Kalaitzidakis, Troels Libak Stollberg, Marcin Aleksander Mleczko, all Carlsberg Group executives) and four Non-Executive Independent Directors including one woman. Independent directors are 4 of 8, i.e. half the board. — doc 3 p.238 “our Board comprises eight Directors, including one Managing Director, three Non-Executive Directors and four Non-Executive Independent Directors (including one woman Non-Executive Independent Director)” <em>(quote_matched)</em>; doc 3 p.241 “He is also the EVP, Central &amp; Eastern Europe and India Region of the Carlsberg Group since March 2025” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> All four independent directors (Amit Jain, Chandra Kishore Mishra, Gurveen Singh, Samaresh Parida) have a period of directorship starting April 29, 2026, each with a five-year term; the Chairman is a non-independent Carlsberg Group executive. — doc 3 p.240 “Current term: Five years with effect from April 29, 2026” <em>(quote_matched)</em>; doc 3 p.242 “Amit Jain is a Non-Executive Independent Director of our Company.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · medium]</strong> Managing Director Nilesh Patel, age 66, has a current term of two years, seven months and 10 days from May 21, 2026 and has been a director since May 5, 2017; the relation 'none of our Directors are related to each other or to KMP' is stated. — doc 3 p.238 “Current term: Two years, seven months, and 10 days from May 21, 2026” <em>(quote_matched)</em>; doc 3 p.242 “None of our Directors are related to each other or to any of our Key Managerial Personnel or Senior Management.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · medium]</strong> Key managerial personnel turnover: CFO Amit Gandhi appointed January 1, 2025 after the previous CFO Pradyumna Maheshwari resigned on December 31, 2024; Company Secretary Kamna Tiwari designated April 29, 2026 after Ashwin Kumar Aggarwal resigned. Several non-independent directors changed on December 2, 2024 per the related-party note. — doc 3 p.259 “Resignation as the Chief Financial Officer” <em>(quote_matched)</em>; doc 3 p.259 “Resignation as Company Secretary” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · medium]</strong> Pre-IPO transfers and allotments: the company states there have been no secondary transactions by Promoters or Promoter Group, and it has not issued shares below the Offer Price in the last year. The build-up shows a 2013-2015 further/rights issues at Rs 1,210 to Rs 1,610 per Rs 10 share, followed by a 10-for-1 split in February 2026. — doc 3 p.115 “there have been no secondary transactions of Equity Shares, by our Promoters” <em>(quote_matched)</em>; doc 3 p.115 “Our Company has not issued any Equity Shares at a price lower than the Offer Price during a period of one year” <em>(quote_matched)</em>; doc 3 p.116 “each equity share of face value of ₹10 each has been sub-divided into 10 Equity Shares of face value” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Opinion: governance is strongly parent-controlled (100% pre-Offer shareholding, Carlsberg executives on the board, royalty and services from the Promoter Group). The independent directors have no tenure on this board before April 2026, so their track record with the company is not observable in the document. — doc 3 p.238 “three Non-Executive Directors and four Non-Executive Independent Directors” <em>(quote_matched)</em> (confidence 0.55)</li>
+</ul>
+<p>Missing information: Audit committee composition and meeting attendance not read.; KMP remuneration and shareholding of directors not read.; Auditor change history (statutory auditor resigned November 2, 2020) noted only via litigation section; current auditor not read.; Promoter group entity list pp. 263-266 not reviewed in full.</p>
+<h2>8. Objects of the issue &amp; offer structure</h2>
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>DRHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>1</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>ofs_shares</td>
+<td>86418887</td>
+<td>76</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Kotak Mahindra Capital Company Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Citigroup Global Markets India Private Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>J.P. Morgan India Private Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objects of the issue (RHP)</strong> (<code>drhp_objects</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Carlsberg India's IPO is a <strong>pure offer for sale</strong> of up to 86,418,887 shares (₹1 face value) by its sole promoter, South Asian Breweries Pte. Ltd (Carlsberg Group). The company receives no proceeds; the stated objects are listing benefits. The promoter holds 100.00% pre-offer, so the offer floats about 15% of the 576,125,910 shares (derived). The promoter's certified weighted average cost of acquisition is ₹34.81 per share versus the reported ₹404–425 price band. Offer expenses are not yet quantified in the UDRHP-I (shown as [●]); they are borne by the promoter except listing fees, certain audit fees and ordinary corporate advertising. The document itself flags that future sales by the promoter, including to meet minimum public shareholding norms, could weigh on the trading price.</p>
+<ul>
+<li><strong>[official · fact · high]</strong> The company will not receive any proceeds from the offer; all proceeds go to the Promoter Selling Shareholder after offer expenses and taxes. — doc 3 p.123 “Our Company will not receive any proceeds from the Offer.” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[official · fact · high]</strong> The offer is an offer for sale of up to 86,418,887 equity shares of face value ₹1 by the Promoter Selling Shareholder (South Asian Breweries Pte. Ltd). — doc 3 p.123 “the Offer for Sale of up to 86,418,887 Equity Shares of face value of ₹1 each aggregating to ₹[●] million by the Promoter” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[official · fact · high]</strong> South Asian Breweries Pte. Ltd holds 576,125,910 shares, i.e. 100.00% of the pre-offer equity share capital (including nominee holdings of Carlsberg Group entities). — doc 3 p.121 “South Asian Breweries Pte. Ltd 576,125,910(1) 100.00” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Inference: the offer floats about 15.0% of the company (86,418,887 of 576,125,910 shares); the promoter would hold about 85% after the offer. Computed from the two disclosed share counts, not stated in the document. — doc 3 p.110 “576,125,910 Equity Shares of face value of ₹1 each” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> The promoter selling shareholder's weighted average cost of acquisition is ₹34.81 per share (certified by B.B. &amp; Associates, Chartered Accountants, 27 Oct 2026), far below the reported ₹404–425 price band. — doc 3 p.1 “* As certified by B.B. &amp; Associates, Chartered Accountants, by way of their certificate dated October 27, 2026.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · fact · low]</strong> Offer expenses are not quantified in the UDRHP-I; all offer costs are borne by the Promoter Selling Shareholder other than listing fees, certain statutory audit fees and ordinary corporate advertisements. — doc 3 p.123 “The Offer expenses are estimated to be approximately ₹[●] million.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> The issuer flags that future sales by the promoter, including changes in shareholding to comply with minimum public shareholding norms, could adversely affect the trading price. — doc 3 p.85 “any other change in the shareholding structure to comply with minimum public shareholding norms applicable in India” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Opinion: a 100% OFS by a single foreign parent means the IPO is a partial monetisation and a listing event rather than a capital raise; with roughly 85% still held by the promoter, the remaining stake (and any sell-down to meet public-float rules) is a potential future supply overhang that buyers should weigh alongside fundamentals. — doc 3 p.123 “The objects of the Offer are to (i) achieve the benefits of listing the Equity Shares on the Stock Exchanges” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Final offer size in rupees and offer expenses are [●] in the UDRHP-I; reported ₹3,672.8 crore at the upper band comes from news reports of the price band, not from this document.; The final RHP dated 12 Dec 2026 was not yet available on SEBI's RHP listing at the time of research; figures should be re-checked against it.</p>
+<h2>9. Valuation &amp; peers</h2>
+<p><strong>Valuation at the price band</strong> (<code>valuation</code>, code)</p>
+<p>Valuation at the price band by <code>analytics.valuation</code> (val:v1); financial period Fiscal ended March 31, 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pb_low</td>
+<td>10.46</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td></td>
+</tr>
+<tr>
+<td>pe_low</td>
+<td>43.55</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td></td>
+</tr>
+<tr>
+<td>pb_high</td>
+<td>11</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td></td>
+</tr>
+<tr>
+<td>pe_high</td>
+<td>45.81</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td></td>
+</tr>
+<tr>
+<td>peg_low</td>
+<td>1.5</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td></td>
+</tr>
+<tr>
+<td>peg_high</td>
+<td>1.578</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td></td>
+</tr>
+<tr>
+<td>ev_sales_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>total_borrowings, cash_and_equivalents</td>
+</tr>
+<tr>
+<td>ev_ebitda_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>total_borrowings, cash_and_equivalents</td>
+</tr>
+<tr>
+<td>ev_sales_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>total_borrowings, cash_and_equivalents</td>
+</tr>
+<tr>
+<td>ev_ebitda_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>total_borrowings, cash_and_equivalents</td>
+</tr>
+<tr>
+<td>market_cap_low_cr</td>
+<td>2.328e+04</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td></td>
+</tr>
+<tr>
+<td>market_cap_high_cr</td>
+<td>2.449e+04</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Why some values are missing: ev_ebitda_low: EV needs borrowings and cash with known units; ev_sales_low: EV needs borrowings and cash with known units; ev_ebitda_high: EV needs borrowings and cash with known units; ev_sales_high: EV needs borrowings and cash with known units</p>
+<p><strong>Valuation narrative &amp; peer critique</strong> (<code>valuation_narrative</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>At the reported ₹404–425 band, code computes a market capitalisation of ₹23,275–24,485 crore, <strong>P/E 43.5–45.8x</strong> on FY2026 restated profit (basic EPS ₹9.28), <strong>P/B 10.5–11.0x</strong>, and PEG about 1.5–1.6 against the FY2024–26 PAT CAGR of 29%. The much lower FY2026 diluted EPS (₹6.75) reflects optionally convertible preference shares that no longer appear as potential shares in Q1 FY2027 (diluted = basic) and post-offer capital is 576,125,910 shares, so the basic-EPS multiple is the relevant one. Against the <strong>issuer-selected</strong> peer set (P/E 52.01x–92.14x, average 71.85x; United Breweries 73.10x with RoNW 9.14% vs Carlsberg 24.87%), the band implies a sizeable trailing-P/E discount. The comparison has limits: three of four peers are spirits companies, the peer set and its metrics are chosen by the issuer, multiples are trailing (prices of 23 Oct 2026), and EV-based multiples could not be computed (borrowings and cash not parsed).</p>
+<ul>
+<li><strong>[official · fact · high]</strong> FY2026 basic EPS is ₹9.28 and diluted EPS ₹6.75; code-computed P/E at the reported band is 43.5x–45.8x on restated FY2026 profit (equivalent to the basic EPS). — doc 3 p.126 “March 31, 2026 9.28 6.75 3” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · high]</strong> The gap between basic and diluted EPS comes from potential equity shares on conversion of 2% optionally convertible redeemable cumulative preference shares; in Q1 FY2027 diluted EPS equals basic (₹2.75) and post-offer capital is 576,125,910 shares, so the basic-EPS P/E is the relevant multiple for the offer. — doc 3 p.323 “Potential equity shares to be issued on conversion of 2% optionally convertible redeemable cumulative preference shares” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[official · reported_claim · high]</strong> The issuer-selected listed peer set trades at P/E between 52.01x and 92.14x, average 71.85x (prices as of 23 Oct 2026). — doc 3 p.126 “Highest 92.14 Lowest 52.01 Average 71.85” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · reported_claim · high]</strong> United Breweries (the closest beer peer) is shown at P/E 73.10x with FY2026 return on net worth 9.14%, versus Carlsberg India's RoNW of 24.87% and NAV per share ₹37.31. — doc 3 p.130 “United Breweries Limited 174,634.90 92,399.40 1 1,142.60 15.63 15.63 9.14 (4) 171.03 73.10” <em>(quote_matched)</em>; doc 3 p.130 “Our Company 87,087.90 38,919.56 1 NA 9.28 6.75 24.87 (3) 37.31 NA*” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[official · fact · medium]</strong> Code-computed P/B at the band is 10.5x–11.0x (NAV ₹37.31 per share at 31 Mar 2026): the valuation rests on earnings power and brands, not book value. — doc 3 p.130 “Our Company 87,087.90 38,919.56 1 NA 9.28 6.75 24.87 (3) 37.31 NA*” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Opinion: on trailing earnings the band prices Carlsberg India at a clear discount to United Breweries and to the issuer's peer average despite higher returns on equity; this is the main valuation argument in its favour. Offsetting considerations: the peer set is issuer-selected and mostly spirits companies, the discount partly reflects a 100% OFS with a ~85% parent stake remaining (supply overhang), royalty payments to the Carlsberg Group, policy-sensitive state excise economics and weak cash conversion. EV-based comparison was not possible. — doc 3 p.126 “Highest 92.14 Lowest 52.01 Average 71.85” <em>(quote_matched)</em> (confidence 0.6)</li>
+</ul>
+<p>Missing information: EV/EBITDA and EV/Sales not computed: total borrowings and cash were not parsed from the balance sheet.; Issuer's own P/E at floor/cap is [●] in the UDRHP-I (to be computed after price band); peer prices are as of 23 Oct 2026 and have since moved.; No independent peer set (e.g. global brewers) was constructed.</p>
+<h2>10. Historical comparables &amp; base rates</h2>
+<p><strong>Find historical analogues</strong> (<code>historical_analogs</code>, code)</p>
+<p>Top 10 analogues: median listing gain 5.3%, share listed above issue 70.0%. Method: similarity = same sector (1) + exp(-|log size ratio|) + 0.25*exp(-years/5); only IPOs listed before the target's open date (point-in-time); listing gain = listing price / issue price - 1. Descriptive only; not a forecast.</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Year</th>
+<th>Listing gain</th>
+<th>Similarity</th>
+<th>Sector</th>
+<th>Issue ₹ cr</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Campus Activewear Limited</td>
+<td>2022</td>
+<td>23.3%</td>
+<td>1.481</td>
+<td>Consumer Non-Durables</td>
+<td>1,400</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Go Fashion (India) Limited</td>
+<td>2021</td>
+<td>89.9%</td>
+<td>1.367</td>
+<td>Consumer Non-Durables</td>
+<td>1,014</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>TCNS Clothing Co. Limited</td>
+<td>2018</td>
+<td>0.0%</td>
+<td>1.353</td>
+<td>Consumer Non-Durables</td>
+<td>1,125</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Bikaji Foods International Limited</td>
+<td>2022</td>
+<td>7.6%</td>
+<td>1.35</td>
+<td>Consumer Non-Durables</td>
+<td>881.2</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Varun Beverages Ltd</td>
+<td>2016</td>
+<td>-3.4%</td>
+<td>1.336</td>
+<td>Consumer Non-Durables</td>
+<td>1,112</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Galaxy Surfactants Limited</td>
+<td>2018</td>
+<td>3.0%</td>
+<td>1.298</td>
+<td>Consumer Non-Durables</td>
+<td>937.1</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Parag Milk Foods Ltd</td>
+<td>2016</td>
+<td>1.2%</td>
+<td>1.235</td>
+<td>Consumer Non-Durables</td>
+<td>751.8</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Dodla Dairy Limited</td>
+<td>2021</td>
+<td>28.5%</td>
+<td>1.225</td>
+<td>Consumer Non-Durables</td>
+<td>520.2</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Mrs. Bectors Food Specialities Limited</td>
+<td>2020</td>
+<td>73.6%</td>
+<td>1.223</td>
+<td>Consumer Non-Durables</td>
+<td>540.5</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Future Ventures India Ltd</td>
+<td>2011</td>
+<td>-10.0%</td>
+<td>1.215</td>
+<td>Consumer Non-Durables</td>
+<td>750</td>
+<td>third_party</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Listing base rates</strong> (<code>base_rates</code>, code)</p>
+<p>Historical listing-day base rates (prediction service):</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n</td>
+<td>418</td>
+</tr>
+<tr>
+<td>period</td>
+<td>2009-03-02..2023-12-29</td>
+</tr>
+<tr>
+<td>source</td>
+<td>Ghosh et al. 2024 (third_party)</td>
+</tr>
+<tr>
+<td>mean_listing_gain</td>
+<td>16.6%</td>
+</tr>
+<tr>
+<td>median_listing_gain</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>share_open_at_issue</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>share_open_above_issue</td>
+<td>69.1%</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Market regime &amp; demand (subscription)</h2>
+<p><strong>News scan &amp; claim classification</strong> (<code>news_scan</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>News scan as of 15 Dec 2026. Credible outlets report the price band of Rs 404-425, an up-to-8.64 crore-share pure OFS by South Asian Breweries (about Rs 3,672.8 crore at the top end), implying a valuation of about Rs 24,485 crore (about US$2.65 bn per Business Standard); anchor book 16 Dec, bidding 17-21 Dec, listing 24 Dec. Earlier Bloomberg-attributed reports flagged about Rs 24,500 crore; ET earlier reported a higher (about $4 bn) figure. Valuation commentary (e.g. 46x earnings vs 83x for UBL) is opinion from a Substack analysis. No anchor allocation had been reported at the time of search. No regulatory or legal news specific to this IPO was found. Grey-market chatter is unofficial and unverified and is not used. Note: page fetching was blocked in this session (hosts did not resolve), so web items rest on WebSearch result summaries, not on full page text; web quotes are therefore left null and figures should be re-checked against the pages.</p>
+<ul>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Price band is Rs 404-425 per share; bidding 17-21 Dec 2026, anchor book 16 Dec, listing expected 24 Dec 2026, as reported by multiple outlets. — <a href="https://upstox.com/news/market-news/ipo/carlsberg-india-ipo-opens-dec-17-sets-price-band-at-404-425-pr-share-check-lot-size-and-key-dates/article-204981/">https://upstox.com/news/market-news/ipo/carlsberg-india-ipo-opens-dec-17-sets-price-band-at-404-425-pr-share-check-lot-size-and-key-dates/article-204981/</a> <em>(unverified)</em>; <a href="https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-ipo-opens-on-december-17-check-price-band-issue-size-valuation-key-details-572987-2026-12-14">https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-ipo-opens-on-december-17-check-price-band-issue-size-valuation-key-details-572987-2026-12-14</a> <em>(unverified)</em>; <a href="https://www.business-standard.com/companies/news/carlsberg-india-sets-ipo-price-band-seeks-valuation-of-up-to-2-65-bn-126121400092_1.html">https://www.business-standard.com/companies/news/carlsberg-india-sets-ipo-price-band-seeks-valuation-of-up-to-2-65-bn-126121400092_1.html</a> <em>(unverified)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> The issue is a 100% offer for sale of up to about 8.64 crore shares by promoter South Asian Breweries; the company receives no proceeds. At the Rs 425 upper end this is about Rs 3,672.8 crore, matching the platform record. — <a href="https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-ipo-opens-on-december-17-check-price-band-issue-size-valuation-key-details-572987-2026-12-14">https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-ipo-opens-on-december-17-check-price-band-issue-size-valuation-key-details-572987-2026-12-14</a> <em>(unverified)</em>; <a href="https://www.business-standard.com/companies/news/carlsberg-india-sets-ipo-price-band-seeks-valuation-of-up-to-2-65-bn-126121400092_1.html">https://www.business-standard.com/companies/news/carlsberg-india-sets-ipo-price-band-seeks-valuation-of-up-to-2-65-bn-126121400092_1.html</a> <em>(unverified)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> At the upper band the implied market valuation is reported as about Rs 24,485 crore (about US$2.65 billion per Business Standard); Bloomberg had earlier reported about Rs 24,500 crore with terms subject to change, and ET earlier reported a roughly $4 bn figure, so valuation expectations were revised down before the band was set. — <a href="https://www.business-standard.com/companies/news/carlsberg-india-sets-ipo-price-band-seeks-valuation-of-up-to-2-65-bn-126121400092_1.html">https://www.business-standard.com/companies/news/carlsberg-india-sets-ipo-price-band-seeks-valuation-of-up-to-2-65-bn-126121400092_1.html</a> <em>(unverified)</em>; <a href="https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-ipo-opens-on-december-17-check-price-band-issue-size-valuation-key-details-572987-2026-12-14">https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-ipo-opens-on-december-17-check-price-band-issue-size-valuation-key-details-572987-2026-12-14</a> <em>(unverified)</em>; <a href="https://viestories.com/insight/startup-insight/carlsberg-india-ipo-price-band-set-at-rs-404425-valuation-pegged-at-rs-24485-crore-12907442">https://viestories.com/insight/startup-insight/carlsberg-india-ipo-price-band-set-at-rs-404425-valuation-pegged-at-rs-24485-crore-12907442</a> <em>(unverified)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Valuation commentary: a Substack author calculates about 46x earnings at the reported valuation versus about 83x for United Breweries; this is the author's own arithmetic and opinion, not verified by this scan. Finology reports FY26 consolidated PAT of Rs 534.51 crore (to be checked against the UDRHP-I financials by other tasks). — <a href="https://thenextread.substack.com/p/carlsberg-india-ipo-the-parent-sells">https://thenextread.substack.com/p/carlsberg-india-ipo-the-parent-sells</a> <em>(unverified)</em>; <a href="https://ticker.finology.in/discover/market-update/carlsberg-india-ipo-analysis">https://ticker.finology.in/discover/market-update/carlsberg-india-ipo-analysis</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Anchor book had not opened at the time of search, so no anchor allocation or investor names are available; one analysis notes 40% of the anchor portion is reserved for domestic funds, insurers and pension funds. — <a href="https://thenextread.substack.com/p/carlsberg-india-ipo-the-parent-sells">https://thenextread.substack.com/p/carlsberg-india-ipo-the-parent-sells</a> <em>(unverified)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · inference · low]</strong> No regulatory, legal or SEBI-related news specific to Carlsberg India's IPO was found in the searches run. This is an absence of evidence in limited searching, not confirmation that none exists; litigation is covered by the document-based task. — <a href="https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-ipo-opens-on-december-17-check-price-band-issue-size-valuation-key-details-572987-2026-12-14">https://www.businesstoday.in/markets/ipo-corner/story/carlsberg-ipo-opens-on-december-17-check-price-band-issue-size-valuation-key-details-572987-2026-12-14</a> <em>(unverified)</em> (confidence 0.4)</li>
+</ul>
+<p>Missing information: Anchor allocation results (not yet available); Business Standard/Business Today/Upstox page text could not be fetched; quotes not captured; Subscription data (bidding not open); Independent sell-side/broker views on valuation; Any regulatory or legal news (none found); GMP deliberately not used (unofficial and unverified)</p>
+<p>Contradiction (n/a): Valuation reports differ across time: about $4 bn (earlier ET report), about Rs 24,500 crore (Bloomberg, 9 Dec), about Rs 24,485 crore at top band (14 Dec).</p>
+<blockquote>
+<p><strong>Not run:</strong> Subscription demand (<code>subscription_demand</code>) — skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+<h2>12. Grey-market view (unofficial, grade D)</h2>
+<blockquote>
+<p><strong>Not run:</strong> Grey-market view (grade D) (<code>gmp_view</code>) — skipped: no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)</p>
+</blockquote>
+<h2>13. Prediction &amp; probabilities</h2>
+<p><strong>Stage-appropriate prediction</strong> (<code>prediction</code>, code)</p>
+<p><strong>Stage A</strong> — model <code>listing_gain_A_baserates_v2</code>; evidence status <strong>insufficient</strong>.</p>
+<p>Method: Base rates: empirical listing-gain distribution of 102 mainboard IPOs listed 2021-12-20..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.</p>
+<p>No point forecast is shown at this stage (no out-of-sample skill); see base rates.</p>
+<p>Probabilities: loss 21.8%, gain_gt_0 74.3%, gain_gt_10 49.0%, gain_gt_20 36.4%, gain_gt_30 29.6%</p>
+<p>Insufficient: No model has beaten historical base rates before subscription data exists (walk-forward 2015-2023, CRPS and Brier CIs); base rates and analogues are shown instead.</p>
+<p>Warning: Final issue price not yet set; the upper end of the price band is used as the reference.</p>
+<p>Warning: Base-rate history ends 2023-12-29; listings after that are not in the licensed historical dataset yet.</p>
+<p><strong>Stage B:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Stage L:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Prediction explained</strong> (<code>quant_explanation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Stage A (pre-subscription) only.</strong> Bidding opens 17 Dec 2026, so there is no subscription data and no listing-eve grey-market quote; the platform therefore shows <strong>base rates, not a forecast</strong> for Carlsberg India (evidence_status: insufficient). Pre-subscription models did not beat base rates in out-of-sample testing (2015–2023), so no point estimate is shown. Among 102 mainboard IPOs listed between Dec 2021 and Dec 2023 (trailing 5-year window), 74% opened above their issue price and 22% opened below; the median opening gain was +9.8% and the middle 80% ranged from -6% to +60%. Size/structure analogues span -1% to +140%, illustrating how wide the range is. Stage B becomes available once final subscription figures are entered after 21 Dec; Stage L (GMP-anchored) only with a dated listing-eve quote.</p>
+<ul>
+<li><strong>[derived · fact · high]</strong> Computed by the prediction service: the forecast stage available is A (pre-subscription); evidence status is 'insufficient' and no point forecast is shown because pre-subscription models showed no out-of-sample skill (walk-forward 2015-2023). — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[derived · fact · high]</strong> Computed by the prediction service: base rates from 102 mainboard IPOs listed 20 Dec 2021 to 29 Dec 2023 give P(open above issue) 74.3%, P(gain &gt;10%) 49.0%, P(gain &gt;20%) 36.4%, P(gain &gt;30%) 29.6% and P(loss) 21.8%; median +9.8%, 80% range -6.0% to +60.0%. These describe past IPOs, not a forecast for this one. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · fact · medium]</strong> Computed by the prediction service: descriptive analogues by issue size, OFS share and price (not a forecast) include Tata Technologies 2023 (+140.0%), Campus Activewear 2022 (+23.3%), Global Health 2022 (+19.4%), Cello World 2023 (+27.9%), Vedant Fashions 2022 (+8.0%), HDFC Standard Life 2017 (+6.9%), KFin Technologies 2022 (+0.3%) and Five Star Business Finance 2022 (-1.1%): outcomes for large, largely-OFS issues have varied widely. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · warning · medium]</strong> Warnings carried by the prediction (computed by the prediction service): the final issue price is not yet set, so the upper end of the price band is used as the reference; and the historical base-rate dataset ends 29 Dec 2023, so 2024-2026 market conditions are not represented. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[derived · warning · low]</strong> No grey-market quote is recorded for this IPO, so the prediction service shows no grey-market view; trackers checked on 15 Dec 2026 were stale or inconsistent and none was entered. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[unverified · opinion · high]</strong> Opinion: the most informative upcoming input is the final category-wise subscription (especially QIB demand) after 21 Dec; at that point the post-subscription model (Brier skill 0.25 vs base rates out of sample) gives a calibrated distribution that is far more informative than these base rates. — <em>no evidence</em> (confidence 0.3)</li>
+</ul>
+<p>Missing information: Subscription data (bidding not yet open); Listing-eve GMP; Anchor allocation (16 Dec); 2024-2026 listing outcomes in the historical dataset</p>
+<blockquote>
+<p><strong>Not run:</strong> Allotment-adjusted expected value (<code>allotment_ev</code>) — skipped: dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+<h2>14. Risks &amp; red flags</h2>
+<p><strong>Evaluate red-flag rules</strong> (<code>red_flags</code>, code)</p>
+<p>Rule set rf:v1: 4 triggered, 5 passed, 10 not evaluated.</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Rule</th>
+<th>Detail</th>
+<th>Value</th>
+<th>Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>concern</td>
+<td>Offer for sale dominates the issue</td>
+<td>Offer for sale is 100% of the issue: most proceeds go to selling shareholders, not the company.</td>
+<td>1</td>
+<td>OFS / (fresh + OFS) &gt; 75%</td>
+</tr>
+<tr>
+<td>concern</td>
+<td>Weak cash conversion over three years</td>
+<td>Three-year cumulative CFO/EBITDA is 0.48: profits convert poorly into cash.</td>
+<td>0.4777</td>
+<td>sum(CFO)/sum(EBITDA) over 3 latest years &lt; 0.5</td>
+</tr>
+<tr>
+<td>watch</td>
+<td>Small fresh issue, large exit</td>
+<td>Fresh issue is only Rs 0 cr against an OFS of Rs 3673 cr.</td>
+<td>not available</td>
+<td>fresh &lt;= Rs 100 cr, OFS &gt;= Rs 200 cr and OFS &gt;= 3x fresh</td>
+</tr>
+<tr>
+<td>watch</td>
+<td>Revenue declined in latest year</td>
+<td>Revenue fell 2% in the latest year.</td>
+<td>-0.0222</td>
+<td>latest revenue growth &lt; 0</td>
+</tr>
+</tbody>
+</table>
+<p>Not evaluated (inputs missing): Receivable days rising sharply (receivable_days: need &gt;=2 annual periods with trade_receivables and revenue); High related-party revenue (related_party_revenue); Contingent liabilities large vs net worth (contingent_liabilities); Pre-IPO allotment at deep discount (pre_ipo_placements); Customer concentration (top_customer_share or top5_customer_share); Large share of fresh issue repays debt (use_of_proceeds_cr); Auditor change or qualification (auditor_changed, auditor_qualification); High number of litigations (litigation_count); Litigation exposure large vs net worth (litigation_amount_cr); High debt/equity (non-financials) (total_borrowings)</p>
+<p><strong>Downside scenarios</strong> (<code>risk_scenarios</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Six downside scenarios, each grounded in disclosed facts (not predictions): (1) the <strong>Alwar brewery closure order</strong> (1 Oct 2026) persists, removing capacity from a near-fully-utilised brewery in a top state; (2) a <strong>state excise or pricing policy change</strong> in one of seven states that make up ~91% of gross sales; (3) <strong>parent-controlled economics</strong>: royalty rates can be reset after the 5-year side letter and brand licences can be terminated on a change of control; (4) <strong>cash conversion</strong> stays weak because of advance excise and state-corporation receivables; (5) <strong>supply overhang</strong> from the ~85% promoter stake and minimum-public-shareholding sell-downs; (6) <strong>brand concentration</strong> in Tuborg Strong (72.6% of FY2026 gross sales). Each is a scenario, not a forecast; probabilities are not estimated.</p>
+<ul>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario (inference): the Alwar brewery's revoked consent to operate is not restored for a prolonged period. Alwar ran at or near full utilisation, so output would shift to other breweries or co-manufacturers (already ~42% of volume) at higher cost and supply risk in Rajasthan, a key state. — doc 3 p.43 “the RSPCB, by way of its order dated October 1, 2026 (“Order”), revoked the consent to operate of our” <em>(quote_matched)</em>; doc 3 p.380 “Capacity utilizations at our own breweries in Chhatrapati Sambhajinagar, Maharashtra and Alwar, Rajasthan were 100.09%” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario (inference): a further state regulatory action. The same enforcement drive also reached the Dharuhera (Haryana) brewery, where a show cause notice was issued; a second closure would compound the capacity issue. — doc 3 p.43 “Further, our brewery situated at Dharuhera (“Dharuhera Brewery”) was inspected under the same drive on July 20, 2026 and” <em>(quote_matched)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario (inference): an adverse excise, pricing or distribution-policy change in one of the seven key states (about 91% of FY2026 gross sales). Prices are state-controlled and need excise approval, so cost inflation may not be passed on quickly; the Uttar Pradesh excise change already altered reported revenue. — doc 3 p.37 “We depend on sales of our products in key states such as Maharashtra, Rajasthan, Karnataka, Uttar Pradesh, Haryana,” <em>(quote_matched)</em>; doc 3 p.32 “In the alcobev industry in India, prices of alcobev products are controlled by respective state or union territory” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario (inference): parent-controlled economics change. The effective 1.8% royalty rests on a five-year side letter and nominal rates are 3.5%-5%; the licensor can terminate on a change of control. Minority shareholders cannot block a royalty reset after the side letter expires, though post-listing related-party approvals apply. — doc 3 p.29 “Side Letter are valid for five years, we cannot assure you that CSAPL will not increase royalty rates in the future, which may” <em>(quote_matched)</em>; doc 3 p.30 “or if there is a change of control in our Company.” <em>(quote_matched)</em> (confidence 0.55)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario (inference): cash conversion stays weak (code-computed CFO/EBITDA 0.48 over FY2024-26) because of advance excise payments and receivables from state corporations, limiting dividends and leaving earnings quality questions open. — doc 3 p.393 “assets of ₹2,129.71 million primarily due to disproportionately high advance excise duty across states” <em>(quote_matched)</em> (confidence 0.55)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario (inference): post-listing supply overhang. The promoter keeps about 85% after a 15% float; further sales by the promoter, including to meet minimum public shareholding norms, could weigh on the share price, as the issuer itself warns. — doc 3 p.85 “any other change in the shareholding structure to comply with minimum public shareholding norms applicable in India” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario (inference): demand shifts away from strong mainstream beer (tax-driven or consumer-driven). Tuborg Strong was 72.60% of FY2026 gross sales, so a category shift would hit a large share of revenue even as Premium brands grow. — doc 3 p.33 “We derive a majority of our revenue from the sale of Tuborg Strong (sale of Tuborg Strong accounted for 69.91%,” <em>(quote_matched)</em> (confidence 0.5)</li>
+</ul>
+<p>Missing information: No quantitative probability or impact estimate is made for any scenario (code does not model them).; Status of the Alwar consent after the UDRHP-I date (27 Oct 2026) is unknown; check the final RHP.</p>
+<h2>15. Independent review: unresolved challenges &amp; data gaps</h2>
+<p><strong>Verify quotes, recompute numbers</strong> (<code>verify</code>, code)</p>
+<p>Code verification: 4 finding(s) checked; 3 quote(s) matched; 0 mismatched; 0 without evidence (0 dropped); 34 calculation(s) recomputed; 0 cross-task number conflict(s).</p>
+<p><strong>Independent review (Opus, adversarial)</strong> (<code>independent_review</code>, llm)</p>
+<p>Reviewer challenges (unresolved unless stated):</p>
+<ul>
+<li>[high] (news_scan) The price band (₹404-425), bidding dates and ₹3,672.8 crore issue size rest on press reports whose pages could not be fetched (web quotes null); the UDRHP-I shows these as [●]. All valuation multiples (valuation, valuation_narrative, synthesis) depend on this band. Confirm against the official price-band announcement or the final RHP.</li>
+<li>[high] (load_documents) All RHP analysis uses the UDRHP-I dated 27 Oct 2026. The final RHP (reported dated 12 Dec 2026) was not on SEBI's RHP list at research time and may update financial periods, the Alwar consent status, litigation and the peer table. Re-run once the final RHP is available.</li>
+<li>[medium] (axis_assessment) The governance 'weak' rating (0.05) is driven mainly by the rule scoring a 100% OFS as 0.00. Litigation and auditor facts were not evaluated by the rule. The business-quality rule scores revenue growth on gross revenue including excise (4.7% CAGR), which understates growth on the issuer's net-revenue basis. The summary label inherits both limits.</li>
+<li>[medium] (valuation) The valuation axis is unscored: peer multiples were not loaded into the peer table, and EV-based multiples are missing because borrowings and cash were not parsed. The issuer-selected peer set is three spirits companies and one brewer. Using basic EPS relies on the preference shares no longer being outstanding: supported by Q1 FY2027 diluted equalling basic EPS (p.323), but to be confirmed in the final RHP.</li>
+<li>[medium] (financial_interpretation) Q1 FY2027 restated profit (₹1,582.31 million) is below Q1 FY2026 (₹1,646.33 million) while revenue rose; the driver was not established. Balance-sheet items needed for leverage and receivable-day checks were not parsed.</li>
+<li>[low] (industry_analysis) Web evidence for third-party market data (e.g., competitor volume growth, state tax changes) rests on search-result summaries because page fetches failed. Treat those figures as unverified. The CRISIL figures are correctly labelled issuer-commissioned.</li>
+<li>[low] (drhp_litigation) The aggregate litigation amount (₹1,782.95 million) is on p.56, as re-checked, but the cited quote covers only the case counts. The evidence could be tighter.</li>
+</ul>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>The forensic core of this run is well evidenced: every document quote submitted by the workers matched the stored UDRHP-I text, and spot re-checks confirmed the litigation total (₹1,782.95 million, p.56), Tuborg Strong's 72.60% FY2026 share (p.33) and the four independent directors' 29 April 2026 appointments (pp.240-241). The two material weaknesses are <strong>provenance of the offer terms</strong> and <strong>document vintage</strong>. The price band, dates and issue size come from press reports that the news worker could not retrieve in full, so every valuation multiple inherits that uncertainty. The analysis is also based on the 27 Oct 2026 UDRHP-I, not the final RHP of 12 Dec 2026. The rule-based labels have known construction limits: governance is penalised mainly for the 100% OFS structure, and business growth is scored on gross revenue including excise. They should be read with the narrative, not alone.</p>
+<p>Missing information: Official price-band announcement / final RHP not retrieved.; Anchor and subscription data not yet available.</p>
+<h2>16. Research verdict &amp; disclaimer</h2>
+<p><strong>Axis ratings (rule table)</strong> (<code>axis_assessment</code>, code)</p>
+<p>Axis ratings (rule table ax:v1):</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Rating</th>
+<th>Score</th>
+<th>Insufficient</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>business_quality</td>
+<td>adequate</td>
+<td>0.667</td>
+<td>no</td>
+<td>revenue growth (CAGR): 4.7% -&gt; 0.33; PAT margin: 6.1% -&gt; 0.67; ROCE: 32.5% -&gt; 1.00; cash conversion (3y CFO/EBITDA): 0.48x -&gt; 0.33; interest cover: 73.7x -&gt; 1.00. Not evaluated: leverage (D/E) (total_borrowings)</td>
+</tr>
+<tr>
+<td>valuation</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 1 required checks could be computed. Missing: pe vs peers (no peer values); ev_ebitda vs peers (issuer multiple unavailable); pb vs peers (no peer values); ev_sales vs peers (issuer multiple unavailable)</td>
+</tr>
+<tr>
+<td>governance_forensics</td>
+<td>weak</td>
+<td>0.05</td>
+<td>no</td>
+<td>promoter holding post-issue: 85% -&gt; 1.00; OFS share of issue: 100% -&gt; 0.00. Red-flag penalties: OFS_SHARE_HIGH(concern), SMALL_FRESH_LARGE_OFS(watch). Not evaluated: auditor facts; litigation_count; use of proceeds</td>
+</tr>
+<tr>
+<td>listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 2 required checks could be computed. Missing: QIB subscription; NII subscription; retail subscription; total subscription</td>
+</tr>
+<tr>
+<td>post_listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>No post-listing data (price history, results, lock-in expiries) is evaluated by this rule set.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<h3>Rule-based axis ratings (rule table output, unchanged)</h3>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Rating</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business quality</td>
+<td>adequate</td>
+<td>0.667</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td>insufficient_evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Governance / forensics</td>
+<td>weak</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>Listing outlook</td>
+<td>insufficient_evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Post-listing outlook</td>
+<td>insufficient_evidence</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Derived summary label: weak (0.359)</strong>, a rule-derived research label from an unweighted mean of the scored axes. It is not advice and not a recommendation.</p>
+<h3>Main tensions</h3>
+<ul>
+<li><strong>Valuation vs. control.</strong> The band sits well below the issuer-selected peers' trailing P/E (valuation_narrative). However, the valuation axis could not be scored because peer multiples were not loaded into the rule's peer table. The discount also coincides with a 100% OFS, a parent that keeps about 85%, and royalty and licence terms the parent controls (drhp_objects, drhp_rpt).</li>
+<li><strong>Returns vs. cash.</strong> Returns on capital are high (ratios), but profits converted poorly into operating cash over FY2024–26. The MD&amp;A attributes this to advance excise payments (financial_interpretation).</li>
+<li><strong>How the governance score is built.</strong> The 'weak' score is driven mainly by the rule's treatment of a 100% OFS. The substantive governance evidence comes from the forensic tasks: the prior-period restatement, RoC compounding applications, newly appointed independent directors, and dependence on related parties. The rule table did not evaluate litigation or auditor facts.</li>
+<li><strong>Business rule caveat.</strong> The business rule scores revenue growth on gross revenue including excise (4.7% CAGR). On the issuer's net-revenue basis, growth is higher; the issuer cites 14.6%, from the CRISIL report.</li>
+</ul>
+<h3>Key unknowns</h3>
+<ul>
+<li>Anchor allocation (16 Dec) and category-wise subscription (closing 21 Dec). These enable Stage B.</li>
+<li>Status of the Alwar consent after 27 Oct 2026.</li>
+<li>Changes in the final RHP of 12 Dec 2026.</li>
+<li>EV-based multiples (borrowings and cash not parsed).</li>
+</ul>
+<p>Research and education only; not investment advice. Consult a SEBI-registered adviser.</p>
+<p>Missing information: Subscription and anchor data (bidding opens 17 Dec 2026).; Final RHP (12 Dec 2026) not available on SEBI's RHP listing at research time; UDRHP-I used.; Peer multiples not loaded into the platform's peer table, so the valuation axis is unscored.; Total borrowings and cash not parsed, so EV multiples and debt/equity are not computed.; Current status of the Alwar brewery consent.</p>
+<p>Contradiction (ratios): The issuer cites a 14.6% revenue CAGR for FY2024-26 (CRISIL, drhp_business, p.187), while code computes a 4.7% gross revenue CAGR. The gap reflects excise inside gross revenue (Uttar Pradesh excise change), not an arithmetic error.</p>
+<p><strong>Derived summary label (rule-based research label, not advice): weak</strong> (score 0.359). Unweighted mean of scored axes (business_quality=adequate; valuation=insufficient_evidence; governance_forensics=weak; listing_outlook=insufficient_evidence; post_listing_outlook=insufficient_evidence. Concern/severe red flags: 2.) A research label, not advice.</p>
+<hr />
+<p><strong>Disclaimer.</strong> Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p></article></section>
+<p class="small">Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p class="last">Verdict: This is a weak IPO with poor structure; my confidence of it opening positive (above the issue price) is 74% (stage A base rate).</p>
+</main></body></html>

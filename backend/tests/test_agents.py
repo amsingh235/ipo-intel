@@ -814,6 +814,10 @@ def test_external_worker_lifecycle(monkeypatch, ipo_with_doc, capsys):
     rid = external.start("TEST", ipo_id=ipo_id, db_url=URL)
     run, tasks, evs = run_rows(rid)
     assert run.mode == "external" and run.status == "awaiting_worker" and run.plan["planner"] == "rules"
+    from ipo_intel.agents.visual import build_visual
+    snap = build_visual(rid, URL)                                          # mid-run snapshot page
+    assert "In progress: snapshot at" in snap and "drhp_risk_factors" in snap and "<script" not in snap
+    assert "The 16-section report is assembled when the run finishes." in snap
     assert tasks["load_documents"].status == "succeeded" and tasks["resolve_ipo"].status == "succeeded"
     t = tasks["drhp_risk_factors"]
     assert t.status == "blocked" and t.error == AWAITING_WORKER and t.started_at is None and t.model is None
@@ -912,6 +916,14 @@ def test_external_worker_lifecycle(monkeypatch, ipo_with_doc, capsys):
 
     st = external.finish(rid, db_url=URL)
     assert st["status"] == "partial" and st["report_id"]
+    assert st["verdict"].startswith("Verdict: ")                         # code-built closing line
+    with session_scope(URL) as s:
+        md = s.get(Report, st["report_id"]).markdown
+    assert md.rstrip().splitlines()[-1] == f"**{st['verdict']}**"        # it is the report's last line
+    page = build_visual(rid, URL)
+    import html as _html
+    assert "Finished (partial)" in page and '<article class="report">' in page
+    assert page.rstrip().endswith(f'<p class="last">{_html.escape(st["verdict"])}</p>\n</main></body></html>')
     run, tasks, evs = run_rows(rid)
     assert tasks["independent_review"].status == "blocked" and tasks["independent_review"].error == NO_WORKER
     assert tasks["assemble_report"].status == "succeeded"

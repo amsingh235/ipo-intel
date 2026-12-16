@@ -461,16 +461,21 @@ def status(run_id: int, *, db_url: str | None = None) -> dict:
                   "last_heartbeat_at": t.last_heartbeat_at.isoformat() if t.last_heartbeat_at else None,
                   "summary": "; ".join(((t.envelope or {}).get("data_collected") or [])[:2]) or None}
                  for t in rows]
-        report = next((((t.envelope or {}).get("output") or {}).get("report_id") for t in rows
-                       if t.task_type == "assemble_report" and t.status == "succeeded"), None)
+        rep_out = next((((t.envelope or {}).get("output") or {}) for t in rows
+                        if t.task_type == "assemble_report" and t.status == "succeeded"), {})
+        report = rep_out.get("report_id")
+        from .synthesis import verdict as _verdict          # same code-built line the report ends with
+        line = (rep_out.get("verdict") or {}).get("line") or _verdict({t.task_type: t for t in rows})["line"]
         return {"run_id": run_id, "mode": run.mode, "status": run.status, "ipo_id": run.ipo_id, "error": run.error,
-                "report_id": report, "tasks": tasks,
+                "report_id": report, "verdict": line, "tasks": tasks,
                 "terminal": all(t.status in TERMINAL for t in rows) and run.status not in ("awaiting_worker",)}
 
 
 def _table(st: dict) -> str:
     lines = [f"run {st['run_id']} [{st['mode']}] status={st['status']} ipo_id={st['ipo_id']} "
              f"report_id={st['report_id']}"]
+    if st.get("verdict"):
+        lines.append(st["verdict"])
     if st.get("error"):
         lines.append(f"error: {st['error']}")
     lines.append(f"{'key':26} {'exec':5} {'status':10} detail")
@@ -496,6 +501,9 @@ def _parser() -> argparse.ArgumentParser:
     a.add_argument("run_id", type=int)
     a.add_argument("task_key")
     a.add_argument("--json", action="store_true", help="print JSON instead of text")
+    a = sub.add_parser("visual", help="write the run's visual page (charts, agent timeline, report) as one HTML file")
+    a.add_argument("run_id", type=int)
+    a.add_argument("--out", default=None, help="output path (default: <repo>/.run/visual/run<ID>.html)")
     a = sub.add_parser("claim", help="claim a task (it becomes running; send heartbeats)")
     a.add_argument("run_id", type=int)
     a.add_argument("task_key")
@@ -557,6 +565,11 @@ def main(argv: list[str] | None = None) -> int:
                                  + json.dumps(b["tools"], indent=1) + "\n\n=== ENVELOPE SCHEMA ===\n"
                                  + json.dumps(b["envelope_schema"], indent=1) + "\n\n=== HOW TO WORK ===\n"
                                  + b["external_instructions"] + "\n")
+        elif args.cmd == "visual":
+            from .visual import write_visual
+            sweep_stalled(args.run_id, db)
+            path = write_visual(args.run_id, args.out, db_url=db)
+            _print({"run_id": args.run_id, "path": str(path), "status": status(args.run_id, db_url=db)["status"]})
         elif args.cmd == "claim":
             _print(claim(args.run_id, args.task_key, retry=args.retry, model=args.model, effort=args.effort,
                          db_url=db))
