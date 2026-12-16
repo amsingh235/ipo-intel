@@ -1,0 +1,34 @@
+run 7 [external] status=partial ipo_id=447 report_id=4
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #447 (APPL Containers Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #4 (598 pages)
+offer_terms                code  succeeded  15 offer-term fact(s)
+financial_extract          code  succeeded  72 financial line(s); 72 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 1 triggered, 2 passed, 16 not evaluated (missing inputs)
+valuation                  code  succeeded  4 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  Customer concentration tables FY24-Q1 FY27 (risk factor 1); MD&A explanation of FY26 revenue decline
+drhp_risk_factors          llm   succeeded  RHP risk factors pp30-81 (75 risk factors) read selectively, with focus on risk factors 1-14, 26-27, 33
+drhp_objects               llm   succeeded  RHP pp127-150 objects of the offer: utilisation table, schedule, working capital basis, repayment table, monit
+drhp_rpt                   llm   succeeded  Note 46 related-party disclosure (restated consolidated), pp419-421; RHP statement on related-party risk, p58
+drhp_litigation            llm   succeeded  Outstanding litigation section pp472-478; Risk-factor summary table p43
+drhp_governance            llm   succeeded  Board composition and director profiles pp325-330; Remuneration and service contracts pp330-335
+financial_interpretation   llm   succeeded  RHP MD&A pages 439-464: revenue, expense and cash-flow discussion for Fiscal 2024-2026 and the three months to
+industry_analysis          llm   succeeded  RHP industry overview (document 4): ICRA-sourced India container market (USD 396.7m FY26, 6.8% CAGR, 10.0% for
+news_scan                  llm   succeeded  Offer terms from media: price band Rs 774-819, lot size 18, issue Rs 306.72 cr, bidding 17-21 Dec, allotment 2
+valuation_narrative        llm   succeeded  Platform valuation output: market cap and P/B at the band, null multiples with reasons; RHP Basis for Offer Pr
+risk_scenarios             llm   succeeded  Platform red_flags, valuation, prediction outputs; Forensic task findings (business, risk factors, objects, RP
+quant_explanation          llm   succeeded  Platform prediction output (stage A distribution, quantiles, model gate, warnings); Platform base_rates output
+verify                     code  succeeded  1 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  All succeeded task outputs: financial_interpretation, valuation_narrative, quant_explanation, risk_scenarios, 
+independent_review         llm   succeeded  Spot-checked RHP p31 (customer concentration 81.89%), p331 (MD FY26 pay 157.40), p420 (KMP pay 250.94): all pr
+assemble_report            code  succeeded  report #4 v1
