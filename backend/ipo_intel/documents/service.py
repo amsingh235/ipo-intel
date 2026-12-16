@@ -223,6 +223,11 @@ def extract_financial_tables(session, document_id: int) -> list[FinancialLine]:
             hits = vextract(pages, (a, b), canonical_line_item, lambda it: LINE_ITEMS.get(it, ("?",))[0])
             if hits:
                 break
+        if not hits:
+            # The section map may not expose the statements (e.g. they sit inside "The Offer" or a section the
+            # segmenter did not label): scan the whole document, but only titled *restated* statements.
+            hits = vextract(pages, (1, len(pages)), canonical_line_item,
+                            lambda it: LINE_ITEMS.get(it, ("?",))[0], require_restated=True)
         method = "rules:v1+vertical"
     for old in session.scalars(select(FinancialLine).where(FinancialLine.document_id == document_id,
                                                            FinancialLine.extraction_method.in_((RULES_VERSION, "rules:v1+vertical")))):

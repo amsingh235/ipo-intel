@@ -82,6 +82,9 @@ for _c, _labels in _ALIASES.items():
 
 _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"^restated (profit|loss|profit/\(loss\)|profit / \(loss\)).*(year|period|tax)"), "pat"),
+    (re.compile(r"^(restated )?(net )?(profit|profit ?/ ?\(loss\)|loss)( after tax)? for the (year|period)( ?/ ?(year|period))?( \(a\))?$"), "pat"),
+    (re.compile(r"^depreciation (and|&) amorti[sz]ation( expenses?)?$"), "depreciation"),
+    (re.compile(r"^(total )?tax expenses?$"), "tax"),
     (re.compile(r"^(net )?cash.*operating activities"), "cfo"),
     (re.compile(r"^profit.*before.*tax"), "pbt"),
     (re.compile(r"^(total )?equity( attributable to [a-z ]+)?$|^net worth"), "net_worth"),

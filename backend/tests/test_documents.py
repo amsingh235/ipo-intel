@@ -254,3 +254,36 @@ def test_vertical_table_fallback_reads_one_cell_per_line_layout():
     assert got[("cf", "cfo", 1, 12)] == 3011.53
     assert not any(k[1] == "inventories" for k in got)                     # a cash-flow movement is not a balance
     assert all(h.unit == "million" for h in hits)
+
+
+def test_vertical_table_note_column_stacked_headers_and_wrapped_labels():
+    """Annexure layout: title carries the stub period, headers are stacked (all keywords, then all dates), a Note
+    column precedes the values, labels wrap over lines, '&' and '31st March 2026' wording, '(All amounts in Rs. Lakhs)'."""
+    from ipo_intel.analytics.taxonomy import LINE_ITEMS, canonical_line_item, unit_factor_to_crore
+    from ipo_intel.documents.vertical_tables import extract
+    stm = lambda it: LINE_ITEMS.get(it, ("?",))[0]
+    pl = ("X LIMITED\nRESTATED CONSOLIDATED STATEMENT OF PROFIT & LOSS FOR THE PERIOD ENDED 30TH JUNE 2026\n"
+          "(All amounts in Rs. Lakhs unless otherwise stated)\nPARTICULARS\nNOTE\nFOR THE\nFOR THE\nFOR THE\nNO.\n"
+          "PERIOD ENDED\nYEAR ENDED\nYEAR ENDED\n30th June 2026\n31st March 2026\n31st March 2025\n"
+          "Revenue from Operations\n31\n2,750.26\n11,756.38\n32,581.96\n"
+          "Current Income Tax\n75.24\n371.97\n1,314.47\n"
+          "Depreciation and Amortization\nExpenses\n90.93\n408.65\n607.86\n"
+          "RESTATED PROFIT BEFORE TAX\n432.54\n2,044.23\n6,535.93\n"
+          "RESTATED PROFIT/(LOSS) FOR THE\nPERIOD\n332.98\n1,573.92\n5,191.53\n")
+    bs = ("RESTATED CONSOLIDATED STATEMENT OF ASSETS AND LIABILITIES\n(Amount in ₹ million, unless otherwise stated)\n"
+          "Particulars\nAs at June 30,\n2026\nAs at\n2026\n2025\nTotal assets (A)+(B)\n10,559.50\n9,803.11\n5,800.41\n"
+          "Total equity attributable to shareholders of the\nGroup\n5,964.98\n5,189.63\n3,185.63\n"
+          "(i) Borrowings\n732.30\n730.81\n559.96\n")
+    hits = extract([pl, bs], (1, 2), canonical_line_item, stm)
+    got = {(h.statement, canonical_line_item(h.line_item), h.period_index): h for h in hits}
+    rev = got[("pl", "revenue_from_operations", 1)]
+    assert rev.value == 11756.38 and rev.period_months == 12 and str(rev.period_end) == "2026-03-31" and rev.unit == "lakh"
+    assert rev.quote == "Revenue from Operations 31 2,750.26 11,756.38 32,581.96"        # the Note ref is not a value
+    assert got[("pl", "revenue_from_operations", 0)].value == 2750.26 and got[("pl", "revenue_from_operations", 0)].period_months == 3
+    assert got[("pl", "pat", 2)].value == 5191.53 and got[("pl", "pbt", 1)].value == 2044.23
+    assert got[("pl", "depreciation", 1)].value == 408.65                                  # wrapped label
+    assert ("pl", "tax", 1) not in got                                                      # 'Current Income Tax' is not total tax
+    assert unit_factor_to_crore(rev.unit) == 0.01
+    assert got[("bs", "total_assets", 1)].value == 9803.11 and got[("bs", "total_assets", 1)].period_months is None
+    assert got[("bs", "net_worth", 2)].value == 3185.63 and got[("bs", "net_worth", 0)].unit == "million"
+    assert not any(k[1] == "total_borrowings" for k in got)                                 # half of the debt is not total debt

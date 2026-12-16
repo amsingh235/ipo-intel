@@ -17,17 +17,37 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date
 
 _MONTHS = {"three": 3, "six": 6, "nine": 9, "twelve": 12}
-_PERIOD = re.compile(
-    r"(?P<k>three|six|nine|twelve)\s+months?\s+period\s+ended\s+(?P<d1>[A-Z][a-z]+\s+\d{1,2}\s*,\s*\d{4})"
-    r"|(?:fiscal|financial\s+year|year)\s+ended\s+(?P<d2>[A-Z][a-z]+\s+\d{1,2}\s*,\s*\d{4})"
-    r"|as\s+at\s+(?P<d3>[A-Z][a-z]+\s+\d{1,2}\s*,\s*\d{4})", re.I)
+_MON = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+_MON_NO = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+# 'June 30, 2026', 'March 31,2026', '31st March 2026', '31 March 2026'
+_DATE = (rf"(?:\b(?P<m1>{_MON})\.?\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(?P<y1>\d{{4}})\b"
+         rf"|\b(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m2>{_MON})\.?\s*,?\s*(?P<y2>\d{{4}})\b)")
+_KEY = (r"(?:(?:for\s+the\s+)?(?P<cnt>three|six|nine|twelve)\s+months?\s+(?:period\s+)?ended"
+        r"|(?:for\s+the\s+)?(?P<yr12>fiscal\s+year|fiscal|financial\s+year|year)\s+ended"
+        r"|(?:for\s+the\s+)?(?P<stub>period)\s+ended"
+        r"|(?P<asat>as\s+(?:at|on)))")
+_TOKEN = re.compile(rf"(?P<key>{_KEY})|(?P<date>{_DATE})|\b(?P<yr>(?:19|20)\d\d)\b", re.I)
+_PERIOD = re.compile(rf"{_KEY}|{_DATE}", re.I)           # does a header exist on this page?
 _NUM = re.compile(r"^\(?-?[\d,]+(?:\.\d+)?\)?$")
-_DASH = re.compile(r"^[-–—]$")
-_UNIT = re.compile(r"in\s+(?:₹|rs\.?|inr)\s*(million|lakhs?|crores?|billion|thousands?)", re.I)
-_TITLE = re.compile(r"statement\s+of\s+(profit\s+and\s+loss|assets\s+and\s+liabilities|cash\s+flows?)|(balance\s+sheet)", re.I)
+_DASH = re.compile(r"^[-\u2013\u2014]$")
+_AMOUNT = re.compile(r"^\(?-?\d{1,3}(?:,\d{2,3})+(?:\.\d+)?\)?$|^\(?-?\d+\.\d+\)?$")
+_UNIT_WORD = r"(million|lakhs?|lacs?|crores?|billion|thousands?)"
+# '(₹ in Lakhs)', '(in ₹ million, ...)', '(Amount in ₹ million, unless ...)', '(Rs. in lakhs)'
+_UNIT = re.compile(rf"in\s+(?:₹|rs\.?|inr)\s*{_UNIT_WORD}|(?:₹|rs\.?|inr)\s*in\s+{_UNIT_WORD}", re.I)
+_TITLE = re.compile(r"statement\s+of\s+(profit\s*(?:and|&)\s*loss|assets\s*(?:and|&)\s*liabilities|cash\s*flows?)|(balance\s+sheet)", re.I)
+# printed table markers that are not part of the label: '(C)', '(A)+(B)', '(G)=(E)-(F)', '(C = A+B)'
+_MARK = re.compile(r"(?:\s*[=+\-]?\s*\((?:[A-Za-z](?:\s*[-+=]\s*[A-Za-z])*)\))+\s*$")
+_ENUM = re.compile(r"^\(?(?:[ivx]{1,4}|[a-z])\)\s*", re.I)
+# the taxonomy would read these as a total; they are components or intermediate subtotals
+_NOT_TOTAL = {
+    "tax": re.compile(r"^(current|deferred|adjustment)|provision for tax", re.I),
+    "pbt": re.compile(r"share of|associate|joint venture", re.I),
+    "total_borrowings": None,           # handled below: a bare 'Borrowings' is only the non-current OR current half
+}
+_TOTALISH = re.compile(r"\b(total|debt|gross)\b|long term and short term", re.I)
 
 
 @dataclass
@@ -46,10 +66,12 @@ class VHit:
     confidence: float = 0.6
 
 
-def _date(s: str) -> date | None:
+def _mk_date(m: re.Match) -> date | None:
     try:
-        return datetime.strptime(re.sub(r"\s+", " ", s.replace(" ,", ",")).strip(), "%B %d, %Y").date()
-    except ValueError:
+        if m.group("m1"):
+            return date(int(m.group("y1")), _MON_NO[m.group("m1")[:3].lower()], int(m.group("d1")))
+        return date(int(m.group("y2")), _MON_NO[m.group("m2")[:3].lower()], int(m.group("d2")))
+    except (ValueError, KeyError):
         return None
 
 
@@ -65,78 +87,160 @@ def _value(tok: str) -> float | None:
     return -v if neg else v
 
 
-def parse_page(text: str, page_no: int, canon, statement_of=None,
-               inherited: tuple[str, str] | None = None) -> tuple[list[VHit], tuple[str, str] | None]:
+def _periods(hdr: str) -> list[tuple[str, date | None, int | None]]:
+    """Ordered (label, period_end, months) columns from the header text. A keyword ('Year ended', 'As at', 'Three
+    months period ended') applies to every date / bare year that follows until the next keyword, so
+    'For the Year Ended 31st March 2026 31st March 2025 31st March 2024' and 'As at 2026 2025 2024' both give 3 columns."""
+    out: list[tuple[str, date | None, int | None, str]] = []
+    queue: list[tuple[str, int | None, str]] = []      # keywords seen but not yet paired with a date
+    cur = None                                          # keyword that governs further dates / bare years
+    chain = False
+    for m in _TOKEN.finditer(hdr):
+        if m.group("key"):
+            if m.group("cnt"):
+                k = (re.sub(r"\s+", " ", m.group("key")).strip(), _MONTHS[m.group("cnt").lower()], "cnt")
+            elif m.group("yr12"):
+                k = (re.sub(r"\s+", " ", m.group("key")).strip(), 12, "yr")
+            elif m.group("stub"):
+                k = (re.sub(r"\s+", " ", m.group("key")).strip(), None, "stub")
+            else:
+                k = (re.sub(r"\s+", " ", m.group("key")).strip(), None, "asat")
+            queue.append(k)
+            cur, chain = k, True
+        elif m.group("date") and cur:
+            # stacked headers ('Period ended / Year ended / Year ended ... 30 June 2026 / 31 March 2026 ...') list all
+            # keywords first and all dates after: pair them in order; extra dates inherit the last keyword
+            k = queue.pop(0) if queue else cur
+            out.append((f"{k[0]} {re.sub(chr(32) + '+', ' ', m.group('date'))}", _mk_date(m), k[1], k[2]))
+            chain = False
+        elif m.group("yr") and cur and chain:
+            k = queue.pop(0) if queue else cur
+            out.append((f"{k[0]} {m.group('yr')}", None, k[1], k[2]))
+    res = []
+    for i, (lab, d, mo, kind) in enumerate(out):
+        if kind == "stub" and d is not None:       # 'Period ended June 30, 2026' next to 'Year ended March 31, 2026'
+            nxt = next((x for x in out[i + 1:] if x[3] == "yr" and x[1] is not None), None)
+            if nxt is not None and 60 <= (d - nxt[1]).days <= 300:
+                mo = round((d - nxt[1]).days / 30.44)
+        res.append((lab, d, mo))
+    return res
+
+
+def _clean(label: str) -> str:
+    s = re.sub(r"\s+", " ", label).strip()
+    s = _ENUM.sub("", s)
+    prev = None
+    while prev != s:
+        prev, s = s, _MARK.sub("", s).strip()
+    return s.strip(" :")
+
+
+def _split_numeric(lines: list[str]) -> list[str]:
+    out: list[str] = []
+    for ln in lines:
+        toks = ln.split()
+        if len(toks) > 1 and all(_NUM.match(t) or _DASH.match(t) for t in toks):
+            out.extend(toks)
+        else:
+            out.append(ln)
+    return out
+
+
+def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None, require_restated: bool = False):
     """canon: label -> canonical item or None; statement_of: item -> 'pl'|'bs'|'cf'|... (items are emitted only
     on their own statement, so cash-flow working-capital *movements* are never read as balances).
-    inherited: (statement, unit) of the previous page, for continuation pages without a title.
-    Returns (hits, (statement, unit) for the next page)."""
-    lines = [re.sub(r"\s+", " ", ln).strip() for ln in text.split("\n")]
+    inherited: (statement, unit, periods, consolidated) of the previous page, for continuation pages (a title-less
+    page that repeats the column header, or one that directly follows a page that had one).
+    Returns (hits, state for the next page)."""
+    lines = _split_numeric([re.sub(r"\s+", " ", ln).strip() for ln in text.split("\n")])
+    lines = [x for x in lines if x]
     head = " ".join(lines[:80])
+    cut = next((k for k, x in enumerate(lines[:80]) if _AMOUNT.match(x)), 80)
     title = _TITLE.search(head)
+    t_end = 0                                       # column headers start after the title line(s): a title such as
+    if title:                                       # '... PROFIT & LOSS FOR THE PERIOD ENDED 30TH JUNE 2026' is not a column
+        t_end = next((k + 1 for k in range(min(cut, 12)) if _TITLE.search(" ".join(lines[:k + 1]))), 0)
+    hdr = " ".join(lines[t_end:cut])
+    periods = _periods(hdr) if _PERIOD.search(hdr) else []
     if title:
+        if require_restated and "restated" not in head.lower():
+            return [], None
         word = (title.group(1) or title.group(2)).lower()
-        statement = "bs" if word.startswith(("assets", "balance")) else "pl" if word.startswith("profit") else "cf"
+        statement = "bs" if word.startswith(("assets", "balance")) else "pl" if re.match(r"profit", word) else "cf"
         mu = _UNIT.search(head)
-        unit = mu.group(1).lower().rstrip("s") if mu else "unknown"
-    elif inherited and _PERIOD.search(head):
-        statement, unit = inherited
+        unit = (mu.group(1) or mu.group(2)).lower().rstrip("s") if mu else "unknown"
+        consolidated = True if "consolidated" in head.lower() else None
+        fresh = bool(periods)
+    elif inherited:
+        statement, unit, iperiods, consolidated, ifresh = inherited
+        if not periods:
+            if not ifresh:
+                return [], None
+            periods = iperiods                     # header-less continuation of the previous page's table
+        fresh = bool(_PERIOD.search(hdr))
     else:
         return [], None
-    periods = []
-    for m in _PERIOD.finditer(head):
-        if m.group("k"):
-            periods.append((m.group(0), _date(m.group("d1")), _MONTHS[m.group("k").lower()]))
-        elif m.group("d2"):
-            periods.append((m.group(0), _date(m.group("d2")), 12))
-        else:
-            periods.append((m.group(0), _date(m.group("d3")), None))
     n = len(periods)
     if n < 2:
         return [], None
-    consolidated = True if "consolidated" in head.lower() else None
     out: list[VHit] = []
     seen: set[str] = set()
     i = 0
     while i < len(lines):
-        label = lines[i]
-        item = canon(label) if label and not _NUM.match(label) else None
-        if item and statement_of is not None and statement_of(item) != statement:
-            item = None
-        if not item or item in seen:
+        if _NUM.match(lines[i]) or _DASH.match(lines[i]):
             i += 1
             continue
-        vals, raw, j = [], [], i + 1
-        while j < len(lines) and len(vals) < n:
-            tok = lines[j]
-            if not tok:
-                j += 1
+        hit = None
+        for span in (1, 2, 3):            # labels wrapped over up to three lines
+            if i + span > len(lines) or any(_NUM.match(x) or _DASH.match(x) for x in lines[i:i + span]):
+                break
+            if span > 1 and any(canon(_clean(x)) for x in lines[i + 1:i + span]):
+                break                     # the next line is a row of its own, not the wrapped tail of this label
+            label = " ".join(lines[i:i + span])
+            item = canon(_clean(label))
+            if item and statement_of is not None and statement_of(item) != statement:
+                item = None
+            if item and item in _NOT_TOTAL and _NOT_TOTAL[item] is not None and _NOT_TOTAL[item].search(_clean(label)):
+                item = None
+            if item == "total_borrowings" and not _TOTALISH.search(_clean(label)):
+                item = None
+            if not item or item in seen:
                 continue
-            if _NUM.match(tok) or _DASH.match(tok):
-                vals.append(_value(tok))
-                raw.append(tok)
+            vals, raw, j = [], [], i + span
+            while j < len(lines) and len(raw) < n + 1 and (_NUM.match(lines[j]) or _DASH.match(lines[j])):
+                raw.append(lines[j])
                 j += 1
-                continue
-            break
-        if len(vals) == n and all(v is not None for v in vals):
-            quote = " ".join([label] + raw)
-            for k, ((plabel, pend, months), v) in enumerate(zip(periods, vals)):
-                out.append(VHit(label, statement, v, unit, page_no, quote, plabel, pend, k, months, consolidated,
-                                0.6 if unit != "unknown" else 0.45))
-            seen.add(item)
-            i = j
-        else:
+            if len(raw) == n + 1 and re.fullmatch(r"\d{1,3}", raw[0]):
+                vals = [_value(t) for t in raw[1:]]          # leading 'Note' reference column, printed before the values
+            elif len(raw) == n:
+                vals = [_value(t) for t in raw]
+            else:
+                vals = []
+            if len(vals) == n and all(v is not None for v in vals):
+                hit = (label, item, vals, raw, j)
+                break
+        if hit is None:
             i += 1
-    return out, (statement, unit)
+            continue
+        label, item, vals, raw, j = hit
+        quote = " ".join([label] + raw)
+        for k, ((plabel, pend, months), v) in enumerate(zip(periods, vals)):
+            out.append(VHit(_clean(label), statement, v, unit, page_no, quote, plabel, pend, k, months, consolidated,
+                            0.6 if unit != "unknown" else 0.45))
+        seen.add(item)
+        i = j
+    return out, (statement, unit, periods, consolidated, fresh)
 
 
-def extract(pages: list[str], page_range: tuple[int, int], canon, statement_of=None) -> list[VHit]:
+def extract(pages: list[str], page_range: tuple[int, int], canon, statement_of=None,
+            require_restated: bool = False) -> list[VHit]:
+    """require_restated: only read titled statements that say 'restated' (used for the whole-document scan)."""
     a, b = page_range
     hits: list[VHit] = []
-    carry: tuple[str, str] | None = None
+    carry = None
     seen_items: set[tuple[str, str]] = set()
     for pg in range(max(1, a), min(len(pages), b) + 1):
-        hs, carry = parse_page(pages[pg - 1], pg, canon, statement_of, carry)
+        hs, carry = parse_page(pages[pg - 1], pg, canon, statement_of, carry, require_restated)
         for h in hs:                      # first table wins per (statement, item)
             key = (h.statement, canon(h.line_item))
             if key in seen_items and h.period_index == 0:
