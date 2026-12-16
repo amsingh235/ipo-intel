@@ -14,10 +14,16 @@ Before starting, read `CLAUDE.md` for the non-negotiable rules. In short:
 - GMP is unofficial (grade D);
 - research language only, never buy/sell.
 
-## Models: Sonnet, and Opus 5.5 at low effort only when required
+## Models: Sonnet and Haiku 4.5 by task, and Opus 5.5 at low effort only when required
 This is the user's rule for research runs.
 - **Sonnet does the work.** The launcher's scheduled task starts this session on Sonnet. Any subagent you start for worker tasks gets the Agent tool's `model: "sonnet"`.
   - If this session is not on Sonnet (a person started `/research-ipo` from another model), hand each worker task to a Sonnet subagent. Keep your own turns to orchestration: `start`, `pending`, `finish`, saving and the reply.
+- **Haiku 4.5 does light web fact-finding.** Start subagents with the Agent tool's `model: "haiku"` for:
+  - sourcing offer terms, subscription and GMP figures from public pages;
+  - the `news_scan` task;
+  - first-pass web lookups for `industry_analysis`.
+
+  Haiku claims use `--model haiku`. Sonnet stays responsible for everything that reads the RHP (forensic tasks, with page plus verbatim quote), financial interpretation, valuation narrative, risk scenarios and synthesis. Check what Haiku sourced against its URLs before recording it.
 - **Opus 5.5 at low effort, only when required.** Start an Agent with `model: "opus"` and `effort: "low"` only in these cases:
   1. **`synthesis` or `independent_review`, under either condition:**
      - the run has at least one high-materiality red flag; or
@@ -26,7 +32,7 @@ This is the user's rule for research runs.
 
   Use at most two Opus subagents per run. Everything else stays on Sonnet. Never use Opus because a task is long or the IPO is large.
 - **Briefing an escalated subagent:** give it the run id, the task key, the reason for escalating, and the CLI commands from section 2. It claims with `--model opus --effort low`, works the task and submits it, and must not touch other tasks.
-- **Label every claim** with the model doing it: `X claim <run_id> <key> --model sonnet`, or `--model opus --effort low` for an escalated task. The workspace shows the label as reported by the worker.
+- **Label every claim** with the model doing it: `X claim <run_id> <key> --model sonnet`, `--model haiku` for a Haiku task, or `--model opus --effort low` for an escalated task. The workspace shows the label as reported by the worker.
 - **In the final reply**, say which tasks, if any, used Opus, and why.
 
 ## Unattended runs (started from the launcher page)
@@ -162,23 +168,21 @@ Code builds it from the database; you never write its numbers.
    ```
    - Write `.markdown` to `research/<company-slug>/<YYYY-MM-DD>-run<run_id>.md`, plus the run's task table (`X status <run_id>`) and the final visual page (`.run/visual/run<run_id>.html` copied to `research/<company-slug>/<YYYY-MM-DD>-run<run_id>.html`).
    - Commit with a short message and push the current branch, so the report outlives the session.
-3. **Reply briefly:**
-   - the visual page link;
-   - what stage the forecast is at (A, B or L) and what that means;
-   - the calibrated median and 80% range, only if the stage shows one;
-   - the top red flags;
-   - the four axis ratings, with the summary label last;
-   - the main data gaps;
-   - which tasks, if any, used Opus, and why;
-   - the disclaimer.
+3. **Reply in at most 6 short lines:**
+   1. the visual page link;
+   2. the verdict's probability and gain in one line;
+   3. the top 2 red flags;
+   4. the main data gap;
+   5. a one-line disclaimer (research and education only);
+   6. the verdict line, last, verbatim (next point).
 
-   Never say buy, sell, subscribe or avoid.
+   Never say buy, sell, subscribe or avoid. Do not list axis ratings, model usage or other detail; the page and report hold them.
 4. **The last line of the reply is always the verdict line**, copied exactly from the line starting with `Verdict:` that `X status <run_id>` prints under its first line. The same line ends the report and the visual page. Its form is:
 
-   `Verdict: This is a strong IPO with good structure; my confidence of it opening positive (above the issue price) is 74% (stage A base rate).`
+   `Verdict: This is a strong IPO with good structure; my confidence of it opening positive is 82% (stage B model), and the expected listing gain is about +18% (80% range +2% to +41%).`
 
    - Code builds it from two things:
      - the rule-based summary label (strong, adequate or weak; or "not enough verified evidence");
-     - the prediction service's probability that the listing-day open is above the issue price. This is the latest stage that passed its gate; otherwise the stage A base rate, which is labelled as such.
+     - the prediction service's probability that the listing-day open is above the issue price, and the median gain with its 80% range from the same stage. This is the latest stage that passed its gate; otherwise the stage A base rate, which is labelled as such and worded as what comparable IPOs typically gained.
    - When that probability is under 50%, the line states the confidence of opening negative instead.
    - Never reword the line, round it differently, change its number or add a different verdict of your own after it.

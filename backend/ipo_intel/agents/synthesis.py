@@ -328,12 +328,27 @@ def _confidence(x: float) -> str:
     return "more than 99%" if v >= 100 else f"{v}%"
 
 
+def _pct(x: float) -> str:
+    """A fractional gain as a signed whole percentage with a real minus sign; a gain that rounds to 0 prints '0%'."""
+    v = round(x * 100)
+    return "0%" if v == 0 else (f"+{v}%" if v > 0 else f"\u2212{abs(v)}%")
+
+
+def _num(x) -> float | None:
+    try:
+        return None if x is None else float(x)
+    except (TypeError, ValueError):
+        return None
+
+
 def verdict(tasks: dict[str, AgentTask]) -> dict:
     """The report's closing line, in the user's fixed format, built only from code outputs:
     - structure: the rule-based summary axis label (analytics.assessments), never an LLM opinion;
     - confidence: P(listing-day open > issue price) from the prediction service. The latest stage that passed its
       gate is used (L, then B). Otherwise the Stage A base rate is used, labelled as such: it is not an IPO-specific
       forecast. With no probability the line says so; nothing is filled in.
+    - gain: the median listing gain and 80% range from the same stage as the probability. Stages B and L give a
+      forecast; stage A gives what comparable IPOs typically did (base rate), never a forecast for this IPO.
     The direction follows the probability (positive if P >= 50%, else negative with 1 - P)."""
     label = None
     ax = tasks.get("axis_assessment")
@@ -342,6 +357,7 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
                       if a.get("axis") == "summary"), None)
     structure = STRUCTURE_SENTENCE.get(label or "", "There is not enough verified evidence to rate this IPO's structure")
     stage = p = basis = None
+    chosen: dict = {}
     reason = "the prediction task did not run"
     pt = tasks.get("prediction")
     if pt is not None and pt.status == "succeeded" and pt.envelope:
@@ -351,7 +367,7 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
             pr = preds.get(st) or {}
             g = (pr.get("probabilities") or {}).get("gain_gt_0")
             if g is not None and pr.get("evidence_status") == "sufficient":
-                stage, p = st, float(g)
+                stage, p, chosen = st, float(g), pr
                 basis = (f"Basis: stage {st} calibrated model `{pr.get('model_id')}`: probability that the listing-day "
                          f"open is above the issue price.")
                 break
@@ -359,7 +375,7 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
             pr = preds.get("A") or {}
             g = (pr.get("probabilities") or {}).get("gain_gt_0")
             if g is not None:
-                stage, p = "A", float(g)
+                stage, p, chosen = "A", float(g), pr
                 tr = pr.get("track_record") or {}
                 basis = (f"Basis: stage A base rate: {_confidence(p)} of the {tr.get('n_history', 'n/a')} mainboard "
                          f"IPOs in the trailing window ({tr.get('period', 'n/a')}) opened above their issue price. "
@@ -367,16 +383,38 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
                          f"no out-of-sample skill, so a stage B forecast is possible only after the final "
                          f"subscription figures.")
     tag = {"A": "stage A base rate", "B": "stage B model", "L": "stage L model"}.get(stage or "", "")
+    q = chosen.get("quantiles") or {}
+    iv = chosen.get("interval80") or {}
+    if stage == "A":
+        median = _num(q.get("q50"))
+    else:
+        median = _num(chosen.get("median_gain"))
+        if median is None:
+            median = _num(q.get("q50"))
+    lo, hi = _num(iv.get("lo")), _num(iv.get("hi"))
+    have_gain = stage is not None and None not in (median, lo, hi)
+    if not have_gain:
+        median = lo = hi = None
+    gain_kind = None if not have_gain else ("base_rate" if stage == "A" else "forecast")
+    if not have_gain:
+        gain_clause = "."
+    elif gain_kind == "base_rate":
+        gain_clause = (f", and comparable IPOs typically gained about {_pct(median)} on listing "
+                       f"(80% range {_pct(lo)} to {_pct(hi)}).")
+    else:
+        gain_clause = (f", and the expected listing gain is about {_pct(median)} "
+                       f"(80% range {_pct(lo)} to {_pct(hi)}).")
     if p is None:
         line = f"Verdict: {structure}; my confidence of it opening positive cannot be stated, because {reason}."
     elif p >= 0.5:
-        line = (f"Verdict: {structure}; my confidence of it opening positive (above the issue price) is "
-                f"{_confidence(p)} ({tag}).")
+        line = f"Verdict: {structure}; my confidence of it opening positive is {_confidence(p)} ({tag}){gain_clause}"
     else:
-        line = (f"Verdict: {structure}; my confidence of it opening negative (at or below the issue price) is "
-                f"{_confidence(1 - p)} ({tag}).")
+        line = (f"Verdict: {structure}; my confidence of it opening negative is {_confidence(1 - p)} "
+                f"({tag}){gain_clause}")
+    prospect = (None if p is None else "positive" if p >= 0.6 else "mixed" if p >= 0.4 else "negative")
     return {"line": line, "basis": basis, "structure_label": label, "stage": stage,
-            "p_open_above_issue": None if p is None else round(p, 4)}
+            "p_open_above_issue": None if p is None else round(p, 4),
+            "gain_median": median, "gain_lo": lo, "gain_hi": hi, "gain_kind": gain_kind, "prospect": prospect}
 
 
 RENDER: dict[tuple[str, str], Callable[[dict], str]] = {
