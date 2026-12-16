@@ -322,6 +322,12 @@ STRUCTURE_SENTENCE = {
 }
 
 
+def _confidence(x: float) -> str:
+    """A probability as a whole percentage, never shown as certainty: 99.5% and above read 'more than 99%'."""
+    v = round(x * 100)
+    return "more than 99%" if v >= 100 else f"{v}%"
+
+
 def verdict(tasks: dict[str, AgentTask]) -> dict:
     """The report's closing line, in the user's fixed format, built only from code outputs:
     - structure: the rule-based summary axis label (analytics.assessments), never an LLM opinion;
@@ -355,7 +361,7 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
             if g is not None:
                 stage, p = "A", float(g)
                 tr = pr.get("track_record") or {}
-                basis = (f"Basis: stage A base rate: {round(p * 100)}% of the {tr.get('n_history', 'n/a')} mainboard "
+                basis = (f"Basis: stage A base rate: {_confidence(p)} of the {tr.get('n_history', 'n/a')} mainboard "
                          f"IPOs in the trailing window ({tr.get('period', 'n/a')}) opened above their issue price. "
                          f"This is not a forecast specific to this IPO. Before subscription closes the models show "
                          f"no out-of-sample skill, so a stage B forecast is possible only after the final "
@@ -365,10 +371,10 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
         line = f"Verdict: {structure}; my confidence of it opening positive cannot be stated, because {reason}."
     elif p >= 0.5:
         line = (f"Verdict: {structure}; my confidence of it opening positive (above the issue price) is "
-                f"{round(p * 100)}% ({tag}).")
+                f"{_confidence(p)} ({tag}).")
     else:
         line = (f"Verdict: {structure}; my confidence of it opening negative (at or below the issue price) is "
-                f"{round((1 - p) * 100)}% ({tag}).")
+                f"{_confidence(1 - p)} ({tag}).")
     return {"line": line, "basis": basis, "structure_label": label, "stage": stage,
             "p_open_above_issue": None if p is None else round(p, 4)}
 

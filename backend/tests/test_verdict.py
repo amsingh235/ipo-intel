@@ -51,3 +51,12 @@ def test_missing_inputs_are_stated_not_filled():
     assert v["p_open_above_issue"] is None and v["basis"] is None
     v = verdict({"prediction": NS(status="skipped", envelope=None)})
     assert "cannot be stated" in v["line"]
+
+
+def test_never_shown_as_certain():
+    l_hot = {"model_id": "l", "evidence_status": "sufficient", "probabilities": {"gain_gt_0": 0.9971}}
+    v = verdict({"axis_assessment": _axis("strong"), "prediction": _pred(A=A, L=l_hot)})
+    assert v["line"].endswith("is more than 99% (stage L model).") and "100%" not in v["line"]
+    l_cold = {**l_hot, "probabilities": {"gain_gt_0": 0.002}}
+    v = verdict({"axis_assessment": _axis("weak"), "prediction": _pred(A=A, L=l_cold)})
+    assert "opening negative (at or below the issue price) is more than 99%" in v["line"]
