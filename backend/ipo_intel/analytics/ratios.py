@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass
 from typing import Any, Sequence
 
-from ipo_intel.analytics.taxonomy import canonical_line_item, to_crore
+from ipo_intel.analytics.taxonomy import LINE_ITEMS, canonical_line_item, to_crore
 from ipo_intel.analytics.types import FinancialLineLike, RatioValue
 
 RATIO_VERSION = "rat:v1"
@@ -41,6 +41,9 @@ class Table:
         self.lines: dict[tuple[str, str], FinancialLineLike] = {}
         order: dict[str, tuple] = {}
         rank: dict[tuple[str, str], int] = {}
+        cands: list[tuple[str, str, str, tuple, FinancialLineLike, Amt]] = []
+        flow_keys: set[str] = set()
+        flow_labelled: set[str] = set()
         for ln in lines:
             item = canonical_line_item(getattr(ln, "line_item", None))
             val = getattr(ln, "value", None)
@@ -60,6 +63,15 @@ class Table:
                 continue
             unit = getattr(ln, "unit", None) or "unknown"
             amt = Amt(float(val), unit.strip().lower(), to_crore(float(val), unit))
+            if LINE_ITEMS.get(item, ("", ""))[1] == "flow":
+                flow_keys.add(key)
+            cands.append((item, key, label, sk, ln, amt))
+        # A period carrying no annual flow line (P&L / cash flow) is a balance-sheet-only stub (e.g. "AS AT 30 June"
+        # whose P&L is a 3-month period): it must not become the latest annual period. Only applies when some
+        # period does have flow lines, so old all-unknown data keeps its behaviour.
+        for item, key, label, sk, ln, amt in cands:
+            if flow_keys and key not in flow_keys:
+                continue
             cons = getattr(ln, "consolidated", None)
             r = 2 if cons is True else 1 if cons is None else 0
             if rank.get((item, key), -1) >= r:
@@ -68,8 +80,13 @@ class Table:
             self.data.setdefault(item, {})[key] = amt
             self.lines[(item, key)] = ln
             order[key] = sk
-            if key not in {p.key for p in self.periods}:
+            existing = next((p for p in self.periods if p.key == key), None)
+            if existing is None:
                 self.periods.append(Period(key, label))
+            elif LINE_ITEMS.get(item, ("", ""))[1] == "flow" and key not in flow_labelled:
+                existing.label = label  # prefer the P&L / cash-flow label ("YEAR ENDED ...") over "AS AT ..."
+            if LINE_ITEMS.get(item, ("", ""))[1] == "flow":
+                flow_labelled.add(key)
         self.periods.sort(key=lambda p: order[p.key])
 
     def get(self, item: str, i: int) -> Amt | None:

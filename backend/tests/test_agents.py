@@ -977,3 +977,42 @@ def test_system_citation_requires_every_number_to_trace_to_the_code_output():
     assert _untraced_number("Computed by the prediction service: P(gain) 74.3%, loss 21.8%, median +9.8%, "
                             "from 102 IPOs listed 20 Dec 2021 to 29 Dec 2023 (stage A, Q1).", vals) is None
     assert _untraced_number("Computed by the prediction service: P(gain) 81% from 102 IPOs.", vals) == "81%"
+
+
+def test_external_recompute_code_tasks(ipo_with_doc, capsys):
+    from ipo_intel.agents import external
+    ipo_id, _ = ipo_with_doc
+    rid = external.start("TEST", ipo_id=ipo_id, db_url=URL)
+    st = external.finish(rid, db_url=URL)                       # no worker submissions: LLM tasks blocked, report v1
+    run0, tasks0, _ = run_rows(rid)
+    assert run0.status in ("partial", "succeeded", "failed") and st["report_id"]
+    before = {k: (t.attempt or 1) for k, t in tasks0.items()}
+    with pytest.raises(external.ExternalError):
+        external.recompute(rid, ["drhp_risk_factors"], "TEST", db_url=URL)      # LLM task refused
+    with pytest.raises(external.ExternalError):
+        external.recompute(rid, ["ratios"], "  ", db_url=URL)                   # reason required
+    keys = ["ratios", "axis_assessment", "assemble_report"]
+    res = external.recompute(rid, keys, "TEST: ratio engine fix", db_url=URL)
+    assert [r["key"] for r in res["tasks"]] == keys, res
+    # the fixture has no financial lines: ratios is skipped for its dependency exactly as in the original run
+    assert [r["status"] for r in res["tasks"]] == ["skipped", "succeeded", "succeeded"], res
+    assert res["verdict"].startswith("Verdict: ")
+    run, tasks, evs = run_rows(rid)
+    assert run.status == run0.status                                           # terminal status untouched
+    for k in keys:
+        ok = k != "ratios"
+        assert tasks[k].attempt == before[k] + 1 and tasks[k].status == ("succeeded" if ok else "skipped")
+        if ok:
+            assert tasks[k].envelope["output"]["recompute_reason"] == "TEST: ratio engine fix"
+        mine = [e for e in evs if e.task_id == tasks[k].id and (e.payload or {}).get("recompute")]
+        assert [e.type for e in mine] == ["task.started", "task.completed" if ok else "task.skipped"]
+        assert all(e.payload.get("reason") == "TEST: ratio engine fix" or e.payload.get("recompute_reason")
+                   == "TEST: ratio engine fix" for e in mine)
+    assert tasks["drhp_risk_factors"].attempt == before["drhp_risk_factors"]
+    with session_scope(URL) as s:
+        vers = sorted(s.execute(select(Report.version).where(Report.run_id == rid)).scalars())
+    assert vers == [1, 2]
+    assert external.main(["--db-url", URL, "recompute", str(rid), "ratios", "--reason", "cli"]) == 0
+    out = capsys.readouterr().out
+    assert '"key": "ratios"' in out and out.rstrip().splitlines()[-1].startswith("Verdict: ")
+    assert external.main(["--db-url", URL, "recompute", str(rid), "synthesis", "--reason", "x"]) == 2

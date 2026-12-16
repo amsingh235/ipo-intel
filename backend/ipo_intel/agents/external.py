@@ -33,15 +33,15 @@ from typing import Any
 from sqlalchemy import select, update
 
 from ..config import settings
-from ..contracts import EventType, Executor
+from ..contracts import AgentEnvelope, EventType, Executor
 from ..db import session_scope
 from ..db.models import AgentTask, NewsItem, ResearchRun
 from . import tasks_llm, tools
 from .context import TaskContext
 from .errors import (AWAITING_WORKER, EXTERNAL_MODEL, NO_WORKER, DependencyUnavailable, TaskFailed,
-                     external_model)
+                     TaskOutcome, external_model, import_module)
 from .events import emit
-from .executor import TERMINAL, RunExecutor, TaskRec
+from .executor import EVENT_FOR, TERMINAL, RunExecutor, TaskRec
 from .util import aware, truncate, utcnow
 
 log = logging.getLogger(__name__)
@@ -450,6 +450,80 @@ def finish(run_id: int, *, force: bool = False, db_url: str | None = None) -> di
     return status(run_id, db_url=db_url)
 
 
+def recompute(run_id: int, keys: list[str], reason: str, *, db_url: str | None = None) -> dict:
+    """Re-run code-engine tasks of an existing run (e.g. after a platform code fix), in the order given.
+
+    Each task runs for real with the executor's own task function and dependency inputs. `attempt` is incremented,
+    the new envelope replaces the old one (`output.recompute_reason` records why), and the task status follows the
+    outcome. Events: task.started {"recompute": true, "reason"} then task.completed / task.failed / task.skipped.
+    `research_run.status` is never changed. Recomputing `assemble_report` creates a new report version."""
+    reason = (reason or "").strip()
+    if not reason:
+        raise ExternalError("--reason is required")
+    if not keys:
+        raise ExternalError("give at least one task key")
+    ex = _load(run_id, db_url)
+    for k in keys:                                  # validate everything before running anything
+        rec = _rec(ex, k)
+        if rec.spec.executor != "code":
+            raise ExternalError(f"task {k!r} is an LLM task ({rec.spec.executor}); only code tasks can be recomputed")
+    results = []
+    for k in keys:
+        rec = ex.tasks[k]
+        bad = [d for d in (ex.tasks[x] for x in rec.deps if x in ex.tasks)
+               if d.spec.task_type in rec.spec.requires and _db_status(d, db_url) != "succeeded"]
+        deps = ex._dep_results(rec)
+        now = utcnow()
+        with session_scope(db_url) as s:
+            t = s.get(AgentTask, rec.id)
+            attempt = (t.attempt or 1) + 1
+            t.status, t.attempt, t.started_at, t.last_heartbeat_at = "running", attempt, now, now
+            t.finished_at, t.error, t.progress = None, None, 0.0
+            emit(s, run_id, EventType.TASK_STARTED, task_id=t.id, payload={
+                "status": "running", "executor": "code", "task_type": rec.spec.task_type, "attempt": attempt,
+                "recompute": True, "reason": reason})
+        outcome, env, err = "failed", None, None
+        if bad:
+            outcome, err = "skipped", f"dependency '{bad[0].key}' {_db_status(bad[0], db_url)}"
+        else:
+            ctx = TaskContext(ex.state, task_id=rec.id, key=rec.key, spec=rec.spec, title=rec.title,
+                              objective=rec.objective, params=rec.params, deps=deps)
+            try:
+                mod, fn = rec.spec.fn.split(":")
+                e = getattr(import_module(mod), fn)(ctx)
+                if not isinstance(e, AgentEnvelope):
+                    raise TypeError(f"task returned {type(e).__name__}, expected AgentEnvelope")
+                e.usage = ctx.usage
+                env = e.model_dump(mode="json")
+                env.setdefault("output", {})
+                env["output"] = {**(env.get("output") or {}), "recompute_reason": reason}
+                outcome = "succeeded"
+            except TaskOutcome as e:
+                outcome, err = e.status, e.reason
+            except Exception as e:  # noqa: BLE001 - recorded verbatim
+                log.exception("recompute %s/%s failed", run_id, k)
+                outcome, err = "failed", f"{type(e).__name__}: {e}"
+        with session_scope(db_url) as s:
+            t = s.get(AgentTask, rec.id)
+            t.status, t.error, t.finished_at = outcome, err, utcnow()
+            if env is not None:
+                t.envelope = env
+            if outcome == "succeeded":
+                t.progress = 1.0
+            emit(s, run_id, EVENT_FOR[outcome], task_id=t.id, payload={
+                "status": outcome, "task_type": rec.spec.task_type, "reason": err, "attempt": attempt,
+                "recompute": True, "recompute_reason": reason})
+        rec.status, rec.error = outcome, err
+        results.append({"key": k, "status": outcome, "attempt": attempt})
+    st = status(run_id, db_url=db_url)
+    return {"run_id": run_id, "tasks": results, "run_status": st["status"], "verdict": st["verdict"]}
+
+
+def _db_status(rec: TaskRec, db_url: str | None) -> str:
+    with session_scope(db_url) as s:
+        return s.get(AgentTask, rec.id).status
+
+
 def status(run_id: int, *, db_url: str | None = None) -> dict:
     with session_scope(db_url) as s:
         run = s.get(ResearchRun, run_id)
@@ -534,6 +608,10 @@ def _parser() -> argparse.ArgumentParser:
     a = sub.add_parser("finish", help="close the run: unsubmitted LLM tasks -> 'no worker submitted'; verify; report")
     a.add_argument("run_id", type=int)
     a.add_argument("--force", action="store_true", help="fail tasks that are still claimed")
+    a = sub.add_parser("recompute", help="re-run code tasks of an existing run (after a platform code fix)")
+    a.add_argument("run_id", type=int)
+    a.add_argument("task_keys", nargs="+", help="code task keys, run in the order given")
+    a.add_argument("--reason", required=True, help="why (recorded in the events and the envelope)")
     a = sub.add_parser("status", help="task table")
     a.add_argument("run_id", type=int)
     a.add_argument("--json", action="store_true")
@@ -597,6 +675,11 @@ def main(argv: list[str] | None = None) -> int:
             st = finish(args.run_id, force=args.force, db_url=db)
             _print({k: v for k, v in st.items() if k != "tasks"})
             sys.stderr.write(_table(st) + "\n")
+        elif args.cmd == "recompute":
+            res = recompute(args.run_id, args.task_keys, args.reason, db_url=db)
+            for r in res["tasks"]:
+                sys.stdout.write(json.dumps(r) + "\n")
+            sys.stdout.write(f"Verdict: {res['verdict']}\n")
         elif args.cmd == "status":
             st = status(args.run_id, db_url=db)
             _print(st) if args.json else sys.stdout.write(_table(st) + "\n")

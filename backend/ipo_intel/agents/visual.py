@@ -76,23 +76,42 @@ def _cut(x: Any, n: int) -> str | None:
     return s if len(s) <= n else s[: n - 1].rstrip() + "…"
 
 
+def _fy_label(period_end: Any, label: str) -> str:
+    """Short axis label: 'FY 2026' (Mar year-end) / 'FY 2026 (Sep)' otherwise; falls back to the label's last year."""
+    m = re.match(r"(\d{4})-(\d{2})-\d{2}", str(period_end or ""))
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        return f"FY {y}" if mo == 3 else f"FY {y} ({datetime(y, mo, 1).strftime('%b')})"
+    yrs = re.findall(r"\d{4}", label or "")
+    return f"FY {yrs[-1]}" if yrs else (label or "").replace("Fiscal ended ", "FY ")
+
+
 def _fin_rows(lines: list[dict]) -> tuple[list[str], dict]:
+    """Annual flow series. Annual = `period_months == 12`; only when months are unknown on every flow line does the
+    label test ('fiscal ...') apply. Returns (period labels oldest->latest, {item: {label: (crore, page)}})."""
+    flow = {k for k, _ in FIN_SERIES}
+    have_12 = any(ln.get("period_months") == 12 and canonical_line_item(ln.get("line_item")) in flow for ln in lines)
     by: dict[str, dict[str, tuple[float, Any]]] = {}
-    periods: list[str] = []
+    sortkey: dict[str, str] = {}
     for ln in lines:
-        lab = ln.get("period_label") or ""
-        if not lab.lower().startswith("fiscal"):
-            continue
         key = canonical_line_item(ln.get("line_item"))
-        if key not in dict(FIN_SERIES):
+        if key not in flow:
+            continue
+        lab = ln.get("period_label") or ""
+        months = ln.get("period_months")
+        if months is not None:
+            if months != 12:
+                continue
+        elif have_12 or not lab.lower().startswith("fiscal"):
             continue
         v = to_crore(ln.get("value"), ln.get("unit"))
         if v is None:
             continue
-        by.setdefault(key, {})[lab] = (v, ln.get("page"))
-        if lab not in periods:
-            periods.append(lab)
-    periods.sort(key=lambda p: re.findall(r"\d{4}", p)[-1] if re.findall(r"\d{4}", p) else p)
+        short = _fy_label(ln.get("period_end"), lab)
+        by.setdefault(key, {})[short] = (v, ln.get("page"))
+        yrs = re.findall(r"\d{4}", lab)
+        sortkey[short] = str(ln.get("period_end") or (yrs[-1] if yrs else lab))
+    periods = sorted(sortkey, key=lambda p: sortkey[p])
     return periods, by
 
 
@@ -205,7 +224,7 @@ def build_data(run_id: int, db_url: str | None = None) -> dict:
         ser = fin.get(key)
         if ser:
             fin_series.append({"key": key, "label": lab, "points": [
-                {"period": pl.replace("Fiscal ended ", "FY "), "value": ser[pl][0] if pl in ser else None,
+                {"period": pl, "value": ser[pl][0] if pl in ser else None,
                  "page": ser[pl][1] if pl in ser else None} for pl in periods]})
     val_rows = []
     for base, lab in VAL_MULTIPLES:

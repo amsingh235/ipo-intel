@@ -447,3 +447,29 @@ def test_pre_tax_profit_is_never_mapped_to_pat():
     assert c("Restated profit for the period/year (VII + VIII = IX)") == "pat"
     assert c("Restated profit before exceptional item and tax (III + IV = V)") is None
     assert c("Total income (I)") == "total_income"
+
+
+def test_balance_sheet_only_stub_period_is_not_latest_annual():
+    """RHP layout: FY24-FY26 annual + a 3-month stub whose P&L has months=3 but whose balance sheet has months=None."""
+    def ln(item, val, idx, end, months, label):
+        return FinLine(line_item=item, value=val, unit="INR Crore", period_index=idx, period_end=end,
+                       period_months=months, period_label=label, consolidated=True)
+    lines = []
+    for idx, (yr, rev, pat, nw, debt) in {3: (2024, 100, 10, 50, 20), 2: (2025, 150, 15, 65, 20),
+                                         1: (2026, 225, 30, 95, 10)}.items():
+        end = date(yr, 3, 31)
+        lines += [ln("revenue_from_operations", rev, idx, end, 12, f"YEAR ENDED {yr}"),
+                  ln("pat", pat, idx, end, 12, f"YEAR ENDED {yr}"),
+                  ln("net_worth", nw, idx, end, None, f"AS AT {yr}"),
+                  ln("total_borrowings", debt, idx, end, None, f"AS AT {yr}")]
+    stub = date(2026, 6, 30)
+    lines += [ln("revenue_from_operations", 60, 0, stub, 3, "PERIOD ENDED 30 June 2026"),
+              ln("pat", 9, 0, stub, 3, "PERIOD ENDED 30 June 2026"),
+              ln("net_worth", 105, 0, stub, None, "AS AT 30th June 2026"),
+              ln("total_borrowings", 8, 0, stub, None, "AS AT 30th June 2026")]
+    r = compute_ratios(lines)
+    assert r["revenue_cagr"].value == pytest.approx((225 / 100) ** 0.5 - 1)
+    assert "30" not in (r["revenue_cagr"].period or "").replace("2026", "")
+    assert r["pat_margin"].value == pytest.approx(30 / 225)
+    assert r["roe"].value is not None          # closing balance of FY26 pairs with FY26 PAT
+    assert r["debt_to_equity"].value == pytest.approx(10 / 95)
