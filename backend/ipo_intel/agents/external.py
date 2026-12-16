@@ -679,7 +679,7 @@ def main(argv: list[str] | None = None) -> int:
             res = recompute(args.run_id, args.task_keys, args.reason, db_url=db)
             for r in res["tasks"]:
                 sys.stdout.write(json.dumps(r) + "\n")
-            sys.stdout.write(f"Verdict: {res['verdict']}\n")
+            sys.stdout.write(res["verdict"] + "\n")
         elif args.cmd == "status":
             st = status(args.run_id, db_url=db)
             _print(st) if args.json else sys.stdout.write(_table(st) + "\n")

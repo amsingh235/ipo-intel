@@ -1,4 +1,4 @@
-run 7 [external] status=partial ipo_id=447 report_id=4
+run 7 [external] status=partial ipo_id=447 report_id=5
 Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).
 error: 3 task(s) skipped
 key                        exec  status     detail
@@ -7,8 +7,8 @@ load_documents             code  succeeded  1 document(s); primary RHP #4 (598 p
 offer_terms                code  succeeded  15 offer-term fact(s)
 financial_extract          code  succeeded  72 financial line(s); 72 newly parsed
 ratios                     code  succeeded  22 ratio(s) computed
-red_flags                  code  succeeded  19 rule(s): 1 triggered, 2 passed, 16 not evaluated (missing inputs)
-valuation                  code  succeeded  4 of 12 metric(s) computed; 0 peer(s)
+red_flags                  code  succeeded  19 rule(s): 2 triggered, 7 passed, 10 not evaluated (missing inputs)
+valuation                  code  succeeded  6 of 12 metric(s) computed; 0 peer(s)
 historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
 base_rates                 code  succeeded  historical listing base rates
 subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
@@ -28,7 +28,7 @@ news_scan                  llm   succeeded  Offer terms from media: price band R
 valuation_narrative        llm   succeeded  Platform valuation output: market cap and P/B at the band, null multiples with reasons; RHP Basis for Offer Pr
 risk_scenarios             llm   succeeded  Platform red_flags, valuation, prediction outputs; Forensic task findings (business, risk factors, objects, RP
 quant_explanation          llm   succeeded  Platform prediction output (stage A distribution, quantiles, model gate, warnings); Platform base_rates output
-verify                     code  succeeded  1 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+verify                     code  succeeded  2 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
 synthesis                  llm   succeeded  All succeeded task outputs: financial_interpretation, valuation_narrative, quant_explanation, risk_scenarios, 
 independent_review         llm   succeeded  Spot-checked RHP p31 (customer concentration 81.89%), p331 (MD FY26 pay 157.40), p420 (KMP pay 250.94): all pr
-assemble_report            code  succeeded  report #4 v1
+assemble_report            code  succeeded  report #5 v2
