@@ -171,7 +171,7 @@ class FinancialLine(Base):
     ipo_id: Mapped[int | None] = mapped_column(ForeignKey("ipo.id"), index=True)
     company_id: Mapped[int | None] = mapped_column(ForeignKey("company.id"))
     document_id: Mapped[int | None] = mapped_column(ForeignKey("document.id"))
-    period_label: Mapped[str | None] = mapped_column(String(40))     # 'FY2024', 'H1FY2025', or upstream index 'p0'
+    period_label: Mapped[str | None] = mapped_column(String(160))    # 'FY2024', 'H1FY2025', or upstream index 'p0'
     period_end: Mapped[date | None] = mapped_column(Date)
     period_months: Mapped[int | None] = mapped_column(Integer)        # 12 for full year; 3/6/9 for stub periods
     period_index: Mapped[int | None] = mapped_column(Integer)         # 0 = latest in the offer document
@@ -179,7 +179,7 @@ class FinancialLine(Base):
     statement: Mapped[str | None] = mapped_column(String(4))          # pl|bs|cf
     line_item: Mapped[str] = mapped_column(String(60))                # canonical taxonomy (analytics/taxonomy.py)
     value: Mapped[float | None] = mapped_column(Float)
-    unit: Mapped[str] = mapped_column(String(40))                     # 'INR crore' | 'INR lakh' | 'INR million' | 'unknown'
+    unit: Mapped[str] = mapped_column(String(80))                     # 'INR crore' | 'INR lakh' | 'INR million' | 'unknown'
     page: Mapped[int | None] = mapped_column(Integer)
     quote: Mapped[str | None] = mapped_column(Text)
     data_class: Mapped[str] = mapped_column(String(24))
