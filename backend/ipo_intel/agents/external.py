@@ -578,6 +578,10 @@ def _parser() -> argparse.ArgumentParser:
     a = sub.add_parser("visual", help="write the run's visual page (charts, agent timeline, report) as one HTML file")
     a.add_argument("run_id", type=int)
     a.add_argument("--out", default=None, help="output path (default: <repo>/.run/visual/run<ID>.html)")
+    a = sub.add_parser("rank", help="rank several runs by the code-based research score; writes a comparison page")
+    a.add_argument("run_ids", type=int, nargs="+")
+    a.add_argument("--link", action="append", default=[], metavar="RUN=URL", help="each IPO's own research-page URL (https)")
+    a.add_argument("--out", default=None, help="output path (default: <repo>/.run/visual/rank-<ids>.html)")
     a = sub.add_parser("claim", help="claim a task (it becomes running; send heartbeats)")
     a.add_argument("run_id", type=int)
     a.add_argument("task_key")
@@ -648,6 +652,16 @@ def main(argv: list[str] | None = None) -> int:
             sweep_stalled(args.run_id, db)
             path = write_visual(args.run_id, args.out, db_url=db)
             _print({"run_id": args.run_id, "path": str(path), "status": status(args.run_id, db_url=db)["status"]})
+        elif args.cmd == "rank":
+            from .rank import rank_runs, table, write_rank
+            links = {}
+            for item in args.link:
+                k, _, u = item.partition("=")
+                if not k.strip().isdigit() or not u:
+                    raise ExternalError(f"--link must be RUN=URL, got {item!r}")
+                links[int(k)] = u
+            path = write_rank(args.run_ids, args.out, links, db_url=db)
+            sys.stdout.write(table(rank_runs(args.run_ids, db_url=db)) + "\n" + str(path) + "\n")
         elif args.cmd == "claim":
             _print(claim(args.run_id, args.task_key, retry=args.retry, model=args.model, effort=args.effort,
                          db_url=db))
