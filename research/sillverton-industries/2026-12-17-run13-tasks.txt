@@ -1,0 +1,34 @@
+run 13 [external] status=partial ipo_id=449 report_id=8
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −7% to +60%).
+error: 4 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #449 (Sillverton Industries Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #6 (532 pages)
+offer_terms                code  succeeded  10 offer-term fact(s)
+financial_extract          code  succeeded  40 financial line(s); 40 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 0 triggered, 4 passed, 15 not evaluated (missing inputs)
+valuation                  code  succeeded  0 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  skipped    insufficient attributes for analogue search (sector and issue size unknown)
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  Section 'Our Business' pp.243-281, risk factors 2,3,6,11,12, capacity tables p.245-246, MD&A inventory p.402
+drhp_risk_factors          llm   succeeded  Risk factors pp.32-77, litigation pp.416-434
+drhp_objects               llm   succeeded  Objects of the Offer pp.130-164, selling shareholder tables pp.71-72,124
+drhp_rpt                   llm   succeeded  RPT summary p.85, risk factors 33/34 pp.58-59, Note 42 pp.366-368
+drhp_litigation            llm   succeeded  Outstanding litigation pp.416-434, risk factor 28 p.54
+drhp_governance            llm   succeeded  Board and management pp.292-309, auditor pp.91,406, secondary transactions pp.117-126
+financial_interpretation   llm   succeeded  MD&A pages 395-404 (document 6) read: results of operations FY2024-FY2026 and six months to Sep 30, 2026; inve
+industry_analysis          llm   succeeded  RHP Industry Overview pp.182-199 (document 6), supplied as untrusted context; issuer-commissioned, prepared by
+news_scan                  llm   succeeded  Aggregator IPO pages list bidding dates 16-18 Dec 2026, price band Rs 68-72, lead manager Pantomath Capital Ad
+valuation_narrative        llm   succeeded  RHP Basis for Offer Price pages 165-176 (EPS, P/E, RoNW, NAV, peer comparison, KPIs, WACA); Platform valuation
+risk_scenarios             llm   succeeded  Findings and quotes from the drhp_* tasks, MD&A pages 403 and 399, KPI table page 169, platform red_flags and 
+quant_explanation          llm   succeeded  Platform prediction task output (stage A) and base_rates task output
+verify                     code  succeeded  0 finding(s) checked in 22 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  All completed task outputs: financial_interpretation, valuation_narrative, quant_explanation, risk_scenarios, 
+independent_review         llm   succeeded  Re-read p157, p402, p417 and p418 of document 6; all quotes matched the page text
+assemble_report            code  succeeded  report #8 v1

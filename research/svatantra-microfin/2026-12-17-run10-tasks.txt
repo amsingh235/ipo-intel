@@ -1,0 +1,34 @@
+run 10 [external] status=partial ipo_id=450 report_id=7
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −7% to +60%).
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #450 (Svatantra Microfin Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #7 (622 pages)
+offer_terms                code  succeeded  16 offer-term fact(s)
+financial_extract          code  succeeded  25 financial line(s); 25 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 0 triggered, 3 passed, 16 not evaluated (missing inputs)
+valuation                  code  succeeded  0 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  AUM, branch, borrower metrics; asset quality MFI
+drhp_risk_factors          llm   succeeded  Risk factors 1-88 headings scanned (pages 29-78); asset-quality table p31
+drhp_objects               llm   succeeded  Objects of the offer; CRAR history
+drhp_rpt                   llm   succeeded  RPT summary p87-89; Annexure VI note 39
+drhp_litigation            llm   succeeded  Litigation section 518-526; tax claims table
+drhp_governance            llm   succeeded  Promoter profile p334-336; board composition p314
+financial_interpretation   llm   succeeded  AUM, NII, NIM, cost of borrowings, Stage 3 ratios, credit cost, ROE/RoAAUM, CRAR, collection efficiency, MD&A 
+industry_analysis          llm   succeeded  RHP industry section p.151: issuer-commissioned CRISIL report; Titles: MFIN past-peak; Equifax delinquency and
+news_scan                  llm   succeeded  IPO opening date 16 Dec 2026 and reported size ₹2,115 cr (title); DRHP-stage size ₹3,000 cr (title)
+valuation_narrative        llm   succeeded  Peer P/E, P/B, EPS, NAV, WACA, KPI table from RHP pp.130-143
+risk_scenarios             llm   succeeded  RHP pp.41,48,341-345,481,500,510; system://prediction, system://red_flags
+quant_explanation          llm   succeeded  system://prediction; system://base_rates
+verify                     code  succeeded  0 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  All completed run tasks
+independent_review         llm   succeeded  Re-read RHP p48; searched OFS split (p532)
+assemble_report            code  succeeded  report #7 v1

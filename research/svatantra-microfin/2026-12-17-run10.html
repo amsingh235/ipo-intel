@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svatantra Microfin Limited: IPO research (run 10)</title>
+<meta name="claude:search" content="A compact interactive IPO research page: the verdict with the chance of opening above issue price, the expected listing gain and prospect, tabs for overview, charts, how the research works, the agent timeline and the 16-section report. Dark plum report page. Also called an IPO research dashboard or IPO report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d9cfe0;--dusk:#8f7aa8;--rose:#ff8fa3;--mint:#7ee0b5;--amber:#f0c36d;--line:#3a2742;--field:#24162b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,36px) clamp(14px,4vw,40px) 48px}
+h1{font:300 clamp(28px,6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
+h2{font:500 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+h3{margin:16px 0 6px;font-size:15px;color:var(--soft);font-weight:600}
+a{color:var(--rose)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.state{color:var(--dusk);margin:0 0 14px;font-size:13.5px}
+.vline{font:300 clamp(21px,3.6vw,34px)/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 12px}
+.tile{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.tile .k{display:block;font-size:13px;color:var(--dusk)}
+.tile .big{display:block;font:500 clamp(30px,5vw,42px)/1.1 "Inter Tight",Inter,sans-serif;margin:2px 0}
+.tile .sub{display:block;font-size:13.5px;color:var(--soft)}
+.prospect{margin:0 0 18px;font-size:14px;color:var(--soft)}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
+.chip.big{font-size:15px;padding:3px 14px}
+.positive{background:var(--mint);color:#0d2a1f}.negative{background:var(--rose);color:#2a0d16}.mixed{background:var(--amber);color:#2a1d05}
+.ok{background:var(--mint);color:#0d2a1f}.bad{background:var(--rose);color:#2a0d16}.warn{background:var(--amber);color:#2a1d05}
+.run{background:#9fb4ff;color:#101a3a}.mute{background:var(--dusk);color:#1a0f1f}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--rose);border-color:var(--rose);color:#2a0d16}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(14px,3vw,28px)}
+.card{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.fig{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.fig span{display:block;font-size:13px;color:var(--dusk)}.fig b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.brow{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.blab{font-size:14px;overflow-wrap:anywhere}
+.note{display:block;font-size:12.5px;color:var(--dusk)}
+.track{position:relative;height:14px;background:#2a1b31;border-radius:7px}
+.zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--dusk)}
+.fill{position:absolute;top:0;bottom:0;border-radius:7px}
+.val{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:13.5px;color:var(--soft)}.na{color:var(--dusk);font-size:14px}
+.flag{margin:8px 0}
+.hist{display:flex;align-items:flex-end;gap:2px;height:150px;margin:8px 0 26px;position:relative}
+.hcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;background:none;border:0;padding:0;cursor:pointer;border-radius:4px}
+.hbar{width:100%;border-radius:3px 3px 0 0;display:block;min-height:2px}
+.hcol[aria-pressed=true] .hbar,.hcol:hover .hbar{outline:2px solid var(--ink)}
+.hx{position:absolute;bottom:-20px;font-size:10.5px;color:var(--dusk);white-space:nowrap}
+.readout{min-height:1.5em;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button,.more{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d2a1f}
+.rng{position:absolute;top:0;bottom:0;border-radius:7px;background:#9fb4ff}
+.pipe{display:flex;gap:6px;align-items:stretch}
+.pcol{flex:1;display:flex;flex-direction:column;gap:6px}
+.pcol h3{margin:0 0 2px;font-size:13px;color:var(--dusk);text-transform:uppercase;letter-spacing:.04em}
+.arrow{align-self:flex-start;margin-top:36px;color:var(--dusk);font-size:22px;flex:0 0 auto}
+.arrow::before{content:"\2192"}
+.node{display:block;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.node b{display:block;font-size:14px}.node span{display:block;font-size:12.5px;color:var(--dusk);overflow-wrap:anywhere}
+.node[aria-pressed=true]{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.detail{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+.detail p{margin:0 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--dusk)}.kv dd{margin:0;overflow-wrap:anywhere}
+.gantt{margin-top:8px}
+.grow{display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);gap:10px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:3px 4px;text-align:left;cursor:pointer}
+.grow[aria-pressed=true]{background:var(--field);box-shadow:inset 0 0 0 1px var(--rose)}
+.grow .gl{font-size:13px;overflow-wrap:anywhere}
+.grow .track{height:12px}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dusk);padding-left:calc(28% + 14px)}
+.fl{margin:8px 0;padding-left:10px;border-left:2px solid var(--line)}
+.fl q{display:block;color:var(--soft);font-size:13px;margin-top:2px;quotes:none}
+details.sec{border-top:1px solid var(--line)}
+details.sec>summary{cursor:pointer;padding:12px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style-position:inside}
+.stitle{font-weight:500;overflow-wrap:anywhere}
+.report{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px);margin-bottom:10px;overflow-wrap:break-word}
+.report table{border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto;max-width:100%}
+.report td,.report th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.report img{max-width:100%}
+.disc{font-size:12px;color:var(--dusk);margin:28px 0 8px}
+.last{margin:0;font:500 clamp(17px,2.4vw,22px)/1.35 "Inter Tight",Inter,sans-serif}
+@media(max-width:700px){
+.pipe{flex-direction:column}.arrow{margin-top:0;padding-left:14px}.arrow::before{content:"\2193"}
+.brow{grid-template-columns:1fr auto}.brow .track{grid-column:1/-1;grid-row:2}
+.grow{grid-template-columns:1fr}.axis{padding-left:0}}
+@media(prefers-reduced-motion:no-preference){.fill,.rng,.hbar{transition:width .25s,height .25s}.tab,.node,.seg button{transition:background .15s}}
+</style></head><body><main>
+<h1>Svatantra Microfin Limited</h1>
+<p class="state">IPO research · run 10 · mode external · Finished (partial). Generated 2026-12-17 11:27 UTC.</p>
+<p class="vline">Verdict: There is not enough verified evidence to rate this IPO&#x27;s structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −7% to +60%).</p>
+<div class="tiles">
+<div class="tile"><span class="k">Chance of opening above issue price</span><span class="big">74%</span><span class="sub">stage A base rate</span></div>
+<div class="tile"><span class="k">Listing gain</span><span class="big">+9.7%</span><span class="sub">80% range -6.9% to +60.0%</span><span class="sub">typical for comparable IPOs</span></div>
+<div class="tile"><span class="k">Structure</span><span class="big">insufficient_evidence</span><span class="sub">rule-based summary rating</span></div>
+</div>
+<p class="prospect">Listing-day prospect: <span id="prospect" class="chip big mute">positive</span></p>
+<div class="tabs" role="tablist" aria-label="Sections">
+<button class="tab" role="tab" id="tab-ov" aria-controls="p-ov" aria-selected="true">Overview</button>
+<button class="tab" role="tab" id="tab-ch" aria-controls="p-ch" aria-selected="false" tabindex="-1">Charts</button>
+<button class="tab" role="tab" id="tab-hw" aria-controls="p-hw" aria-selected="false" tabindex="-1">How it works</button>
+<button class="tab" role="tab" id="tab-ag" aria-controls="p-ag" aria-selected="false" tabindex="-1">Agents</button>
+<button class="tab" role="tab" id="tab-rp" aria-controls="p-rp" aria-selected="false" tabindex="-1">Report</button>
+</div>
+<section class="panel" role="tabpanel" id="p-ov" aria-labelledby="tab-ov"><div id="ov"></div></section>
+<section class="panel" role="tabpanel" id="p-ch" aria-labelledby="tab-ch" hidden><div id="ch"></div></section>
+<section class="panel" role="tabpanel" id="p-hw" aria-labelledby="tab-hw" hidden>
+<p class="small">Left to right: where the data comes from, who works on it, the code that produces every number, the quote check, the verdict.</p>
+<div class="pipe" id="pipe"></div><div class="detail" id="pdetail" aria-live="polite"></div></section>
+<section class="panel" role="tabpanel" id="p-ag" aria-labelledby="tab-ag" hidden>
+<div class="gantt" id="gantt"></div><div class="detail" id="gdetail" aria-live="polite"></div></section>
+<section class="panel" role="tabpanel" id="p-rp" aria-labelledby="tab-rp" hidden><details class="sec"><summary><span class="stitle">1. Executive summary</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Svatantra Microfin Limited (microfinance NBFC; bidding closes 18 Dec 2026).</strong> Research summary, education only.</p>
+<ul>
+<li><strong>Business quality:</strong> the rule engine could not rate it (axis_assessment: insufficient evidence; its checks suit operating companies). From the RHP: AUM ₹259,326.68 million at 30 Sep 2026; FY26 NIM 12.18%, ROE 15.63%, credit cost 3.04% of average AUM, total CRAR 23.12% (financial_interpretation). Gross Stage 3 fell to 1.12% (Sep 2026) from 2.10% a year earlier, but write-offs were large (₹6,348.61 million in FY26 for the MFI entity) and Stage 3 coverage fell to 62.23%.</li>
+<li><strong>Earnings:</strong> restated PAT of ₹6,953.06 million in H1 FY27 exceeds all of FY26 (₹6,493.99 million), mainly because impairment fell 40.49%; not safe to extrapolate. Operating cash flow was negative (₹53,926.07 million used in FY26), funded by borrowings, 84.13% of them floating-rate.</li>
+<li><strong>Valuation:</strong> insufficient evidence. The RHP leaves price-band multiples as [●]; peer P/E is 8.04–20.07 and peer P/B 0.94–2.02 (valuation_narrative); the platform computed no issuer multiple.</li>
+<li><strong>Governance/forensics:</strong> insufficient evidence from rules. Points to note from the RHP (drhp_governance, drhp_litigation): a corporate co-promoter that the RHP says lacks experience in this line of business; promoter structure formalised in July 2026; auditor audit-trail modifications and multiple auditor changes; a Delhi High Court trademark suit over the logo. No rule-based red flag triggered, and most could not be evaluated.</li>
+<li><strong>Listing outlook:</strong> stage A only; no subscription or grey-market data. Base rates, not a forecast (prediction): gain above 0 at 0.7356, loss 0.226.</li>
+</ul>
+<p>Missing information: No rule-based score for any axis (insufficient evidence).; Price-band multiples blank in RHP; no subscription or GMP data.</p>
+</div></details><details class="sec"><summary><span class="stitle">2. Issue snapshot</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Resolve the IPO</strong> (<code>resolve_ipo</code>, code)</p>
+<p>Source: Manual entry (operator) (data class <strong>unverified</strong>, reliability D). Missing values are shown as not available.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>company_name</td>
+<td>Svatantra Microfin Limited</td>
+</tr>
+<tr>
+<td>status</td>
+<td>open</td>
+</tr>
+<tr>
+<td>board</td>
+<td>mainboard</td>
+</tr>
+<tr>
+<td>exchanges</td>
+<td>NSE, BSE</td>
+</tr>
+<tr>
+<td>open_date</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td>close_date</td>
+<td>2026-12-18</td>
+</tr>
+<tr>
+<td>listing_date</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td>price_band_low</td>
+<td>104</td>
+</tr>
+<tr>
+<td>price_band_high</td>
+<td>110</td>
+</tr>
+<tr>
+<td>issue_price</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>lot_size</td>
+<td>136</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>10</td>
+</tr>
+<tr>
+<td>issue_size_cr</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>1,365</td>
+</tr>
+<tr>
+<td>ofs_cr</td>
+<td>750</td>
+</tr>
+<tr>
+<td>ofs_fraction</td>
+<td>35.5%</td>
+</tr>
+<tr>
+<td>promoter_holding_pre</td>
+<td>0.5997</td>
+</tr>
+<tr>
+<td>promoter_holding_post</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>lead_managers</td>
+<td>["Axis Capital", "Avendus", "IIFL Capital", "Kotak Mahindra Capital", "SBI Capital Markets"]</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India</td>
+</tr>
+<tr>
+<td>sector</td>
+<td>Financial Services</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>RHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>10</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>1,365</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>ofs_cr</td>
+<td>750</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>offer_size_cr</td>
+<td>2,115</td>
+<td>13</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_open_date</td>
+<td>2026-12-16</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_close_date</td>
+<td>2026-12-18</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>anchor_bid_date</td>
+<td>2026-12-15</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Axis Capital Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Avendus Capital Private Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>IIFL Capital Services Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Capital</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Company Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>SBI Capital Markets Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>promoter_holding_pre_pct</td>
+<td>60.23</td>
+<td>65</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="sec"><summary><span class="stitle">3. Business overview</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Business overview (RHP)</strong> (<code>drhp_business</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Svatantra Microfin is a JLG-based NBFC-MFI (88.13% of AUM microfinance) with a secured housing-finance subsidiary. Reported asset-quality ratios are strong, but write-offs are large relative to Stage 3 stock, state concentration (top 3 states 54.43%) and bank-dependent funding are notable. Industry rankings come from a CRISIL report commissioned by the company.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Business is predominantly JLG-model microfinance for women borrowers in rural/semi-urban areas; microfinance is 88.13% of consolidated AUM (₹228,546.84 million at 30 Sep 2026) and secured/housing lending is 11.87%. — doc 7 p.251 “Microfinance, which continues to be the cornerstone of our operations, contributed 88.13% (₹ 228,546.84 million) of our AUM as of September 30, 2026, while secured lending products, which support portfolio” <em>(quote_matched)</em>; doc 7 p.253 “Women borrowers comprised 99.58% of our Company’s total active borrowers as of September 30, 2026.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> Company is promoted by Ananya Birla (Aditya Birla Group family); it reports being the second largest NBFC-MFI by microfinance AUM, with MFI AUM ₹210,932.22 million at 31 Mar 2026 (CRISIL report commissioned and paid for by the company). — doc 7 p.252 “Our Company is the second largest non-banking financial company – microfinance institution (“NBFC-MFI”) in India as of” <em>(quote_matched)</em>; doc 7 p.251 “The CRISIL Report has been exclusively” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Growth has been inorganic and rapid: Chaitanya India Fin Credit (CIFCPL) acquired Nov 2023 and amalgamated into the company from 21 Mar 2026; consolidated AUM grew 43.57% in the six months to 30 Sep 2026 after 38.68% in FY2026. Integration and fast growth are an execution/asset-quality risk to monitor. — doc 7 p.251 “Our Company acquired 100.00% stake in Chaitanya India Fin Credit Private Limited, an NBFC-MFI, which became our wholly owned subsidiary with effect from” <em>(quote_matched)</em>; doc 7 p.256 “AUM Growth(9)” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[unverified · fact · high]</strong> Reported asset quality (MFI entity): Gross Stage 3 ratio 0.92% (30 Sep 2026), 1.19% (FY26), 2.24% (FY25), 1.99% (FY24); Net Stage 3 ratio 0.22%, 0.28%, 0.41%, 0.22%; Stage 3 loan coverage 75.78% at 30 Sep 2026 vs 88.98% at 31 Mar 2024. — doc 7 p.345 “Gross Stage 3 Ratio (%)(5) (C/D)  0.92%  1.94%  1.19%  2.24%  1.99%” <em>(quote_matched)</em>; doc 7 p.345 “Net Stage 3 Ratio (%)(12) (J = I/ (D – G))  0.22%  0.38%  0.28%  0.41%  0.22%” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Write-offs are large relative to Stage 3 stock: MFI write-offs were ₹6,348.61 million in FY26 and ₹4,723.80 million in FY25 against Gross Stage 3 loans of ₹2,196.59 million and ₹2,857.91 million at those year-ends; ₹1,583.91 million written off in the six months to 30 Sep 2026. Low reported Stage 3 ratios therefore reflect substantial write-offs; recoveries on written-off loans were ₹570.01 million in FY26. — doc 7 p.345 “Write-offs(10)  1,583.91  3,699.83  6,348.61  4,723.80  3,189.36” <em>(quote_matched)</em>; doc 7 p.345 “Stage 3(3) (C)  1,888.33  2,645.44  2,196.59  2,857.91  2,413.74” <em>(quote_matched)</em>; doc 7 p.254 “Our Company has made a recovery against loans written off amounting to ₹ 319.90 million, ₹ 570.01 million, ₹” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · medium]</strong> Collection efficiency (overall, MFI entity) was 98.68% in the six months to 30 Sep 2026, 96.21% in FY26, 96.93% in FY25 and 97.77% in FY24; X-bucket efficiency 99.51% in FY26. Average monthly Stage 1 roll-forward was 0.44% in FY26. — doc 7 p.345 “Collection Efficiency (Overall) (%)(13)  98.68%  95.36%  96.21%  96.93%  97.77%” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Geographic concentration is moderate at state level: top state 23.16%, top three states 54.43% and top five states 73.12% of AUM-MFI at 30 Sep 2026 (top 10 states 92.78%); top district 2.74% and top 100 districts 67.41%. Top 10 states include Bihar, Uttar Pradesh, Karnataka, Maharashtra and West Bengal; the company itself cites the Karnataka crisis as a past stress event. — doc 7 p.260 “Top three states 124,395.22 54.43%” <em>(quote_matched)</em>; doc 7 p.260 “Our top 10 states include Bihar, Uttar Pradesh, Karnataka, Maharashtra, West Bengal, Madhya Pradesh, Jharkhand, Tamil Nadu,” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · high]</strong> Funding: 52 lender relationships; borrowings 77.27% term loans, 2.65% capital-market instruments and 19.79% securitisation/direct assignment; private-sector banks supply 55.22% of borrowings. Cost of borrowings 8.14% in FY26 vs 9.96% in FY25 and 4.16% for the six months to 30 Sep 2026 (not annualised); company shows total borrowings of ₹191,223.18 million and debt/equity of 3.50x at 30 Sep 2026. Heavy bank dependence is a refinancing/regulatory-sensitivity point. — doc 7 p.255 “Our total borrowings mix by value comprised 16.94% from public sector” <em>(quote_matched)</em>; doc 7 p.256 “Cost of borrowings(22)  (%) 4.16% 4.62% 8.14% 9.96%” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[unverified · fact · high]</strong> Capital adequacy: total CRAR of the company 22.01% (30 Sep 2026), 23.12% (FY26), 26.33% (FY25), 19.25% (FY24); Tier I 20.99%, 22.83%, 23.18%, 14.91%. CRAR has declined from FY25 with AUM growth, though remains well above regulatory minimum levels per the table shown. — doc 7 p.256 “Total CRAR – our Company(36) (%) 22.01% 25.21% 23.12% 26.33% 19.25%” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[unverified · fact · medium]</strong> Profitability has recovered strongly: restated PAT ₹6,953.06 million for the six months to 30 Sep 2026 (vs ₹1,586.01 million a year earlier) and ₹6,493.99 million in FY26 (₹4,453.82 million FY25). Cost to income ratio 49.73% in FY26. — doc 7 p.256 “Restated Profit for the period/ year after tax  (₹ million) 6,953.06 1,586.01 6,493.99 4,453.82 3,451.38” <em>(quote_matched)</em> (confidence 0.8)</li>
+</ul>
+<p>Missing information: Detail of exposures to individual states by name beyond top-10 list not read; Pages 267-298 of business section only partially read</p>
+<p>Contradiction (n/a): Cost of borrowings for the six months is stated as 4.17% in the overview text but 4.16% in the metrics table; FY26 is 8.15% in text vs 8.14% in table (rounding/definition differences).</p>
+</div></details><details class="sec"><summary><span class="stitle">4. Industry &amp; competition</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Industry &amp; competition</strong> (<code>industry_analysis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/haiku); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Indian microfinance 2025–26 (run 10, Svatantra), retry. Evidence limited to verbatim search-result titles and the RHP industry section. Sector signals: a reported delinquency decline with a shrinking portfolio, MFIN's 'past peak' view, and mixed listed-peer Q2 FY27 results. The RHP industry section is issuer-commissioned (CRISIL MI&amp;A). Numeric claims that could not be tied to a retained verbatim quote (SIDBI 1.89%, Equifax 180+ DPD 16%, RBI FSR wording, CreditAccess GNPA, Fusion) are dropped.</p>
+<ul>
+<li><strong>[unverified · reported_claim · medium]</strong> The offer's industry section was prepared by CRISIL MI&amp;A, commissioned and paid for by the issuer. Its statements should be treated as issuer-commissioned reported claims. — doc 7 p.151 “exclusively commissioned and paid for by us” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> MFIN has said the microfinance sector is past the peak of its recent stress cycle, with fresh disbursements showing improved portfolio performance. — “India’s microfinance sector past stress peak, portfolio quality improves: MFIN” <a href="https://www.businesstoday.in/amp/latest/economy/story/indias-microfinance-sector-past-stress-peak-portfolio-quality-improves-mfin-518542-2026-02-28">https://www.businesstoday.in/amp/latest/economy/story/indias-microfinance-sector-past-stress-peak-portfolio-quality-improves-mfin-518542-2026-02-28</a> <em>(unverified)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> Equifax reports delinquencies at record lows and a resilient sector amid a credit slowdown; the portfolio contracted 9% and 30+ DPD delinquency was 2.1% in May 2026 per the same report title. — “india s microfinance sector stabilises further delinquencies fall to 2 1 portfolio contracts 9 equifax insights report” <a href="https://www.equifax.co.in/about-equifax/press-releases/-/intlpress/india-s-microfinance-sector-stabilises-further-delinquencies-fall-to-2-1-portfolio-contracts-9-equifax-insights-report">https://www.equifax.co.in/about-equifax/press-releases/-/intlpress/india-s-microfinance-sector-stabilises-further-delinquencies-fall-to-2-1-portfolio-contracts-9-equifax-insights-report</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Reported: microfinance portfolios continue to shrink as lenders tighten underwriting standards amid continued stress. — “Microfinance portfolios continue to shrink as lenders tighten underwriting standards amid continued stress” <a href="https://www.businesstoday.in/amp/industry/banks/story/microfinance-portfolios-continue-to-shrink-as-lenders-tighten-underwriting-standards-amid-continued-stress-520831-2026-03-16">https://www.businesstoday.in/amp/industry/banks/story/microfinance-portfolios-continue-to-shrink-as-lenders-tighten-underwriting-standards-amid-continued-stress-520831-2026-03-16</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> Reported: CreditAccess Grameen Q2 FY27 PAT rose about 299% YoY to ₹502 cr. — “CreditAccess Grameen Q2 FY27 PAT jumps 299% to Rs 502cr” <a href="https://www.multibagg.ai/market-pulse/articles/creditaccess-grameen-q2-fy27-results-cmvkx9c95001a2ls0jddvtjkt">https://www.multibagg.ai/market-pulse/articles/creditaccess-grameen-q2-fy27-results-cmvkx9c95001a2ls0jddvtjkt</a> <em>(unverified)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Reported: Spandana Sphoorty Q2 FY27 profit was ₹18 cr with NIM at 13.6%. — “Spandana Q2 profit reaches Rs 18 crore as NIM rises to 13.6%” <a href="https://www.multibagg.ai/market-pulse/articles/spandana-q2-profit-nim-expansion-concall-cmw3lrttp00cgjk2r8t09584i">https://www.multibagg.ai/market-pulse/articles/spandana-q2-profit-nim-expansion-concall-cmw3lrttp00cgjk2r8t09584i</a> <em>(unverified)</em> (confidence 0.5)</li>
+</ul>
+<p>Missing information: SIDBI/Equifax delinquency figures in full text (not quotable from retained snippets); Equifax 180+ DPD stress figures; RBI FSR and MFIN primary releases checked directly; CreditAccess Grameen GNPA, reconciled to its filing (sources conflict: 1.79% vs 4.04% in search summaries); Fusion Finance Q2 FY27 figures (no retained quotable source); Listed peer share-price performance; independent market-size data</p>
+<p>Contradiction (n/a): CreditAccess Grameen GNPA differs across search summaries (1.79% vs 4.04%); not used as evidence. Sector delinquency timing and basis also differ across sources.</p>
+</div></details><details class="sec"><summary><span class="stitle">5. Financial analysis</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Extract restated financials</strong> (<code>financial_extract</code>, code)</p>
+<p>25 financial line(s); periods: As at March 31, 2024, As at March 31, 2025, As at March 31, 2026, As at September 30, 2025, As at September 30, 2026; units: million.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Line item</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Cash and cash equivalents</td>
+<td>5,083</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Trade receivables</td>
+<td>79.26</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>TOTAL ASSETS</td>
+<td>2.507e+05</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Other equity</td>
+<td>4.656e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Equity attributable to Owners of the Holding Company</td>
+<td>5.459e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2025</td>
+<td>Cash and cash equivalents</td>
+<td>5,780</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2025</td>
+<td>Trade receivables</td>
+<td>55.41</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2025</td>
+<td>TOTAL ASSETS</td>
+<td>1.709e+05</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2025</td>
+<td>Other equity</td>
+<td>3.022e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2025</td>
+<td>Equity attributable to Owners of the Holding Company</td>
+<td>3.73e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Cash and cash equivalents</td>
+<td>2.145e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Trade receivables</td>
+<td>117.2</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>TOTAL ASSETS</td>
+<td>2.384e+05</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Other equity</td>
+<td>3.935e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Equity attributable to Owners of the Holding Company</td>
+<td>4.738e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2025</td>
+<td>Cash and cash equivalents</td>
+<td>7,290</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2025</td>
+<td>Trade receivables</td>
+<td>46.7</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2025</td>
+<td>TOTAL ASSETS</td>
+<td>1.593e+05</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2025</td>
+<td>Other equity</td>
+<td>2.862e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2025</td>
+<td>Equity attributable to Owners of the Holding Company</td>
+<td>3.57e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2024</td>
+<td>Cash and cash equivalents</td>
+<td>1.442e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2024</td>
+<td>Trade receivables</td>
+<td>42.83</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2024</td>
+<td>TOTAL ASSETS</td>
+<td>1.568e+05</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2024</td>
+<td>Other equity</td>
+<td>8,476</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2024</td>
+<td>Equity attributable to Owners of the Holding Company</td>
+<td>2.37e+04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Compute financial ratios</strong> (<code>ratios</code>, code)</p>
+<p>Ratios computed by <code>analytics.ratios</code> (data class derived):</p>
+<table>
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Period</th>
+<th>Missing inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>roe</td>
+<td>not available</td>
+<td>fraction</td>
+<td>pat / average(net_worth[latest], net_worth[prior])  (closing net worth if prior unavailable)</td>
+<td>As at September 30, 2026</td>
+<td>pat</td>
+</tr>
+<tr>
+<td>roce</td>
+<td>not available</td>
+<td>fraction</td>
+<td>(pbt + finance_costs) / capital_employed; capital_employed = total_assets - current_liabilities, else net_worth + total_borrowings</td>
+<td>As at September 30, 2026</td>
+<td>pbt, finance_costs, current_liabilities or (net_worth and total_borrowings)</td>
+</tr>
+<tr>
+<td>pat_cagr</td>
+<td>not available</td>
+<td>fraction</td>
+<td>(pat[latest]/pat[oldest])^(1/n_years) - 1</td>
+<td>As at September 30, 2026</td>
+<td>pat: need latest + &gt;=1 earlier annual period</td>
+</tr>
+<tr>
+<td>cfo_to_pat</td>
+<td>not available</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 1 annual period(s)</td>
+<td>As at September 30, 2026</td>
+<td>cfo, pat</td>
+</tr>
+<tr>
+<td>pat_margin</td>
+<td>not available</td>
+<td>fraction</td>
+<td>pat / revenue</td>
+<td>As at September 30, 2026</td>
+<td>pat, revenue</td>
+</tr>
+<tr>
+<td>pbt_margin</td>
+<td>not available</td>
+<td>fraction</td>
+<td>pbt / revenue</td>
+<td>As at September 30, 2026</td>
+<td>pbt, revenue</td>
+</tr>
+<tr>
+<td>payable_days</td>
+<td>not available</td>
+<td>days</td>
+<td>trade_payables / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>As at September 30, 2026</td>
+<td>trade_payables, cost_of_materials</td>
+</tr>
+<tr>
+<td>revenue_cagr</td>
+<td>not available</td>
+<td>fraction</td>
+<td>(revenue[latest]/revenue[oldest])^(1/n_years) - 1</td>
+<td>As at September 30, 2026</td>
+<td>revenue: need latest + &gt;=1 earlier annual period</td>
+</tr>
+<tr>
+<td>cfo_to_ebitda</td>
+<td>not available</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 1 annual period(s)</td>
+<td>As at September 30, 2026</td>
+<td>cfo, ebitda</td>
+</tr>
+<tr>
+<td>cfo_to_pat_3y</td>
+<td>not available</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 3 annual period(s)</td>
+<td>As at September 30, 2026</td>
+<td>cfo, pat, cfo[prev1], pat[prev1], cfo[prev2], pat[prev2]</td>
+</tr>
+<tr>
+<td>ebitda_margin</td>
+<td>not available</td>
+<td>fraction</td>
+<td>ebitda / revenue</td>
+<td>As at September 30, 2026</td>
+<td>ebitda, revenue</td>
+</tr>
+<tr>
+<td>asset_turnover</td>
+<td>not available</td>
+<td>x</td>
+<td>revenue / average(total_assets[latest], total_assets[prior])  (closing if prior unavailable)</td>
+<td>As at September 30, 2026</td>
+<td>revenue</td>
+</tr>
+<tr>
+<td>debt_to_equity</td>
+<td>not available</td>
+<td>x</td>
+<td>total_borrowings / net_worth</td>
+<td>As at September 30, 2026</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>interest_cover</td>
+<td>not available</td>
+<td>x</td>
+<td>(pbt + finance_costs) / finance_costs</td>
+<td>As at September 30, 2026</td>
+<td>pbt, finance_costs</td>
+</tr>
+<tr>
+<td>inventory_days</td>
+<td>not available</td>
+<td>days</td>
+<td>inventories / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>As at September 30, 2026</td>
+<td>inventories, cost_of_materials</td>
+</tr>
+<tr>
+<td>pat_growth_yoy</td>
+<td>not available</td>
+<td>fraction</td>
+<td>pat[latest]/pat[prior] - 1</td>
+<td>As at September 30, 2026</td>
+<td>pat, pat[prev1]</td>
+</tr>
+<tr>
+<td>receivable_days</td>
+<td>not available</td>
+<td>days</td>
+<td>trade_receivables / revenue * 365  (closing balance, annual periods)</td>
+<td>As at September 30, 2026</td>
+<td>revenue</td>
+</tr>
+<tr>
+<td>cfo_to_ebitda_3y</td>
+<td>not available</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 3 annual period(s)</td>
+<td>As at September 30, 2026</td>
+<td>cfo, ebitda, cfo[prev1], ebitda[prev1], cfo[prev2], ebitda[prev2]</td>
+</tr>
+<tr>
+<td>ebitda_growth_yoy</td>
+<td>not available</td>
+<td>fraction</td>
+<td>ebitda[latest]/ebitda[prior] - 1</td>
+<td>As at September 30, 2026</td>
+<td>ebitda, ebitda[prev1]</td>
+</tr>
+<tr>
+<td>revenue_growth_yoy</td>
+<td>not available</td>
+<td>fraction</td>
+<td>revenue[latest]/revenue[prior] - 1</td>
+<td>As at September 30, 2026</td>
+<td>revenue, revenue[prev1]</td>
+</tr>
+<tr>
+<td>working_capital_trend</td>
+<td>not available</td>
+<td>days</td>
+<td>cash_conversion_cycle[latest] - cash_conversion_cycle[oldest]; ccc = receivable_days + inventory_days - payable_days</td>
+<td>As at September 30, 2026</td>
+<td>trade_receivables, inventories, trade_payables, cost_of_materials over &gt;=2 periods</td>
+</tr>
+<tr>
+<td>receivable_days_change</td>
+<td>not available</td>
+<td>fraction</td>
+<td>(receivable_days[latest] - receivable_days[oldest]) / receivable_days[oldest]</td>
+<td>As at September 30, 2026</td>
+<td>receivable_days: need &gt;=2 annual periods with trade_receivables and revenue</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Financial interpretation</strong> (<code>financial_interpretation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Lender metrics read from the RHP (₹ million unless stated; H1 figures not annualised). AUM ₹259,326.68 mn at 30 Sep 2026 (₹238,177.77 mn Mar 2026; ₹164,716.12 mn Mar 2024). FY26 NIM 12.18%, ROE 15.63%, credit cost 3.04% of average AUM, CRAR 23.12% (22.01% Sep 2026). Gross Stage 3 fell to 1.12% (Sep 2026) from 2.10% a year earlier, but with heavy write-offs and falling coverage (62.23%). H1 FY27 PAT of ₹6,953.06 mn exceeds all of FY26 mainly because impairment fell 40.49%; do not extrapolate. Operating cash flow is deeply negative as the book grows. The platform's code-computed ratios are null for this lender (business-quality rules do not suit an NBFC), so no system:// numbers are used.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> AUM (₹ million, all figures from RHP) rose from 164,716.12 (31 Mar 2024) to 171,744.56 (Mar 2025) and 238,177.77 (Mar 2026), and was 259,326.68 at 30 Sep 2026 vs 180,623.27 at 30 Sep 2025. FY25 growth was muted, followed by a sharp FY26 expansion. — doc 7 p.341 “AUM (₹ million)(1) 259,326.68 180,623.27 238,177.77 171,744.56 164,716.12” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · high]</strong> Net Interest Income / Net Interest Margin: NII was ₹ million 18,606.61 (H1 FY27, not annualised), 24,964.81 (FY26), 19,203.24 (FY25), 12,427.29 (FY24); NIM was 7.48% (H1 FY27, not annualised), 12.18% (FY26), 11.41% (FY25), 9.75% (FY24). Half-year NIM is not comparable to full-year figures. — doc 7 p.481 “Net Interest Margin (%)(3) (V/ I*100) 7.48% 6.26% 12.18% 11.41% 9.75%” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · medium]</strong> Cost of borrowings fell to 8.14% in FY26 from 9.96% in FY25; the H1 FY27 figure of 4.16% (vs 4.62% in H1 FY26) is for six months and not annualised, so it is not directly comparable. Average cost of incremental borrowings was 7.75% in H1 FY27 and 8.27% in FY26 per the RHP. — doc 7 p.342 “Cost of Borrowings (%)(9) 4.16% 4.62% 8.14% 9.96% NA” <em>(quote_matched)</em>; doc 7 p.342 “Average Cost of Incremental Borrowings (%)(10) 7.75% 8.60% 8.27% 9.25% 9.60%” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Asset quality: Gross Stage 3 ratio (company-level) improved to 1.12% at 30 Sep 2026 from 2.10% a year earlier (1.37% Mar 2026, 2.34% Mar 2025, 2.00% Mar 2024); Net Stage 3 ratio was 0.43%, 0.66%, 0.48%, 0.67%, 0.42% over the same dates. Stage 3 loan loss coverage fell from 79.26% (Mar 2024) to 62.23% (Sep 2026), so the headline improvement coincides with thinner coverage. — doc 7 p.344 “Gross Stage 3 Ratio (%)(5) (C/D) 1.12% 2.10% 1.37% 2.34% 2.00%” <em>(quote_matched)</em>; doc 7 p.344 “Net Stage 3 Ratio (%)(11) (J = I/ (D – G)) 0.43% 0.66% 0.48% 0.67% 0.42%” <em>(quote_matched)</em>; doc 7 p.344 “Gross Stage 3 Loans Loss Allowance Coverage Ratio (%)(12) (K = G/C) 62.23% 69.08% 65.10% 71.75% 79.26%” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> The improvement in Stage 3 is helped by write-offs: for the MFI entity, write-offs were ₹ million 6,348.61 in FY26, 4,723.80 in FY25 and 3,189.36 in FY24 (1,583.91 in H1 FY27), large relative to Stage 3 stocks of about 2,000-2,900. Reported GNPA therefore understates credit losses; credit cost is better judged via impairment/AUM. — doc 7 p.345 “Write-offs(10) 1,583.91 3,699.83 6,348.61 4,723.80 3,189.36” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · high]</strong> Credit cost: impairment on financial instruments as a percentage of Average AUM was 3.04% in FY26, 3.14% in FY25 and 3.26% in FY24, and 0.86% for H1 FY27 (not annualised) vs 2.05% in H1 FY26. — doc 7 p.341 “Impairment on financial instruments as a percentage of Average AUM (%)(10) 0.86% 2.05% 3.04% 3.14% 3.26%” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · high]</strong> Returns: Return on Average Equity was 13.64% (H1 FY27, not annualised), 15.63% (FY26), 15.00% (FY25) and 18.12% (FY24); Return on Average AUM (ROA proxy) was 2.80%, 3.17%, 2.65% and 2.71%. Leverage (avg AUM/avg equity) fell from 6.69x to 4.93x as equity was built up, diluting ROE. — doc 7 p.341 “Return on Average Equity (%)(14) 13.64% 4.35% 15.63% 15.00% 18.12%” <em>(quote_matched)</em>; doc 7 p.341 “(%)(12) 2.80% 0.90% 3.17% 2.65% 2.71%” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · high]</strong> Capital adequacy: the Company's total CRAR was 22.01% at 30 Sep 2026, 25.21% (Sep 2025), 23.12% (Mar 2026), 26.33% (Mar 2025) and 19.25% (Mar 2024) against a 15.00% regulatory minimum, with Tier I of 20.99% in Sep 2026. Capital is ample, but the ratio has drifted down as the book grew. — doc 7 p.41 “Total CRAR (%) 22.01% 25.21% 23.12% 26.33% 19.25%” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · medium]</strong> Collection efficiency (overall, MFI entity) was 98.68% in H1 FY27, 95.36% in H1 FY26, 96.21% in FY26, 96.93% in FY25 and 97.77% in FY24; X-bucket efficiency stayed at about 99.3-99.7%. H1 FY26 shows a dip that preceded the H1 FY27 recovery. — doc 7 p.345 “Collection Efficiency (Overall) (%)(13) 98.68% 95.36% 96.21% 96.93% 97.77%” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · reported_claim · high]</strong> MD&amp;A attributes the 40.49% fall in H1 FY27 impairment (₹ million 3,608.10 to 2,147.07) primarily to lower loans written off (₹ million 3,716.84 to 1,625.33) and the Gross Stage 3 improvement, partly offset by growth in gross loans of 46.66%. Profit jump in H1 FY27 therefore rests largely on lower credit cost. — doc 7 p.500 “Our impairment on financial instruments decreased by 40.49% from ₹3,608.10 million in the six months ended September 30, 2025 to ₹2,147.07 million in the six months ended September 30, 2026.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Restated PAT was ₹ million 6,953.06 in H1 FY27 versus 1,586.01 in H1 FY26, and 6,493.99 in FY26 (4,453.82 FY25; 3,451.38 FY24); half-year PAT already exceeds the full FY26 figure, driven by the credit-cost swing, so H1 FY27 should not be extrapolated. — doc 7 p.82 “Restated Profit for the period/year after tax (A)” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> MD&amp;A: finance costs rose 36.22% (₹ million 5,762.89 to 7,850.43) mainly on higher Total Borrowings supporting 46.66% loan growth, partly offset by a lower cost of borrowings ratio. — doc 7 p.500 “Our finance costs increased by 36.22% from ₹5,762.89 million in the six months ended September 30, 2025 to ₹7,850.43 million in the six months ended September 30, 2026.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> A new cost item: credit guarantee fee rose from nil to ₹ million 773.18 in H1 FY27 after the Company availed cover under the CGFMU scheme, inflating other expenses; the MD&amp;A does not say whether this lowers future credit losses. — doc 7 p.500 “an increase in credit guarantee fee from nil in the six months ended September 30, 2025 to ₹773.18 million in the six months ended September 30, 2026.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · reported_claim · low]</strong> Other income growth of 35.36% in H1 FY27 came mainly from higher recoveries against loans written off (₹ million 183.91 to 319.90), a non-core, potentially non-recurring item. — doc 7 p.500 “higher recoveries against loans written off, which increased from ₹183.91 million in the six months ended September 30, 2025 to ₹319.90 million in the six months ended September 30, 2026” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Cash flow: operations consumed cash of ₹ million 16,901.82 in H1 FY27 and 53,926.07 in FY26 (loan book growth is booked in operating cash flow), so profits are funded by borrowings (₹ million 191,223.18 total at 30 Sep 2026) rather than self-generated cash; typical for a growing lender but leaves a refinancing dependence. — doc 7 p.510 “Cash used in operations for the six months ended September 30, 2026 was ₹ 16,901.82 million.” <em>(quote_matched)</em>; doc 7 p.510 “Cash used in operations for Fiscal 2026 was ₹ 53,926.07 million.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Funding is floating-rate heavy: floating-rate borrowings were 84.13% of total at 30 Sep 2026 (68.80% at Mar 2024), exposing NIM to rate moves (the MD&amp;A cites a rise in RBI policy rates in H1 FY27). — doc 7 p.481 “Variable rate borrowings as percentage of total borrowings (IV = III/ V) (%) 84.13% 82.44% 81.74% 82.19% 68.80%” <em>(quote_matched)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: Platform ratios (growth, ROE, CFO conversion) are null; none cited.; FY27 H2 trends and guidance are not in the RHP.; Collection efficiency is disclosed for the MFI entity only; no group-wide figure.; Stage-wise restructured/moratorium book not read.</p>
+</div></details><details class="sec"><summary><span class="stitle">6. DRHP/RHP forensic findings</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Risk factors (RHP)</strong> (<code>drhp_risk_factors</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Key RHP risks: portfolio growth far above a contracting industry (MFI AUM +41.55% in FY26 vs industry -13.18%), 67.24% of AUM in five states, DA-income dependence of profits, cash-heavy collections and fraud history, RBI/loan-waiver policy risk, bank-dependent funding, and pre-IPO issues below the offer price. Reported Stage 3 ratios are low but sit alongside large write-offs.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Growth risk: the company's MFI AUM rose 41.55% in FY2026 (₹149,020.66 million to ₹210,932.22 million) while, per CRISIL, industry microfinance AUM contracted 13.18% in FY2026 and 0.79% in the six months to 30 Sep 2026. The RHP itself warns that loans originated in rapid growth may deteriorate as they season; this is the central credit-quality risk for a lender expanding against the cycle. — doc 7 p.48 “The microfinance industry in India experienced a contraction in AUM of 13.18% in Fiscal 2026” <em>(quote_matched)</em>; doc 7 p.48 “our AUM – MFI increased by 41.55% from ₹149,020.66 million as of March 31, 2025 to ₹210,932.22 million as of March 31, 2026” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Consolidated asset quality per the risk-factor table: Gross Stage 3 ratio 1.12% (30 Sep 2026), 1.37% (FY26), 2.34% (FY25), 2.00% (FY24); Gross Stage 3 loans ₹2,895.35 million at 31 Mar 2026. The RHP flags that NPAs and provisions may rise as the portfolio matures. Read together with large MFI write-offs (₹6,348.61 million in FY26 per the asset-quality table), low Stage 3 ratios partly reflect write-offs rather than absence of stress. — doc 7 p.31 “Our Gross Stage 3 Ratio was 1.12%, 2.10%, 1.37%, 2.34% and 2.00% as of September 30, 2026 and 2025 and as of March 31, 2026, 2025 and 2024, respectively.” <em>(quote_matched)</em>; doc 7 p.345 “Write-offs(10) 1,583.91 3,699.83 6,348.61 4,723.80 3,189.36” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · high]</strong> Geographic concentration: 67.24% of consolidated AUM at 30 Sep 2026 came from five states (Bihar, Uttar Pradesh, Maharashtra, Karnataka, West Bengal); Bihar alone was 20.41% and Karnataka 11.58% (Karnataka is where the sector's regional crisis occurred). — doc 7 p.45 “67.24% of our AUM was derived from our operations in five states, namely Bihar, Uttar Pradesh, Maharashtra, Karnataka and West Bengal.” <em>(quote_matched)</em>; doc 7 p.45 “Bihar 52,939.49 20.41%” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[unverified · fact · high]</strong> Earnings quality: a significant portion of profit after tax comes from upfront income on direct-assignment (DA) transactions. DA upfront income was ₹3,288.45 million in FY26; net impact on profit before tax was +₹715.35 million in FY26 but ₹(594.64) million in the six months to 30 Sep 2026 as amortisation exceeded upfront gains. — doc 7 p.38 “A significant portion of our profit after tax has been represented by income recognised upfront on direct assignment transactions” <em>(quote_matched)</em>; doc 7 p.38 “DA upfront income (₹ million) 912.50 1,005.60 3,288.45 2,366.49 1,860.90” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Operational/fraud risk: collections are largely in cash (74.69% of collections in the six months to 30 Sep 2026, 79.22% in FY26, 90.14% in FY24) and the company says it experienced fraud, forgery and misappropriation by employees and borrowers in the last three fiscal years. The falling cash share is a positive trend, but the exposure remains. — doc 7 p.52 “Amount of cash collected, as a percentage of total collections (%) 74.69% 81.38% 79.22% 86.63% 90.14%” <em>(quote_matched)</em>; doc 7 p.52 “our Company has experienced acts of fraud, forgery and misappropriation committed by or involving our borrowers and employees.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Regulatory and policy risk: as an NBFC-MFI (and housing finance subsidiary under NHB), the company must keep CRAR of at least 15.00% with Tier I of 10.00%; the RHP also flags the risk of loan-waiver or debt-relief announcements by governments hurting repayment behaviour of low-income rural borrowers, even if not applicable to its loans. — doc 7 p.41 “we are required to maintain CRAR consisting of Tier I and Tier II capital of at least 15.00%” <em>(quote_matched)</em>; doc 7 p.62 “Our microfinance borrowers are primarily low-income individuals located in rural and semi-urban areas.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Funding risk: lenders can recall loans at any time subject to terms, the company has covenants under financing arrangements, and the company reports negative cash flows from operations in the past. Borrowings are mostly bank term loans, so liquidity depends on continued bank and securitisation access. — doc 7 p.45 “20. We have availed loans which may be recalled by the lenders, subject to the terms and conditions of their grant, at any time” <em>(quote_matched)</em>; doc 7 p.36 “7. As part of our business, we have had negative cash flows from operating activities in the past” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · medium]</strong> Pre-IPO equity was issued in the last 12 months at prices below the eventual offer price: the weighted average cost of acquisition for promoters, selling shareholders and nominee-right holders in the last year was ₹61.01 per share (range ₹52.50–₹68.60); the Offer Price is blank ([●]) in the RHP. — doc 7 p.65 “We have issued Equity Shares during the preceding 12 months at prices that may be lower than the Offer Price.” <em>(quote_matched)</em>; doc 7 p.65 “Last one year 523,018,339 61.01 [●] 52.50 – 68.60” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Statutory compliance: the RHP states there have been instances of delays in payment of statutory dues (provident fund, ESI, professional tax), and auditor remarks on audit trail and overdue loans (see governance task). — doc 7 p.46 “23. There have been certain instances of delays in payment of statutory dues by our Company in the past.” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Risk factors read in full only for items 1, 2, 4, 10, 14, 21, 23, 24, 29, 39, 50, 59; remaining items scanned by heading</p>
+<p>Contradiction (drhp_business): Business section shows top state at 23.16% of AUM-MFI and 54.43% in top three states; the risk factor shows 67.24% in top five states of consolidated AUM and Bihar at 20.41% (different bases: MFI entity vs total AUM).</p>
+<p><strong>Related-party transactions (RHP)</strong> (<code>drhp_rpt</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Related-party transactions are mainly equity/CCPS infusions by promoter and PE-affiliated shareholders (Antimatter ₹3,020.63m and Violicina ₹1,405.17m in FY26; IGH CCPS ₹11,000m in FY24), CSR payments to the promoter-linked Ananya Birla Foundation (₹63.47m in the half-year) and support to the housing subsidiary. No borrowing from or lending to promoters is shown.</p>
+<ul>
+<li><strong>[unverified · fact · medium]</strong> Related-party dealings are dominated by capital raising, not trading or lending: in FY2026 Antimatter Media Private Limited (a promoter entity) subscribed equity of ₹3,020.63 million (7.33% of revenue from operations as presented), Violicina Limited ₹1,405.17 million and Ananyashree Birla ₹54.43 million; in FY2024 IGH Holdings was issued CCPS of ₹11,000.00 million (45.28%), which was the only related-party closing balance shown in the consolidated note. — doc 7 p.87 “Antimatter Media Private Limited Parties on which KMPs* of the Holding Company^ are able to exercise control and Entities with significant influence over the Holding Company^ Equity shares issued including securities premium - - - - 3,020.6” <em>(quote_matched)</em>; doc 7 p.87 “Issue of Compulsorily convertible non-cumulative preference shares (“CCPS”) - - - - - - - - 11,000.00 45.28%” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> The company pays CSR expenses to the Ananya Birla Foundation, a body controlled by the promoter/KMP: ₹63.47 million in the six months to 30 Sep 2026, ₹62.44 million in FY2026, ₹28.54 million in FY2025 and ₹4.00 million in FY2024. CSR is a statutory obligation, but routing it to a promoter-linked foundation is a governance point and the spend has risen sharply. — doc 7 p.87 “Ananya Birla Foundation Parties on which KMPs* of the Holding Company^ are able to exercise control CSR expenses 63.47 0.23% 53.05 0.30% 62.44 0.15% 28.54 0.08% 4.00 0.02%” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> Dividends paid in FY2025 to pre-IPO shareholders included ₹1,035.17 million to IGH Holdings Private Limited (3.01% of revenue from operations) and ₹73.80 million to Violicina Limited. — doc 7 p.88 “IGH Holdings Private Limited Entities with significant influence over the Holding Company^ Dividend paid - - - - - - 1,035.17 3.01%” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · low]</strong> Key managerial personnel compensation (short-term benefits) was ₹54.19 million in the six months to 30 Sep 2026 versus ₹24.56 million in FY2026, and share-based payments of 3,522,639 units were recorded for the half-year vs 2,996,057 in FY2026. — doc 7 p.88 “Remuneration – Key managerial personnel (KMP)* compensation – short-term employee benefits$ 54.19 0.20% 14.95 0.08% 24.56 0.06% 24.86 0.07% 27.50 0.11%” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[unverified · fact · medium]</strong> Intra-group transactions with the wholly owned housing-finance subsidiary SMHFCL (eliminated on consolidation): equity investments of ₹800.00 million in the six months to 30 Sep 2026, ₹500.58 million in FY2026 and ₹500.00 million in FY2024, plus a corporate guarantee balance of ₹2,900.00 million on behalf of the subsidiary at 30 Sep 2026. — doc 7 p.89 “Investment in equity shares 800.00 300.00 500.58 - 500.00” <em>(quote_matched)</em>; doc 7 p.435 “Svatantra Micro Housing Finance Corporation Limited 2,900.00 2,900.00 2,900.00 3,060.00 3,060.00” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · low]</strong> The restated notes state all related-party transactions are priced at arm's length; no loans from or to promoters, and no purchases/sales with promoter group companies of significance (only ₹0.43 million of goods from IKAI ASAI in FY2024) appear in the schedule. This is the company's own statement and was not independently verified. — doc 7 p.434 “All transactions with these related parties are priced on an arm’s length basis and at normal commercial terms.” <em>(quote_matched)</em>; doc 7 p.434 “Purchase of goods IKAI ASAI Online Services Private Limited - - - - 0.43” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Overall, the related-party footprint appears modest in operating terms (CSR, remuneration, subsidiary support); the larger items are historical equity/CCPS infusions by the promoter and PE-affiliated shareholders. Group links to the Aditya Birla Group exist through promoter Ananya Birla, but no group-company borrowing or revenue relationship is shown in the table. — doc 7 p.87 “Ananyashree Birla Key managerial personnel* Equity shares issued - - - - 54.43 0.13%” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Group companies' detailed list and any commercial dealings not read in this task; Price per share of FY2026 related-party equity issues not examined</p>
+<p><strong>Outstanding litigation (RHP)</strong> (<code>drhp_litigation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Litigation is mostly ordinary-course for an MFI. Items worth watching: Delhi HC trademark/logo suit (₹20.00m damages sought, injunction risk to brand), borrower FIRs on collection conduct involving CIFCPL, director-level matters for Renuka Ramnath (SFIO/Subhiksha SLP at the Supreme Court, ED FEMA notice), and a Bihar complaint naming Promoter Ananya Birla as an ABFRL director. No regulatory actions against the company.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> The only material civil case against the company/SMHFCL is a Delhi High Court trademark suit (filed 6 Jul 2026) by Ratnaafin entities alleging the company logo infringes their registered device; they seek permanent injunction against use of the mark and ₹20.00 million damages, plus an ex-parte ad-interim injunction. An urgent-hearing application was dismissed on 2 Dec 2026 with liberty to refile if the IPO date is published. An adverse outcome could force a brand/logo change. — doc 7 p.519 “alleging that the logo constitutes an infringement of, and passing off” <em>(quote_matched)</em>; doc 7 p.519 “damages of ₹ 20.00 million from our Company and SMHFCL” <em>(quote_matched)</em>; doc 7 p.519 “granting liberty to the Pl” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[unverified · fact · medium]</strong> The RHP states there are no actions by regulatory or statutory authorities against the company and none against SMHFCL, the Promoters or KMP as of the RHP date. — doc 7 p.520 “there are no actions taken by regulatory and statutory authorities initiated against our Company.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Criminal matters against the company/CIFCPL include borrower-initiated FIRs, e.g. 18 borrowers' FIR in Azamgarh (UP) alleging lenders including CIFCPL induced loans and engaged in trespass and forced sale of household property, and a Karnataka FIR alleging intimidation by CIFCPL employees over a ₹0.30 million loan. These touch on collection-conduct risk, a core RBI/MFIN conduct concern; claim amounts are 'not quantifiable' and the matters are pending. — doc 7 p.520 “alleging that representatives of the lenders, including CIFCPL” <em>(quote_matched)</em>; doc 7 p.520 “alleging criminal intimidation and insult under Sections” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Promoter Ananya Birla is named in a Danapur (Bihar) criminal complaint against ABFRL and its officials/directors; per the RHP she has not received summons or notices and the disclosure is based on the e-Courts website. This is the only outstanding criminal proceeding disclosed against the Promoters. — doc 7 p.521 “Ananya Birla, who is a non-executive director on the board of directors of ABFRL, has also been named as a party in the complaint.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Non-Executive Director Renuka Ramnath (Multiples PE nominee, whose funds are selling shareholders) faces: a Supreme Court special leave petition by the Union of India in the SFIO case over Subhiksha Trading Services (listed for final hearing); a Legal Metrology complaint (PVR) with proceedings stayed; a MCGM demolition order matter on office premises (7th floor writ pending, no interim stay); and an Enforcement Directorate FEMA adjudication regarding IEX with a compounding application filed 27 Nov 2026. Shweta Jalan is named in a criminal complaint filed against Manjushree Technopak and its directors (no summons received). — doc 7 p.522 “Renuka Ramnath, our Non-Executive Director, in her capacity as a director of Subhiksha, was arrayed as an accused” <em>(quote_matched)</em>; doc 7 p.523 “the Directorate of Enforcement has fixed a personal hearing in the matter involving alleged contravention by Indian Energy Exchange Limited” <em>(quote_matched)</em>; doc 7 p.522 “Shweta Jalan has not received any summons or any other document in relation to the matter” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> Tax claims disclosed: company direct tax 17 cases ₹27.52 million and indirect tax 24 cases ₹53.62 million; subsidiary direct tax 3 cases ₹10.07 million; nil for promoters and directors. — doc 7 p.525 “Litigation involving our Company Direct Tax 17 27.52 Indirect Tax 24 53.62” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> SMHFCL has 3,516 cheque/NACH dishonour recovery proceedings (aggregate approx. ₹1,912.33 million) and 533 SARFAESI proceedings (approx. ₹270.17 million); the company/CIFCPL have 26 NI Act proceedings (approx. ₹2.91 million). These are recovery actions initiated by the lenders in the ordinary course rather than claims against them, but the housing-finance recovery volume is notable. — doc 7 p.524 “has collectively initiated 3,516 recovery proceedings” <em>(quote_matched)</em>; doc 7 p.524 “The aggregate amount involved in such proceedings is approximately ₹ 1,912.33 million” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> Materiality threshold for civil litigation is ₹239.99 million (5% of average absolute PAT of FY24-26); the RHP discloses no litigation against the Group Companies with material impact and no material creditors under its policy. — doc 7 p.518 “is in excess of ₹239.99 million, (“Materiality Threshold”)” <em>(quote_matched)</em>; doc 7 p.525 “there is no outstanding litigation involving our Group Companies which has a material impact on our Company” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Group company litigation details not individually listed; Outcome timing of Delhi HC suit unknown</p>
+</div></details><details class="sec"><summary><span class="stitle">7. Promoters, management &amp; governance</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Promoters, management &amp; governance (RHP)</strong> (<code>drhp_governance</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Promoters (Ananya Birla and Antimatter Media) hold 59.97%; Antimatter has no experience in lending and was designated promoter only in July 2026 after a restructuring of Birla/IGH holdings. Auditor reports carry emphasis-of-matter and audit-trail/CARO modifications across FY2024-FY2026 with auditor changes. Board is 10 members with five independents; OFS is investor-only.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Promoters are Ananya Birla and Antimatter Media Private Limited, holding 483,042,420 equity shares (59.97% of the pre-Offer capital on a fully diluted basis). Antimatter is an audio-visual content and streaming company and the RHP itself says it lacks adequate experience in the company's line of business (also a risk factor). — doc 7 p.334 “our Promoters hold an aggregate of 483,042,420 equity shares of face value of ₹10 each which constitutes 59.97%” <em>(quote_matched)</em>; doc 7 p.334 “Antimatter does not have adequate experience in the line of business of our Company.” <em>(quote_matched)</em>; doc 7 p.334 “Antimatter is engaged in the business of creating audio visual contents and online streaming.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> The promoter structure was reshaped shortly before the IPO: Antimatter was allotted 57,535,865 shares on 31 Mar 2026 after IGH Holdings transferred shares to it, and Ananya Birla and Antimatter were formally identified as Promoters only by a Board resolution dated 22 Jul 2026. On 12 Aug 2026 IGH Holdings Private Limited transferred 210,115,385 shares to Antimatter at ₹68.60 per share. Ananya Birla holds 82.25% of Antimatter after Birla Group Holdings and IGH Holdings transferred their Antimatter shares to her in March 2026. — doc 7 p.335 “Accordingly, pursuant to a resolution of our Board dated July 22, 2026, Ananya Birla and Antimatter were identified as Promoters of our Company.” <em>(quote_matched)</em>; doc 7 p.335 “As on date, Ananya Birla holds 82.25% of the fully paid-up equity share capital of Antimatter.” <em>(quote_matched)</em>; doc 7 p.142 “August 12, 2026 IGH Holdings Private Limited Antimatter Media Private Limited 210,115,385” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Pre-IPO acquisition prices disclosed in the RHP: weighted average cost of ₹52.50 per share for primary issuances in the last 18 months and ₹68.60 for secondary transactions involving promoters, selling shareholders or nominee-right holders; the floor/cap multiples are blank ([●]) in the RHP. — doc 7 p.142 “Weighted average cost of acquisition 68.60 Since there have been Primary Issuances” <em>(quote_matched)</em>; doc 7 p.142 “Weighted average cost of acquisition for last 18 months for primary / new issue of shares” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · high]</strong> The RHP discloses auditor-related observations: the Joint Statutory Auditors' report for the six months to 30 Sep 2026 has an emphasis-of-matter on the amalgamation; Previous Auditor 1's FY2026 and FY2025 reports had modifications on daily electronic back-ups and audit trail (edit log) features of accounting software, and CARO remarks that loan repayments were not regular and some loans were overdue for more than 90 days; Previous Auditor 2's FY2024 report had CARO observations on loans repayable on demand. The company says remediation is under way. There have been multiple auditor changes in the period, which merits follow-up. — doc 7 p.46 “Our Joint Statutory Auditors’ joint examination report discloses (i) an emphasis of matter paragraph” <em>(quote_matched)</em>; doc 7 p.513 “exceptions relating to the enablement and operation of audit trail (edit log) features for certain accounting software” <em>(quote_matched)</em>; doc 7 p.513 “Loans or advances granted which are overdue for more than 90 days” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Board of 10: two Executive Directors, three Non-Executive Directors and five Independent Directors (one woman). The Chairperson, Ananya Birla, is the individual Promoter and also sits on boards of several Aditya Birla group listed companies; Violicina (Advent affiliate) and Multiples PE have nominee directors (Renuka Ramnath, Shweta Jalan). Half the board being independent meets the stated count but promoter and investors together hold the non-executive seats. — doc 7 p.314 “our Board comprises 10 Directors, including two Executive Directors, three Non-Executive Directors and five Independent Directors” <em>(quote_matched)</em>; doc 7 p.255 “Through their representatives on our Board, including Renuka Ramnath and Shweta Jalan” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · low]</strong> The company also states no payment or benefit has been given to Promoters or the Promoter Group in the last two years other than as shown in related-party transactions, and Promoters have no interest in similar ventures. — doc 7 p.336 “There has been no payment of amount or benefits to our Promoters or to the members of our Promoter Group during the two years” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Investor-promoter dynamics are a point to monitor: the OFS (₹750 cr) is sold only by Multiples PE funds and Violicina, with no promoter participation, while a newly designated corporate promoter without sector experience holds a majority. This is analytical judgement, not an RHP statement. — doc 7 p.334 “Antimatter does not have adequate experience in the line of business of our Company.” <em>(quote_matched)</em>; doc 7 p.3 “AGGREGATING UP TO ₹5,324.00 MILLION BY VIOLICINA LIMITED” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: KMP tenure and attrition not examined; Directors' remuneration details not examined</p>
+</div></details><details class="sec"><summary><span class="stitle">8. Objects of the issue &amp; offer structure</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>RHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>10</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>1,365</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>ofs_cr</td>
+<td>750</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>offer_size_cr</td>
+<td>2,115</td>
+<td>13</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_open_date</td>
+<td>2026-12-16</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_close_date</td>
+<td>2026-12-18</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>anchor_bid_date</td>
+<td>2026-12-15</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Axis Capital Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Avendus Capital Private Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>IIFL Capital Services Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Capital</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Company Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>SBI Capital Markets Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>promoter_holding_pre_pct</td>
+<td>60.23</td>
+<td>65</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objects of the issue (RHP)</strong> (<code>drhp_objects</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Fresh issue ₹1,365 cr is wholly for Tier I capital to fund onward lending (FY2027 deployment); no debt repayment or related-party use. The ₹750 cr offer for sale is sold by Multiples PE funds (₹1,150m+₹496m+₹530m) and Violicina Limited (₹5,324m); promoters are not selling and the company gets nothing from it. CRAR is 22.01% vs 15% minimum, but RWA grew sharply; use of funds is not independently appraised.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> The entire fresh issue (gross ₹13,650.00 million, i.e. ₹1,365 cr) is earmarked for a single object: augmenting Tier I capital to support future capital requirements including onward lending. There is no debt repayment, capex or acquisition component and no separate general corporate purposes bucket is stated; the net proceeds are to be deployed in Fiscal 2027. — doc 7 p.124 “towards augmenting our Company’s Tier I capital base to meet our future capital requirements including onward lending” <em>(quote_matched)</em>; doc 7 p.124 “Gross proceeds of the Fresh Issue 13,650.00” <em>(quote_matched)</em>; doc 7 p.124 “The Net Proceeds are proposed to be deployed during Fiscal 2027.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> The Offer for Sale of up to ₹7,500.00 million (₹750 cr) is sold entirely by financial investors, not the promoters: Multiples Private Equity Fund III (up to ₹1,150.00 million), Fund IV (₹496.00 million), Multiples Private Equity Gift Fund IV (₹530.00 million) and Violicina Limited (₹5,324.00 million). The company receives none of this money. — doc 7 p.3 “AN OFFER FOR SALE OF [●] EQUITY SHARES OF FACE VALUE OF ₹10 EACH AGGREGATING UP TO ₹7,500.00 MILLION” <em>(quote_matched)</em>; doc 7 p.3 “AGGREGATING UP TO ₹5,324.00 MILLION BY VIOLICINA LIMITED” <em>(quote_matched)</em>; doc 7 p.124 “Our Company will not receive any proceeds from the Offer for Sale” <em>(quote_matched)</em> (confidence 0.92)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Violicina Limited (described elsewhere in the RHP as an affiliate of Advent International) accounts for ₹5,324.00 million of the ₹7,500.00 million offer for sale, so the bulk of the secondary component is a single private-equity exit; this is a judgement on the split, not a statement in the RHP. — doc 7 p.3 “AGGREGATING UP TO ₹5,324.00 MILLION BY VIOLICINA LIMITED” <em>(quote_matched)</em>; doc 7 p.255 “Violicina Limited (an affiliate of Advent International) and Multiples PE” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · high]</strong> Capital adequacy context stated in the RHP: company CRAR was 22.01% (Tier I 20.99%) at 30 Sep 2026 against RBI minimums of 15.00% CRAR and 10.00% Tier I; CRAR was 26.33% at 31 Mar 2025 as risk-weighted assets grew from ₹134,214.07 million to ₹171,373.75 million (31 Mar 2026) and ₹201,350.63 million (30 Sep 2026). Company says CRAR exceeds thresholds but further capital will be needed to sustain growth. — doc 7 p.125 “As at September 30, 2026, our Company’s CRAR was 22.01%, of which CRAR - Tier I capital was 20.99%.” <em>(quote_matched)</em>; doc 7 p.125 “we are required to maintain CRAR consisting of Tier I and Tier II capital of at least 15.00%” <em>(quote_matched)</em>; doc 7 p.125 “Total Risk Weighted Assets 201,350.63 136,854.80 171,373.75 134,214.07 125,685.11” <em>(quote_matched)</em>; doc 7 p.126 “we believe that in order to maintain our Company’s growth rate, we will require further capital in the future” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> The use of proceeds has not been independently appraised, and the company can reschedule or revise the allocation at management discretion. — doc 7 p.124 “The fund requirements and deployment of funds have not been appraised by any bank, or financial institution or any other independent agency” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · low]</strong> CARE Ratings Limited is appointed Monitoring Agency for the Gross Proceeds; no part of the net proceeds will be paid to promoters, promoter group, directors, KMP or senior management, and no arrangements with them on use of proceeds exist. — doc 7 p.128 “our Company has appointed CARE Ratings Limited as the Monitoring Agency for monitoring the utilisation of Gross Proceeds” <em>(quote_matched)</em>; doc 7 p.129 “No part of the Net Proceeds will be paid by us as a consideration to our Promoters, the members of the Promoter Group, our Directors, Key Managerial Personnel or Senior Management Personnel.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · low]</strong> Offer expenses are shared pro rata between the company and the selling shareholders; the exact amount is not yet disclosed in the RHP ([●]), so net proceeds cannot be computed from the document. — doc 7 p.127 “The total expenses of the Offer are estimated to be approximately ₹[●] million.” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Offer expenses, net proceeds and price-linked share counts are blank ([●]) in the RHP; Selling shareholders' pre-offer holdings and acquisition cost not read in this task</p>
+</div></details><details class="sec"><summary><span class="stitle">9. Valuation &amp; peers</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Valuation at the price band</strong> (<code>valuation</code>, code)</p>
+<p>Valuation at the price band by <code>analytics.valuation</code> (val:v1); financial period As at September 30, 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pb_low</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>pe_low</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td>post_issue_shares, pat(unit-known)</td>
+</tr>
+<tr>
+<td>pb_high</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>pe_high</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td>post_issue_shares, pat(unit-known)</td>
+</tr>
+<tr>
+<td>peg_low</td>
+<td>not available</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td>pe unavailable</td>
+</tr>
+<tr>
+<td>peg_high</td>
+<td>not available</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td>pe unavailable</td>
+</tr>
+<tr>
+<td>ev_sales_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>post_issue_shares, revenue(unit-known)</td>
+</tr>
+<tr>
+<td>ev_ebitda_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>post_issue_shares, ebitda(unit-known)</td>
+</tr>
+<tr>
+<td>ev_sales_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>post_issue_shares, revenue(unit-known)</td>
+</tr>
+<tr>
+<td>ev_ebitda_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>post_issue_shares, ebitda(unit-known)</td>
+</tr>
+<tr>
+<td>market_cap_low_cr</td>
+<td>not available</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>market_cap_high_cr</td>
+<td>not available</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td>post_issue_shares</td>
+</tr>
+</tbody>
+</table>
+<p>Why some values are missing: post-issue share count unknown: market cap and all price-based multiples are None; pe_low: pat not available; ev_ebitda_low: ebitda not available; pe_high: pat not available; ev_ebitda_high: ebitda not available</p>
+<p><strong>Valuation narrative &amp; peer critique</strong> (<code>valuation_narrative</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>The RHP's Basis for Offer Price (pp. 128-141 of the offer document, pdf pages 130-143) has no price band yet: P/E, P/B, floor and cap multiples are [●]. What it provides: peer P/E 8.04–20.07 (avg 14.52), peer P/B 0.94–2.02 (avg 1.30) at 2 Dec 2026 closing prices; issuer FY26 EPS ₹9.17 basic, NAV ₹67.76 (Sep 2026) and ₹58.82 (Mar 2026); WACA ₹52.50 (primary) and ₹68.60 (secondary). No issuer multiple is computed here; the platform's valuation task computed 0 of 12 metrics.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> The RHP leaves the price band, the floor/cap multiples, issuer P/E and P/B at the offer, and post-offer NAV as [●] placeholders (to be completed at Prospectus stage), so the RHP itself gives no issuer valuation multiple; any multiple at the ₹104–110 band reported in news cannot be sourced from the RHP. — doc 7 p.131 “* To be computed at the Prospectus stage, after finalization of Price Band.” <em>(quote_matched)</em>; doc 7 p.142 “The Floor Price is [●] times and the Cap Price is [●] times the weighted average cost of acquisition” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · high]</strong> Listed MFI peer group P/E (closing prices on NSE as on 2 December 2026, FY26 diluted EPS): highest 20.07, lowest 8.04, average 14.52. — doc 7 p.131 “P/E ratio Highest 20.07 Lowest 8.04 Average 14.52” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · high]</strong> Listed MFI peer group P/B (NSE closing price on 2 December 2026 over NAV per share at 31 March 2026): highest 2.02, lowest 0.94, average 1.30. Peers named in the RHP are CreditAccess Grameen, Muthoot Microfin and Satin Creditcare Network. — doc 7 p.131 “P/B ratio Highest 2.02 Lowest 0.94 Average 1.30” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · medium]</strong> Issuer EPS and NAV: basic EPS ₹9.17 and diluted EPS ₹9.13 for FY26 (weighted average basic 8.51); NAV per equity share ₹67.76 at 30 Sep 2026 and ₹58.82 at 31 March 2026. These are the book inputs against which the final price will be judged. — doc 7 p.131 “Weighted Average 8.51 8.48” <em>(quote_matched)</em>; doc 7 p.132 “NAV per Equity Share Amount (in ₹) As at September 30, 2026 67.76 As at March 31, 2026 58.82” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Weighted average cost of acquisition: ₹52.50 per share for primary issuances in the preceding 18 months (rights issue on 31 March 2026 at ₹52.50) and ₹68.60 for the secondary transactions (12 August 2026 transfer from IGH Holdings to Antimatter Media). Floor/cap multiples to these are not yet filled in. — doc 7 p.141 “Weighted average cost of acquisition 52.50” <em>(quote_matched)</em>; doc 7 p.142 “Weighted average cost of acquisition 68.60” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> Qualitative case put forward by the Company: second-largest NBFC-MFI by AUM-MFI and fastest-growing among MFI peers (AUM-MFI CAGR 20.87% over FY24–FY26, per CRISIL), lowest Gross Stage 3 ratio among MFI peers, lowest cost of borrowings. These are issuer/CRISIL claims, not independently verified. — doc 7 p.130 “Our Company is the second largest NBFC-MFI in India as of September 30, 2026” <em>(quote_matched)</em>; doc 7 p.130 “which was the lowest among MFI Peers in these period/ years” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Peer comparison context: peers' FY26 return on equity in the RHP's table is 6.21%–12.29% (RoNW) against the Company's 15.63%, and on Company-reported metrics its earnings quality is supported by lower credit cost; however, the RoE gap partly reflects a one-off-like fall in impairment, and the RHP itself warns KPIs are not standardised across companies. — doc 7 p.141 “The KPIs set out above are not standardised terms and accordingly a direct comparison of such KPIs between companies may not be possible.” <em>(quote_matched)</em>; doc 7 p.132 “CreditAcces s Grameen Limited 60,625.40” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> The peer P/B range of 0.94–2.02 and P/E of 8.04–20.07 are wide; the RHP's own peers include two trading near book (0.94x). Where the final price lands relative to NAV ₹67.76 and EPS ₹9.17 versus this range will be the key valuation read once the Prospectus fills the blanks. — doc 7 p.131 “P/B ratio Highest 2.02 Lowest 0.94 Average 1.30” <em>(quote_matched)</em> (confidence 0.6)</li>
+</ul>
+<p>Missing information: Price band, floor/cap multiples, issuer P/E, P/B, post-offer NAV are [●] in the RHP; to be set at Prospectus stage.; Justification text for offer price is [●].; Platform valuation engine computed no metrics and no peers.</p>
+</div></details><details class="sec"><summary><span class="stitle">10. Historical comparables &amp; base rates</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Find historical analogues</strong> (<code>historical_analogs</code>, code)</p>
+<p>Top 10 analogues: median listing gain 7.7%, share listed above issue 90.0%. Method: similarity = same sector (1) + exp(-|log size ratio|) + 0.25*exp(-years/5); only IPOs listed before the target's open date (point-in-time); listing gain = listing price / issue price - 1. Descriptive only; not a forecast.</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Year</th>
+<th>Listing gain</th>
+<th>Similarity</th>
+<th>Sector</th>
+<th>Issue ₹ cr</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bombay Coated and Special Steels</td>
+<td>2026</td>
+<td>11.0%</td>
+<td>0.2444</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>M.K. Sons Fine Jewels</td>
+<td>2026</td>
+<td>5.6%</td>
+<td>0.2443</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>BLS Polymers</td>
+<td>2026</td>
+<td>65.3%</td>
+<td>0.2442</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>SFC Environmental Technologies</td>
+<td>2026</td>
+<td>7.6%</td>
+<td>0.2442</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>EAAA India Alternatives</td>
+<td>2026</td>
+<td>0.6%</td>
+<td>0.244</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Jio Platforms</td>
+<td>2026</td>
+<td>21.4%</td>
+<td>0.2434</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Paras Healthcare</td>
+<td>2026</td>
+<td>3.9%</td>
+<td>0.2434</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Tonbo Imaging</td>
+<td>2026</td>
+<td>65.7%</td>
+<td>0.2427</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Bonfiglioli Transmissions</td>
+<td>2026</td>
+<td>0.0%</td>
+<td>0.2427</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Sahajanand Medical Technologies</td>
+<td>2026</td>
+<td>7.9%</td>
+<td>0.2427</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Listing base rates</strong> (<code>base_rates</code>, code)</p>
+<p>Historical listing-day base rates (prediction service):</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n</td>
+<td>418</td>
+</tr>
+<tr>
+<td>period</td>
+<td>2009-03-02..2023-12-29</td>
+</tr>
+<tr>
+<td>source</td>
+<td>Ghosh et al. 2024 (third_party)</td>
+</tr>
+<tr>
+<td>mean_listing_gain</td>
+<td>16.6%</td>
+</tr>
+<tr>
+<td>median_listing_gain</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>share_open_at_issue</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>share_open_above_issue</td>
+<td>69.1%</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="sec"><summary><span class="stitle">11. Market regime &amp; demand (subscription)</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>News scan &amp; claim classification</strong> (<code>news_scan</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/haiku); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Svatantra Microfin (run 10), retry. Search titles show the IPO as opening 16 Dec 2026 at a reported ₹2,115 cr (fresh plus OFS). An earlier DRHP-stage report cited ₹3,000 cr. Subscription trackers show 'Subscription data pending', so no day 1 or day 2 figures were retrievable. A pre-event anchor preview of ₹650 cr was reported; the final anchor allocation is not confirmed. Grey-market GMP pages dated before bidding are unofficial and stale and are not used as evidence here. Quotes are limited to text seen verbatim in search results.</p>
+<ul>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> Reported: the Svatantra Microfin IPO opens 16 Dec 2026 with a reported size of ₹2,115 cr. — “Ananya Birla-led Svatantra Microfin's Rs 2,115-cr IPO to open on Dec 16” <a href="https://yourstory.com/2026/12/ananya-birla-led-svatantra-microfins-rs-2115-cr-ipo-to-open-on-dec-16">https://yourstory.com/2026/12/ananya-birla-led-svatantra-microfins-rs-2115-cr-ipo-to-open-on-dec-16</a> <em>(unverified)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · reported_claim · low]</strong> Reported: an earlier DRHP-stage report sized the IPO at ₹3,000 cr, which is superseded by the ₹2,115 cr figure above. — “ananya birla led svatantra microfin files drhp with sebi to raise rs 3000 crore via ipo” <a href="https://businesstoday.in/markets/ipo-corner/story/ananya-birla-led-svatantra-microfin-files-drhp-with-sebi-to-raise-rs-3000-crore-ipo-549179-2026-08-14">https://businesstoday.in/markets/ipo-corner/story/ananya-birla-led-svatantra-microfin-files-drhp-with-sebi-to-raise-rs-3000-crore-ipo-549179-2026-08-14</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> A pre-event preview reported an anchor book of about ₹650 cr, with Norges and IFC named in the coverage. This is pre-event, and the final allocation is not confirmed. — “norges ifc and others queue up for svatantra microfins 650 crore anchor book” <a href="https://www.indiaipo.in/news/detail/norges-ifc-and-others-queue-up-for-svatantra-microfins-650-crore-anchor-book">https://www.indiaipo.in/news/detail/norges-ifc-and-others-queue-up-for-svatantra-microfins-650-crore-anchor-book</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[ai_interpretation · fact · high]</strong> No day 1 or day 2 subscription figures were retrievable. The tracker shows 'Subscription data pending'. Subscription must be checked on BSE/NSE or a live tracker. — “Subscription data pending” <a href="https://www.ipoji.com/ipo-subscription/svatantra-microfin-ipo">https://www.ipoji.com/ipo-subscription/svatantra-microfin-ipo</a> <em>(unverified)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: Day 1 and day 2 subscription (QIB, NII, retail) figures; Final anchor allocation and allottees (₹650 cr is pre-event); Current GMP from a dated, reliable source (not used: no quotable snippet retained); Price band confirmation from a retrievable snippet (the ₹104–110 band is in the platform record, not verified here); Ownership, lead managers and pre-IPO placement details: not quotable from retained snippets</p>
+<p>Contradiction (n/a): Issue size: ₹2,115 cr in recent titles vs ₹3,000 cr in DRHP-stage titles. The platform record shows fresh ₹1,365 cr plus OFS ₹750 cr, which matches ₹2,115 cr.</p>
+<blockquote>
+<p><strong>Not run:</strong> Subscription demand (<code>subscription_demand</code>) — skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">12. Grey-market view (unofficial, grade D)</span><span class="chip mute">not_run</span></summary><div class="report">
+<blockquote>
+<p><strong>Not run:</strong> Grey-market view (grade D) (<code>gmp_view</code>) — skipped: no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">13. Prediction &amp; probabilities</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>Stage-appropriate prediction</strong> (<code>prediction</code>, code)</p>
+<p><strong>Stage A</strong> — model <code>listing_gain_A_baserates_v2</code>; evidence status <strong>insufficient</strong>.</p>
+<p>Method: Base rates: empirical listing-gain distribution of 103 mainboard IPOs listed 2021-12-17..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.</p>
+<p>No point forecast is shown at this stage (no out-of-sample skill); see base rates.</p>
+<p>Probabilities: loss 22.6%, gain_gt_0 73.6%, gain_gt_10 48.6%, gain_gt_20 36.1%, gain_gt_30 29.3%</p>
+<p>Insufficient: No model has beaten historical base rates before subscription data exists (walk-forward 2015-2023, CRPS and Brier CIs); base rates and analogues are shown instead.</p>
+<p>Warning: Final issue price not yet set; the upper end of the price band is used as the reference.</p>
+<p>Warning: Base-rate history ends 2023-12-29; listings after that are not in the licensed historical dataset yet.</p>
+<p><strong>Stage B:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Stage L:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Prediction explained</strong> (<code>quant_explanation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Only stage A is available (evidence_status insufficient, no point forecast). The service shows base rates: probability of gain above 0 is 0.7356, of loss 0.226, 80% interval -0.06916996047430835 to 0.6000000000000001, from 103 recent mainboard IPOs; it is not a forecast for this IPO. The all-history base rates (418 IPOs) give mean gain 0.1661 and median 0.0493. No subscription or grey-market data exist yet, so stages B and L cannot be shown. Research and education only.</p>
+<ul>
+<li><strong>[derived · fact · high]</strong> Computed by the prediction service: only stage A (pre-subscription) is available; stages B and L are null. evidence_status is 'insufficient' and point_forecast_shown is false, so no point forecast is given. Stage A is the empirical listing-gain distribution of 103 mainboard IPOs listed 2021-12-17..2023-12-29 (method 'Base rates', model listing_gain_A_baserates_v2), explicitly 'Not a forecast for this IPO'. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[derived · fact · medium]</strong> Computed by the prediction service: the stage-A model gate failed (CRPS skill CI lower bound -0.057 and Brier skill CI lower bound -0.177, both required to exceed 0), because no model beat historical base rates before subscription data exists. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[derived · fact · high]</strong> Computed by the prediction service (stage A base-rate probabilities, as fractions): loss 0.226, gain above 0 0.7356, above 10 0.4856, above 20 0.3606, above 30 0.2933; 80% interval for listing gain from -0.06916996047430835 to 0.6000000000000001; quantiles q25 0.0, q50 0.0966, q75 0.3367, q90 0.6. The wide interval shows high uncertainty. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · fact · medium]</strong> Computed by the base_rates task (Ghosh et al. 2024, third_party, 418 IPOs, 2009-03-02..2023-12-29): mean listing gain 0.1661, median 0.0493, share opening above issue 0.6914, share opening at issue 0.067. Mean is well above median, i.e. a few large gains skew the average. — <a href="#">system://base_rates</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · warning · medium]</strong> Warnings from the prediction service: the final issue price is not set so the upper end of the price band is the reference; and the base-rate history ends 2023-12-29, so listings after that are not in the licensed historical dataset. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[derived · fact · low]</strong> Closest analogs listed by the service include Fedbank Financial Services Limited (listing gain -0.0143, similarity 0.718), Global Surfaces Limited (0.1714), Gandhar Oil Refinery (India) Limited (0.7633) and Yatra Online Limited (-0.1021); they are weak matches (similarity at most 0.718) and mix sectors, so they illustrate dispersion, not a forecast for this lender. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.8)</li>
+<li><strong>[derived · fact · medium]</strong> No subscription data and no grey-market quotes are recorded (subscription_demand, gmp_view and allotment_ev were skipped), so stages B and L and any allotment-adjusted value could not be produced. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: Subscription data and GMP quotes not recorded; stages B and L unavailable.</p>
+<blockquote>
+<p><strong>Not run:</strong> Allotment-adjusted expected value (<code>allotment_ev</code>) — skipped: dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">14. Risks &amp; red flags</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Evaluate red-flag rules</strong> (<code>red_flags</code>, code)</p>
+<p>Rule set rf:v1: 0 triggered, 3 passed, 16 not evaluated.</p>
+<p>Not evaluated (inputs missing): Low promoter holding after the issue (promoter_holding_post); Receivable days rising sharply (receivable_days: need &gt;=2 annual periods with trade_receivables and revenue); Weak cash conversion over three years (cfo, ebitda, cfo[prev1], ebitda[prev1], cfo[prev2], ebitda[prev2]); High related-party revenue (related_party_revenue, revenue); Contingent liabilities large vs net worth (contingent_liabilities); Pre-IPO allotment at deep discount (pre_ipo_placements); Negative operating cash flow despite profit (cfo, pat); Customer concentration (top_customer_share or top5_customer_share); Large share of fresh issue repays debt (use_of_proceeds_cr); Sharp margin jump in the latest year (ebitda or pat, with revenue, for &gt;=2 annual periods); Auditor change or qualification (auditor_changed, auditor_qualification); High number of litigations (litigation_count); Litigation exposure large vs net worth (litigation_amount_cr); Loss-making in latest period (pat); Thin interest cover (pbt, finance_costs); Revenue declined in latest year (revenue, revenue[prev1])</p>
+<p><strong>Downside scenarios</strong> (<code>risk_scenarios</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Downside scenarios for a microfinance NBFC, from RHP reading (rule-based red flags did not evaluate this lender): (1) seasoning of a book that grew 41.55% in FY26 against an industry contraction; (2) thin Stage 3 coverage (62.23%) with large write-offs; (3) earnings normalisation after an impairment-driven H1 FY27 jump; (4) floating-rate funding and negative operating cash flow; (5) regulatory/capital drift; (6) listing-day: no price band, subscription or GMP data. No probabilities assigned.</p>
+<ul>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario 1 (business, years) - seasoning of a fast-grown book. Trigger: loans originated in FY26 growth season while the industry contracted. Mechanism: Stage 2/3 formation and renewed write-offs raise credit cost from the H1 FY27 level back toward the FY24–FY26 range of 3.26%/3.14%/3.04% of average AUM. Evidence: MFI AUM grew 41.55% in FY26 against industry contraction of 13.18%; write-offs were ₹ million 6,348.61 in FY26. Watch: Stage 1 roll-forward, Stage 3 ratio and collection efficiency (98.68% in H1 FY27). No probability is assigned. — doc 7 p.48 “our AUM – MFI increased by 41.55% from ₹149,020.66 million as of March 31, 2025 to ₹210,932.22 million as of March 31, 2026” <em>(quote_matched)</em>; doc 7 p.48 “The microfinance industry in India experienced a contraction in AUM of 13.18% in Fiscal 2026” <em>(quote_matched)</em>; doc 7 p.345 “Write-offs(10) 1,583.91 3,699.83 6,348.61 4,723.80 3,189.36” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario 2 (business, years) - reported asset quality understates stress. Trigger: write-offs slow while Stage 3 stock is recognised. Mechanism: Stage 3 loan-loss coverage fell from 79.26% (Mar 2024) to 62.23% (Sep 2026), so a rise in Stage 3 would require fresh provisions beyond current allowance. Watch: coverage ratio and the impairment line each quarter. — doc 7 p.344 “Gross Stage 3 Loans Loss Allowance Coverage Ratio (%)(12) (K = G/C) 62.23% 69.08% 65.10% 71.75% 79.26%” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario 3 (business, years) - earnings normalisation. Trigger: impairment returns to prior levels. Mechanism: H1 FY27 PAT (₹ million 6,953.06) exceeded all of FY26 (₹ million 6,493.99) chiefly because impairment fell 40.49%; a reversal would compress ROE from 13.64% (H1, not annualised) toward the H1 FY26 level of 4.35%. Watch: impairment/AUM versus the 0.86% in H1 FY27. — doc 7 p.500 “Our impairment on financial instruments decreased by 40.49% from ₹3,608.10 million in the six months ended September 30, 2025 to ₹2,147.07 million in the six months ended September 30, 2026.” <em>(quote_matched)</em>; doc 7 p.341 “Return on Average Equity (%)(14) 13.64% 4.35% 15.63% 15.00% 18.12%” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario 4 (business, years) - funding and margin squeeze. Trigger: rising policy rates or tighter bank credit. Mechanism: 84.13% of borrowings float and bank term loans are 82.25% of total borrowings, so finance costs reprice quickly; operations used cash of ₹ million 53,926.07 in FY26, so growth depends on continued external funding. The MD&amp;A already cites a rise in RBI policy rates in H1 FY27. Watch: cost of incremental borrowings (7.75% in H1 FY27) and NIM. — doc 7 p.481 “Variable rate borrowings as percentage of total borrowings (IV = III/ V) (%) 84.13% 82.44% 81.74% 82.19% 68.80%” <em>(quote_matched)</em>; doc 7 p.510 “Cash used in operations for Fiscal 2026 was ₹ 53,926.07 million.” <em>(quote_matched)</em>; doc 7 p.342 “Average Cost of Incremental Borrowings (%)(10) 7.75% 8.60% 8.27% 9.25% 9.60%” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario 5 (business, years) - regulatory and capital. Trigger: new RBI microfinance directions or higher capital norms. Mechanism: total CRAR declined to 22.01% (Sep 2026) from 26.33% (Mar 2025) as the book grew; the RHP says further Tier I/II capital will be needed as it expands and that RBI (MFI) Directions of 2025 took effect on 28 November 2025. Watch: CRAR against the 15.00% minimum after the fresh issue. — doc 7 p.41 “Total CRAR (%) 22.01% 25.21% 23.12% 26.33% 19.25%” <em>(quote_matched)</em>; doc 7 p.41 “As we continue to grow our loan portfolio and asset base, we will be required to raise additional Tier I and Tier II capital” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario 6 (listing-day, days) - pricing and information gap. The platform has only stage A base rates (evidence_status insufficient, no point forecast); the RHP leaves price-band-based multiples as [●]; no subscription data or grey-market quotes are recorded. Listing-day outcomes therefore rest on demand and market conditions the platform cannot yet observe; base rates show a loss probability of 0.226 and gain above 0 of 0.7356 with a wide 80% interval from -0.06916996047430835 to 0.6000000000000001. — <a href="#">system://prediction</a> <em>(recomputed)</em>; doc 7 p.131 “* To be computed at the Prospectus stage, after finalization of Price Band.” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[derived · warning · medium]</strong> Rule-based red flags: the platform's red-flag rules triggered none and most could not be evaluated for lack of inputs (they were designed for operating companies), so the absence of triggered flags is not evidence of low risk; scenarios above rest on RHP reading. — <a href="#">system://red_flags</a> <em>(recomputed)</em> (confidence 0.8)</li>
+</ul>
+<p>Missing information: Red-flag rules not evaluated for most inputs (operating-company rules).; No subscription or GMP data for listing-day scenarios.</p>
+</div></details><details class="sec"><summary><span class="stitle">15. Independent review: unresolved challenges &amp; data gaps</span><span class="chip ok">complete</span></summary><div class="report">
+<p>Number trace (heuristic): synthesis: numbers not found in any task output: 5324, 7500</p>
+<p><strong>Verify quotes, recompute numbers</strong> (<code>verify</code>, code)</p>
+<p>Code verification: 0 finding(s) checked; 0 quote(s) matched; 0 mismatched; 0 without evidence (0 dropped); 34 calculation(s) recomputed; 0 cross-task number conflict(s).</p>
+<p><strong>Independent review (Opus, adversarial)</strong> (<code>independent_review</code>, llm)</p>
+<p>Reviewer challenges (unresolved unless stated):</p>
+<ul>
+<li>[medium] (synthesis) Synthesis leads with improved Gross Stage 3 (1.12%) and strong H1 FY27 profit; both rest on lower write-offs/impairment and a 62.23% coverage ratio. The wording balances this, but a reader could still over-read H1 FY27 (not annualised) as a trend; keep the 'not safe to extrapolate' caveat prominent.</li>
+<li>[low] (valuation_narrative) The finding comparing the Company's FY26 RoE (15.63%) to peers' RoNW (6.21%-12.29%) mixes differently defined return metrics (average-equity RoE vs RoNW as the RHP reports them) and the phrase 'one-off-like fall in impairment' is speculative, not evidenced. Treat that finding as low-weight opinion.</li>
+<li>[medium] (valuation_narrative) No issuer P/E, P/B or floor/cap multiple exists in the RHP (all [●]); the price band of ₹104-110 appears only in the manually entered IPO record (unverified, reliability D). No valuation conclusion is supportable; the valuation axis is correctly 'insufficient_evidence'.</li>
+<li>[medium] (financial_interpretation) Platform ratios (growth, ROE, CFO conversion, leverage) are all null, so every lender figure here is the issuer's own restated or KPI disclosure; none is platform-computed. KPIs are management-defined and 'not standardised', and H1 figures are not annualised, so period-on-period comparisons mixing H1 with full-year values are unsafe (cost of borrowings 4.16% vs 8.14%).</li>
+<li>[medium] (drhp_governance) Promoter-structure and auditor findings (a corporate promoter the RHP says lacks sector experience; designation as Promoters on 22 Jul 2026; audit-trail modifications and multiple auditor changes) are material governance cautions, but they are typed as facts, not red flags, and the rule engine evaluated almost nothing, so no rule-based governance rating exists. Not an unresolved contradiction.</li>
+<li>[medium] (drhp_litigation) The Delhi High Court trademark suit over the logo could force rebranding; the RHP records the urgent-hearing application dismissed with liberty to refile, so the risk is open. It is not reflected in any computed output.</li>
+<li>[low] (industry_analysis) Industry context rests on an issuer-commissioned CRISIL report and news headlines (MFIN, Equifax, peer results) read only from titles/snippets; these are reported claims, and the run notes conflicting GNPA figures for a peer, which were correctly not used.</li>
+<li>[low] (news_scan) No subscription or GMP data could be retrieved; the platform therefore has only stage A base rates. The ₹2,115 cr size reconciles with fresh ₹1,365 cr plus OFS ₹750 cr, so the issue-size contradiction is resolved.</li>
+<li>[medium] (quant_explanation) Stage A is a base-rate distribution of recent mainboard listings (103 IPOs, history ends 2023-12-29); it contains no lender-specific information and the model gate failed. It must not be read as a forecast for this IPO.</li>
+<li>[low] (drhp_business) State-concentration figures use different bases (MFI entity 23.16% top state vs consolidated 20.41% Bihar); this was disclosed as a base difference and is not a true contradiction.</li>
+</ul>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Independent review: the run is internally consistent. Quote verification passed for all LLM tasks, with no mismatches. The main weaknesses are structural: no rule-based score on any axis, no issuer valuation multiple in the RHP (blank price band), and no subscription/GMP data, so only stage A base rates exist. Lender metrics are issuer-defined and partly half-year (not annualised). Key substantive cautions are write-off-assisted asset quality, falling coverage, an impairment-driven H1 FY27 profit jump, floating-rate funding with negative operating cash flow, promoter-structure and auditor observations, and an open trademark suit. I found no material unresolved contradiction and no high-materiality red flag typed by the rule engine.</p>
+<ul>
+<li><strong>[ai_interpretation · inference · high]</strong> Borrower-level caution missed by earlier tasks: the RHP states loans originated in rapid growth may deteriorate as they season while the industry contracted; the Company's MFI AUM grew against that trend. This supports (not contradicts) the synthesis, but the synthesis presents lower Stage 3 as an improvement without testing seasoning of the FY26 vintage, which the RHP does not disclose. — doc 7 p.48 “the performance of loans originated during periods of significant growth may deteriorate as such loans season” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Seasoning/vintage-level credit data for FY26 originations not in RHP read.; No subscription, GMP or issuer valuation multiple.</p>
+</div></details><details class="sec"><summary><span class="stitle">16. Research verdict &amp; disclaimer</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Axis ratings (rule table)</strong> (<code>axis_assessment</code>, code)</p>
+<p>Axis ratings (rule table ax:v1):</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Rating</th>
+<th>Score</th>
+<th>Insufficient</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>business_quality</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 3 required checks could be computed. Missing: revenue growth (CAGR) (revenue: need latest + &gt;=1 earlier annual period); PAT margin (pat, revenue); ROCE (pbt, finance_costs, current_liabilities or (net_worth and total_borrowings)); cash conversion (3y CFO/EBITDA) (cfo, ebitda, cfo[prev1], ebitda[prev1], cfo[prev2], ebitda[prev2]); leverage (D/E) (total_borrowings); interest cover (pbt, finance_costs)</td>
+</tr>
+<tr>
+<td>valuation</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 1 required checks could be computed. Missing: pe vs peers (issuer multiple unavailable); ev_ebitda vs peers (issuer multiple unavailable); pb vs peers (issuer multiple unavailable); ev_sales vs peers (issuer multiple unavailable)</td>
+</tr>
+<tr>
+<td>governance_forensics</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 1 of the minimum 2 required checks could be computed. Missing: promoter_holding_post; auditor facts; litigation_count; use of proceeds</td>
+</tr>
+<tr>
+<td>listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 2 required checks could be computed. Missing: QIB subscription; NII subscription; retail subscription; total subscription</td>
+</tr>
+<tr>
+<td>post_listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>No post-listing data (price history, results, lock-in expiries) is evaluated by this rule set.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Axis ratings (rule table, axis_assessment):</strong> business_quality: insufficient_evidence; valuation: insufficient_evidence; governance_forensics: insufficient_evidence; listing_outlook: insufficient_evidence; post_listing_outlook: insufficient_evidence.</p>
+<p><strong>Derived summary label (rule-derived research label, not advice):</strong> insufficient_evidence ("not enough verified evidence to rate this IPO's structure"). Only 0 axes could be scored; at least 2 are needed.</p>
+<p><strong>Prediction (prediction service, stage A):</strong> evidence_status is insufficient and no point forecast is shown. Base rates from 103 recent mainboard IPOs give probability of loss 0.226 and of gain above 0 of 0.7356, 80% interval -0.06916996047430835 to 0.6000000000000001. This is not a forecast for this IPO.</p>
+<p><strong>Main tensions.</strong> (1) Asset-quality ratios improved sharply (Gross Stage 3 1.12% vs 2.10%), yet the improvement coincides with large write-offs and falling provision coverage (62.23% vs 79.26% in Mar 2024), so reported GNPA may flatter underlying stress (financial_interpretation, drhp_business). (2) H1 FY27 profit rebounded because of lower credit cost, while the business grew against an industry contraction (drhp_risk_factors: MFI AUM +41.55% in FY26 versus industry -13.18%), which concentrates risk in loan seasoning. (3) CRAR of 22.01% is comfortable against the 15.00% minimum but has drifted down from 26.33% in FY25. (4) The offer is partly an exit for existing investors (drhp_objects: Violicina accounts for ₹5,324.00 million of the ₹7,500.00 million offer for sale).</p>
+<p><strong>Key unknowns.</strong> Price band-based multiples are blank in the RHP; no subscription or grey-market data; no rule-based business-quality or valuation score; the outcome of the logo trademark suit; H2 FY27 credit cost. Contradictions raised by tasks are minor (rounding differences in cost of borrowings; different AUM bases for state concentration; differing news-reported sizes reconciled to ₹2,115 cr).</p>
+<p>No finding in the run is typed as a high-materiality red flag by the rule engine, and no unresolved material contradiction was found.</p>
+<p>Missing information: No rule-based score for any axis (insufficient evidence).; Price-band multiples blank in RHP; no subscription or GMP data.</p>
+<p><strong>Derived summary label (rule-based research label, not advice): insufficient_evidence</strong> (score not available). Only 0 axis/axes could be scored; at least 2 needed.</p>
+<hr />
+<p><strong>Disclaimer.</strong> Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p>Basis: stage A base rate: 74% of the 103 mainboard IPOs in the trailing window (2021-12-17..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.</p>
+<p><strong>Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −7% to +60%).</strong></p></div></details></section>
+<p class="disc">Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p class="last">Verdict: There is not enough verified evidence to rate this IPO&#x27;s structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −7% to +60%).</p>
+</main>
+<script type="application/json" id="data">{"company": "Svatantra Microfin Limited", "run_id": 10, "mode": "external", "hero": {"line": "Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −7% to +60%).", "prospect": "positive", "stage": "A", "basis": "Basis: stage A base rate: 74% of the 103 mainboard IPOs in the trailing window (2021-12-17..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.", "p": "74%", "p_raw": 0.7356, "gain": "+9.7%", "range": "80% range -6.9% to +60.0%", "gain_note": "typical for comparable IPOs", "structure": "insufficient_evidence"}, "overview": {"flags": [], "flags_total": 0, "flags_ran": true, "axes": [{"label": "Business quality", "value": null, "tag": "insufficient_evidence"}, {"label": "Valuation", "value": null, "tag": "insufficient_evidence"}, {"label": "Governance & forensics", "value": null, "tag": "insufficient_evidence"}, {"label": "Listing outlook", "value": null, "tag": "insufficient_evidence"}, {"label": "Post-listing outlook", "value": null, "tag": "insufficient_evidence"}, {"label": "Summary", "value": null, "tag": "insufficient_evidence"}], "figs": [["Price band", "₹104–110"], ["Bidding", "2026-12-16 to 2026-12-18"]], "state": "Finished (partial). Generated 2026-12-17 11:27 UTC.", "open": false, "run_status": "partial"}, "charts": {"stage": "A", "method": "Base rates: empirical listing-gain distribution of 103 mainboard IPOs listed 2021-12-17..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.", "dist": [{"gain": -0.4, "prob": 0.0}, {"gain": -0.25, "prob": 0.009708737864077669}, {"gain": -0.15000000000000002, "prob": 0.038834951456310676}, {"gain": -0.07500000000000001, "prob": 0.10679611650485436}, {"gain": -0.025, "prob": 0.06796116504854369}, {"gain": 0.025, "prob": 0.17475728155339806}, {"gain": 0.07500000000000001, "prob": 0.11650485436893204}, {"gain": 0.15000000000000002, "prob": 0.1262135922330097}, {"gain": 0.25, "prob": 0.06796116504854369}, {"gain": 0.4, "prob": 0.13592233009708737}, {"gain": 0.625, "prob": 0.08737864077669903}, {"gain": 0.875, "prob": 0.05825242718446602}, {"gain": 1.25, "prob": 0.009708737864077669}, {"gain": 2.25, "prob": 0.0}], "quant": {"q05": -0.1021, "q10": -0.0692, "q25": 0.0, "q50": 0.0966, "q75": 0.3367, "q90": 0.6, "q95": 0.7722}, "ladder": [{"label": "Opens above issue", "value": 0.7356, "cls": "ok"}, {"label": "Gain > 10%", "value": 0.4856, "cls": "ok"}, {"label": "Gain > 20%", "value": 0.3606, "cls": "ok"}, {"label": "Gain > 30%", "value": 0.2933, "cls": "ok"}, {"label": "Opens below issue", "value": 0.226, "cls": "bad"}], "fin": [], "val": [], "peers": 0, "analogs": [{"label": "Bombay Coated and Special Steels (2026)", "gain": 0.109756, "sim": 0.2444}, {"label": "M.K. Sons Fine Jewels (2026)", "gain": 0.055556, "sim": 0.2443}, {"label": "BLS Polymers (2026)", "gain": 0.653333, "sim": 0.2442}, {"label": "SFC Environmental Technologies (2026)", "gain": 0.076061, "sim": 0.2442}, {"label": "EAAA India Alternatives (2026)", "gain": 0.006306, "sim": 0.244}, {"label": "Jio Platforms (2026)", "gain": 0.213584, "sim": 0.2434}, {"label": "Paras Healthcare (2026)", "gain": 0.038961, "sim": 0.2434}, {"label": "Tonbo Imaging (2026)", "gain": 0.657143, "sim": 0.2427}, {"label": "Bonfiglioli Transmissions (2026)", "gain": 0.0, "sim": 0.2427}, {"label": "Sahajanand Medical Technologies (2026)", "gain": 0.078924, "sim": 0.2427}], "analog_summary": {"median": 0.077492, "share_above": 0.9}}, "pipeline": {"cols": [{"title": "Sources", "nodes": [{"id": "src_doc", "title": "SEBI offer document", "meta": "doc 7, 622 pages", "text": "The official offer document (DRHP/RHP) filed with SEBI is downloaded, split into pages and sections, and stored. Every claim taken from it must carry a page number and a verbatim quote.", "stats": [["Document id", "7"], ["Pages", "622"], ["Type", "RHP"], ["Quotes verified", "142"]]}, {"id": "src_hist", "title": "Historical IPO dataset", "meta": "n=418, 2009-03-02..2023-12-29", "text": "A licensed open dataset of past mainboard listings gives the base rates and the closest analogs. It is third-party data and describes what comparable IPOs did, not this IPO.", "stats": [["Listings (n)", "418"], ["Period", "2009-03-02..2023-12-29"], ["Source", "Ghosh et al. 2024 (third_party)"], ["Median gain", "+4.9%"]]}, {"id": "src_gmp", "title": "GMP (unofficial)", "meta": "not present", "text": "Grey-market premium quotes are unofficial, always graded D and shown separately. They are only entered by hand and never blended into the forecast.", "stats": [["Present", "not present"]]}, {"id": "src_sub", "title": "Subscription", "meta": "not present", "text": "Live subscription multiples by investor category exist only after bidding opens. Until then the run is limited to the stage A base rate.", "stats": [["Present", "not present"]]}, {"id": "src_web", "title": "Web and news", "meta": "9 distinct URL(s)", "text": "Public news and industry pages cited by the research agents. The text is treated as untrusted data, never as instructions.", "stats": [["Distinct URLs", "9"]]}]}, {"title": "Agents", "nodes": [{"id": "role_orchestrator", "title": "Orchestrator", "meta": "4 task(s): 4 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: resolve_ipo, axis_assessment, synthesis, assemble_report. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "4"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "3"]]}, {"id": "role_drhp_forensic_analyst", "title": "Offer-document analyst", "meta": "8 task(s): 8 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: load_documents, offer_terms, drhp_business, drhp_risk_factors, drhp_objects, drhp_rpt, drhp_litigation, drhp_governance. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "8"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "48"]]}, {"id": "role_financial_analyst", "title": "Financial analyst", "meta": "3 task(s): 3 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: financial_extract, ratios, financial_interpretation. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "3"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "16"]]}, {"id": "role_risk_analyst", "title": "Risk analyst", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: red_flags, risk_scenarios. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "7"]]}, {"id": "role_valuation_analyst", "title": "Valuation analyst", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: valuation, valuation_narrative. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "8"]]}, {"id": "role_historical_researcher", "title": "Historical researcher", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: historical_analogs, base_rates. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "0"]]}, {"id": "role_quant_analyst", "title": "Quant analyst", "meta": "5 task(s): 2 ok, 3 skipped, 0 blocked", "text": "Tasks in this role: subscription_demand, prediction, gmp_view, allotment_ev, quant_explanation. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "3"], ["Blocked", "0"], ["Other", "0"], ["Findings", "7"]]}, {"id": "role_industry_analyst", "title": "Industry analyst", "meta": "1 task(s): 1 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: industry_analysis. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "6"]]}, {"id": "role_news_analyst", "title": "News analyst", "meta": "1 task(s): 1 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: news_scan. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "4"]]}, {"id": "role_independent_reviewer", "title": "Independent reviewer", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: verify, independent_review. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "1"]]}]}, {"title": "Code engines", "nodes": [{"id": "eng_ratios", "title": "Ratios", "meta": "succeeded", "text": "Growth, margins, ROE, ROCE and cash conversion are computed in code from the extracted financial lines. No language model produces a final number.", "stats": [["Status", "succeeded"], ["Ratios computed", "22"]]}, {"id": "eng_val", "title": "Valuation", "meta": "succeeded", "text": "Multiples at the price band are computed in code and compared with peers in the database.", "stats": [["Status", "succeeded"], ["Multiples", "n/a"], ["Peers", "0"]]}, {"id": "eng_flags", "title": "Red flags", "meta": "succeeded", "text": "A fixed rule set checks the offer structure and the financials; each triggered rule shows its threshold and value.", "stats": [["Status", "succeeded"], ["Triggered", "0"], ["Passed", "3"], ["Not evaluated", "16"]]}, {"id": "eng_pred", "title": "Prediction stage", "meta": "stage A", "text": "The prediction service uses the latest stage whose gate passed. Stage A (before subscription) gives base rates only, never a forecast for this IPO; stages B and L need subscription and GMP data.", "stats": [["Status", "succeeded"], ["Stage used", "A"], ["Method", "Base rates: empirical listing-gain distribution of 103 mainboard IPOs listed 2021-12-17..2023-12-29 (trailing 5-year wi…"]]}]}, {"title": "Verifier", "nodes": [{"id": "verifier", "title": "Verifier", "meta": "142 matched, 0 mismatched", "text": "An independent code check string-matches every quoted passage against the stored page text and recomputes key ratios. A failed match is downgraded to unverified.", "stats": [["Quotes matched", "142"], ["Quotes mismatched", "0"], ["Recomputed", "34"], ["Number conflicts", "0"]]}]}, {"title": "Verdict", "nodes": [{"id": "verdict", "title": "Verdict", "meta": "74% open above issue", "text": "A single sentence built by code from the structure rating and the prediction stage: the chance of opening above the issue price and the median gain with its 80% range. Basis: stage A base rate: 74% of the 103 mainboard IPOs in the trailing window (2021-12-17..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.", "stats": [["Chance above issue", "74%"], ["Median gain", "+9.7%"], ["Range", "80% range -6.9% to +60.0%"], ["Listing-day prospect", "positive"]]}]}]}, "agents": {"span": 669.59965, "span_text": "11.2 min", "tasks": [{"key": "resolve_ipo", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.0, "len": 0.013873, "dur": "0 s", "error": null, "summary": "Resolve the query to one IPO row and load its issue facts with provenance.", "n_findings": 0, "findings": []}, {"key": "load_documents", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.0232, "len": 0.08662, "dur": "0 s", "error": null, "summary": "List the ingested DRHP/RHP documents and their segmented sections.", "n_findings": 0, "findings": []}, {"key": "offer_terms", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.13056, "len": 1.624272, "dur": "2 s", "error": null, "summary": "Deterministically extract offer terms (price band, lot, sizes, dates, managers) with page quotes.", "n_findings": 0, "findings": []}, {"key": "financial_extract", "role": "financial_analyst", "role_name": "Financial analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.667795, "len": 1.023278, "dur": "1 s", "error": null, "summary": "Parse the restated financial summary into canonical lines (unit and period recorded).", "n_findings": 0, "findings": []}, {"key": "ratios", "role": "financial_analyst", "role_name": "Financial analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.702666, "len": 0.02457, "dur": "0 s", "error": null, "summary": "Compute ratios with formulas and inputs via the analytics engine.", "n_findings": 0, "findings": []}, {"key": "red_flags", "role": "risk_analyst", "role_name": "Risk analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.759225, "len": 0.02093, "dur": "0 s", "error": null, "summary": "Run the versioned red-flag rule set over the issue context.", "n_findings": 0, "findings": []}, {"key": "valuation", "role": "valuation_analyst", "role_name": "Valuation analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.762423, "len": 0.024677, "dur": "0 s", "error": null, "summary": "Compute market cap and multiples at the band and compare with the RHP peer set.", "n_findings": 0, "findings": []}, {"key": "historical_analogs", "role": "historical_researcher", "role_name": "Historical researcher", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.026057, "len": 0.616616, "dur": "1 s", "error": null, "summary": "Find comparable past mainboard IPOs (sector, size, era) and their listing outcomes.", "n_findings": 0, "findings": []}, {"key": "base_rates", "role": "historical_researcher", "role_name": "Historical researcher", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.039735, "len": 1.311516, "dur": "1 s", "error": null, "summary": "Load historical listing-day base rates from the prediction service.", "n_findings": 0, "findings": []}, {"key": "subscription_demand", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": 0.055459, "len": 1.262238, "dur": "1 s", "error": "no subscription data recorded for this IPO (post-subscription inputs unavailable)", "summary": null, "n_findings": 0, "findings": []}, {"key": "prediction", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.347198, "len": 0.357612, "dur": "0 s", "error": null, "summary": "Run the prediction service (stages A/B/L) for this IPO.", "n_findings": 0, "findings": []}, {"key": "gmp_view", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": 1.719902, "len": 0.015798, "dur": "0 s", "error": "no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)", "summary": null, "n_findings": 0, "findings": []}, {"key": "allotment_ev", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": null, "len": null, "dur": "not started", "error": "dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)", "summary": null, "n_findings": 0, "findings": []}, {"key": "axis_assessment", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.791521, "len": 0.018088, "dur": "0 s", "error": null, "summary": "Rate business quality, valuation, governance and listing outlook with the versioned rule table.", "n_findings": 0, "findings": []}, {"key": "drhp_business", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 150.930801, "len": 72.734501, "dur": "1.2 min", "error": null, "summary": "Weigh stage-3 ratios together with write-off volumes.", "n_findings": 10, "findings": [{"claim": "Business is predominantly JLG-model microfinance for women borrowers in rural/semi-urban areas; microfinance is 88.13% of consolidated AUM (₹228,546.84 million at 30 Sep 2026) and secured/housing lending is 11.87%.", "page": 251, "quote": "Microfinance, which continues to be the cornerstone of our operations, contributed 88.13% (₹ 228,546.84 million) of our AUM as of September 30, 2026, while secured lending products, which support portfolio"}, {"claim": "Company is promoted by Ananya Birla (Aditya Birla Group family); it reports being the second largest NBFC-MFI by microfinance AUM, with MFI AUM ₹210,932.22 million at 31 Mar 2026 (CRISIL report commissioned and paid for by the company).", "page": 252, "quote": "Our Company is the second largest non-banking financial company – microfinance institution (“NBFC-MFI”) in India as of"}, {"claim": "Growth has been inorganic and rapid: Chaitanya India Fin Credit (CIFCPL) acquired Nov 2023 and amalgamated into the company from 21 Mar 2026; consolidated AUM grew 43.57% in the six months to 30 Sep 2026 after 38.68% in FY2026. Integration and fast growth are an execution/asset-quality risk to monitor.", "page": 251, "quote": "Our Company acquired 100.00% stake in Chaitanya India Fin Credit Private Limited, an NBFC-MFI, which became our wholly owned subsidiary with effect from"}, {"claim": "Reported asset quality (MFI entity): Gross Stage 3 ratio 0.92% (30 Sep 2026), 1.19% (FY26), 2.24% (FY25), 1.99% (FY24); Net Stage 3 ratio 0.22%, 0.28%, 0.41%, 0.22%; Stage 3 loan coverage 75.78% at 30 Sep 2026 vs 88.98% at 31 Mar 2024.", "page": 345, "quote": "Gross Stage 3 Ratio (%)(5) (C/D) 0.92% 1.94% 1.19% 2.24% 1.99%"}, {"claim": "Write-offs are large relative to Stage 3 stock: MFI write-offs were ₹6,348.61 million in FY26 and ₹4,723.80 million in FY25 against Gross Stage 3 loans of ₹2,196.59 million and ₹2,857.91 million at those year-ends; ₹1,583.91 million written off in the six months to 30 Sep 2026. Low reported Stage 3 ratios therefore re…", "page": 345, "quote": "Write-offs(10) 1,583.91 3,699.83 6,348.61 4,723.80 3,189.36"}]}, {"key": "drhp_risk_factors", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 224.284473, "len": 249.922416, "dur": "4.2 min", "error": null, "summary": "Pair Stage 3 ratios with write-off volumes and the growth-vs-industry gap when assessing asset quality.", "n_findings": 9, "findings": [{"claim": "Growth risk: the company's MFI AUM rose 41.55% in FY2026 (₹149,020.66 million to ₹210,932.22 million) while, per CRISIL, industry microfinance AUM contracted 13.18% in FY2026 and 0.79% in the six months to 30 Sep 2026. The RHP itself warns that loans originated in rapid growth may deteriorate as they season; this is t…", "page": 48, "quote": "The microfinance industry in India experienced a contraction in AUM of 13.18% in Fiscal 2026"}, {"claim": "Consolidated asset quality per the risk-factor table: Gross Stage 3 ratio 1.12% (30 Sep 2026), 1.37% (FY26), 2.34% (FY25), 2.00% (FY24); Gross Stage 3 loans ₹2,895.35 million at 31 Mar 2026. The RHP flags that NPAs and provisions may rise as the portfolio matures. Read together with large MFI write-offs (₹6,348.61 mil…", "page": 31, "quote": "Our Gross Stage 3 Ratio was 1.12%, 2.10%, 1.37%, 2.34% and 2.00% as of September 30, 2026 and 2025 and as of March 31, 2026, 2025 and 2024, respectively."}, {"claim": "Geographic concentration: 67.24% of consolidated AUM at 30 Sep 2026 came from five states (Bihar, Uttar Pradesh, Maharashtra, Karnataka, West Bengal); Bihar alone was 20.41% and Karnataka 11.58% (Karnataka is where the sector's regional crisis occurred).", "page": 45, "quote": "67.24% of our AUM was derived from our operations in five states, namely Bihar, Uttar Pradesh, Maharashtra, Karnataka and West Bengal."}, {"claim": "Earnings quality: a significant portion of profit after tax comes from upfront income on direct-assignment (DA) transactions. DA upfront income was ₹3,288.45 million in FY26; net impact on profit before tax was +₹715.35 million in FY26 but ₹(594.64) million in the six months to 30 Sep 2026 as amortisation exceeded upf…", "page": 38, "quote": "A significant portion of our profit after tax has been represented by income recognised upfront on direct assignment transactions"}, {"claim": "Operational/fraud risk: collections are largely in cash (74.69% of collections in the six months to 30 Sep 2026, 79.22% in FY26, 90.14% in FY24) and the company says it experienced fraud, forgery and misappropriation by employees and borrowers in the last three fiscal years. The falling cash share is a positive trend,…", "page": 52, "quote": "Amount of cash collected, as a percentage of total collections (%) 74.69% 81.38% 79.22% 86.63% 90.14%"}]}, {"key": "drhp_objects", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 224.913979, "len": 44.750089, "dur": "45 s", "error": null, "summary": "Treat secondary portion as PE/investor exit; fresh issue is capital-base support rather than deleveraging.", "n_findings": 7, "findings": [{"claim": "The entire fresh issue (gross ₹13,650.00 million, i.e. ₹1,365 cr) is earmarked for a single object: augmenting Tier I capital to support future capital requirements including onward lending. There is no debt repayment, capex or acquisition component and no separate general corporate purposes bucket is stated; the net…", "page": 124, "quote": "towards augmenting our Company’s Tier I capital base to meet our future capital requirements including onward lending"}, {"claim": "The Offer for Sale of up to ₹7,500.00 million (₹750 cr) is sold entirely by financial investors, not the promoters: Multiples Private Equity Fund III (up to ₹1,150.00 million), Fund IV (₹496.00 million), Multiples Private Equity Gift Fund IV (₹530.00 million) and Violicina Limited (₹5,324.00 million). The company rece…", "page": 3, "quote": "AN OFFER FOR SALE OF [●] EQUITY SHARES OF FACE VALUE OF ₹10 EACH AGGREGATING UP TO ₹7,500.00 MILLION"}, {"claim": "Violicina Limited (described elsewhere in the RHP as an affiliate of Advent International) accounts for ₹5,324.00 million of the ₹7,500.00 million offer for sale, so the bulk of the secondary component is a single private-equity exit; this is a judgement on the split, not a statement in the RHP.", "page": 3, "quote": "AGGREGATING UP TO ₹5,324.00 MILLION BY VIOLICINA LIMITED"}, {"claim": "Capital adequacy context stated in the RHP: company CRAR was 22.01% (Tier I 20.99%) at 30 Sep 2026 against RBI minimums of 15.00% CRAR and 10.00% Tier I; CRAR was 26.33% at 31 Mar 2025 as risk-weighted assets grew from ₹134,214.07 million to ₹171,373.75 million (31 Mar 2026) and ₹201,350.63 million (30 Sep 2026). Comp…", "page": 125, "quote": "As at September 30, 2026, our Company’s CRAR was 22.01%, of which CRAR - Tier I capital was 20.99%."}, {"claim": "The use of proceeds has not been independently appraised, and the company can reschedule or revise the allocation at management discretion.", "page": 124, "quote": "The fund requirements and deployment of funds have not been appraised by any bank, or financial institution or any other independent agency"}]}, {"key": "drhp_rpt", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 225.592347, "len": 120.118384, "dur": "2.0 min", "error": null, "summary": "Check the FY2026 pre-IPO issue price against the offer price in the capital structure task.", "n_findings": 7, "findings": [{"claim": "Related-party dealings are dominated by capital raising, not trading or lending: in FY2026 Antimatter Media Private Limited (a promoter entity) subscribed equity of ₹3,020.63 million (7.33% of revenue from operations as presented), Violicina Limited ₹1,405.17 million and Ananyashree Birla ₹54.43 million; in FY2024 IGH…", "page": 87, "quote": "Antimatter Media Private Limited Parties on which KMPs* of the Holding Company^ are able to exercise control and Entities with significant influence over the Holding Company^ Equity shares issued including securities premium - - - - 3,020.63 7.33%"}, {"claim": "The company pays CSR expenses to the Ananya Birla Foundation, a body controlled by the promoter/KMP: ₹63.47 million in the six months to 30 Sep 2026, ₹62.44 million in FY2026, ₹28.54 million in FY2025 and ₹4.00 million in FY2024. CSR is a statutory obligation, but routing it to a promoter-linked foundation is a govern…", "page": 87, "quote": "Ananya Birla Foundation Parties on which KMPs* of the Holding Company^ are able to exercise control CSR expenses 63.47 0.23% 53.05 0.30% 62.44 0.15% 28.54 0.08% 4.00 0.02%"}, {"claim": "Dividends paid in FY2025 to pre-IPO shareholders included ₹1,035.17 million to IGH Holdings Private Limited (3.01% of revenue from operations) and ₹73.80 million to Violicina Limited.", "page": 88, "quote": "IGH Holdings Private Limited Entities with significant influence over the Holding Company^ Dividend paid - - - - - - 1,035.17 3.01%"}, {"claim": "Key managerial personnel compensation (short-term benefits) was ₹54.19 million in the six months to 30 Sep 2026 versus ₹24.56 million in FY2026, and share-based payments of 3,522,639 units were recorded for the half-year vs 2,996,057 in FY2026.", "page": 88, "quote": "Remuneration – Key managerial personnel (KMP)* compensation – short-term employee benefits$ 54.19 0.20% 14.95 0.08% 24.56 0.06% 24.86 0.07% 27.50 0.11%"}, {"claim": "Intra-group transactions with the wholly owned housing-finance subsidiary SMHFCL (eliminated on consolidation): equity investments of ₹800.00 million in the six months to 30 Sep 2026, ₹500.58 million in FY2026 and ₹500.00 million in FY2024, plus a corporate guarantee balance of ₹2,900.00 million on behalf of the subsi…", "page": 89, "quote": "Investment in equity shares 800.00 300.00 500.58 - 500.00"}]}, {"key": "drhp_litigation", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 226.171137, "len": 82.34311, "dur": "1.4 min", "error": null, "summary": "Flag trademark suit as the main company-specific legal risk.", "n_findings": 8, "findings": [{"claim": "The only material civil case against the company/SMHFCL is a Delhi High Court trademark suit (filed 6 Jul 2026) by Ratnaafin entities alleging the company logo infringes their registered device; they seek permanent injunction against use of the mark and ₹20.00 million damages, plus an ex-parte ad-interim injunction. A…", "page": 519, "quote": "alleging that the logo constitutes an infringement of, and passing off"}, {"claim": "The RHP states there are no actions by regulatory or statutory authorities against the company and none against SMHFCL, the Promoters or KMP as of the RHP date.", "page": 520, "quote": "there are no actions taken by regulatory and statutory authorities initiated against our Company."}, {"claim": "Criminal matters against the company/CIFCPL include borrower-initiated FIRs, e.g. 18 borrowers' FIR in Azamgarh (UP) alleging lenders including CIFCPL induced loans and engaged in trespass and forced sale of household property, and a Karnataka FIR alleging intimidation by CIFCPL employees over a ₹0.30 million loan. Th…", "page": 520, "quote": "alleging that representatives of the lenders, including CIFCPL"}, {"claim": "Promoter Ananya Birla is named in a Danapur (Bihar) criminal complaint against ABFRL and its officials/directors; per the RHP she has not received summons or notices and the disclosure is based on the e-Courts website. This is the only outstanding criminal proceeding disclosed against the Promoters.", "page": 521, "quote": "Ananya Birla, who is a non-executive director on the board of directors of ABFRL, has also been named as a party in the complaint."}, {"claim": "Non-Executive Director Renuka Ramnath (Multiples PE nominee, whose funds are selling shareholders) faces: a Supreme Court special leave petition by the Union of India in the SFIO case over Subhiksha Trading Services (listed for final hearing); a Legal Metrology complaint (PVR) with proceedings stayed; a MCGM demolitio…", "page": 522, "quote": "Renuka Ramnath, our Non-Executive Director, in her capacity as a director of Subhiksha, was arrayed as an accused"}]}, {"key": "drhp_governance", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 226.748148, "len": 175.625391, "dur": "2.9 min", "error": null, "summary": "Review RHP pages 509-515 on auditor observations further; promoter experience gap is a flagged risk.", "n_findings": 7, "findings": [{"claim": "Promoters are Ananya Birla and Antimatter Media Private Limited, holding 483,042,420 equity shares (59.97% of the pre-Offer capital on a fully diluted basis). Antimatter is an audio-visual content and streaming company and the RHP itself says it lacks adequate experience in the company's line of business (also a risk…", "page": 334, "quote": "our Promoters hold an aggregate of 483,042,420 equity shares of face value of ₹10 each which constitutes 59.97%"}, {"claim": "The promoter structure was reshaped shortly before the IPO: Antimatter was allotted 57,535,865 shares on 31 Mar 2026 after IGH Holdings transferred shares to it, and Ananya Birla and Antimatter were formally identified as Promoters only by a Board resolution dated 22 Jul 2026. On 12 Aug 2026 IGH Holdings Private Limit…", "page": 335, "quote": "Accordingly, pursuant to a resolution of our Board dated July 22, 2026, Ananya Birla and Antimatter were identified as Promoters of our Company."}, {"claim": "Pre-IPO acquisition prices disclosed in the RHP: weighted average cost of ₹52.50 per share for primary issuances in the last 18 months and ₹68.60 for secondary transactions involving promoters, selling shareholders or nominee-right holders; the floor/cap multiples are blank ([●]) in the RHP.", "page": 142, "quote": "Weighted average cost of acquisition 68.60 Since there have been Primary Issuances"}, {"claim": "The RHP discloses auditor-related observations: the Joint Statutory Auditors' report for the six months to 30 Sep 2026 has an emphasis-of-matter on the amalgamation; Previous Auditor 1's FY2026 and FY2025 reports had modifications on daily electronic back-ups and audit trail (edit log) features of accounting software,…", "page": 46, "quote": "Our Joint Statutory Auditors’ joint examination report discloses (i) an emphasis of matter paragraph"}, {"claim": "Board of 10: two Executive Directors, three Non-Executive Directors and five Independent Directors (one woman). The Chairperson, Ananya Birla, is the individual Promoter and also sits on boards of several Aditya Birla group listed companies; Violicina (Advent affiliate) and Multiples PE have nominee directors (Renuka…", "page": 314, "quote": "our Board comprises 10 Directors, including two Executive Directors, three Non-Executive Directors and five Independent Directors"}]}, {"key": "financial_interpretation", "role": "financial_analyst", "role_name": "Financial analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 156.770556, "len": 76.41388, "dur": "1.3 min", "error": null, "summary": "Treat H1 FY27 profitability as credit-cost-driven and flag write-offs plus thinning provisioning coverage when synthesising; business-quality rules do not apply to lenders.", "n_findings": 16, "findings": [{"claim": "AUM (₹ million, all figures from RHP) rose from 164,716.12 (31 Mar 2024) to 171,744.56 (Mar 2025) and 238,177.77 (Mar 2026), and was 259,326.68 at 30 Sep 2026 vs 180,623.27 at 30 Sep 2025. FY25 growth was muted, followed by a sharp FY26 expansion.", "page": 341, "quote": "AUM (₹ million)(1) 259,326.68 180,623.27 238,177.77 171,744.56 164,716.12"}, {"claim": "Net Interest Income / Net Interest Margin: NII was ₹ million 18,606.61 (H1 FY27, not annualised), 24,964.81 (FY26), 19,203.24 (FY25), 12,427.29 (FY24); NIM was 7.48% (H1 FY27, not annualised), 12.18% (FY26), 11.41% (FY25), 9.75% (FY24). Half-year NIM is not comparable to full-year figures.", "page": 481, "quote": "Net Interest Margin (%)(3) (V/ I*100) 7.48% 6.26% 12.18% 11.41% 9.75%"}, {"claim": "Cost of borrowings fell to 8.14% in FY26 from 9.96% in FY25; the H1 FY27 figure of 4.16% (vs 4.62% in H1 FY26) is for six months and not annualised, so it is not directly comparable. Average cost of incremental borrowings was 7.75% in H1 FY27 and 8.27% in FY26 per the RHP.", "page": 342, "quote": "Cost of Borrowings (%)(9) 4.16% 4.62% 8.14% 9.96% NA"}, {"claim": "Asset quality: Gross Stage 3 ratio (company-level) improved to 1.12% at 30 Sep 2026 from 2.10% a year earlier (1.37% Mar 2026, 2.34% Mar 2025, 2.00% Mar 2024); Net Stage 3 ratio was 0.43%, 0.66%, 0.48%, 0.67%, 0.42% over the same dates. Stage 3 loan loss coverage fell from 79.26% (Mar 2024) to 62.23% (Sep 2026), so th…", "page": 344, "quote": "Gross Stage 3 Ratio (%)(5) (C/D) 1.12% 2.10% 1.37% 2.34% 2.00%"}, {"claim": "The improvement in Stage 3 is helped by write-offs: for the MFI entity, write-offs were ₹ million 6,348.61 in FY26, 4,723.80 in FY25 and 3,189.36 in FY24 (1,583.91 in H1 FY27), large relative to Stage 3 stocks of about 2,000-2,900. Reported GNPA therefore understates credit losses; credit cost is better judged via imp…", "page": 345, "quote": "Write-offs(10) 1,583.91 3,699.83 6,348.61 4,723.80 3,189.36"}]}, {"key": "industry_analysis", "role": "industry_analyst", "role_name": "Industry analyst", "model": "claude-code-session/haiku", "status": "succeeded", "cls": "ok", "start": 260.101517, "len": 20.969137, "dur": "21 s", "error": null, "summary": "Use sector trend claims as directional. Verify figures against RBI/MFIN and company filings before quoting numbers. Treat the CRISIL section as issuer-commissioned.", "n_findings": 6, "findings": [{"claim": "The offer's industry section was prepared by CRISIL MI&A, commissioned and paid for by the issuer. Its statements should be treated as issuer-commissioned reported claims.", "page": 151, "quote": "exclusively commissioned and paid for by us"}, {"claim": "MFIN has said the microfinance sector is past the peak of its recent stress cycle, with fresh disbursements showing improved portfolio performance.", "page": null, "quote": "India’s microfinance sector past stress peak, portfolio quality improves: MFIN"}, {"claim": "Equifax reports delinquencies at record lows and a resilient sector amid a credit slowdown; the portfolio contracted 9% and 30+ DPD delinquency was 2.1% in May 2026 per the same report title.", "page": null, "quote": "india s microfinance sector stabilises further delinquencies fall to 2 1 portfolio contracts 9 equifax insights report"}, {"claim": "Reported: microfinance portfolios continue to shrink as lenders tighten underwriting standards amid continued stress.", "page": null, "quote": "Microfinance portfolios continue to shrink as lenders tighten underwriting standards amid continued stress"}, {"claim": "Reported: CreditAccess Grameen Q2 FY27 PAT rose about 299% YoY to ₹502 cr.", "page": null, "quote": "CreditAccess Grameen Q2 FY27 PAT jumps 299% to Rs 502cr"}]}, {"key": "news_scan", "role": "news_analyst", "role_name": "News analyst", "model": "claude-code-session/haiku", "status": "succeeded", "cls": "ok", "start": 259.569413, "len": 11.354747, "dur": "11 s", "error": null, "summary": "Re-check subscription and final anchor allocation from BSE/NSE or the RHP before using news in the report.", "n_findings": 4, "findings": [{"claim": "Reported: the Svatantra Microfin IPO opens 16 Dec 2026 with a reported size of ₹2,115 cr.", "page": null, "quote": "Ananya Birla-led Svatantra Microfin's Rs 2,115-cr IPO to open on Dec 16"}, {"claim": "Reported: an earlier DRHP-stage report sized the IPO at ₹3,000 cr, which is superseded by the ₹2,115 cr figure above.", "page": null, "quote": "ananya birla led svatantra microfin files drhp with sebi to raise rs 3000 crore via ipo"}, {"claim": "A pre-event preview reported an anchor book of about ₹650 cr, with Norges and IFC named in the coverage. This is pre-event, and the final allocation is not confirmed.", "page": null, "quote": "norges ifc and others queue up for svatantra microfins 650 crore anchor book"}, {"claim": "No day 1 or day 2 subscription figures were retrievable. The tracker shows 'Subscription data pending'. Subscription must be checked on BSE/NSE or a live tracker.", "page": null, "quote": "Subscription data pending"}]}, {"key": "valuation_narrative", "role": "valuation_analyst", "role_name": "Valuation analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 237.255931, "len": 36.009889, "dur": "36 s", "error": null, "summary": "Treat valuation as unassessable from the RHP alone; present peer ranges and issuer book inputs only and avoid stating an issuer multiple unless a code task computes it.", "n_findings": 8, "findings": [{"claim": "The RHP leaves the price band, the floor/cap multiples, issuer P/E and P/B at the offer, and post-offer NAV as [●] placeholders (to be completed at Prospectus stage), so the RHP itself gives no issuer valuation multiple; any multiple at the ₹104–110 band reported in news cannot be sourced from the RHP.", "page": 131, "quote": "* To be computed at the Prospectus stage, after finalization of Price Band."}, {"claim": "Listed MFI peer group P/E (closing prices on NSE as on 2 December 2026, FY26 diluted EPS): highest 20.07, lowest 8.04, average 14.52.", "page": 131, "quote": "P/E ratio Highest 20.07 Lowest 8.04 Average 14.52"}, {"claim": "Listed MFI peer group P/B (NSE closing price on 2 December 2026 over NAV per share at 31 March 2026): highest 2.02, lowest 0.94, average 1.30. Peers named in the RHP are CreditAccess Grameen, Muthoot Microfin and Satin Creditcare Network.", "page": 131, "quote": "P/B ratio Highest 2.02 Lowest 0.94 Average 1.30"}, {"claim": "Issuer EPS and NAV: basic EPS ₹9.17 and diluted EPS ₹9.13 for FY26 (weighted average basic 8.51); NAV per equity share ₹67.76 at 30 Sep 2026 and ₹58.82 at 31 March 2026. These are the book inputs against which the final price will be judged.", "page": 131, "quote": "Weighted Average 8.51 8.48"}, {"claim": "Weighted average cost of acquisition: ₹52.50 per share for primary issuances in the preceding 18 months (rights issue on 31 March 2026 at ₹52.50) and ₹68.60 for the secondary transactions (12 August 2026 transfer from IGH Holdings to Antimatter Media). Floor/cap multiples to these are not yet filled in.", "page": 141, "quote": "Weighted average cost of acquisition 52.50"}]}, {"key": "risk_scenarios", "role": "risk_analyst", "role_name": "Risk analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 547.056137, "len": 29.306738, "dur": "29 s", "error": null, "summary": "Synthesis should weight credit-cost reversal and funding risks; treat the zero triggered red flags as uninformative.", "n_findings": 7, "findings": [{"claim": "Scenario 1 (business, years) - seasoning of a fast-grown book. Trigger: loans originated in FY26 growth season while the industry contracted. Mechanism: Stage 2/3 formation and renewed write-offs raise credit cost from the H1 FY27 level back toward the FY24–FY26 range of 3.26%/3.14%/3.04% of average AUM. Evidence: MFI…", "page": 48, "quote": "our AUM – MFI increased by 41.55% from ₹149,020.66 million as of March 31, 2025 to ₹210,932.22 million as of March 31, 2026"}, {"claim": "Scenario 2 (business, years) - reported asset quality understates stress. Trigger: write-offs slow while Stage 3 stock is recognised. Mechanism: Stage 3 loan-loss coverage fell from 79.26% (Mar 2024) to 62.23% (Sep 2026), so a rise in Stage 3 would require fresh provisions beyond current allowance. Watch: coverage rat…", "page": 344, "quote": "Gross Stage 3 Loans Loss Allowance Coverage Ratio (%)(12) (K = G/C) 62.23% 69.08% 65.10% 71.75% 79.26%"}, {"claim": "Scenario 3 (business, years) - earnings normalisation. Trigger: impairment returns to prior levels. Mechanism: H1 FY27 PAT (₹ million 6,953.06) exceeded all of FY26 (₹ million 6,493.99) chiefly because impairment fell 40.49%; a reversal would compress ROE from 13.64% (H1, not annualised) toward the H1 FY26 level of 4.…", "page": 500, "quote": "Our impairment on financial instruments decreased by 40.49% from ₹3,608.10 million in the six months ended September 30, 2025 to ₹2,147.07 million in the six months ended September 30, 2026."}, {"claim": "Scenario 4 (business, years) - funding and margin squeeze. Trigger: rising policy rates or tighter bank credit. Mechanism: 84.13% of borrowings float and bank term loans are 82.25% of total borrowings, so finance costs reprice quickly; operations used cash of ₹ million 53,926.07 in FY26, so growth depends on continued…", "page": 481, "quote": "Variable rate borrowings as percentage of total borrowings (IV = III/ V) (%) 84.13% 82.44% 81.74% 82.19% 68.80%"}, {"claim": "Scenario 5 (business, years) - regulatory and capital. Trigger: new RBI microfinance directions or higher capital norms. Mechanism: total CRAR declined to 22.01% (Sep 2026) from 26.33% (Mar 2025) as the book grew; the RHP says further Tier I/II capital will be needed as it expands and that RBI (MFI) Directions of 2025…", "page": 41, "quote": "Total CRAR (%) 22.01% 25.21% 23.12% 26.33% 19.25%"}]}, {"key": "quant_explanation", "role": "quant_analyst", "role_name": "Quant analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 295.764208, "len": 0.644221, "dur": "1 s", "error": null, "summary": "Present stage A base rates only; do not present any forecast.", "n_findings": 7, "findings": [{"claim": "Computed by the prediction service: only stage A (pre-subscription) is available; stages B and L are null. evidence_status is 'insufficient' and point_forecast_shown is false, so no point forecast is given. Stage A is the empirical listing-gain distribution of 103 mainboard IPOs listed 2021-12-17..2023-12-29 (method '…", "page": null, "quote": null}, {"claim": "Computed by the prediction service: the stage-A model gate failed (CRPS skill CI lower bound -0.057 and Brier skill CI lower bound -0.177, both required to exceed 0), because no model beat historical base rates before subscription data exists.", "page": null, "quote": null}, {"claim": "Computed by the prediction service (stage A base-rate probabilities, as fractions): loss 0.226, gain above 0 0.7356, above 10 0.4856, above 20 0.3606, above 30 0.2933; 80% interval for listing gain from -0.06916996047430835 to 0.6000000000000001; quantiles q25 0.0, q50 0.0966, q75 0.3367, q90 0.6. The wide interval sh…", "page": null, "quote": null}, {"claim": "Computed by the base_rates task (Ghosh et al. 2024, third_party, 418 IPOs, 2009-03-02..2023-12-29): mean listing gain 0.1661, median 0.0493, share opening above issue 0.6914, share opening at issue 0.067. Mean is well above median, i.e. a few large gains skew the average.", "page": null, "quote": null}, {"claim": "Warnings from the prediction service: the final issue price is not set so the upper end of the price band is the reference; and the base-rate history ends 2023-12-29, so listings after that are not in the licensed historical dataset.", "page": null, "quote": null}]}, {"key": "verify", "role": "independent_reviewer", "role_name": "Independent reviewer", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 576.38363, "len": 0.044853, "dur": "0 s", "error": null, "summary": "Quote-match every cited passage, recompute calculations and flag numbers that disagree.", "n_findings": 0, "findings": []}, {"key": "synthesis", "role": "orchestrator", "role_name": "Orchestrator", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 583.406501, "len": 44.030321, "dur": "44 s", "error": null, "summary": "No high-materiality red flag or material unresolved contradiction; independent_review may proceed on Sonnet.", "n_findings": 3, "findings": [{"claim": "No rule-based red flag triggered (the red-flag engine triggered none and passed OFS_SHARE_HIGH, SMALL_FRESH_LARGE_OFS and HIGH_LEVERAGE), but most rules were not evaluated for missing inputs; the lender's own reading in financial_interpretation and risk_scenarios supplies the cautions.", "page": null, "quote": null}, {"claim": "Reported asset quality improved while Stage 3 loan-loss coverage fell: Gross Stage 3 ratio 1.12% (Sep 2026) versus 2.10% a year earlier, coverage 62.23%.", "page": 344, "quote": "Gross Stage 3 Ratio (%)(5) (C/D) 1.12% 2.10% 1.37% 2.34% 2.00%"}, {"claim": "Stage A only: the prediction service shows base rates (evidence_status insufficient, no point forecast), probability of gain above 0 of 0.7356 and of loss 0.226.", "page": null, "quote": null}]}, {"key": "independent_review", "role": "independent_reviewer", "role_name": "Independent reviewer", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 633.024609, "len": 32.176281, "dur": "32 s", "error": null, "summary": "Finish the run; keep caveats on H1 non-annualisation, write-offs and blank price band prominent.", "n_findings": 1, "findings": [{"claim": "Borrower-level caution missed by earlier tasks: the RHP states loans originated in rapid growth may deteriorate as they season while the industry contracted; the Company's MFI AUM grew against that trend. This supports (not contradicts) the synthesis, but the synthesis presents lower Stage 3 as an improvement without…", "page": 48, "quote": "the performance of loans originated during periods of significant growth may deteriorate as such loans season"}]}, {"key": "assemble_report", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 669.072733, "len": 0.526917, "dur": "1 s", "error": null, "summary": "Build the 16-section report from task results; sections without results say why.", "n_findings": 0, "findings": []}]}, "report_ready": true, "state": "Finished (partial). Generated 2026-12-17 11:27 UTC."}</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const h=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const pc=(x,d)=>x==null?'n/a':(x*100).toFixed(d||0)+'%';
+const sp=(x,d)=>x==null?'n/a':(x>=0?'+':'−')+Math.abs(x*100).toFixed(d==null?1:d)+'%';
+const cr=x=>x==null?'n/a':'₹'+Math.round(x).toLocaleString('en-IN')+' cr';
+function empty(txt){return h('p','na',txt)}
+function bar(label,value,lo,hi,cls,valTxt,note){
+  const r=h('div','brow'),l=h('span','blab',label);if(note)l.append(h('span','note',note));r.append(l);
+  if(value==null){r.append(h('span','na','not available'));return r}
+  const span=(hi-lo)||1,z=(0-lo)/span*100,v=(value-lo)/span*100;
+  const a=Math.max(0,Math.min(100,Math.min(z,v))),b=Math.max(0,Math.min(100,Math.max(z,v)));
+  const t=h('span','track'),zr=h('span','zero');zr.style.left=z+'%';
+  const f=h('span','fill '+cls);f.style.left=a+'%';f.style.width=Math.max(b-a,0.8)+'%';
+  t.append(zr,f);r.append(t,h('span','val',valTxt));return r}
+function rows(parent,arr){for(const x of arr)parent.append(x)}
+
+/* ---------- hero ---------- */
+function fillHero(){const p=$('prospect');p.textContent=D.hero.prospect;p.className='chip big '+({positive:'positive',mixed:'mixed',negative:'negative'}[D.hero.prospect]||'mute')}
+
+/* ---------- overview ---------- */
+function overview(){
+  const o=D.overview,root=$('ov');root.replaceChildren();
+  const g=h('div','grid'),c1=h('div','card'),c2=h('div','card');
+  c1.append(h('h2',null,'Top red flags'));
+  if(!o.flags_ran)c1.append(empty('Red-flag rules did not run.'));
+  else if(!o.flags.length)c1.append(empty('No red flags triggered.'));
+  for(const f of o.flags){const d=h('div','flag');d.append(h('span','chip '+(f.severity==='critical'||f.severity==='concern'?'bad':'warn'),f.severity||'n/a'),h('b',null,f.title||'n/a'),h('br'),h('span','small',f.detail||''));c1.append(d)}
+  if(o.flags_ran)c1.append(h('p','small',o.flags_total+' triggered in total.'));
+  c2.append(h('h2',null,'Axis ratings'));
+  if(!o.axes.length)c2.append(empty('Axis assessment did not run.'));
+  for(const a of o.axes)c2.append(bar(a.label,a.value,0,1,{strong:'ok',adequate:'warn',weak:'bad'}[a.tag]||'mute',a.value==null?'n/a':a.value.toFixed(2),a.tag));
+  g.append(c1,c2);
+  const c3=h('div','card'),fg=h('div','figs');c3.append(h('h2',null,'Key figures'));
+  if(!o.figs.length)c3.append(empty('No issue figures stored.'));
+  for(const f of o.figs){const d=h('div','fig');d.append(h('span',null,f[0]),h('b',null,f[1]));fg.append(d)}
+  c3.append(fg);
+  const c4=h('div','card');c4.append(h('h2',null,'Status'));
+  c4.append(h('p',null,(o.open?'In progress':'Finished')+' ('+o.run_status+')'),h('p','small',o.state));
+  root.append(g,c3,c4)}
+
+/* ---------- charts ---------- */
+function hist(root){
+  const C=D.charts,card=h('div','card');card.append(h('h2',null,'Listing-gain distribution'));
+  if(!C.dist.length){card.append(empty('No distribution stored.'));root.append(card);return}
+  const top=Math.max(...C.dist.map(d=>d.prob||0))||1,ro=h('p','readout','Tap or hover a bar to see its value.');ro.setAttribute('aria-live','polite');
+  const wrap=h('div','hist'),n=C.dist.length,step=Math.max(1,Math.ceil(n/6));
+  C.dist.forEach((d,i)=>{
+    const b=h('button','hcol'),m=h('span','hbar '+((d.gain||0)>0?'ok':(d.gain||0)<0?'bad':'mute'));
+    m.style.height=((d.prob||0)/top*100).toFixed(1)+'%';b.append(m);
+    if(i%step===0||i===n-1)b.append(h('span','hx',sp(d.gain,0)));
+    const msg='Opening gain around '+sp(d.gain)+': '+pc(d.prob,1)+' of the distribution';
+    b.setAttribute('aria-label',msg);b.setAttribute('aria-pressed','false');
+    const pick=()=>{ro.textContent=msg;for(const x of wrap.children)x.setAttribute('aria-pressed',x===b?'true':'false')};
+    b.addEventListener('click',pick);b.addEventListener('mouseenter',pick);b.addEventListener('focus',pick);
+    wrap.append(b)});
+  card.append(ro,wrap);
+  const q=Object.entries(C.quant).map(k=>k[0]+' '+sp(k[1],0)).join(' · ');
+  if(q)card.append(h('p','small','Quantiles of listing-day open vs issue price: '+q));
+  if(C.method)card.append(h('p','small','Stage '+C.stage+': '+C.method));
+  root.append(card)}
+function ladder(root){
+  const card=h('div','card');card.append(h('h2',null,'Probability ladder'));
+  if(!D.charts.ladder.length)card.append(empty('No probabilities stored.'));
+  for(const r of D.charts.ladder)card.append(bar(r.label,r.value,0,1,r.cls,pc(r.value)));
+  root.append(card)}
+function fin(root){
+  const card=h('div','card');card.append(h('h2',null,'Financials (₹ crore, offer document)'));
+  const S=D.charts.fin;if(!S.length){card.append(empty('No annual financial lines were extracted.'));root.append(card);return}
+  const seg=h('div','seg'),out=h('div');seg.setAttribute('role','group');seg.setAttribute('aria-label','Financial series');
+  const draw=i=>{
+    out.replaceChildren();const s=S[i],vals=s.points.map(p=>p.value).filter(x=>x!=null);
+    const lo=Math.min(0,...vals),hi=Math.max(0.01,...vals);
+    for(const p of s.points)out.append(bar(p.period,p.value,lo,hi,(p.value||0)>=0?'ok':'bad',cr(p.value),p.page?'RHP p.'+p.page:null));
+    [...seg.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'))};
+  S.forEach((s,i)=>{const b=h('button',null,s.label);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>draw(i));seg.append(b)});
+  card.append(seg,out,h('p','small','One series at a time, each on its own scale. Each bar names the page it was read from.'));draw(0);root.append(card)}
+function val(root){
+  const card=h('div','card');card.append(h('h2',null,'Valuation ranges at the price band'));
+  const V=D.charts.val;if(!V.length)card.append(empty('Valuation task did not produce multiples.'));
+  const mx=Math.max(0.01,...V.map(r=>Math.max(r.lo||0,r.hi||0)))*1.1;
+  for(const r of V){
+    const row=h('div','brow'),l=h('span','blab',r.label);row.append(l);
+    const t=h('span','track'),a=r.lo==null?r.hi:r.lo,b=r.hi==null?r.lo:r.hi,rg=h('span','rng');
+    rg.style.left=(Math.min(a,b)/mx*100)+'%';rg.style.width=Math.max(Math.abs(b-a)/mx*100,1.2)+'%';t.append(rg);
+    row.append(t,h('span','val',(r.lo==null?'n/a':r.lo.toFixed(1))+'× to '+(r.hi==null?'n/a':r.hi.toFixed(1))+'×'));card.append(row)}
+  if(V.length)card.append(h('p','small','Peers with comparable multiples in the database: '+(D.charts.peers==null?'n/a':D.charts.peers)+'.'));
+  root.append(card)}
+function analogs(root){
+  const card=h('div','card');card.append(h('h2',null,'Closest historical analogs'));
+  const A=D.charts.analogs;if(!A.length){card.append(empty('Historical analogs task did not run.'));root.append(card);return}
+  const lo=Math.min(0,...A.map(a=>a.gain||0)),hi=Math.max(0.01,...A.map(a=>a.gain||0)),box=h('div');
+  const draw=all=>{box.replaceChildren();(all?A:A.slice(0,5)).forEach(a=>box.append(bar(a.label,a.gain,lo,hi,(a.gain||0)>0?'ok':'bad',sp(a.gain),'similarity '+(a.sim==null?'n/a':a.sim.toFixed(2)))))};
+  draw(false);card.append(box);
+  if(A.length>5){let all=false;const m=h('button','more','Show all '+A.length);m.setAttribute('aria-expanded','false');
+    m.addEventListener('click',()=>{all=!all;draw(all);m.textContent=all?'Show top 5':'Show all '+A.length;m.setAttribute('aria-expanded',String(all))});card.append(m)}
+  const s=D.charts.analog_summary;if(s)card.append(h('p','small','Median open gain '+sp(s.median)+'; '+pc(s.share_above)+' opened above issue.'));
+  root.append(card)}
+function charts(){const r=$('ch');r.replaceChildren();const g=h('div','grid');hist(g);ladder(g);fin(g);val(g);r.append(g);analogs(r)}
+
+/* ---------- how it works ---------- */
+function pipeline(){
+  const root=$('pipe'),det=$('pdetail');root.replaceChildren();let sel=null;
+  const show=(n,btn)=>{
+    if(sel)sel.setAttribute('aria-pressed','false');sel=btn;btn.setAttribute('aria-pressed','true');
+    det.replaceChildren(h('h3',null,n.title),h('p',null,n.text));
+    const dl=h('dl','kv');for(const kv of n.stats){dl.append(h('dt',null,kv[0]),h('dd',null,kv[1]))}det.append(dl)};
+  D.pipeline.cols.forEach((c,i)=>{
+    if(i)root.append(h('div','arrow'));
+    const col=h('div','pcol');col.append(h('h3',null,c.title));
+    for(const n of c.nodes){const b=h('button','node');b.append(h('b',null,n.title),h('span',null,n.meta));b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>show(n,b));col.append(b)}
+    root.append(col)});
+  det.append(h('p','small','Select a box to see what it does and this run’s numbers.'))}
+
+/* ---------- agents ---------- */
+function agents(){
+  const A=D.agents,root=$('gantt'),det=$('gdetail');root.replaceChildren();let sel=null;
+  const ax=h('div','axis');ax.append(h('span',null,'first task start'),h('span',null,A.span_text));root.append(ax);
+  const show=(t,btn)=>{
+    if(sel)sel.setAttribute('aria-pressed','false');sel=btn;btn.setAttribute('aria-pressed','true');
+    det.replaceChildren(h('h3',null,t.key));
+    const dl=h('dl','kv');
+    for(const kv of [['Role',t.role_name],['Model',t.model],['Status',t.status],['Duration',t.dur],['Findings',t.n_findings]])dl.append(h('dt',null,kv[0]),h('dd',null,String(kv[1])));
+    det.append(dl);
+    if(t.error)det.append(h('p','small','Reason: '+t.error));
+    if(t.summary)det.append(h('p','small',t.summary));
+    for(const f of t.findings){const d=h('div','fl');d.append(h('span','small',f.claim||'n/a'));
+      d.append(h('span','note',f.page!=null?'page '+f.page:'no page'));
+      if(f.quote)d.append(h('q',null,'“'+f.quote+'”'));det.append(d)}
+    if(t.n_findings>t.findings.length)det.append(h('p','small','Showing '+t.findings.length+' of '+t.n_findings+' findings.'))};
+  for(const t of A.tasks){
+    const b=h('button','grow'),l=h('span','gl'),tr=h('span','track');
+    l.append(h('b',null,t.key),h('span','note',t.status+' · '+t.dur));
+    if(t.start!=null){const f=h('span','fill '+t.cls),a=Math.min(t.start/A.span*100,99.2);f.style.left=a+'%';f.style.width=Math.min(Math.max(t.len/A.span*100,0.8),100-a)+'%';tr.append(f)}
+    b.append(l,tr);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t.key+', '+t.status+', '+t.dur);
+    b.addEventListener('click',()=>show(t,b));root.append(b)}
+  det.append(h('p','small','Select a task to see its role, model, duration and findings.'))}
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('.tab')],panels=tabs.map(t=>$(t.getAttribute('aria-controls')));
+function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',ev=>{
+  const k=ev.key,n=tabs.length;let j=null;
+  if(k==='ArrowRight')j=(i+1)%n;else if(k==='ArrowLeft')j=(i+n-1)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;
+  if(j!=null){ev.preventDefault();select(j,true)}})});
+fillHero();overview();charts();pipeline();agents();select(0);
+}</script>
+</body></html>
