@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Polo Towers Limited: IPO research (run 12)</title>
+<meta name="claude:search" content="A compact interactive IPO research page: the verdict with the chance of opening above issue price, the expected listing gain and prospect, tabs for overview, charts, how the research works, the agent timeline and the 16-section report. Dark plum report page. Also called an IPO research dashboard or IPO report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d9cfe0;--dusk:#8f7aa8;--rose:#ff8fa3;--mint:#7ee0b5;--amber:#f0c36d;--line:#3a2742;--field:#24162b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,36px) clamp(14px,4vw,40px) 48px}
+h1{font:300 clamp(28px,6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
+h2{font:500 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+h3{margin:16px 0 6px;font-size:15px;color:var(--soft);font-weight:600}
+a{color:var(--rose)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.state{color:var(--dusk);margin:0 0 14px;font-size:13.5px}
+.vline{font:300 clamp(21px,3.6vw,34px)/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 12px}
+.tile{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.tile .k{display:block;font-size:13px;color:var(--dusk)}
+.tile .big{display:block;font:500 clamp(30px,5vw,42px)/1.1 "Inter Tight",Inter,sans-serif;margin:2px 0}
+.tile .sub{display:block;font-size:13.5px;color:var(--soft)}
+.prospect{margin:0 0 18px;font-size:14px;color:var(--soft)}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
+.chip.big{font-size:15px;padding:3px 14px}
+.positive{background:var(--mint);color:#0d2a1f}.negative{background:var(--rose);color:#2a0d16}.mixed{background:var(--amber);color:#2a1d05}
+.ok{background:var(--mint);color:#0d2a1f}.bad{background:var(--rose);color:#2a0d16}.warn{background:var(--amber);color:#2a1d05}
+.run{background:#9fb4ff;color:#101a3a}.mute{background:var(--dusk);color:#1a0f1f}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--rose);border-color:var(--rose);color:#2a0d16}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(14px,3vw,28px)}
+.card{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.fig{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.fig span{display:block;font-size:13px;color:var(--dusk)}.fig b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.brow{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.blab{font-size:14px;overflow-wrap:anywhere}
+.note{display:block;font-size:12.5px;color:var(--dusk)}
+.track{position:relative;height:14px;background:#2a1b31;border-radius:7px}
+.zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--dusk)}
+.fill{position:absolute;top:0;bottom:0;border-radius:7px}
+.val{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:13.5px;color:var(--soft)}.na{color:var(--dusk);font-size:14px}
+.flag{margin:8px 0}
+.hist{display:flex;align-items:flex-end;gap:2px;height:150px;margin:8px 0 26px;position:relative}
+.hcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;background:none;border:0;padding:0;cursor:pointer;border-radius:4px}
+.hbar{width:100%;border-radius:3px 3px 0 0;display:block;min-height:2px}
+.hcol[aria-pressed=true] .hbar,.hcol:hover .hbar{outline:2px solid var(--ink)}
+.hx{position:absolute;bottom:-20px;font-size:10.5px;color:var(--dusk);white-space:nowrap}
+.readout{min-height:1.5em;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button,.more{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d2a1f}
+.rng{position:absolute;top:0;bottom:0;border-radius:7px;background:#9fb4ff}
+.pipe{display:flex;gap:6px;align-items:stretch}
+.pcol{flex:1;display:flex;flex-direction:column;gap:6px}
+.pcol h3{margin:0 0 2px;font-size:13px;color:var(--dusk);text-transform:uppercase;letter-spacing:.04em}
+.arrow{align-self:flex-start;margin-top:36px;color:var(--dusk);font-size:22px;flex:0 0 auto}
+.arrow::before{content:"\2192"}
+.node{display:block;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.node b{display:block;font-size:14px}.node span{display:block;font-size:12.5px;color:var(--dusk);overflow-wrap:anywhere}
+.node[aria-pressed=true]{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.detail{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+.detail p{margin:0 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--dusk)}.kv dd{margin:0;overflow-wrap:anywhere}
+.gantt{margin-top:8px}
+.grow{display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);gap:10px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:3px 4px;text-align:left;cursor:pointer}
+.grow[aria-pressed=true]{background:var(--field);box-shadow:inset 0 0 0 1px var(--rose)}
+.grow .gl{font-size:13px;overflow-wrap:anywhere}
+.grow .track{height:12px}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dusk);padding-left:calc(28% + 14px)}
+.fl{margin:8px 0;padding-left:10px;border-left:2px solid var(--line)}
+.fl q{display:block;color:var(--soft);font-size:13px;margin-top:2px;quotes:none}
+details.sec{border-top:1px solid var(--line)}
+details.sec>summary{cursor:pointer;padding:12px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style-position:inside}
+.stitle{font-weight:500;overflow-wrap:anywhere}
+.report{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px);margin-bottom:10px;overflow-wrap:break-word}
+.report table{border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto;max-width:100%}
+.report td,.report th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.report img{max-width:100%}
+.disc{font-size:12px;color:var(--dusk);margin:28px 0 8px}
+.last{margin:0;font:500 clamp(17px,2.4vw,22px)/1.35 "Inter Tight",Inter,sans-serif}
+@media(max-width:700px){
+.pipe{flex-direction:column}.arrow{margin-top:0;padding-left:14px}.arrow::before{content:"\2193"}
+.brow{grid-template-columns:1fr auto}.brow .track{grid-column:1/-1;grid-row:2}
+.grow{grid-template-columns:1fr}.axis{padding-left:0}}
+@media(prefers-reduced-motion:no-preference){.fill,.rng,.hbar{transition:width .25s,height .25s}.tab,.node,.seg button{transition:background .15s}}
+</style></head><body><main>
+<h1>Hotel Polo Towers Limited</h1>
+<p class="state">IPO research · run 12 · mode external · Finished (partial). Generated 2026-12-17 11:33 UTC.</p>
+<p class="vline">Verdict: There is not enough verified evidence to rate this IPO&#x27;s structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).</p>
+<div class="tiles">
+<div class="tile"><span class="k">Chance of opening above issue price</span><span class="big">74%</span><span class="sub">stage A base rate</span></div>
+<div class="tile"><span class="k">Listing gain</span><span class="big">+9.8%</span><span class="sub">80% range -6.0% to +60.0%</span><span class="sub">typical for comparable IPOs</span></div>
+<div class="tile"><span class="k">Structure</span><span class="big">insufficient_evidence</span><span class="sub">rule-based summary rating</span></div>
+</div>
+<p class="prospect">Listing-day prospect: <span id="prospect" class="chip big mute">positive</span></p>
+<div class="tabs" role="tablist" aria-label="Sections">
+<button class="tab" role="tab" id="tab-ov" aria-controls="p-ov" aria-selected="true">Overview</button>
+<button class="tab" role="tab" id="tab-ch" aria-controls="p-ch" aria-selected="false" tabindex="-1">Charts</button>
+<button class="tab" role="tab" id="tab-hw" aria-controls="p-hw" aria-selected="false" tabindex="-1">How it works</button>
+<button class="tab" role="tab" id="tab-ag" aria-controls="p-ag" aria-selected="false" tabindex="-1">Agents</button>
+<button class="tab" role="tab" id="tab-rp" aria-controls="p-rp" aria-selected="false" tabindex="-1">Report</button>
+</div>
+<section class="panel" role="tabpanel" id="p-ov" aria-labelledby="tab-ov"><div id="ov"></div></section>
+<section class="panel" role="tabpanel" id="p-ch" aria-labelledby="tab-ch" hidden><div id="ch"></div></section>
+<section class="panel" role="tabpanel" id="p-hw" aria-labelledby="tab-hw" hidden>
+<p class="small">Left to right: where the data comes from, who works on it, the code that produces every number, the quote check, the verdict.</p>
+<div class="pipe" id="pipe"></div><div class="detail" id="pdetail" aria-live="polite"></div></section>
+<section class="panel" role="tabpanel" id="p-ag" aria-labelledby="tab-ag" hidden>
+<div class="gantt" id="gantt"></div><div class="detail" id="gdetail" aria-live="polite"></div></section>
+<section class="panel" role="tabpanel" id="p-rp" aria-labelledby="tab-rp" hidden><details class="sec"><summary><span class="stitle">1. Executive summary</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Hotel Polo Towers Limited (run 12): research summary, not advice.</strong></p>
+<ul>
+<li><strong>Business quality:</strong> rated <em>strong</em> (0.833) by the rule table (axis_assessment), resting on revenue growth, PAT margin, ROCE and interest cover (ratios). Cash conversion and leverage were not evaluated, and the RHP's own figures show operating cash flow of ₹294.00 million against ₹596.25 million a year earlier and a 0.51x debt service coverage ratio (financial_interpretation).</li>
+<li><strong>Valuation:</strong> insufficient evidence. No multiple could be computed (valuation); the RHP's price band and P/E are blank and the ₹255-268 band is unverified operator data.</li>
+<li><strong>Governance and forensics:</strong> insufficient evidence in the rule table, but the document-reading tasks report pending ED/SFIO/CBI matters and frozen withdrawal facilities (drhp_risk_factors), a SEBI penalty paid late, and a Port dispute over the Kolkata floating hotel (drhp_litigation). Rule engine flags: none triggered, many not evaluated (red_flags).</li>
+<li><strong>Listing outlook:</strong> insufficient evidence; only a stage-A base-rate view exists (prediction) with no subscription or grey-market data.</li>
+</ul>
+<p>Key unknowns: post-issue shares, peer multiples, demand and final price. A derived summary label cannot be given because only one axis was scored.</p>
+<p>Missing information: Post-issue share count and peer set (valuation); Subscription and grey-market data; Red-flag rules not evaluated (litigation, contingent liabilities, auditor facts, post-issue promoter holding); Verified price band (RHP shows blanks)</p>
+<p>Contradiction (drhp_objects): drhp_risk_factors notes the RHP labels ₹766.59 million of borrowings as 'secured borrowings' while the indebtedness table splits secured loans from non-fund-based facilities; presentational, not material to the verdict.</p>
+</div></details><details class="sec"><summary><span class="stitle">2. Issue snapshot</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Resolve the IPO</strong> (<code>resolve_ipo</code>, code)</p>
+<p>Source: Manual entry (operator) (data class <strong>unverified</strong>, reliability D). Missing values are shown as not available.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>company_name</td>
+<td>Hotel Polo Towers Limited</td>
+</tr>
+<tr>
+<td>status</td>
+<td>open</td>
+</tr>
+<tr>
+<td>board</td>
+<td>mainboard</td>
+</tr>
+<tr>
+<td>exchanges</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>open_date</td>
+<td>2026-12-17</td>
+</tr>
+<tr>
+<td>close_date</td>
+<td>2026-12-21</td>
+</tr>
+<tr>
+<td>listing_date</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>price_band_low</td>
+<td>255</td>
+</tr>
+<tr>
+<td>price_band_high</td>
+<td>268</td>
+</tr>
+<tr>
+<td>issue_price</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>lot_size</td>
+<td>55</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>2</td>
+</tr>
+<tr>
+<td>issue_size_cr</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>250</td>
+</tr>
+<tr>
+<td>ofs_cr</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>ofs_fraction</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>promoter_holding_pre</td>
+<td>1</td>
+</tr>
+<tr>
+<td>promoter_holding_post</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>lead_managers</td>
+<td>["Equirus Capital", "Motilal Oswal Investment Advisors"]</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India</td>
+</tr>
+<tr>
+<td>sector</td>
+<td>not available</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>RHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>2</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>250</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>ofs_shares</td>
+<td>6268652</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_open_date</td>
+<td>2026-12-17</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>anchor_bid_date</td>
+<td>2026-12-16</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Motilal Oswal Investment Advisors Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>object_of_issue</td>
+<td>{"purpose": "with Tripura Tourism Development Corporation Limited on November 11, 2019, at Agartala for the lease of", "amount_cr": 0.18500000000000003, "amounts_as_printed": [1.85]}</td>
+<td>136</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>promoter_holding_pre_pct</td>
+<td>99.99</td>
+<td>39</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="sec"><summary><span class="stitle">3. Business overview</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Business overview (RHP)</strong> (<code>drhp_business</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Hotel Polo Towers Limited (Polo/Max brands) runs eight operating hotels/resorts (459 keys at 30 Sep 2026) concentrated in Northeast India (Shillong, Cherrapunjee, Agartala, Kohima, Tura/Melaghar) plus Kolkata (floating hotel) and Max hotels in Prayagraj and Jabalpur. All properties sit on leased/sub-leased/concession land; the company owns the buildings it built on them. Only one management-type arrangement exists (Meghalaya State Guest House O&amp;M). F&amp;B is ~40% of revenue. Occupancy was 68.34% in FY26 (flat vs FY25 69.63%), ARR ₹5,684.69, TRevPAR ₹7,511.72. Two properties are closed/ceased (Tura, Woodstock) and a large expansion pipeline (to 1,200+ keys by 2030) depends on IPO proceeds. Industry claims are from a company-commissioned Horwath HTL report.</p>
+<ul>
+<li><strong>[unverified · reported_claim · medium]</strong> The company has eight operational hotels/resorts with 459 keys as at 30 Sep 2026, plus 16 on-premise cafés/restaurants and five standalone outlets; the company states it is the largest hotel group in the Seven Sister States (claim sourced to the issuer-commissioned Horwath HTL report). — doc 8 p.235 “our hospitality portfolio comprises eight operational hotels and resorts, with an aggregate inventory of 459 keys as at September 30, 2026” <em>(quote_matched)</em>; doc 8 p.235 “We are the largest hotel group in the Seven Sister States of Northeast India” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> All operating hotels are on leased, sub-leased or other arrangements for the underlying land/buildings; the company does not own any land parcel (it owns the superstructure/fit-outs it built). The only non-owned operating arrangement is the Meghalaya State Guest House operation-and-maintenance contract; no franchise/management-fee hotels exist today. — doc 8 p.255 “We operate all our hotels through leased, sub-leased and other arrangements for the underlying land and/or buildings, and do not own the underlying land parcels.” <em>(quote_matched)</em>; doc 8 p.255 “the Company does not operate any hotels under a management or franchise arrangement” <em>(quote_matched)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · high]</strong> Operating KPIs: Average Occupancy 68.34% (FY26), 69.63% (FY25), 69.12% (FY24); Average room rate ₹5,684.69 / ₹5,251.95 / ₹4,798.32 and TRevPAR ₹7,511.72 / ₹7,257.44 / ₹6,540.38 for FY26/FY25/FY24 respectively. Occupancy is flat while ARR rose; growth in TRevPAR is rate-led. (RevPAR itself is not separately reported; TRevPAR and ARR are.) — doc 8 p.240 “Average Occupancy (15) (%) 79.08 68.34 69.63 69.12” <em>(quote_matched)</em>; doc 8 p.240 “Average room rate (16) (₹) 6,435.56 5,684.69 5,251.95 4,798.32” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Property-wise occupancy is uneven: Hotel Polo Towers Shillong 87.11% in FY26 versus Lakeside Resort Melaghar 29.29% and Woodstock Resort 35.79%; Polo Resort Cherrapunjee fell from 86.64% (FY24) to 61.48% (FY25) before recovering to 71.70% (FY26) after 33 rooms were added. — doc 8 p.235 “Hotel Polo Towers, Shillong, Meghalaya 89.22% 87.11% 92.65% 86.63%” <em>(quote_matched)</em>; doc 8 p.236 “33 rooms were added in Fiscal 2025” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · medium]</strong> Two properties are out of service: Hotel Polo Orchid, Tura ceased operations on 18 Feb 2026 and Woodstock Resort, Upper Shillong temporarily ceased operations on 31 Mar 2026 (to be re-branded 'Chapter'); Polo Hotel Kohima only opened on 30 Sep 2026, so it has no operating history in the numbers. — doc 8 p.236 “Hotel Polo Orchid, Tura, Meghalaya ceased operations on February 18, 2026.” <em>(quote_matched)</em>; doc 8 p.236 “Woodstock Resort, Upper Shillong, Meghalaya, temporarily ceased operations on March 31, 2026” <em>(quote_matched)</em>; doc 8 p.236 “Polo Hotel Kohima, Nagaland commenced operations on September 30, 2026” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> F&amp;B is a large revenue line: F&amp;B revenue was 87.04% of room revenue and 39.81% of revenue from operations in FY26; the company says peers range 28%-85% and 19%-43% respectively (per the commissioned industry report). — doc 8 p.236 “In Fiscal 2026, our Company had an F&amp;B revenue to room revenue ratio of 87.04%.” <em>(quote_matched)</em>; doc 8 p.236 “For Fiscal 2026, our Company had an F&amp;B revenue to total revenue ratio of 39.81%.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Growth pipeline: eight new hotels plus expansion/upgrades are planned, taking the portfolio to over 1,200 keys (from 459), in phases through 2030 subject to approvals - more than double the keys, largely on leased government/tourism land in Northeast India, which is an execution and funding risk. — doc 8 p.237 “With these developments, our portfolio will expand to over 1,200 keys.” <em>(quote_matched)</em>; doc 8 p.237 “expected to be launched in phases through 2030, subject to receipt of regulatory approvals” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[unverified · fact · medium]</strong> Net debt (as defined by the company) rose from ₹424.28 mn (FY25) to ₹635.71 mn (FY26) and ₹682.56 mn at 30 Jun 2026; ROCE 15.00% in FY26 (company-defined). — doc 8 p.240 “Net Debt (12) 682.56 635.71 424.28 527.96” <em>(quote_matched)</em>; doc 8 p.240 “Return on Capital Employed (11)* (%) 6.05 15.00 15.90 11.13” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Property-wise ARR, RevPAR and revenue contribution are given in tables whose row labels are garbled in extracted text; only chain-level ARR/TRevPAR were quoted.; Key counts per property were not separately verified.</p>
+</div></details><details class="sec"><summary><span class="stitle">4. Industry &amp; competition</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Industry &amp; competition</strong> (<code>industry_analysis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/haiku); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Indian hotel industry 2025-26 (from search-result snippets; I did not fetch full pages). Rate-led growth with broadly flat occupancy. Sources disagree on levels because samples and periods differ (Hotelivate-Savills 2,168 hotels; HVS ANAROCK monthly; ICRA premium hotels only). Regional and supply data for the Northeast were not found. Listed peers: Lemon Tree reports FY26 as its best year; Chalet reports FY26 revenue growth with soft Q3 occupancy; IHCL data found only for Q1 FY27; Leela, Juniper and Ventive FY26 occupancy not found. Hotel Polo Towers' own RHP industry report is issuer-commissioned and I did not access it, so industry figures here come from third-party sources, not the issuer's report.</p>
+<ul>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> Hotelivate-Savills reports nationwide average room rate up about 6.4% to around Rs 8,962 and RevPAR up about 6.2% to Rs 6,099 in 2025/26 across 2,168 hotels; about one in four hotels in the sample still saw RevPAR decline. — “In 2025/26, nationwide average room rates rose 6.4% to ₹8,962, while RevPAR increased 6.2% to ₹6,099.” <a href="https://www.hospitalitynet.org/report/4135491/the-2026-indian-hospitality-trends-opportunities-report">https://www.hospitalitynet.org/report/4135491/the-2026-indian-hospitality-trends-opportunities-report</a> <em>(unverified)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> HVS ANAROCK reports calendar 2025 nationwide occupancy of roughly 63-65%, ARR of about Rs 8,500-8,700 and RevPAR of about Rs 5,400-5,600. — “Nationwide occupancy was in the range of 63% to 65%, while Average Room Rate rose to approximately INR 8,500 to INR 8,700.” <a href="https://www.hospitalitynet.org/news/4132315/hvs-anarock-india-hospitality-industry-overview-2025">https://www.hospitalitynet.org/news/4132315/hvs-anarock-india-hospitality-industry-overview-2025</a> <em>(unverified)</em> (confidence 0.55)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> HVS ANAROCK reports Q1 CY2026 occupancy of 67-69%, ARR of about Rs 10,000-10,200 and RevPAR of about Rs 6,700-7,038, a higher reading than calendar 2025 averages; monthly figures are volatile. — “ARR at ₹10,000–10,200, occupancy of 67–69%, and RevPAR of ₹6,700–7,038.” <a href="https://www.hospitalitynet.org/news/4131173/hvs-anarock-monitor-february-2026">https://www.hospitalitynet.org/news/4131173/hvs-anarock-monitor-february-2026</a> <em>(unverified)</em> (confidence 0.45)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> ICRA estimates October 2026 premium-hotel occupancy at 75-77% (74-76% a year earlier) and expects industry revenues to grow 7-9% in FY2027 (forward estimate, not an actual). — “ICRA estimates industry occupancies at 75-77% in October 2026, compared with 74-76% in October 2025” <a href="https://www.icra.in/Research/ViewResearchReport/industry-steps-into-seasonally-strong-festive-period-on-stable-footing/7183">https://www.icra.in/Research/ViewResearchReport/industry-steps-into-seasonally-strong-festive-period-on-stable-footing/7183</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Lemon Tree management describes FY26 as its best year on record across occupancy, ARR, revenue, EBITDA and profit; total FY26 revenue reported at Rs 1,452.7 crore, up 13%. — “Total revenue for FY26 was INR 1,452.7 crore, up 13% year on year.” <a href="https://finance.yahoo.com/markets/stocks/articles/lemon-tree-hotels-ltd-bom-190033301.html">https://finance.yahoo.com/markets/stocks/articles/lemon-tree-hotels-ltd-bom-190033301.html</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Chalet Hotels reports revenue excluding residential operations of Rs 20.7 bn for the year ended 31 Mar 2026, up 18%, but Q3 FY26 occupancy was soft at 68%, down 230 bps year on year. — “Q3FY26 occupancy was soft, at 68 per cent, down 230 bps year on year.” <a href="https://www.constructionworld.in/amp/policy-updates-and-economic-news/chalet-hotels-posts-strong-fy26-results/91832">https://www.constructionworld.in/amp/policy-updates-and-economic-news/chalet-hotels-posts-strong-fy26-results/91832</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · low]</strong> Indian Hotels (IHCL) reported Q1 FY27 RevPAR of about Rs 8,400, up 14% year on year; full-year FY26 occupancy for IHCL was not found. — “Indian Hotels, Lemon Tree, ITDC gain up to 4% on strong business outlook” <a href="https://upstox.com/news/market-news/earnings/indian-hotels-co-itc-hotels-hotel-sector-sees-occupancy-led-recovery-in-q1-industry-revenue-expected-to-grow-7-9-in-fy-27/article-198691/">https://upstox.com/news/market-news/earnings/indian-hotels-co-itc-hotels-hotel-sector-sees-occupancy-led-recovery-in-q1-industry-revenue-expected-to-grow-7-9-in-fy-27/article-198691/</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[ai_interpretation · reported_claim · low]</strong> Latest monthly read (June 2026, HVS ANAROCK): occupancy 64-66%, ARR Rs 7,900-8,100, RevPAR Rs 5,056-5,346, with year-on-year RevPAR up about 17-19%; a single month, so weak evidence for trend. — “India's hotel sector recorded exceptional year-on-year performance growth in June 2026” <a href="https://www.hvs.com/Print/HVS-ANAROCK-MONITOR-June-2026?id=10503">https://www.hvs.com/Print/HVS-ANAROCK-MONITOR-June-2026?id=10503</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Hotel Polo Towers' Northeast concentration (73.04% of FY26 revenue per multibagg.ai) means its earnings depend heavily on regional demand, which the sources above do not cover in detail; regional supply and demand data for the Northeast were not found. — “Northeast India accounted for 73.04% of Hotel Polo Towers revenue in Fiscal 2026, compared with 67.34% in Fiscal 2025.” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-northeast-revenue-rhp-cmxk0v5hl000dffo51zz9vids">https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-northeast-revenue-rhp-cmxk0v5hl000dffo51zz9vids</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[unverified · opinion · medium]</strong> Market-level occupancy has been broadly flat while rates grew, so the sector is rate-led; sources differ on levels because of sample and period differences, so exact levels should not be compared across providers. — “The sources disagree on levels, largely because of differing samples” <a href="https://www.hospitalitynet.org/news/4135491/the-2026-indian-hospitality-trends-opportunities-report">https://www.hospitalitynet.org/news/4135491/the-2026-indian-hospitality-trends-opportunities-report</a> <em>(unverified)</em> (confidence 0.5)</li>
+</ul>
+<p>Missing information: FY26 occupancy for Indian Hotels, Leela (Schloss), Juniper and Ventive: not found; needs Q4 FY26 investor releases.; Northeast India hotel supply pipeline and occupancy/ARR for the region: not found.; Hotel Polo Towers' own RHP industry report (issuer-commissioned): not accessed; figures here are third-party.; Policy and regulatory exposure of the Indian hotel sector: not researched beyond the scope of these results.; Entry barriers and competitive ranking in the Northeast: the company's 'largest hotel group in the Seven Sister States' claim is not verified.</p>
+<p>Contradiction (n/a): Calendar 2025 occupancy (63-65%, HVS ANAROCK) vs ICRA's FY26 premium-hotel estimate of 72-74% (a forecast from June 2025): different samples and definitions.</p>
+<p>Contradiction (n/a): Hotelivate-Savills 2025/26 ARR Rs 8,962 vs HVS Q1 CY2026 ARR Rs 10,000-10,200: different periods and hotel sets.</p>
+</div></details><details class="sec"><summary><span class="stitle">5. Financial analysis</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Extract restated financials</strong> (<code>financial_extract</code>, code)</p>
+<p>64 financial line(s); periods: As at June 30, 2026, As at March 31, 2024, As at March 31, 2025, As at March 31, 2026, For the Year ended March 31, 2024, For the Year ended March 31, 2025, For the Year ended March 31, 2026, For the three months ended June 30, 2026; units: million.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Line item</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As at June 30, 2026</td>
+<td>Inventories</td>
+<td>8.27</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at June 30, 2026</td>
+<td>Trade receivables</td>
+<td>136.6</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at June 30, 2026</td>
+<td>Cash and cash equivalents</td>
+<td>31.55</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at June 30, 2026</td>
+<td>Total assets</td>
+<td>3,295</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at June 30, 2026</td>
+<td>Other equity</td>
+<td>1,240</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at June 30, 2026</td>
+<td>Total equity</td>
+<td>1,380</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at June 30, 2026</td>
+<td>Total current liabilities</td>
+<td>480.2</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Revenue From Operations</td>
+<td>388.9</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Other Income</td>
+<td>15.04</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Total Income</td>
+<td>403.9</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Employee benefits expense</td>
+<td>68.65</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Finance costs</td>
+<td>30.94</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Profit before tax</td>
+<td>141.5</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Total Tax expenses</td>
+<td>45.79</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Restated Profit/(loss) after tax for the period</td>
+<td>95.75</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the three months ended June 30, 2026</td>
+<td>Net Cash inflow from/ (outflow) from Operating activities</td>
+<td>158</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Inventories</td>
+<td>7.78</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Trade receivables</td>
+<td>53.48</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Cash and cash equivalents</td>
+<td>61.66</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Total assets</td>
+<td>3,072</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Other equity</td>
+<td>1,156</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Total equity</td>
+<td>1,298</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Total current liabilities</td>
+<td>367</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the Year ended March 31, 2026</td>
+<td>Revenue From Operations</td>
+<td>1,313</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the Year ended March 31, 2026</td>
+<td>Other Income</td>
+<td>58.79</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the Year ended March 31, 2026</td>
+<td>Total Income</td>
+<td>1,371</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the Year ended March 31, 2026</td>
+<td>Employee benefits expense</td>
+<td>287.6</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the Year ended March 31, 2026</td>
+<td>Finance costs</td>
+<td>100.9</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the Year ended March 31, 2026</td>
+<td>Profit before tax</td>
+<td>309</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>For the Year ended March 31, 2026</td>
+<td>Total Tax expenses</td>
+<td>92.27</td>
+<td>million</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p>… 34 more line(s) in the task output.</p>
+<p><strong>Compute financial ratios</strong> (<code>ratios</code>, code)</p>
+<p>Ratios computed by <code>analytics.ratios</code> (data class derived):</p>
+<table>
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Period</th>
+<th>Missing inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>roe</td>
+<td>17.9%</td>
+<td>fraction</td>
+<td>pat / average(net_worth[latest], net_worth[prior])  (closing net worth if prior unavailable)</td>
+<td>For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>roce</td>
+<td>15.2%</td>
+<td>fraction</td>
+<td>(pbt + finance_costs) / capital_employed; capital_employed = total_assets - current_liabilities, else net_worth + total_borrowings</td>
+<td>For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_cagr</td>
+<td>34.4%</td>
+<td>fraction</td>
+<td>(pat[latest]/pat[oldest])^(1/n_years) - 1</td>
+<td>For the Year ended March 31, 2024-&gt;For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_pat</td>
+<td>1.357</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 1 annual period(s)</td>
+<td>For the Year ended March 31, 2026-&gt;For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_margin</td>
+<td>16.5%</td>
+<td>fraction</td>
+<td>pat / revenue</td>
+<td>For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pbt_margin</td>
+<td>23.5%</td>
+<td>fraction</td>
+<td>pbt / revenue</td>
+<td>For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>payable_days</td>
+<td>not available</td>
+<td>days</td>
+<td>trade_payables / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>For the Year ended March 31, 2026</td>
+<td>trade_payables, cost_of_materials</td>
+</tr>
+<tr>
+<td>revenue_cagr</td>
+<td>20.8%</td>
+<td>fraction</td>
+<td>(revenue[latest]/revenue[oldest])^(1/n_years) - 1</td>
+<td>For the Year ended March 31, 2024-&gt;For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_ebitda</td>
+<td>not available</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 1 annual period(s)</td>
+<td>For the Year ended March 31, 2026</td>
+<td>ebitda</td>
+</tr>
+<tr>
+<td>cfo_to_pat_3y</td>
+<td>2.147</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 3 annual period(s)</td>
+<td>For the Year ended March 31, 2024-&gt;For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>ebitda_margin</td>
+<td>not available</td>
+<td>fraction</td>
+<td>ebitda / revenue</td>
+<td>For the Year ended March 31, 2026</td>
+<td>ebitda</td>
+</tr>
+<tr>
+<td>asset_turnover</td>
+<td>0.4553</td>
+<td>x</td>
+<td>revenue / average(total_assets[latest], total_assets[prior])  (closing if prior unavailable)</td>
+<td>For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>debt_to_equity</td>
+<td>not available</td>
+<td>x</td>
+<td>total_borrowings / net_worth</td>
+<td>For the Year ended March 31, 2026</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>interest_cover</td>
+<td>4.063</td>
+<td>x</td>
+<td>(pbt + finance_costs) / finance_costs</td>
+<td>For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>inventory_days</td>
+<td>not available</td>
+<td>days</td>
+<td>inventories / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>For the Year ended March 31, 2026</td>
+<td>cost_of_materials</td>
+</tr>
+<tr>
+<td>pat_growth_yoy</td>
+<td>-1.9%</td>
+<td>fraction</td>
+<td>pat[latest]/pat[prior] - 1</td>
+<td>For the Year ended March 31, 2025-&gt;For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>receivable_days</td>
+<td>14.87</td>
+<td>days</td>
+<td>trade_receivables / revenue * 365  (closing balance, annual periods)</td>
+<td>For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_ebitda_3y</td>
+<td>not available</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 3 annual period(s)</td>
+<td>For the Year ended March 31, 2026</td>
+<td>ebitda, ebitda[prev1], ebitda[prev2]</td>
+</tr>
+<tr>
+<td>ebitda_growth_yoy</td>
+<td>not available</td>
+<td>fraction</td>
+<td>ebitda[latest]/ebitda[prior] - 1</td>
+<td>For the Year ended March 31, 2026</td>
+<td>ebitda, ebitda[prev1]</td>
+</tr>
+<tr>
+<td>revenue_growth_yoy</td>
+<td>11.3%</td>
+<td>fraction</td>
+<td>revenue[latest]/revenue[prior] - 1</td>
+<td>For the Year ended March 31, 2025-&gt;For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>working_capital_trend</td>
+<td>not available</td>
+<td>days</td>
+<td>cash_conversion_cycle[latest] - cash_conversion_cycle[oldest]; ccc = receivable_days + inventory_days - payable_days</td>
+<td>For the Year ended March 31, 2026</td>
+<td>trade_receivables, inventories, trade_payables, cost_of_materials over &gt;=2 periods</td>
+</tr>
+<tr>
+<td>receivable_days_change</td>
+<td>26.5%</td>
+<td>fraction</td>
+<td>(receivable_days[latest] - receivable_days[oldest]) / receivable_days[oldest]</td>
+<td>For the Year ended March 31, 2024-&gt;For the Year ended March 31, 2026</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Financial interpretation</strong> (<code>financial_interpretation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Financial interpretation (RHP MD&amp;A, ₹ million unless noted; Fiscal = year ended March 31).</strong> Revenue from operations rose 11.27% to ₹1,312.64 million in Fiscal 2026 (31.18% in Fiscal 2025), driven by an 8.24% higher Average Room Rate (₹5,684.69) and a 94.68% jump in other operating revenue; F&amp;B revenue fell 2.20% on renovation downtime and Average Occupancy eased to 68.34% (69.63% in Fiscal 2025; 69.12% in Fiscal 2024; 79.08% for the June 2026 quarter). EBITDA margin (RHP definition, on total income) slipped to 42.11% from 44.60% as other expenses (+19.80%) and employee costs (+20.93%) outgrew total income (+10.94%). PAT was flat (-1.88%) as the effective tax rate rose to 29.86%. Operating cash flow halved to ₹294.00 million, receivable days rose to 14.87 and borrowings climbed to ₹711.50 million (₹725.70 million at June 30, 2026). Platform EBITDA, EBITDA margin and debt/equity were null (missing inputs); the RHP's own figures are quoted instead and labelled issuer-reported. Research and education only.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Revenue from operations grew 11.27% in Fiscal 2026 (₹1,312.64 million vs ₹1,179.73 million) but the growth was mostly non-room: MD&amp;A attributes it to a 3.76% rise in sale of services and products and a 94.68% rise in other operating revenues (rental income and ancillary revenue). — doc 8 p.470 “Our revenue from operations increased by 11.27% to ₹1,312.64 million for Fiscal 2026 from ₹1,179.73 million for Fiscal 2025, which increase was due to a 3.76% increase in our revenue from sale of services and products and a 94.68% increase ” <em>(quote_matched)</em>; doc 8 p.473 “Our revenue from operations increased by 31.18% to ₹1,179.73 million for Fiscal 2025 from ₹899.33 million for Fiscal 2024” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[derived · fact · medium]</strong> Platform ratio engine: revenue CAGR of 20.8% over the two years to March 31, 2026, which is higher than the latest-year growth because the earlier year grew faster. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Room revenue growth in Fiscal 2026 was rate-led: MD&amp;A cites an 8.24% rise in Average Room Rate to ₹5,684.69 (from ₹5,251.95), with a smaller contribution from more room nights sold. Average Occupancy slipped to 68.34% in Fiscal 2026 from 69.63% in Fiscal 2025 (69.12% in Fiscal 2024). Footnotes disclose that Hotel Polo Orchid, Tura ceased operations on February 18, 2026 and Woodstock Resort, Upper Shillong temporarily ceased operations on March 31, 2026, both to be repositioned. — doc 8 p.470 “primarily on account of an 8.24% increase in our Average Room Rate to ₹5,684.69 for Fiscal 2026 from ₹5,251.95 for Fiscal 2025, coupled with an increase in the number of room nights sold” <em>(quote_matched)</em>; doc 8 p.236 “Total 73.40% 68.34% 69.63% 69.12%” <em>(quote_matched)</em>; doc 8 p.236 “Hotel Polo Orchid, Tura, Meghalaya ceased operations on February 18, 2026.” <em>(quote_matched)</em>; doc 8 p.236 “Woodstock Resort, Upper Shillong, Meghalaya, temporarily ceased operations on March 31, 2026” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Occupancy and ARR figures disclosed by the RHP: Average Occupancy 79.08% (three months ended June 30, 2026), 68.34% (Fiscal 2026), 69.63% (Fiscal 2025), 69.12% (Fiscal 2024); Average Room Rate ₹6,435.56, ₹5,684.69, ₹5,251.95 and ₹4,798.32 for the same periods. The six months ended September 30, 2026 show 73.40% total Average Occupancy. The three-month June 2026 figure covers a single quarter and is not comparable with full-year averages. — doc 8 p.450 “Average Occupancy(15) (%) 79.08 68.34 69.63 69.12” <em>(quote_matched)</em>; doc 8 p.240 “Average room rate (16) (₹) 6,435.56 5,684.69 5,251.95 4,798.32” <em>(quote_matched)</em>; doc 8 p.469 “Such revenue was primarily driven by an Average Occupancy of 79.08% across our operational hotels and resorts and a TRevPAR of ₹9,085.47 during the three months ended June 30, 2026.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Food and beverages revenue fell 2.20% in Fiscal 2026 to ₹522.61 million, which MD&amp;A attributes to temporary downtime at certain F&amp;B outlets during renovation; F&amp;B contribution to revenue from operations fell from 45.30% to 39.81%, so the revenue mix shifted towards rent and other operating revenue. — doc 8 p.470 “a 2.20% decrease in revenue from food and beverages to ₹522.61 million for Fiscal 2026 from ₹534.39 million for Fiscal 2025, primarily due to temporary operational downtime at certain of our F&amp;B outlets during their renovation” <em>(quote_matched)</em>; doc 8 p.239 “Contribution of revenue from sale of food and beverages (as a percentage of revenue from operations)(6) (%) 38.49 39.81 45.30 46.70” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> EBITDA margin (RHP definition: EBITDA as a percentage of total income) declined to 42.11% in Fiscal 2026 from 44.60% in Fiscal 2025 (36.99% in Fiscal 2024), even though EBITDA rose to ₹577.53 million. MD&amp;A attributes the cost pressure to other expenses rising 19.80% against a 10.94% rise in total income (higher legal and professional fees, power and fuel, rates and taxes, and non-recurring subsidiary costs) and to employee benefit expenses rising 20.93% (director remuneration up 122.56% to ₹40.06 million, headcount 673 vs 592). Lower food and beverage cost (13.48% of revenue vs 14.59%) was a partial offset. The platform could not compute EBITDA or EBITDA margin itself (input missing), so these are the RHP's own figures (data class: issuer-reported). — doc 8 p.239 “EBITDA Margin(8)* (%) 52.53 42.11 44.60 36.99” <em>(quote_matched)</em>; doc 8 p.472 “Our other expenses increased by 19.80% to ₹329.35 million for Fiscal 2026 from ₹274.91 million for Fiscal 2025, as compared to the 10.94% increase in our total income.” <em>(quote_matched)</em>; doc 8 p.471 “Our employee benefit expenses increased by 20.93% to ₹287.61 million for Fiscal 2026 from ₹237.84 million for Fiscal 2025.” <em>(quote_matched)</em>; doc 8 p.471 “Our cost of food and beverages consumed as a percentage of revenue from operations decreased by 1.11 percentage points in Fiscal 2026 as compared to Fiscal 2025.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · inference · low]</strong> The Q1 Fiscal 2027 EBITDA margin of 52.53% (three months ended June 30, 2026, EBITDA ₹212.19 million) is a single-quarter figure and is not comparable with the full-year margins; seasonality is not quantified in the RHP text read. — doc 8 p.239 “Our EBITDA for the three months ended June 30, 2026 was ₹212.19 million.” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[unverified · fact · high]</strong> Profit after tax was flat to slightly lower in Fiscal 2026 (-1.88%, ₹216.73 million vs ₹220.88 million) despite higher PBT, because the effective tax rate rose to 29.86% from 22.33%; MD&amp;A attributes this to a subsidiary having used brought-forward losses in Fiscal 2025. — doc 8 p.472 “Our total tax expenses as a percentage of profit before tax was 29.86% for Fiscal 2026 compared to 22.33% for Fiscal 2025.” <em>(quote_matched)</em>; doc 8 p.472 “our profit for the year decreased by 1.88% to ₹216.73 million for Fiscal 2026 from ₹220.88 million for Fiscal 2025” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[derived · fact · medium]</strong> Platform ratio engine: PAT margin is 16.5% (on revenue from operations) against 18.7% a year earlier, PAT growth year on year is -1.88%, and the two-year PAT CAGR is 34.4%. The RHP's own PAT margin uses total income, so the two margins differ by definition. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Other income of ₹58.79 million in Fiscal 2026 included a ₹15.20 million fair value gain on derivatives at FVTPL (nil in Fiscal 2025) and ₹14.25 million subsidy; such items are non-operating in nature and are inside total income, which is the denominator of the RHP's EBITDA margin. — doc 8 p.470 “primarily due to a fair value gain on derivatives at FVTPL of ₹15.20 million for Fiscal 2026 (nil for Fiscal 2025)” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · high]</strong> Cash conversion weakened: net cash generated from operating activities fell to ₹294.00 million in Fiscal 2026 from ₹596.25 million in Fiscal 2025 while profit was flat. MD&amp;A attributes the Fiscal 2026 decrease in cash from operations to higher other financial assets (₹60.46 million), other assets (₹48.90 million) and trade receivables (₹24.15 million); Fiscal 2025 had been helped by a ₹88.01 million rise in other current liabilities. The platform's 3-year CFO/EBITDA rule could not be evaluated because its EBITDA input is missing. — doc 8 p.477 “Net cash generated from operating activities 157.99 294.00 596.25 307.27” <em>(quote_matched)</em>; doc 8 p.478 “The decrease in cash generated from operations was primarily due to increases in other financial assets by ₹60.46 million, other assets by ₹48.90 million and trade receivables by ₹24.15 million” <em>(quote_matched)</em>; doc 8 p.478 “trade payables by ₹20.61 million, and other current liabilities by ₹88.01 million” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[derived · fact · medium]</strong> Platform ratio engine: receivable days rose to 14.87 from 9.07 a year earlier (11.75 two years earlier). Absolute receivable levels remain small relative to revenue; the trend is worth monitoring. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · medium]</strong> In the three months ended June 30, 2026 trade receivables rose by a further ₹82.91 million, which MD&amp;A cites as the main reason cash from operations fell in that quarter. — doc 8 p.477 “The decrease in cash generated from operations was primarily due to an increase in trade receivables by ₹82.91 million” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · high]</strong> Debt trend: total borrowings were ₹567.71 million (March 31, 2024), ₹483.25 million (2025), ₹711.50 million (2026) and ₹725.70 million (June 30, 2026); debt/equity per the RHP is 0.55, 0.43, 0.55 and 0.53 times respectively. MD&amp;A ties the Fiscal 2026 rise to higher non-current borrowings (₹548.24 million) and current borrowings (₹163.26 million, incl. ₹50.00 million working-capital borrowings). Finance costs were ₹100.89 million in Fiscal 2026 (+11.94%), partly from a rise in foreign-currency loss to ₹13.63 million. The platform's own debt/equity could not be computed (total borrowings input missing); these debt figures are the RHP's. — doc 8 p.49 “Total borrowing (III = I + II) 725.70 711.50 483.25 567.71” <em>(quote_matched)</em>; doc 8 p.49 “Debt equity ratio(2) (in times) 0.53 0.55 0.43 0.55” <em>(quote_matched)</em>; doc 8 p.477 “primarily due to an increase in non-current borrowings to ₹548.24 million as at March 31, 2026” <em>(quote_matched)</em>; doc 8 p.471 “Our finance costs increased by 11.94% to ₹100.89 million for Fiscal 2026 from ₹90.13 million for Fiscal 2025.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Debt-servicing metrics are mixed: the RHP's debt service coverage ratio was 0.51 times in Fiscal 2026 (2.29 in Fiscal 2025, 0.68 in Fiscal 2024), while EBITDA/finance costs was 5.72 times. — doc 8 p.49 “Debt service coverage ratio3 (in times) 3.21 0.51 2.29 0.68” <em>(quote_matched)</em>; doc 8 p.49 “EBITDA(1)/ Finance costs (in times) 6.86 5.72 6.12 3.63” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[derived · fact · medium]</strong> Platform ratio engine: interest cover (EBIT over finance costs) is 4.06 times and ROCE is 15.2%; the RHP reports its own ROCE on a different capital-employed definition, so the figures are not interchangeable. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · medium]</strong> Capital intensity is high and rising: net cash used in investing activities was ₹431.93 million in Fiscal 2026 (₹376.46 million in Fiscal 2025), including ₹329.38 million of property, plant and equipment purchases, funded by net financing inflows of ₹166.36 million (versus an outflow of ₹202.31 million in Fiscal 2025). — doc 8 p.477 “Net cash used in investing activities (170.13) (431.93) (376.46) (274.20)” <em>(quote_matched)</em>; doc 8 p.477 “Net cash (used in)/generated from financing activities (17.97) 166.36 (202.31) (46.08)” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Overall reading (judgement): growth and profitability are real, but Fiscal 2026 quality is softer than the headline CAGR suggests: growth decelerated to 11.27%, other operating revenue (partly rental income) drove most of it, occupancy dipped, EBITDA margin eased, cash from operations halved and borrowings rose. — doc 8 p.477 “Net cash generated from operating activities 157.99 294.00 596.25 307.27” <em>(quote_matched)</em>; doc 8 p.470 “Our revenue from operations increased by 11.27% to ₹1,312.64 million for Fiscal 2026 from ₹1,179.73 million for Fiscal 2025” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[derived · fact · medium]</strong> The platform rates business quality strong with a score of 0.833; the rule table behind it did not evaluate cash conversion or leverage because inputs were missing. — <a href="#">system://axis_assessment</a> <em>(recomputed)</em> (confidence 0.8)</li>
+</ul>
+<p>Missing information: Platform ratios task has no EBITDA, EBITDA margin, EBITDA growth, debt/equity, inventory days or payable days (inputs not extracted); RHP-reported EBITDA (₹577.53 million for Fiscal 2026) and debt/equity (0.55) exist but are not in the platform's financial lines.; Platform PAT margin (16.5%) divides by revenue from operations whereas the RHP's 15.80% divides by total income; platform ROCE 15.2% vs RHP 15.00% use different capital-employed definitions. Not a data conflict, but the figures are not interchangeable.; Quarterly seasonality of occupancy and EBITDA margin is not quantified; the June 2026 quarter cannot be annualised.; Post-issue share count missing, so no market-cap-based interpretation is possible here.</p>
+</div></details><details class="sec"><summary><span class="stitle">6. DRHP/RHP forensic findings</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Risk factors (RHP)</strong> (<code>drhp_risk_factors</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Issuer-specific risks: (1) SFIO/ED/CBI inquiries linked to the 2011 Chocolate Hotels sale to Rose Valley entities, with ED-frozen bank accounts of the company and promoters since June 2020; (2) a SEBI adjudication order for creating artificial volumes in illiquid stock options, with delayed payment of penalty; (3) heavy Northeast India concentration (73.04% of FY26 revenue, 80.26% in Q1 FY27); (4) all hotels on leased/licensed land with lease expiries (Tura closed on lease expiry); (5) borrowings of ₹783.39 mn backed by promoter personal guarantees; (6) SEBI forced disclosure of two non-cooperating promoter-group members (Tantia brothers). Industry data are from an issuer-commissioned report.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Company, promoters Kishan/Prem/Deval Tibrewalla and a promoter-group member received SFIO notices (2013), ED PMLA summons (2019) and a CBI notice (2025) relating to the 2011 sale of Chocolate Hotels (₹920.19 mn) to Rose Valley entities. In June 2020 the ED withdrew withdrawal facilities on two company bank accounts and personal bank accounts of the promoters; the challenge filed in 2021 is pending. No charges are stated to be framed. — doc 8 p.25 “in June 2020, the ED withdrew the withdrawal facilities on two bank accounts of our Company and two personal bank accounts of each of our Promoters” <em>(quote_matched)</em>; doc 8 p.25 “for a total consideration of ₹920.19 million” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · red_flag · medium]</strong> SEBI held the company violated the PFUTP Regulations (34 reversal trades in 13 illiquid BSE stock option contracts creating artificial volumes) and imposed a ₹0.50 mn penalty (order dated 26 Jun 2019); the penalty was paid late after a SEBI reminder, with interest. — doc 8 p.26 “imposed a penalty of ₹0.50 million on our Company under Section 15HA of the SEBI Act” <em>(quote_matched)</em>; doc 8 p.26 “Our Company did not make the payment within the stipulated period.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Regional concentration: five of eight hotels are in Northeast India, and Northeast India contributed 73.04% of revenue from operations in FY26 (67.34% FY25, 70.01% FY24) and 80.26% in the quarter ended 30 Jun 2026 (rising concentration). — doc 8 p.27 “we have a portfolio of eight operational hotels and resorts, of which five hotels are located in Northeast India” <em>(quote_matched)</em>; doc 8 p.27 “Northeast India 312.14 80.26% 958.71 73.04% 794.51 67.34% 629.66 70.01%” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> All operating hotels, cafés and offices are on leased, sub-leased or licensed land; lease terms 10-60 years. Hotel Polo Orchid, Tura was discontinued after its lease expired, and two café leases had lapsed before being renewed in June 2026 - lease renewal/non-renewal is a live risk. — doc 8 p.28 “all of which are located on land parcels or built-up areas leased, sub-leased or licensed to us by third parties” <em>(quote_matched)</em>; doc 8 p.28 “operations at Hotel Polo Orchid, Tura, Meghalaya were discontinued with effect from February 18, 2026, following the expiry of the lease agreement” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Total consolidated borrowings were ₹783.39 mn at 31 Aug 2026; promoters have given personal guarantees on borrowings of ₹766.59 mn (₹725.63 mn fund-based). — doc 8 p.49 “As at August 31, 2026, we had total borrowings of ₹ 783.39 million, on a consolidated basis” <em>(quote_matched)</em>; doc 8 p.58 “certain of our Promoters have provided personal guarantees for certain of our borrowings, which amounted to ₹766.59 million” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · red_flag · medium]</strong> SEBI directed the company to identify two brothers of promoter Prem Tibrewalla (Surendra and Ravindra Tantia) as promoter-group members after they declined to cooperate; the company says its disclosures about them and their connected entities may be incomplete or inaccurate, relying only on public sources. — doc 8 p.43 “the Relevant Persons stated that they do not wish to be identified or disclosed as part of our Promoter Group” <em>(quote_matched)</em>; doc 8 p.43 “By its letter dated November 3, 2025, SEBI declined to grant the exemption” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · reported_claim · low]</strong> Industry positioning data rely on a Horwath HTL report commissioned and paid for by the issuer, which the RHP itself flags as a reliance risk. — doc 8 p.24 “exclusively commissioned and paid for by us to enable the investors to understand the industry in which we operate” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Only RHP risk factors 1-14 (pp.24-36) were in the section text; remaining factors (up to ~58) were read selectively (39, 42, 52-54).</p>
+<p>Contradiction (drhp_objects): RHP page 49 labels ₹766.59 mn as 'secured borrowings' of ₹783.39 mn, whereas the Financial Indebtedness table (p.442) shows secured loans of ₹725.63 mn and ₹40.96 mn non-fund-based facilities (sum 766.59) - the risk-factor label looks inconsistent.</p>
+<p><strong>Related-party transactions (RHP)</strong> (<code>drhp_rpt</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Related-party activity is mainly promoter/entity loans received and repaid (FY24-FY25), remuneration and small consultancy/reimbursements; no loans were taken in FY26 or Q1 FY27. In FY25 repayments to Kishan Tibrewalla alone were 6.79% of revenue. Outstanding unsecured related-party loans were ₹16.80 mn at 31 Aug 2026. Promoters have personally guaranteed ₹766.59 mn of borrowings. A 29-year lease signed Aug 2025 with promoter Deval Tibrewalla (Shillong, ₹0.10 mn/month plus 15% revenue share) is for a planned hotel - a related-party lease. Company says transactions are arm's length but cannot assure better terms were unavailable.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> In Aug 2025 the company entered a 29-year lease with promoter Deval Tibrewalla for Plot 28, Jail Road, Shillong at ₹0.10 mn monthly rent plus a 15% revenue share, for development of an upcoming hotel - a long-dated related-party lease with a revenue share. — doc 8 p.51 “we entered into a lease agreement with one of our Promoters, Deval Tibrewalla” <em>(quote_matched)</em>; doc 8 p.51 “at a monthly rent of ₹0.10 million along with a revenue share arrangement at the rate of 15%” <em>(quote_matched)</em> (confidence 0.92)</li>
+<li><strong>[unverified · fact · medium]</strong> Promoter loans were large relative to revenue in FY25: repayment of loans to Kishan Tibrewalla was ₹80.09 mn (6.79% of revenue from operations) and loans received from Solo Hotels India Pvt Ltd ₹33.08 mn (2.80%); no loans were received from these parties in FY26. — doc 8 p.78 “Kishan Tibrewalla Key Managerial Personnel - 0.00% - 0.00% 80.09 6.79% 8.91 0.99%” <em>(quote_matched)</em>; doc 8 p.78 “Solo Hotels India Private Limited Entities under significant influence of Directors - 0.00% - 0.00% 33.08 2.80% 16.60 1.85%” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[unverified · fact · low]</strong> Unsecured loans from related parties (Matri Ashish Impex, Polo Foods QSR, Kishan Tibrewalla HUF) stood at ₹16.80 mn outstanding at 31 Aug 2026 against ₹70.00 mn sanctioned. — doc 8 p.442 “Total unsecured borrowings 70.00 16.80” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Promoters provide personal guarantees on ₹766.59 mn of the company's borrowings - a contingent related-party support that would typically be released/replaced after listing; the RHP does not state this here. — doc 8 p.58 “certain of our Promoters have provided personal guarantees for certain of our borrowings, which amounted to ₹766.59 million” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[ai_interpretation · warning · low]</strong> The company concedes it cannot assure that better terms could not have been achieved without related-party dealings. — doc 8 p.51 “We have in the past entered into related party transactions and may continue to do so in the future.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Judgement: related-party flows (remuneration, small consultancy and reimbursement items of ~0.1-0.8% of revenue) look modest, but promoter loans, the promoter lease and personal guarantees give promoters meaningful financial entanglement with the company. — doc 8 p.78 “SUMMARY OF RELATED PARTY TRANSACTIONS” <em>(quote_matched)</em> (confidence 0.6)</li>
+</ul>
+<p>Missing information: Full Note 40 (pp.402-404) rent/lease related-party items beyond the summary were not exhaustively reviewed.; Related-party transaction value as % of net worth not found.</p>
+<p><strong>Outstanding litigation (RHP)</strong> (<code>drhp_litigation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Disclosed litigation: SFIO/ED/CBI matters on the Rose Valley / Chocolate Hotels transaction (ED-frozen bank accounts, pending PMLA challenge); a PPL music-copyright contempt matter (₹10 mn claim, interim relief in force); an old Star Den copyright criminal case against promoter Kishan Tibrewalla; subsidiary disputes with Ircon (₹32.04 mn and ₹26.86 mn) and a large Kolkata Port dispute over the Polo Floatel lease (SMPK demand ₹178.83 mn outstanding; ₹580 mn earlier claim). Tax claims: company 6 cases ₹78.92 mn (indirect ₹76.77 mn), subsidiaries 17 cases ₹44.63 mn. Materiality threshold ₹9.29 mn. No SEBI penalties on promoters in 5 FYs.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Subsidiary Manor Floatel (Polo Floatel, Kolkata) faces Syama Prasad Mookerjee Port proceedings: the port first sought ~₹580 mn of dues and ₹6.40 mn monthly rent, and now demands ₹178.83 mn including interest under the Public Premises Act; a Supreme Court order allowed the port to pursue eviction proceedings. This threatens a core asset's lease. — doc 8 p.488 “alleged outstanding dues of approximately ₹580.00 million and monthly lease rentals of ₹6.40 million” <em>(quote_matched)</em>; doc 8 p.489 “asked the Company to pay outstanding dues of ₹178.83 million, including accrued interest” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Ircon Infrastructure &amp; Services has arbitration claims against subsidiaries Burgundy Hotels (₹32.04 mn; plea dismissed, interest outstanding) and Efficient Hotels India (₹26.86 mn; pending) over sub-lease terms. — doc 8 p.488 “The alleged amount due for payment is ₹32.04 million.” <em>(quote_matched)</em>; doc 8 p.488 “The alleged amount due for payment is ₹26.86 million.” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[unverified · fact · high]</strong> ED's June 2020 freezing of company and promoter bank accounts in the Rose Valley / Chocolate Hotels matter is still under challenge; SFIO/CBI have not communicated further and no charges are stated. — doc 8 p.486 “the ED withdrew the withdrawal facilities on two bank accounts of our Company and two personal bank accounts of each of our Promoters” <em>(quote_matched)</em>; doc 8 p.486 “As on the date hereof, the said application is pending adjudication.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Phonographic Performance Ltd claims ₹10.00 mn against the company and individual promoters for unauthorised music; an injunction was granted, the original matter disposed on an apology, and a fresh contempt petition is pending with interim relief in force. — doc 8 p.485 “The alleged amount claimed is ₹10.00 million.” <em>(quote_matched)</em>; doc 8 p.485 “The contempt proceedings remain pending and the interim relief continues to remain in force” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[unverified · fact · low]</strong> Promoter Kishan Tibrewalla (with Prem and Deval) is a counter-party in a pending Calcutta High Court criminal case brought by Star Den Media / MSM Discovery over unauthorised TV broadcast at a hotel owned by a company he was formerly a director of. — doc 8 p.489 “Star Den Media Services Private Limited and MSM Discovery Private Limited initiated a case against our Promoter, Kishan Tibrewalla” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Tax disputes: company has 6 cases totalling ₹78.92 mn (indirect tax 1 case ₹76.77 mn); subsidiaries 17 cases ₹44.63 mn; promoters have 3 direct-tax cases with no quantified amount. — doc 8 p.492 “Company Direct Tax 5 2.15 Indirect Tax 1 76.77 Total 6 78.92” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · low]</strong> The company's materiality threshold for litigation disclosure is ₹9.29 mn. — doc 8 p.484 “has been determined by our Company as ₹ 9.29 million” <em>(quote_matched)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: No outstanding disciplinary action against promoters by SEBI/exchanges in last 5 fiscals (as stated); outstanding dues to creditors not summarised here.; Tax table page was matched by search; verify page number if quote flagged.</p>
+</div></details><details class="sec"><summary><span class="stitle">7. Promoters, management &amp; governance</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Promoters, management &amp; governance (RHP)</strong> (<code>drhp_governance</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Promoters (Kishan, Prem, Deval Tibrewalla and Kishan Tibrewalla HUF) hold 57,872,997 of 57,873,000 shares. The family-run board has six directors: three executive (Chairman Kishan Tibrewalla - father of CEO Deval Tibrewalla - and CFO Prashant Gupta) and three independent directors (one woman). Chairman is executive. Governance concerns: the ED/SFIO/CBI matter and frozen accounts, a SEBI market-manipulation order against the company, forced identification of non-cooperating promoter-group members, and the CFO being a director of Manor Floatel, which went through IBC and was delisted via an NCLT resolution plan. Executive commission was voluntarily foregone for FY26.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Promoters collectively hold 57,872,997 shares out of 57,873,000 pre-issue (essentially 100%); the company is family-controlled with no institutional shareholder. — doc 8 p.327 “As on the date of this Red Herring Prospectus, our Promoters collectively hold 57,872,997 Equity Shares” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Board of six: three executive and three independent directors (including one woman). The Chairman is an executive director and the father of the CEO; no other directors are related. — doc 8 p.308 “our Board comprises six Directors including three Executive Directors and three Non-Executive Directors, of which three are Independent Directors, including one woman Independent Director” <em>(quote_matched)</em>; doc 8 p.311 “Except Kishan Tibrewalla, who is the father of Deval Tibrewalla, none of our Directors are related to each other” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[unverified · fact · medium]</strong> Promoter-executive remuneration: Chairman Kishan Tibrewalla ₹11.00 mn p.a. plus 0.50% of net profit commission; CEO Deval Tibrewalla ₹17.00 mn p.a. plus 1.00% commission; both voluntarily foregone commission for FY26 per a May 2026 board resolution. — doc 8 p.311 “he is entitled to receive an annual fixed remuneration of ₹11.00 million per annum” <em>(quote_matched)</em>; doc 8 p.312 “he is also eligible to receive commission on net profits at the rate of 1.00% of the net profits of the Company” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> CFO and Whole-time Director Prashant Gupta was a director of Manor Floatel Ltd, which was delisted from the Calcutta Stock Exchange on 13 Feb 2024 through an NCLT insolvency resolution plan - Manor Floatel is now the company's subsidiary operating Polo Floatel. — doc 8 p.311 “Date of delisting on stock exchanges February 13, 2024” <em>(quote_matched)</em>; doc 8 p.311 “Delisted through NCLT resolution plan” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Regulatory/investigative history: ED-frozen accounts of company and promoters, SFIO/CBI notices, and a SEBI PFUTP penalty against the company (late paid); SEBI also compelled identification of non-cooperative promoter-group members (Tantia brothers). — doc 8 p.43 “the Relevant Persons stated that they do not wish to be identified or disclosed as part of our Promoter Group” <em>(quote_matched)</em>; doc 8 p.26 “imposed a penalty of ₹0.50 million on our Company under Section 15HA of the SEBI Act” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Judgement: a promoter-family-run, executive-chaired board with three independents is formally compliant, but combined with the investigations, SEBI order, promoter lease/loan entanglement and personal guarantees, governance risk is above that of a professionally-run peer. — doc 8 p.308 “Our Company is in compliance with the corporate governance requirements in relation to the composition of our Board” <em>(quote_matched)</em> (confidence 0.65)</li>
+</ul>
+<p>Missing information: Management depth beyond three executive directors (senior management/KMP profiles) not reviewed in detail.; Independent directors' independence/tenure details not reviewed.</p>
+</div></details><details class="sec"><summary><span class="stitle">8. Objects of the issue &amp; offer structure</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>RHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>2</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>250</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>ofs_shares</td>
+<td>6268652</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_open_date</td>
+<td>2026-12-17</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>anchor_bid_date</td>
+<td>2026-12-16</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Motilal Oswal Investment Advisors Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>object_of_issue</td>
+<td>{"purpose": "with Tripura Tourism Development Corporation Limited on November 11, 2019, at Agartala for the lease of", "amount_cr": 0.18500000000000003, "amounts_as_printed": [1.85]}</td>
+<td>136</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>promoter_holding_pre_pct</td>
+<td>99.99</td>
+<td>39</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objects of the issue (RHP)</strong> (<code>drhp_objects</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Fresh issue of up to ₹2,500 mn (₹250 cr) is mostly growth capex: ₹628.83 mn for Lakeside Resort expansion (₹85 mn) and the Dimapur greenfield hotel (₹543.83 mn); ₹284.07 mn for Polo Towers Shillong upgrade and Aizawl interiors; ₹217.02 mn into subsidiaries for upgrades; ₹293.00 mn company debt repayment plus ₹121.00 mn for HPT Orchid Resort debt repayment (₹414 mn total debt-related). The balance (amount [●]) goes to unidentified acquisitions and general corporate purposes, capped at 35% of gross proceeds. The OFS (up to 6,268,652 shares) is entirely by four promoter selling shareholders at very low acquisition costs (₹0.14-0.35 per share); the company receives nothing from it.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Use of the ₹2,500 mn Fresh Issue: debt repayment is ₹293.00 mn (company) + ₹121.00 mn (via subsidiary HPT Orchid Resort); the largest use is new/expanded hotels (Lakeside ₹85.00 mn, Dimapur ₹543.83 mn), then Shillong/Aizawl capex and subsidiary upgrades. — doc 8 p.129 “Pre-payment/ re-payment, in part or full, of certain outstanding borrowings availed by our Company 293.00” <em>(quote_matched)</em>; doc 8 p.129 “b. Dimapur Project 543.83” <em>(quote_matched)</em>; doc 8 p.129 “Hotel interiors for Polo Hotel, Aizawl, Mizoram 240.81” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> An as-yet-unquantified part of proceeds goes to 'unidentified acquisitions and general corporate purposes', permitted up to 35% of Gross Proceeds in aggregate (up to 25% for either); no acquisition target is identified. — doc 8 p.129 “shall not, in aggregate, exceed 35% of the Gross Proceeds, out of which the amounts to be utilized towards either of (i) general corporate purposes, or (ii) unidentified acquisitions will not exceed 25% of the Gross Proceeds” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · high]</strong> The Offer for Sale (up to 6,268,652 shares) is by four promoter selling shareholders: Kishan Tibrewalla (1,460,520), Prem Tibrewalla (1,460,520), Deval Tibrewalla (609,142) and Kishan Tibrewalla HUF (2,738,470); the company receives none of the OFS proceeds. Their weighted average acquisition cost is ₹0.16, ₹0.21, ₹0.14 and ₹0.35 per share respectively (mostly bonus shares) versus a price band reported by news of ₹255-268 - promoters are partially exiting at near-nil cost. — doc 8 p.1 “Up to 2,738,470 Equity Shares of face value of ₹2 each aggregating up to ₹[●] million 0.35” <em>(quote_matched)</em>; doc 8 p.1 “Up to 1,460,520 Equity Shares of face value of ₹2 each aggregating up to ₹[●] million 0.21” <em>(quote_matched)</em>; doc 8 p.128 “Our Company will not receive any proceeds from the Offer for Sale” <em>(quote_matched)</em> (confidence 0.88)</li>
+<li><strong>[unverified · fact · medium]</strong> All pre-IPO shares were issued through bonus issuances at nil acquisition price; the weighted average cost of acquisition in the last one year/18 months/three years is 'Negligible'. — doc 8 p.123 “Since all these shares have been allotted pursuant to bonus issuances, the acquisition price is NIL.” <em>(quote_matched)</em>; doc 8 p.123 “Last one year preceding the date of this Red Herring Prospectus Negligible” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · inference · low]</strong> The RHP price band and offer price are blanks ([●]) in the document; the ₹255-268 band is from news and was not verified against the RHP in this task. — doc 8 p.97 “Fresh Issue of up to [●] Equity Shares of face value of ₹2 each aggregating up to ₹2,500.00 million” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Judgement: debt reduction (₹414 mn) is a minority of the fresh issue; the issue is primarily a growth-capex and promoter-liquidity event, with deployment of the Dimapur project stretching to FY2030 and a flexible acquisition/GCP bucket. — doc 8 p.129 “Investment in our Subsidiary, HPT Orchid Resort for repayment/prepayment, in part or full, of certain outstanding borrowings availed by the HPT Orchid Resort 121.00” <em>(quote_matched)</em> (confidence 0.65)</li>
+</ul>
+<p>Missing information: Net Proceeds, GCP/acquisition amount and offer expenses are [●] in the RHP.; Offer price and OFS rupee value not stated in RHP.</p>
+</div></details><details class="sec"><summary><span class="stitle">9. Valuation &amp; peers</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Valuation at the price band</strong> (<code>valuation</code>, code)</p>
+<p>Valuation at the price band by <code>analytics.valuation</code> (val:v1); financial period For the Year ended March 31, 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pb_low</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>pe_low</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>pb_high</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>pe_high</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>peg_low</td>
+<td>not available</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td>pe unavailable</td>
+</tr>
+<tr>
+<td>peg_high</td>
+<td>not available</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td>pe unavailable</td>
+</tr>
+<tr>
+<td>ev_sales_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>ev_ebitda_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>post_issue_shares, ebitda(unit-known)</td>
+</tr>
+<tr>
+<td>ev_sales_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>ev_ebitda_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>post_issue_shares, ebitda(unit-known)</td>
+</tr>
+<tr>
+<td>market_cap_low_cr</td>
+<td>not available</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>market_cap_high_cr</td>
+<td>not available</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td>post_issue_shares</td>
+</tr>
+</tbody>
+</table>
+<p>Why some values are missing: post-issue share count unknown: market cap and all price-based multiples are None; ev_ebitda_low: ebitda not available; ev_ebitda_high: ebitda not available</p>
+<p><strong>Valuation narrative &amp; peer critique</strong> (<code>valuation_narrative</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Valuation narrative.</strong> Code could not compute any multiple (post-issue shares and RHP peers missing), so valuation is unscored. The RHP leaves its price band and issuer P/E blank ([●]); Fiscal 2026 EPS is ₹3.40 (weighted 3.19) and the RHP's peer P/E runs 33.15x to 62.30x (average 46.05x, prices on November 20, 2026). Against a band of ₹255-268 (operator record, unverified) the issue would appear to sit well above that peer average; this is an inference awaiting a code computation. The peer set is all much larger (411 keys vs 2,677 to 33,091) with far higher room rates, and the RHP concedes no comparable listed peer exists. Operating KPIs (EBITDA margin 42.11%, revenue growth 11.27%) sit inside the peer range; RoNW 16.61% is above peers. Pre-IPO cost basis is negligible. Research and education only.</p>
+<ul>
+<li><strong>[derived · fact · high]</strong> The platform's valuation engine could not compute any price-based multiple (market cap, P/E, P/B, EV/EBITDA, EV/sales, PEG: none of the twelve metrics) at the operator-recorded band of 255 to 268, because the post-issue share count is missing and no peer set was extracted. Valuation is therefore unscored by the rule table; any cheap-or-expensive reading below is qualitative. — <a href="#">system://valuation</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> The RHP itself does not state a price band or any issuer P/E: the Floor and Cap Price are shown as [●], and the P/E at both ends of the band is left blank 'to be computed after finalization of Price Band'. The band of ₹255-268 comes from the operator's manual record (unverified, grade D), not from the RHP text read. — doc 8 p.161 “The face value of the Equity Shares is ₹2 each and the Floor Price is [●] times the face value and the Cap Price is [●] times the face value.” <em>(quote_matched)</em>; doc 8 p.162 “Based on basic EPS for Fiscal 2026 [●]” <em>(quote_matched)</em>; doc 8 p.162 “* To be computed after finalization of Price Band.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Issuer earnings per share used in the RHP: basic and diluted EPS of ₹3.40 for Fiscal 2026 (₹3.47 for Fiscal 2025, ₹2.01 for Fiscal 2024), and a weighted average of ₹3.19. EPS for earlier years is restated for the 3-for-1 bonus and the face-value split to ₹2, and the three-month June 2026 EPS of ₹1.46 is expressly not annualised, so no annualised or adjusted EPS is being used by the issuer. — doc 8 p.161 “March 31, 2026 3.40 3.40 3” <em>(quote_matched)</em>; doc 8 p.161 “Weighted Average 3.19 3.19” <em>(quote_matched)</em>; doc 8 p.161 “Three months ended June 30, 2026* 1.46 1.46 * Not annualized” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · high]</strong> The RHP's peer P/E range is 33.15x to 62.30x with an average of 46.05x, computed on closing prices as on November 20, 2026 over diluted EPS for the year ended March 31, 2026. These are issuer-compiled, third-party figures that the platform has not re-verified. — doc 8 p.162 “Particulars P/E Ratio Highest 62.30 Lowest 33.15 Average 46.05” <em>(quote_matched)</em>; doc 8 p.162 “P/E Ratio has been computed based on the closing market price of the equity shares of the peer group identified above, as on November 20, 2026” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Qualitative reading (inference, not computed by code): with Fiscal 2026 EPS of ₹3.40, a band of ₹255-268 would appear to price the issue at a P/E that looks well above the RHP's own peer average of 46.05x. This should be confirmed by the code engine once post-issue shares (or the RHP's P/E at the band) are recorded; the research language here makes no cheap/expensive call beyond that. — doc 8 p.161 “March 31, 2026 3.40 3.40 3” <em>(quote_matched)</em>; doc 8 p.162 “Particulars P/E Ratio Highest 62.30 Lowest 33.15 Average 46.05” <em>(quote_matched)</em> (confidence 0.55)</li>
+<li><strong>[unverified · fact · high]</strong> The peer set is not like-for-like in scale or pricing power. The RHP concedes the peers are larger and more widely spread, and that no directly comparable listed company exists. On Fiscal 2026 data the issuer has 411 keys versus 2,677 to 33,091 for peers, and an Average Room Rate of ₹5,684.69 against ₹6,875.00 to ₹25,375.00 for the peers that report one. — doc 8 p.163 “While the selected peers are larger in scale and operate across wider geographies markets than the Company, in the absence of directly comparable listed companies of similar scale and regional focus, they represent the closest available ben” <em>(quote_matched)</em>; doc 8 p.169 “Inventory/ Keys Numbers 411 33,091 14,294 4,209 11,811 4,162 2,677” <em>(quote_matched)</em>; doc 8 p.169 “Average room rate ₹ 5,684.69 18,507.00 13,200.00 NA 6,875.00 25,375.00 8,304.00” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> On Fiscal 2026 operating KPIs the issuer is mixed against the RHP peer set: EBITDA margin 42.11% (peers 30.58% to 50.90%) and revenue growth 11.27% (peers 7.16% to 17.43%). The issuer's EBITDA margin is calculated on total income, and the RHP warns peer ratios are disclosed as published and may not be comparable to the issuer's method. — doc 8 p.168 “EBITDA margin % 42.11 34.87 32.88 38.31 48.14 50.90 30.58” <em>(quote_matched)</em>; doc 8 p.168 “Revenue growth % 11.27 16.25 16.28 7.16 12.32 17.43 12.01” <em>(quote_matched)</em>; doc 8 p.171 “the same have been disclosed on an as is basis and may not be comparable to the method of computation used by us” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Return on net worth is above the peer set: the issuer's RoNW is 16.61% for Fiscal 2026 and a weighted average of 16.83%, versus peer RoNW of 4.90% to 15.04%, but the issuer's net worth is small and the figure partly reflects a low equity base and leverage, so it is not by itself evidence of cheaper valuation. — doc 8 p.162 “March 31, 2026 16.61 3” <em>(quote_matched)</em>; doc 8 p.162 “Weighted Average 16.83” <em>(quote_matched)</em>; doc 8 p.164 “Apeejay Surrendra Park Hotels Limited Consolidated 1 33.15 3.08 3.08 4.90% 62.90” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Peer-set critique (inference from background knowledge, not from the RHP): the set is made of large, mostly metro-and-luxury-focused groups and no listed Northeast-focused or mid-scale single-region hotel owner is included; other listed Indian hotel owner-operators of mid size are not benchmarked. This is not verified here and the RHP's rationale rests on data availability and owned-hotel format. — doc 8 p.163 “We have considered The Indian Hotels Company Limited, ITC Hotels Limited, EIH Limited, Lemon Tree Hotels Limited, Leela Palaces Hotels &amp; Resorts Limited (formerly known as “Schloss Bangalore Limited”) and Apeejay Surrendra Park Hotels Limit” <em>(quote_matched)</em> (confidence 0.5)</li>
+<li><strong>[unverified · fact · low]</strong> Pre-IPO cost basis: no primary issue of 5% or more in the last 18 months; the last five transactions are a bonus issue to the promoters and a few single-share transfers at ₹14, and the weighted average cost of acquisition of primary transactions is stated as 'Negligible' (the Floor/Cap multiples are [●]). The bonus was issued in the ratio of 3 equity shares for every 1 held. — doc 8 p.173 “Weighted average cost of acquisition of primary transaction in the last 18 months or three years preceding the date of this Red Herring Prospectus* Negligible” <em>(quote_matched)</em>; doc 8 p.161 “in the proportion of 3 (three) Equity share for every 1 (one) existing fully paid-up Equity shares” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[derived · opinion · low]</strong> Valuation is separate from demand: no subscription or grey-market data is recorded for this issue, so nothing about listing-day demand should be inferred from the valuation reading, and a well-subscribed issue can still be richly priced. — <a href="#">system://valuation</a> <em>(recomputed)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Post-issue share count (valuation engine input), so market cap, P/E, P/B, EV/EBITDA, EV/sales and PEG are all null.; RHP price band is [●]; the operator-recorded 255-268 band is unverified.; Platform peer set not extracted into the database (zero peers), so no peer-relative scoring.; Issuer-level P/E, P/B at the band are not in the RHP text (blank until price band is finalised).</p>
+</div></details><details class="sec"><summary><span class="stitle">10. Historical comparables &amp; base rates</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>Listing base rates</strong> (<code>base_rates</code>, code)</p>
+<p>Historical listing-day base rates (prediction service):</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n</td>
+<td>418</td>
+</tr>
+<tr>
+<td>period</td>
+<td>2009-03-02..2023-12-29</td>
+</tr>
+<tr>
+<td>source</td>
+<td>Ghosh et al. 2024 (third_party)</td>
+</tr>
+<tr>
+<td>mean_listing_gain</td>
+<td>16.6%</td>
+</tr>
+<tr>
+<td>median_listing_gain</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>share_open_at_issue</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>share_open_above_issue</td>
+<td>69.1%</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Not run:</strong> Find historical analogues (<code>historical_analogs</code>) — skipped: insufficient attributes for analogue search (sector and issue size unknown)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">11. Market regime &amp; demand (subscription)</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>News scan &amp; claim classification</strong> (<code>news_scan</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/haiku); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Web news scan for Hotel Polo Towers Limited (IPO id 451). Sources are search-result snippets only; I did not fetch full pages, so quotes are taken from snippet text and may not match stored page text. Key points: (1) Portfolio: multibagg.ai reports 459 operational keys at 30 Sep 2026 and a plan of more than 1,200 keys by 2030, subject to approvals; Northeast India share of revenue reported as 73.04% in FY26 (vs 67.34% FY25), though a second multibagg headline says 80%. (2) Litigation/enforcement: one multibagg.ai article describes Rose Valley-linked inquiries, an SFIO information request and an ED withdrawal of facilities on company and promoter accounts in June 2020. These are single-source and not checked against SEBI, SFIO or ED primary releases. (3) Anchor investors: none found; an aggregator page shows anchor details as 'Coming soon'. (4) Day-1 subscription: no official or aggregator figures found. (5) Grey market: aggregators show GMP as 0 or not started; unofficial, not used as a price. (6) Dates: most sources give bidding 17-21 Dec 2026, allotment 22 Dec 2026. Price band 255-268 appears in one source; others show TBA. Issue size conflicts (250 cr fresh issue headline vs 418 cr in another source).</p>
+<ul>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> Northeast India accounted for 73.04% of Hotel Polo Towers revenue in FY2026, up from 67.34% in FY2025 (as reported by multibagg.ai from RHP-related coverage). — “Northeast India accounted for 73.04% of Hotel Polo Towers revenue in Fiscal 2026, compared with 67.34% in Fiscal 2025.” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-northeast-revenue-rhp-cmxk0v5hl000dffo51zz9vids">https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-northeast-revenue-rhp-cmxk0v5hl000dffo51zz9vids</a> <em>(unverified)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> Hotel Polo Towers plans to grow from 459 operational keys at 30 Sep 2026 to more than 1,200 keys through 2030, with launches phased and subject to approvals (reported by multibagg.ai). — “Hotel Polo Towers plans to expand from 459 operational keys at September 30, 2026 to more than 1,200 keys through 2030” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-keys-2030-rhp-cmxk0nuwr0008ffo5mnz29vdd">https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-keys-2030-rhp-cmxk0nuwr0008ffo5mnz29vdd</a> <em>(unverified)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> A multibagg.ai article links the company to Rose Valley-related inquiries and reports that the ED withdrew withdrawal facilities on two Hotel Polo Towers bank accounts in June 2020; the article describes a 2021 PMLA application as pending. Single-source; not verified against ED, SFIO or SEBI records. — “the ED withdrew withdrawal facilities on two Hotel Polo Towers bank accounts” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-rose-valley-inquiries-rhp-cmxk0emql0002ffo5iqm41k1l">https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-rose-valley-inquiries-rhp-cmxk0emql0002ffo5iqm41k1l</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> A press item reports the IPO as a Rs 250 crore fresh issue opening 17 Dec 2026. Other sources give a different issue size (Rs 418 crore in one listing), so issue size is unresolved. — “Hotel Polo Towers IPO: ₹250 Crore Fresh Issue Opens on December 17, 2026” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-ipo-2026-cmxkgfpm4000llvnuupcxxgd4">https://www.multibagg.ai/market-pulse/articles/ipo/hotel-polo-towers-ipo-2026-cmxkgfpm4000llvnuupcxxgd4</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Coverage shows no anchor investor book or day-1 subscription figures yet; anchor and subscription sections on aggregator pages are placeholders, so the anchor book and subscription remain unknown. — <a href="https://ipocentral.in/hotel-polo-towers-ipo-gmp-price-allotment/">https://ipocentral.in/hotel-polo-towers-ipo-gmp-price-allotment/</a> <em>(unverified)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · low]</strong> Grey-market premium (GMP) shown by aggregators is zero or not started; these are unofficial dealer-style quotes and are not treated as prices. — <a href="https://www.ipomarket.in/ipo/hotel-polo-towers-ipo">https://www.ipomarket.in/ipo/hotel-polo-towers-ipo</a> <em>(unverified)</em> (confidence 0.5)</li>
+</ul>
+<p>Missing information: Anchor investor names and anchor book size: not found (one aggregator shows 'Coming soon').; Day-1 subscription numbers: not found.; Official BSE/NSE subscription data and the RHP's own anchor disclosure were not accessed.; Primary confirmation of Rose Valley, SFIO, ED and SEBI promoter-group matters (only one aggregator article found).; A SEBI exemption request (Jul 2025) on promoter-group identification, reportedly declined by SEBI (Nov 2025), was mentioned in search output without a clear source URL; not recorded as a finding.; Status of Hotel Polo Orchid, Tura (reported closed 18 Feb 2026 on lease expiry by one source; others list it as operational) is unresolved.; Horwath HTL claim that the company is the largest hotel group in the Seven Sister States: source page not identified.; No dedicated litigation over the IPO itself was found.</p>
+<p>Contradiction (n/a): Northeast revenue share: a multibagg.ai headline says Northeast India 'supplied 80% of revenue', while the body quotes 73.04% for FY26.</p>
+<p>Contradiction (n/a): Price band: one source gives 255-268; others show TBA or blank. The database value (255-268) is manual entry and unverified.</p>
+<p>Contradiction (n/a): Issue size: 250 cr fresh issue (multibagg headline) vs 418 cr total (another listing, with 9,328,358 fresh shares and 6,268,652 OFS shares).</p>
+<p>Contradiction (n/a): IPO approval date: Chittorgarh says SEBI approved on 4 May 2026; other aggregators list dates as TBA.</p>
+<p>Contradiction (n/a): Keys: 459 operational keys vs 8-property portfolio; Tura property reported closed by one source and operational by others.</p>
+<blockquote>
+<p><strong>Not run:</strong> Subscription demand (<code>subscription_demand</code>) — skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">12. Grey-market view (unofficial, grade D)</span><span class="chip mute">not_run</span></summary><div class="report">
+<blockquote>
+<p><strong>Not run:</strong> Grey-market view (grade D) (<code>gmp_view</code>) — skipped: no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">13. Prediction &amp; probabilities</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>Stage-appropriate prediction</strong> (<code>prediction</code>, code)</p>
+<p><strong>Stage A</strong> — model <code>listing_gain_A_baserates_v2</code>; evidence status <strong>insufficient</strong>.</p>
+<p>Method: Base rates: empirical listing-gain distribution of 102 mainboard IPOs listed 2021-12-20..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.</p>
+<p>No point forecast is shown at this stage (no out-of-sample skill); see base rates.</p>
+<p>Probabilities: loss 21.8%, gain_gt_0 74.3%, gain_gt_10 49.0%, gain_gt_20 36.4%, gain_gt_30 29.6%</p>
+<p>Insufficient: No model has beaten historical base rates before subscription data exists (walk-forward 2015-2023, CRPS and Brier CIs); base rates and analogues are shown instead.</p>
+<p>Warning: Final issue price not yet set; the upper end of the price band is used as the reference.</p>
+<p>Warning: Base-rate history ends 2023-12-29; listings after that are not in the licensed historical dataset yet.</p>
+<p><strong>Stage B:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Stage L:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Prediction explained</strong> (<code>quant_explanation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Prediction explained (stage A only, base rates).</strong> Computed by the prediction service, comparable recent IPOs opened above the issue price with probability 0.7427 and below it with probability 0.2184; the 80% interval for listing gain is -0.0604 to 0.6 and the median 0.0983. The stage-A model failed its out-of-sample gate, so no point forecast is shown and the evidence status is 'insufficient'. All-history base rates (418 IPOs) give a mean gain of 0.1661 and a median of 0.0493. Stages B and L are unavailable (no subscription data or GMP). Research and education only; not a forecast for this IPO.</p>
+<ul>
+<li><strong>[derived · fact · high]</strong> Computed by the prediction service: only stage A (pre-subscription) is available for this IPO. Stage A uses no subscription or grey-market input; it is the empirical listing-gain distribution of IPOs in a trailing window (102 mainboard IPOs listed 2021-12-20 to 2023-12-29), shown as 'Not a forecast for this IPO'. No point forecast is shown (median gain and mean gain are null), and stages B and L are not available. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · fact · high]</strong> Computed by the prediction service: the stage-A model did not pass its out-of-sample gate (CRPS skill CI lower bound -0.057 and Brier skill CI lower bound -0.177, both required to be above 0), so base rates and analogues are shown instead; the evidence status is 'insufficient'. This means the output describes how comparable IPOs typically fared, not a view specific to this issue. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · fact · high]</strong> Computed by the prediction service (stage A base-rate distribution): probability of a loss on listing 0.2184, probability of a gain above zero 0.7427, above 10% 0.4903, above 20% 0.3641 and above 30% 0.2961. The 80% interval for listing gain runs from -0.0604 to 0.6, with a median (q50) of 0.0983 and a 25th percentile of 0.0. The interval is very wide, so the range of outcomes is large and the central figures should not be read as a point estimate. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · fact · medium]</strong> Computed by the base_rates task: across 418 listings from 2009-03-02 to 2023-12-29 (Ghosh et al. 2024, third-party data), the mean listing gain was 0.1661 and the median 0.0493; the share opening above the issue price was 0.6914 and the share opening at the issue price 0.067. — <a href="#">system://base_rates</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · fact · low]</strong> Computed by the prediction service: its own trailing-window baselines are higher than the all-history base rates (historical mean 0.1987, historical median 0.0974), so the window chosen matters. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.8)</li>
+<li><strong>[derived · fact · medium]</strong> Computed by the prediction service: the closest historical analogues by similarity include Credo Brands Marketing Limited (similarity 0.943, listing gain 0.0084), ASK Automotive Limited (0.943, 0.0755), eMudhra Limited (0.929, 0.0547), Muthoot Microfin Limited (0.921, -0.054) and Campus Activewear Limited (0.917, 0.2329). They are matched on limited attributes (the IPO's sector and issue size are unknown in the database), none is a hotel business, and they should be read as context, not as comparables. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.75)</li>
+<li><strong>[derived · fact · medium]</strong> Warnings carried by the prediction service: the final issue price is not yet set and the upper end of the price band is used as the reference, and the base-rate history ends 2023-12-29, so listings after that date are not in the licensed dataset. Subscription, anchor demand and grey-market quotes are not recorded for this issue; grey-market premiums, when entered, are unofficial and unregulated (grade D) and are not blended into the model. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · opinion · medium]</strong> Plain-language reading (opinion): before bids are known, the evidence supports only a base-rate statement, namely that most comparable IPOs opened above the issue price but with a wide spread of outcomes, including roughly one in five opening below it. Nothing in the stage-A output is specific to Hotel Polo Towers; a stage-B update would require final subscription data. — <a href="#">system://prediction</a> <em>(recomputed)</em>; <a href="#">system://base_rates</a> <em>(recomputed)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: No subscription data, so stage B cannot be produced.; No grey-market quotes, so stage L cannot be produced.; Sector and issue size unknown in the database, so analogue search is weak and the historical_analogs task was skipped.</p>
+<blockquote>
+<p><strong>Not run:</strong> Allotment-adjusted expected value (<code>allotment_ev</code>) — skipped: dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">14. Risks &amp; red flags</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Evaluate red-flag rules</strong> (<code>red_flags</code>, code)</p>
+<p>Rule set rf:v1: 0 triggered, 6 passed, 13 not evaluated.</p>
+<p>Not evaluated (inputs missing): Offer for sale dominates the issue (ofs_fraction or (ofs_cr and fresh_issue_cr)); Low promoter holding after the issue (promoter_holding_post); Weak cash conversion over three years (ebitda, ebitda[prev1], ebitda[prev2]); High related-party revenue (related_party_revenue); Contingent liabilities large vs net worth (contingent_liabilities); Pre-IPO allotment at deep discount (pre_ipo_placements); Customer concentration (top_customer_share or top5_customer_share); Large share of fresh issue repays debt (use_of_proceeds_cr); Small fresh issue, large exit (ofs_cr); Auditor change or qualification (auditor_changed, auditor_qualification); High number of litigations (litigation_count); Litigation exposure large vs net worth (litigation_amount_cr); High debt/equity (non-financials) (sector (leverage norms differ for financials))</p>
+<p><strong>Downside scenarios</strong> (<code>risk_scenarios</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Downside scenarios (research only; no probabilities assigned, none exist in the inputs).</strong> Business risks over years: (1) the pending ED/SFIO/CBI matters and frozen withdrawal facilities; (2) the Port claim and eviction exposure on the Kolkata floating hotel; (3) all hotels on leased or licensed land, with a lease lapse already closing Tura; (4) leverage and capex squeeze, with operating cash flow of ₹294.00 million (from ₹596.25 million), a 0.51x debt service coverage ratio and promoter guarantees on ₹766.59 million of borrowings against a pipeline to over 1,200 keys; (5) Northeast concentration at 73.04% of Fiscal 2026 revenue; (6) margin erosion; (7) promoter-governance events. Listing-day risks over days: (8) promoter exit at negligible cost with thin float, (9) base-rate loss probability of 0.2184 from the prediction service, (10) missing price band, valuation and demand data. The platform's rule engine triggered no red flag, but 13 of 19 rules could not be evaluated for missing inputs, so the absence of a triggered flag is not clearance.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Scenario 1 (business, years): an adverse turn in the Rose Valley / Chocolate Hotels investigations. Trigger: charges, attachment or further freezing of accounts. Mechanism: the ED withdrew withdrawal facilities on two company accounts and two personal accounts of each promoter in June 2020, and the challenge is still pending; a hardening of that position could constrain banking operations and the promoters' ability to guarantee debt or support the group. Evidence of plausibility: the RHP discloses SFIO, ED and CBI notices tied to the 2011 sale of Chocolate Hotels. What would show it: new ED/CBI/SFIO orders, bank-limit changes or disclosures in post-listing filings. The RHP states no charges are framed; the link to operating impact is inference. — doc 8 p.25 “in June 2020, the ED withdrew the withdrawal facilities on two bank accounts of our Company and two personal bank accounts of each of our Promoters” <em>(quote_matched)</em>; doc 8 p.25 “for a total consideration of ₹920.19 million” <em>(quote_matched)</em>; doc 8 p.486 “As on the date hereof, the said application is pending adjudication.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Scenario 2 (business, years): loss or disruption of the Kolkata floating hotel. Trigger: enforcement of the Port's claim on subsidiary Manor Floatel. Mechanism: the Port first alleged dues of about ₹580.00 million and monthly lease rentals of ₹6.40 million and now asks for ₹178.83 million including interest; a Supreme Court order allows eviction proceedings, which could remove the Polo Floatel asset and its lease. What would show it: eviction notice, adverse tribunal order or settlement terms. Financial impact is not quantified in the inputs. — doc 8 p.488 “alleged outstanding dues of approximately ₹580.00 million and monthly lease rentals of ₹6.40 million” <em>(quote_matched)</em>; doc 8 p.489 “asked the Company to pay outstanding dues of ₹178.83 million, including accrued interest” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Scenario 3 (business, years): land-tenure and lease risk. Trigger: lease expiry, non-renewal or re-pricing. Mechanism: every hotel is on leased, sub-leased or licensed land; the company does not own the underlying land, and Hotel Polo Orchid, Tura was already discontinued after its lease expired, with another property temporarily closed. A further lapse would remove keys and revenue and strand fit-out investment. What would show it: lease-renewal disclosures, further property closures, or capex write-offs. — doc 8 p.255 “We operate all our hotels through leased, sub-leased and other arrangements for the underlying land and/or buildings, and do not own the underlying land parcels.” <em>(quote_matched)</em>; doc 8 p.28 “operations at Hotel Polo Orchid, Tura, Meghalaya were discontinued with effect from February 18, 2026, following the expiry of the lease agreement” <em>(quote_matched)</em>; doc 8 p.236 “Woodstock Resort, Upper Shillong, Meghalaya, temporarily ceased operations on March 31, 2026” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario 4 (business, years): leverage and capex squeeze. Trigger: a weak demand year or delayed project openings while expansion continues. Mechanism: the RHP plans to take the portfolio above 1,200 keys through 2030 (from 459), borrowings rose to ₹711.50 million in Fiscal 2026, operating cash flow halved to ₹294.00 million from ₹596.25 million, the RHP's debt service coverage ratio was 0.51 times, and promoters have guaranteed ₹766.59 million of borrowings; only a minority of the fresh issue repays debt. Evidence for the link between the pipeline and funding stress is an inference. What would show it: rising borrowings, DSCR below 1, project delays or reliance on the unidentified acquisitions and general-corporate-purposes bucket. — doc 8 p.237 “With these developments, our portfolio will expand to over 1,200 keys.” <em>(quote_matched)</em>; doc 8 p.49 “Total borrowing (III = I + II) 725.70 711.50 483.25 567.71” <em>(quote_matched)</em>; doc 8 p.49 “Debt service coverage ratio3 (in times) 3.21 0.51 2.29 0.68” <em>(quote_matched)</em>; doc 8 p.477 “Net cash generated from operating activities 157.99 294.00 596.25 307.27” <em>(quote_matched)</em>; doc 8 p.58 “certain of our Promoters have provided personal guarantees for certain of our borrowings, which amounted to ₹766.59 million” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Scenario 5 (business, years): regional demand shock. Trigger: disruption, slowdown or supply growth in Northeast India. Mechanism: five of eight hotels are in the region, which contributed 73.04% of revenue from operations in Fiscal 2026 (67.34% in Fiscal 2025) and 80.26% in the quarter to June 30, 2026, so concentration is rising, while occupancy was already flat to slightly lower (68.34% in Fiscal 2026 against 69.63% in Fiscal 2025). What would show it: falling occupancy or ARR in the Shillong, Cherrapunjee and Guwahati-region properties. — doc 8 p.27 “we have a portfolio of eight operational hotels and resorts, of which five hotels are located in Northeast India” <em>(quote_matched)</em>; doc 8 p.27 “Northeast India 312.14 80.26% 958.71 73.04% 794.51 67.34% 629.66 70.01%” <em>(quote_matched)</em>; doc 8 p.236 “Total 73.40% 68.34% 69.63% 69.12%” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Scenario 6 (business, years): margin erosion. Trigger: costs keep outgrowing revenue. Mechanism: in Fiscal 2026 other expenses rose faster than total income and employee costs rose 20.93%, taking the EBITDA margin down to 42.11% from 44.60%; part of the rise was labelled non-recurring by the RHP, so persistence is uncertain. What would show it: further margin decline in the next half-year disclosure or in listed-company results. — doc 8 p.472 “Our other expenses increased by 19.80% to ₹329.35 million for Fiscal 2026 from ₹274.91 million for Fiscal 2025, as compared to the 10.94% increase in our total income.” <em>(quote_matched)</em>; doc 8 p.471 “Our employee benefit expenses increased by 20.93% to ₹287.61 million for Fiscal 2026 from ₹237.84 million for Fiscal 2025.” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · red_flag · medium]</strong> Scenario 7 (business, years): promoter-governance events. Trigger: new regulatory findings or disclosure gaps. Mechanism: SEBI held the company violated the PFUTP regulations and imposed a ₹0.50 million penalty that was paid late; SEBI also directed identification of two non-cooperating relatives as promoter-group members, and the company says its disclosures about them may be incomplete. Related-party dealings include a 29-year lease from a promoter with a revenue share. What would show it: further SEBI orders, restated promoter-group disclosures, or a related-party transaction challenged by independent directors. — doc 8 p.26 “imposed a penalty of ₹0.50 million on our Company under Section 15HA of the SEBI Act” <em>(quote_matched)</em>; doc 8 p.43 “the Relevant Persons stated that they do not wish to be identified or disclosed as part of our Promoter Group” <em>(quote_matched)</em>; doc 8 p.51 “at a monthly rent of ₹0.10 million along with a revenue share arrangement at the rate of 15%” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario 8 (listing day, days): supply and signalling around the promoter exit. Trigger: weak bidding or negative sentiment on the day. Mechanism: the offer includes 6,268,652 shares sold by promoters who acquired their shares through bonus issues at a negligible weighted cost, the company receives none of the OFS proceeds, and promoters hold essentially all pre-issue shares, so post-listing free float will be new and thin. How this would translate into a listing outcome is an inference. What would show it: final subscription by category, anchor book quality and the opening price relative to the issue price. — doc 8 p.128 “Our Company will not receive any proceeds from the Offer for Sale” <em>(quote_matched)</em>; doc 8 p.123 “Since all these shares have been allotted pursuant to bonus issuances, the acquisition price is NIL.” <em>(quote_matched)</em>; doc 8 p.327 “As on the date of this Red Herring Prospectus, our Promoters collectively hold 57,872,997 Equity Shares” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[derived · fact · high]</strong> Scenario 9 (listing day, days): base-rate downside. The prediction service's stage-A output (not a forecast for this IPO; the stage-A model failed its out-of-sample gate) puts the probability of a loss on listing at 0.2184, with an 80% interval for listing gain whose lower end is -0.0604. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario 10 (listing day, days): pricing and information gaps. Trigger: the issue pricing expensively relative to peers or bidders reacting to the missing data. Mechanism: the RHP leaves the price band and issuer P/E blank, the ₹255-268 band is unverified operator data, code could not compute any valuation multiple, and no subscription or grey-market data exist yet; the valuation narrative infers the band may sit well above the peer P/E average. What would show it: the final price, post-issue share count, category-wise subscription and grey-market reads (unofficial, grade D). — doc 8 p.162 “* To be computed after finalization of Price Band.” <em>(quote_matched)</em> (confidence 0.55)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Distinguishing horizons (judgement): scenarios 1-7 are risks to the business over years and could affect valuation after listing; scenarios 8-10 are risks to listing-day outcomes over days. The highest-materiality items on the evidence are the unresolved enforcement matters (scenario 1), the Floatel eviction exposure (scenario 2) and the cash-flow-versus-leverage trend (scenario 4); none is assigned a probability because the inputs contain none. — doc 8 p.25 “for a total consideration of ₹920.19 million” <em>(quote_matched)</em>; doc 8 p.489 “asked the Company to pay outstanding dues of ₹178.83 million, including accrued interest” <em>(quote_matched)</em> (confidence 0.65)</li>
+</ul>
+<p>Missing information: No probabilities or numeric impacts for any scenario are in the inputs.; Thirteen of nineteen red-flag rules were not evaluated (missing inputs such as litigation count and amounts, contingent liabilities, post-issue promoter holding, auditor facts).; Litigation exposure relative to net worth is not computed by code.; No subscription, anchor or grey-market data.</p>
+</div></details><details class="sec"><summary><span class="stitle">15. Independent review: unresolved challenges &amp; data gaps</span><span class="chip ok">complete</span></summary><div class="report">
+<p>Number trace (heuristic): independent_review: numbers not found in any task output: 178.83</p>
+<p><strong>Verify quotes, recompute numbers</strong> (<code>verify</code>, code)</p>
+<p>Code verification: 0 finding(s) checked; 0 quote(s) matched; 0 mismatched; 0 without evidence (0 dropped); 34 calculation(s) recomputed; 0 cross-task number conflict(s).</p>
+<p><strong>Independent review (Opus, adversarial)</strong> (<code>independent_review</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/opus@low); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Independent review (sceptic). The synthesis's 'strong' business-quality label (0.833) is not supported: CFO roughly halved (₹596.25 mn to ₹294.00 mn), DSCR 0.51x and borrowings ₹711.50 mn point to stretched debt service. Enforcement exposure (ED/PMLA, SFIO on Rose Valley, CBI, SEBI PFUTP, accounts frozen since June 2020 per the brief) and the Kolkata Port Trust Floatel demand of ₹178.83 mn are binary, unquantified-outcome risks that should cap governance and post-listing outlook. Northeast concentration (80.26% of Q1 FY27 revenue) is rising, not falling. Up to 35% of gross proceeds to GCP/unidentified acquisitions reduces visibility. Gaps: price band only from news, post-issue share count blank, no subscription data, so valuation and listing views are low-confidence.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Enforcement-agency exposure: the RHP discloses ED/PMLA inquiries tied to the Rose Valley transaction in which promoter and company bank details were sought; combined with SFIO/CBI/SEBI matters this is a high-materiality governance risk that the synthesis should not net against operating strength. — doc 8 p.25 “Certain information was sought from our Promoters including bank account details and income tax returns of the said” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Kolkata Port Trust Floatel dispute: ₹178.83 mn demanded including interest, matter adjourned to January 25, 2027 and pending; an adverse outcome could remove an asset and impose a cash outflow equal to a large share of FY26 CFO. — doc 8 p.489 “asked the Company to pay outstanding dues of ₹178.83 million, including accrued interest” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Geographic concentration is increasing: Northeast India was 73.04% of FY26 revenue and 80.26% in Q1 FY27; the synthesis should treat this as a worsening, not stable, concentration. — doc 8 p.27 “We are subject to risks associated with the concentration of these hotels, resorts, cafés and restaurants located in” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Use of proceeds visibility is limited: GCP plus unidentified acquisitions may reach 35% of gross proceeds. — doc 8 p.129 “exceed 35% of the Gross” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Opinion: the code's 'strong' business-quality rating (0.833) overstates quality given CFO falling from ₹596.25 mn to ₹294.00 mn, DSCR of 0.51x and borrowings of ₹711.50 mn, all assets on leased land, a 29-year promoter lease with 15% revenue share, and OFS cost of ₹0.14-0.35 per share. 'Moderate' with high leverage-risk is better supported. — doc 8 p.27 “Northeast India” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Price band sourced from news only, not RHP/addendum; Post-issue share count blank, so market cap and P/E are unreliable; No subscription data; Bank-account freeze (June 2020) not located on p.25-26; cited by brief to p.486, not re-verified here</p>
+<p>Contradiction (synthesis): Business quality labelled 'strong' (0.833) while CFO halved and DSCR is 0.51x.</p>
+</div></details><details class="sec"><summary><span class="stitle">16. Research verdict &amp; disclaimer</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Axis ratings (rule table)</strong> (<code>axis_assessment</code>, code)</p>
+<p>Axis ratings (rule table ax:v1):</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Rating</th>
+<th>Score</th>
+<th>Insufficient</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>business_quality</td>
+<td>strong</td>
+<td>0.833</td>
+<td>no</td>
+<td>revenue growth (CAGR): 20.8% -&gt; 1.00; PAT margin: 16.5% -&gt; 1.00; ROCE: 15.2% -&gt; 0.67; interest cover: 4.1x -&gt; 0.67. Not evaluated: cash conversion (3y CFO/EBITDA) (ebitda, ebitda[prev1], ebitda[prev2]); leverage (D/E) (total_borrowings)</td>
+</tr>
+<tr>
+<td>valuation</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 1 required checks could be computed. Missing: pe vs peers (issuer multiple unavailable); ev_ebitda vs peers (issuer multiple unavailable); pb vs peers (issuer multiple unavailable); ev_sales vs peers (issuer multiple unavailable)</td>
+</tr>
+<tr>
+<td>governance_forensics</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 2 required checks could be computed. Missing: promoter_holding_post; ofs share; auditor facts; litigation_count; use of proceeds</td>
+</tr>
+<tr>
+<td>listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 2 required checks could be computed. Missing: QIB subscription; NII subscription; retail subscription; total subscription</td>
+</tr>
+<tr>
+<td>post_listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>No post-listing data (price history, results, lock-in expiries) is evaluated by this rule set.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Axis ratings as produced by the rule table (axis_assessment, ax:v1):</strong>
+1. Business quality: <strong>strong</strong> (score 0.833).
+2. Valuation: <strong>insufficient evidence</strong> (no issuer multiple computable).
+3. Governance and forensics: <strong>insufficient evidence</strong> (promoter holding after the issue, OFS share, auditor facts, litigation count and use of proceeds not evaluated).
+4. Listing outlook: <strong>insufficient evidence</strong> (no subscription data).
+5. Post-listing outlook: <strong>insufficient evidence</strong>.</p>
+<p><strong>Derived summary label (rule-derived research label, not advice):</strong> insufficient evidence, because only one axis could be scored when two are required (axis_assessment). The code-built Verdict line on the report states the stage-A base-rate view.</p>
+<p><strong>Main tensions.</strong> (a) The strong business-quality rating rests on growth, margin and returns, while the RHP shows slower Fiscal 2026 growth, a falling EBITDA margin, halved operating cash flow, rising borrowings and a 0.51x debt service coverage ratio (financial_interpretation). (b) The red-flag rule engine triggered nothing (red_flags), yet most of its rules were not evaluable, and the document tasks surface high-materiality items: enforcement matters involving the promoters and a Port dispute that could affect a subsidiary's lease (drhp_risk_factors, drhp_litigation, drhp_governance). (c) Promoters sell part of their holding at nil acquisition cost while the company receives none of that money (drhp_objects).</p>
+<p><strong>Key unknowns.</strong> Post-issue share count and valuation multiples (valuation); final price; category-wise subscription; grey-market reads (unofficial, grade D); litigation exposure against net worth. Minor unresolved point: the RHP labels ₹766.59 million of borrowings as secured while the indebtedness table splits it into secured loans and non-fund-based facilities (drhp_risk_factors against drhp_objects); this does not change the picture.</p>
+<p>This is research and education material only; it is not an invitation to transact.</p>
+<p>Missing information: Post-issue share count and peer set (valuation); Subscription and grey-market data; Red-flag rules not evaluated (litigation, contingent liabilities, auditor facts, post-issue promoter holding); Verified price band (RHP shows blanks)</p>
+<p>Contradiction (drhp_objects): drhp_risk_factors notes the RHP labels ₹766.59 million of borrowings as 'secured borrowings' while the indebtedness table splits secured loans from non-fund-based facilities; presentational, not material to the verdict.</p>
+<p><strong>Derived summary label (rule-based research label, not advice): insufficient_evidence</strong> (score not available). Only 1 axis/axes could be scored; at least 2 needed.</p>
+<hr />
+<p><strong>Disclaimer.</strong> Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p>Basis: stage A base rate: 74% of the 102 mainboard IPOs in the trailing window (2021-12-20..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.</p>
+<p><strong>Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).</strong></p></div></details></section>
+<p class="disc">Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p class="last">Verdict: There is not enough verified evidence to rate this IPO&#x27;s structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).</p>
+</main>
+<script type="application/json" id="data">{"company": "Hotel Polo Towers Limited", "run_id": 12, "mode": "external", "hero": {"line": "Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).", "prospect": "positive", "stage": "A", "basis": "Basis: stage A base rate: 74% of the 102 mainboard IPOs in the trailing window (2021-12-20..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.", "p": "74%", "p_raw": 0.7427, "gain": "+9.8%", "range": "80% range -6.0% to +60.0%", "gain_note": "typical for comparable IPOs", "structure": "insufficient_evidence"}, "overview": {"flags": [], "flags_total": 0, "flags_ran": true, "axes": [{"label": "Business quality", "value": 0.833, "tag": "strong"}, {"label": "Valuation", "value": null, "tag": "insufficient_evidence"}, {"label": "Governance & forensics", "value": null, "tag": "insufficient_evidence"}, {"label": "Listing outlook", "value": null, "tag": "insufficient_evidence"}, {"label": "Post-listing outlook", "value": null, "tag": "insufficient_evidence"}, {"label": "Summary", "value": null, "tag": "insufficient_evidence"}], "figs": [["Price band", "₹255–268"], ["ROE", "17.9%"], ["ROCE", "15.2%"], ["PAT CAGR", "34.4%"], ["Bidding", "2026-12-17 to 2026-12-21"]], "state": "Finished (partial). Generated 2026-12-17 11:33 UTC.", "open": false, "run_status": "partial"}, "charts": {"stage": "A", "method": "Base rates: empirical listing-gain distribution of 102 mainboard IPOs listed 2021-12-20..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.", "dist": [{"gain": -0.4, "prob": 0.0}, {"gain": -0.25, "prob": 0.00980392156862745}, {"gain": -0.15000000000000002, "prob": 0.029411764705882353}, {"gain": -0.07500000000000001, "prob": 0.10784313725490197}, {"gain": -0.025, "prob": 0.06862745098039216}, {"gain": 0.025, "prob": 0.17647058823529413}, {"gain": 0.07500000000000001, "prob": 0.11764705882352941}, {"gain": 0.15000000000000002, "prob": 0.12745098039215685}, {"gain": 0.25, "prob": 0.06862745098039216}, {"gain": 0.4, "prob": 0.13725490196078433}, {"gain": 0.625, "prob": 0.08823529411764706}, {"gain": 0.875, "prob": 0.058823529411764705}, {"gain": 1.25, "prob": 0.00980392156862745}, {"gain": 2.25, "prob": 0.0}], "quant": {"q05": -0.0917, "q10": -0.0604, "q25": 0.0, "q50": 0.0983, "q75": 0.3565, "q90": 0.6, "q95": 0.7722}, "ladder": [{"label": "Opens above issue", "value": 0.7427, "cls": "ok"}, {"label": "Gain > 10%", "value": 0.4903, "cls": "ok"}, {"label": "Gain > 20%", "value": 0.3641, "cls": "ok"}, {"label": "Gain > 30%", "value": 0.2961, "cls": "ok"}, {"label": "Opens below issue", "value": 0.2184, "cls": "bad"}], "fin": [{"key": "revenue_from_operations", "label": "Revenue", "points": [{"period": "FY 2024", "value": 89.933, "page": 74}, {"period": "FY 2025", "value": 117.97300000000001, "page": 74}, {"period": "FY 2026", "value": 131.264, "page": 74}]}, {"key": "pbt", "label": "PBT", "points": [{"period": "FY 2024", "value": 15.897, "page": 74}, {"period": "FY 2025", "value": 28.439999999999998, "page": 74}, {"period": "FY 2026", "value": 30.900000000000002, "page": 74}]}, {"key": "pat", "label": "PAT", "points": [{"period": "FY 2024", "value": 12.004000000000001, "page": 74}, {"period": "FY 2025", "value": 22.088, "page": 74}, {"period": "FY 2026", "value": 21.673000000000002, "page": 74}]}, {"key": "cfo", "label": "CFO", "points": [{"period": "FY 2024", "value": 30.727, "page": 75}, {"period": "FY 2025", "value": 59.625, "page": 75}, {"period": "FY 2026", "value": 29.400000000000002, "page": 75}]}], "val": [], "peers": 0, "analogs": [], "analog_summary": null}, "pipeline": {"cols": [{"title": "Sources", "nodes": [{"id": "src_doc", "title": "SEBI offer document", "meta": "doc 8, 623 pages", "text": "The official offer document (DRHP/RHP) filed with SEBI is downloaded, split into pages and sections, and stored. Every claim taken from it must carry a page number and a verbatim quote.", "stats": [["Document id", "8"], ["Pages", "623"], ["Type", "RHP"], ["Quotes verified", "168"]]}, {"id": "src_hist", "title": "Historical IPO dataset", "meta": "n=418, 2009-03-02..2023-12-29", "text": "A licensed open dataset of past mainboard listings gives the base rates and the closest analogs. It is third-party data and describes what comparable IPOs did, not this IPO.", "stats": [["Listings (n)", "418"], ["Period", "2009-03-02..2023-12-29"], ["Source", "Ghosh et al. 2024 (third_party)"], ["Median gain", "+4.9%"]]}, {"id": "src_gmp", "title": "GMP (unofficial)", "meta": "not present", "text": "Grey-market premium quotes are unofficial, always graded D and shown separately. They are only entered by hand and never blended into the forecast.", "stats": [["Present", "not present"]]}, {"id": "src_sub", "title": "Subscription", "meta": "not present", "text": "Live subscription multiples by investor category exist only after bidding opens. Until then the run is limited to the stage A base rate.", "stats": [["Present", "not present"]]}, {"id": "src_web", "title": "Web and news", "meta": "17 distinct URL(s)", "text": "Public news and industry pages cited by the research agents. The text is treated as untrusted data, never as instructions.", "stats": [["Distinct URLs", "17"]]}]}, {"title": "Agents", "nodes": [{"id": "role_orchestrator", "title": "Orchestrator", "meta": "4 task(s): 4 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: resolve_ipo, axis_assessment, synthesis, assemble_report. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "4"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "9"]]}, {"id": "role_drhp_forensic_analyst", "title": "Offer-document analyst", "meta": "8 task(s): 8 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: load_documents, offer_terms, drhp_business, drhp_risk_factors, drhp_objects, drhp_rpt, drhp_litigation, drhp_governance. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "8"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "40"]]}, {"id": "role_financial_analyst", "title": "Financial analyst", "meta": "3 task(s): 3 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: financial_extract, ratios, financial_interpretation. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "3"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "19"]]}, {"id": "role_risk_analyst", "title": "Risk analyst", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: red_flags, risk_scenarios. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "11"]]}, {"id": "role_valuation_analyst", "title": "Valuation analyst", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: valuation, valuation_narrative. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "11"]]}, {"id": "role_historical_researcher", "title": "Historical researcher", "meta": "2 task(s): 1 ok, 1 skipped, 0 blocked", "text": "Tasks in this role: historical_analogs, base_rates. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "1"], ["Blocked", "0"], ["Other", "0"], ["Findings", "0"]]}, {"id": "role_quant_analyst", "title": "Quant analyst", "meta": "5 task(s): 2 ok, 3 skipped, 0 blocked", "text": "Tasks in this role: subscription_demand, prediction, gmp_view, allotment_ev, quant_explanation. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "3"], ["Blocked", "0"], ["Other", "0"], ["Findings", "8"]]}, {"id": "role_industry_analyst", "title": "Industry analyst", "meta": "1 task(s): 1 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: industry_analysis. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "10"]]}, {"id": "role_news_analyst", "title": "News analyst", "meta": "1 task(s): 1 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: news_scan. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "6"]]}, {"id": "role_independent_reviewer", "title": "Independent reviewer", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: verify, independent_review. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "5"]]}]}, {"title": "Code engines", "nodes": [{"id": "eng_ratios", "title": "Ratios", "meta": "succeeded", "text": "Growth, margins, ROE, ROCE and cash conversion are computed in code from the extracted financial lines. No language model produces a final number.", "stats": [["Status", "succeeded"], ["Ratios computed", "22"]]}, {"id": "eng_val", "title": "Valuation", "meta": "succeeded", "text": "Multiples at the price band are computed in code and compared with peers in the database.", "stats": [["Status", "succeeded"], ["Multiples", "n/a"], ["Peers", "0"]]}, {"id": "eng_flags", "title": "Red flags", "meta": "succeeded", "text": "A fixed rule set checks the offer structure and the financials; each triggered rule shows its threshold and value.", "stats": [["Status", "succeeded"], ["Triggered", "0"], ["Passed", "6"], ["Not evaluated", "13"]]}, {"id": "eng_pred", "title": "Prediction stage", "meta": "stage A", "text": "The prediction service uses the latest stage whose gate passed. Stage A (before subscription) gives base rates only, never a forecast for this IPO; stages B and L need subscription and GMP data.", "stats": [["Status", "succeeded"], ["Stage used", "A"], ["Method", "Base rates: empirical listing-gain distribution of 102 mainboard IPOs listed 2021-12-20..2023-12-29 (trailing 5-year wi…"]]}]}, {"title": "Verifier", "nodes": [{"id": "verifier", "title": "Verifier", "meta": "168 matched, 0 mismatched", "text": "An independent code check string-matches every quoted passage against the stored page text and recomputes key ratios. A failed match is downgraded to unverified.", "stats": [["Quotes matched", "168"], ["Quotes mismatched", "0"], ["Recomputed", "34"], ["Number conflicts", "0"]]}]}, {"title": "Verdict", "nodes": [{"id": "verdict", "title": "Verdict", "meta": "74% open above issue", "text": "A single sentence built by code from the structure rating and the prediction stage: the chance of opening above the issue price and the median gain with its 80% range. Basis: stage A base rate: 74% of the 102 mainboard IPOs in the trailing window (2021-12-20..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.", "stats": [["Chance above issue", "74%"], ["Median gain", "+9.8%"], ["Range", "80% range -6.0% to +60.0%"], ["Listing-day prospect", "positive"]]}]}]}, "agents": {"span": 1064.382666, "span_text": "17.7 min", "tasks": [{"key": "resolve_ipo", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.0, "len": 0.011546, "dur": "0 s", "error": null, "summary": "Resolve the query to one IPO row and load its issue facts with provenance.", "n_findings": 0, "findings": []}, {"key": "load_documents", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.020256, "len": 0.067145, "dur": "0 s", "error": null, "summary": "List the ingested DRHP/RHP documents and their segmented sections.", "n_findings": 0, "findings": []}, {"key": "offer_terms", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.116405, "len": 1.405014, "dur": "1 s", "error": null, "summary": "Deterministically extract offer terms (price band, lot, sizes, dates, managers) with page quotes.", "n_findings": 0, "findings": []}, {"key": "financial_extract", "role": "financial_analyst", "role_name": "Financial analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.119331, "len": 1.359123, "dur": "1 s", "error": null, "summary": "Parse the restated financial summary into canonical lines (unit and period recorded).", "n_findings": 0, "findings": []}, {"key": "ratios", "role": "financial_analyst", "role_name": "Financial analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.491511, "len": 0.033055, "dur": "0 s", "error": null, "summary": "Compute ratios with formulas and inputs via the analytics engine.", "n_findings": 0, "findings": []}, {"key": "red_flags", "role": "risk_analyst", "role_name": "Risk analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.530716, "len": 0.036177, "dur": "0 s", "error": null, "summary": "Run the versioned red-flag rule set over the issue context.", "n_findings": 0, "findings": []}, {"key": "valuation", "role": "valuation_analyst", "role_name": "Valuation analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.534454, "len": 0.024151, "dur": "0 s", "error": null, "summary": "Compute market cap and multiples at the band and compare with the RHP peer set.", "n_findings": 0, "findings": []}, {"key": "historical_analogs", "role": "historical_researcher", "role_name": "Historical researcher", "model": "code engine", "status": "skipped", "cls": "warn", "start": 0.022755, "len": 0.044867, "dur": "0 s", "error": "insufficient attributes for analogue search (sector and issue size unknown)", "summary": null, "n_findings": 0, "findings": []}, {"key": "base_rates", "role": "historical_researcher", "role_name": "Historical researcher", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.031999, "len": 1.035197, "dur": "1 s", "error": null, "summary": "Load historical listing-day base rates from the prediction service.", "n_findings": 0, "findings": []}, {"key": "subscription_demand", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": 0.045686, "len": 1.042408, "dur": "1 s", "error": "no subscription data recorded for this IPO (post-subscription inputs unavailable)", "summary": null, "n_findings": 0, "findings": []}, {"key": "prediction", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.096569, "len": 0.35325, "dur": "0 s", "error": null, "summary": "Run the prediction service (stages A/B/L) for this IPO.", "n_findings": 0, "findings": []}, {"key": "gmp_view", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": 1.469364, "len": 0.025961, "dur": "0 s", "error": "no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)", "summary": null, "n_findings": 0, "findings": []}, {"key": "allotment_ev", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": null, "len": null, "dur": "not started", "error": "dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)", "summary": null, "n_findings": 0, "findings": []}, {"key": "axis_assessment", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.572032, "len": 0.023267, "dur": "0 s", "error": null, "summary": "Rate business quality, valuation, governance and listing outlook with the versioned rule table.", "n_findings": 0, "findings": []}, {"key": "drhp_business", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 127.640297, "len": 278.783629, "dur": "4.6 min", "error": null, "summary": "Business is a regional, leased-land hotel chain; weigh concentration (see risk task) and the heavy expansion pipeline.", "n_findings": 8, "findings": [{"claim": "The company has eight operational hotels/resorts with 459 keys as at 30 Sep 2026, plus 16 on-premise cafés/restaurants and five standalone outlets; the company states it is the largest hotel group in the Seven Sister States (claim sourced to the issuer-commissioned Horwath HTL report).", "page": 235, "quote": "our hospitality portfolio comprises eight operational hotels and resorts, with an aggregate inventory of 459 keys as at September 30, 2026"}, {"claim": "All operating hotels are on leased, sub-leased or other arrangements for the underlying land/buildings; the company does not own any land parcel (it owns the superstructure/fit-outs it built). The only non-owned operating arrangement is the Meghalaya State Guest House operation-and-maintenance contract; no franchise/m…", "page": 255, "quote": "We operate all our hotels through leased, sub-leased and other arrangements for the underlying land and/or buildings, and do not own the underlying land parcels."}, {"claim": "Operating KPIs: Average Occupancy 68.34% (FY26), 69.63% (FY25), 69.12% (FY24); Average room rate ₹5,684.69 / ₹5,251.95 / ₹4,798.32 and TRevPAR ₹7,511.72 / ₹7,257.44 / ₹6,540.38 for FY26/FY25/FY24 respectively. Occupancy is flat while ARR rose; growth in TRevPAR is rate-led. (RevPAR itself is not separately reported; T…", "page": 240, "quote": "Average Occupancy (15) (%) 79.08 68.34 69.63 69.12"}, {"claim": "Property-wise occupancy is uneven: Hotel Polo Towers Shillong 87.11% in FY26 versus Lakeside Resort Melaghar 29.29% and Woodstock Resort 35.79%; Polo Resort Cherrapunjee fell from 86.64% (FY24) to 61.48% (FY25) before recovering to 71.70% (FY26) after 33 rooms were added.", "page": 235, "quote": "Hotel Polo Towers, Shillong, Meghalaya 89.22% 87.11% 92.65% 86.63%"}, {"claim": "Two properties are out of service: Hotel Polo Orchid, Tura ceased operations on 18 Feb 2026 and Woodstock Resort, Upper Shillong temporarily ceased operations on 31 Mar 2026 (to be re-branded 'Chapter'); Polo Hotel Kohima only opened on 30 Sep 2026, so it has no operating history in the numbers.", "page": 236, "quote": "Hotel Polo Orchid, Tura, Meghalaya ceased operations on February 18, 2026."}]}, {"key": "drhp_risk_factors", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 128.234295, "len": 279.031834, "dur": "4.7 min", "error": null, "summary": "Governance/regulatory items (ED account freeze, SEBI order) and Northeast concentration deserve weight in the red-flag and governance axes.", "n_findings": 7, "findings": [{"claim": "Company, promoters Kishan/Prem/Deval Tibrewalla and a promoter-group member received SFIO notices (2013), ED PMLA summons (2019) and a CBI notice (2025) relating to the 2011 sale of Chocolate Hotels (₹920.19 mn) to Rose Valley entities. In June 2020 the ED withdrew withdrawal facilities on two company bank accounts an…", "page": 25, "quote": "in June 2020, the ED withdrew the withdrawal facilities on two bank accounts of our Company and two personal bank accounts of each of our Promoters"}, {"claim": "SEBI held the company violated the PFUTP Regulations (34 reversal trades in 13 illiquid BSE stock option contracts creating artificial volumes) and imposed a ₹0.50 mn penalty (order dated 26 Jun 2019); the penalty was paid late after a SEBI reminder, with interest.", "page": 26, "quote": "imposed a penalty of ₹0.50 million on our Company under Section 15HA of the SEBI Act"}, {"claim": "Regional concentration: five of eight hotels are in Northeast India, and Northeast India contributed 73.04% of revenue from operations in FY26 (67.34% FY25, 70.01% FY24) and 80.26% in the quarter ended 30 Jun 2026 (rising concentration).", "page": 27, "quote": "we have a portfolio of eight operational hotels and resorts, of which five hotels are located in Northeast India"}, {"claim": "All operating hotels, cafés and offices are on leased, sub-leased or licensed land; lease terms 10-60 years. Hotel Polo Orchid, Tura was discontinued after its lease expired, and two café leases had lapsed before being renewed in June 2026 - lease renewal/non-renewal is a live risk.", "page": 28, "quote": "all of which are located on land parcels or built-up areas leased, sub-leased or licensed to us by third parties"}, {"claim": "Total consolidated borrowings were ₹783.39 mn at 31 Aug 2026; promoters have given personal guarantees on borrowings of ₹766.59 mn (₹725.63 mn fund-based).", "page": 49, "quote": "As at August 31, 2026, we had total borrowings of ₹ 783.39 million, on a consolidated basis"}]}, {"key": "drhp_objects", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 128.81703, "len": 279.294556, "dur": "4.7 min", "error": null, "summary": "Treat as growth-capex use of proceeds with a minority debt component and near-zero-cost promoter OFS.", "n_findings": 6, "findings": [{"claim": "Use of the ₹2,500 mn Fresh Issue: debt repayment is ₹293.00 mn (company) + ₹121.00 mn (via subsidiary HPT Orchid Resort); the largest use is new/expanded hotels (Lakeside ₹85.00 mn, Dimapur ₹543.83 mn), then Shillong/Aizawl capex and subsidiary upgrades.", "page": 129, "quote": "Pre-payment/ re-payment, in part or full, of certain outstanding borrowings availed by our Company 293.00"}, {"claim": "An as-yet-unquantified part of proceeds goes to 'unidentified acquisitions and general corporate purposes', permitted up to 35% of Gross Proceeds in aggregate (up to 25% for either); no acquisition target is identified.", "page": 129, "quote": "shall not, in aggregate, exceed 35% of the Gross Proceeds, out of which the amounts to be utilized towards either of (i) general corporate purposes, or (ii) unidentified acquisitions will not exceed 25% of the Gross Proceeds"}, {"claim": "The Offer for Sale (up to 6,268,652 shares) is by four promoter selling shareholders: Kishan Tibrewalla (1,460,520), Prem Tibrewalla (1,460,520), Deval Tibrewalla (609,142) and Kishan Tibrewalla HUF (2,738,470); the company receives none of the OFS proceeds. Their weighted average acquisition cost is ₹0.16, ₹0.21, ₹0.…", "page": 1, "quote": "Up to 2,738,470 Equity Shares of face value of ₹2 each aggregating up to ₹[●] million 0.35"}, {"claim": "All pre-IPO shares were issued through bonus issuances at nil acquisition price; the weighted average cost of acquisition in the last one year/18 months/three years is 'Negligible'.", "page": 123, "quote": "Since all these shares have been allotted pursuant to bonus issuances, the acquisition price is NIL."}, {"claim": "The RHP price band and offer price are blanks ([●]) in the document; the ₹255-268 band is from news and was not verified against the RHP in this task.", "page": 97, "quote": "Fresh Issue of up to [●] Equity Shares of face value of ₹2 each aggregating up to ₹2,500.00 million"}]}, {"key": "drhp_rpt", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 129.42913, "len": 279.479606, "dur": "4.7 min", "error": null, "summary": "Flag the promoter lease and personal guarantees; RPT scale otherwise modest.", "n_findings": 6, "findings": [{"claim": "In Aug 2025 the company entered a 29-year lease with promoter Deval Tibrewalla for Plot 28, Jail Road, Shillong at ₹0.10 mn monthly rent plus a 15% revenue share, for development of an upcoming hotel - a long-dated related-party lease with a revenue share.", "page": 51, "quote": "we entered into a lease agreement with one of our Promoters, Deval Tibrewalla"}, {"claim": "Promoter loans were large relative to revenue in FY25: repayment of loans to Kishan Tibrewalla was ₹80.09 mn (6.79% of revenue from operations) and loans received from Solo Hotels India Pvt Ltd ₹33.08 mn (2.80%); no loans were received from these parties in FY26.", "page": 78, "quote": "Kishan Tibrewalla Key Managerial Personnel - 0.00% - 0.00% 80.09 6.79% 8.91 0.99%"}, {"claim": "Unsecured loans from related parties (Matri Ashish Impex, Polo Foods QSR, Kishan Tibrewalla HUF) stood at ₹16.80 mn outstanding at 31 Aug 2026 against ₹70.00 mn sanctioned.", "page": 442, "quote": "Total unsecured borrowings 70.00 16.80"}, {"claim": "Promoters provide personal guarantees on ₹766.59 mn of the company's borrowings - a contingent related-party support that would typically be released/replaced after listing; the RHP does not state this here.", "page": 58, "quote": "certain of our Promoters have provided personal guarantees for certain of our borrowings, which amounted to ₹766.59 million"}, {"claim": "The company concedes it cannot assure that better terms could not have been achieved without related-party dealings.", "page": 51, "quote": "We have in the past entered into related party transactions and may continue to do so in the future."}]}, {"key": "drhp_litigation", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 130.051269, "len": 279.685748, "dur": "4.7 min", "error": null, "summary": "Polo Floatel port dispute and the ED account freeze are the material legal items.", "n_findings": 7, "findings": [{"claim": "Subsidiary Manor Floatel (Polo Floatel, Kolkata) faces Syama Prasad Mookerjee Port proceedings: the port first sought ~₹580 mn of dues and ₹6.40 mn monthly rent, and now demands ₹178.83 mn including interest under the Public Premises Act; a Supreme Court order allowed the port to pursue eviction proceedings. This thre…", "page": 488, "quote": "alleged outstanding dues of approximately ₹580.00 million and monthly lease rentals of ₹6.40 million"}, {"claim": "Ircon Infrastructure & Services has arbitration claims against subsidiaries Burgundy Hotels (₹32.04 mn; plea dismissed, interest outstanding) and Efficient Hotels India (₹26.86 mn; pending) over sub-lease terms.", "page": 488, "quote": "The alleged amount due for payment is ₹32.04 million."}, {"claim": "ED's June 2020 freezing of company and promoter bank accounts in the Rose Valley / Chocolate Hotels matter is still under challenge; SFIO/CBI have not communicated further and no charges are stated.", "page": 486, "quote": "the ED withdrew the withdrawal facilities on two bank accounts of our Company and two personal bank accounts of each of our Promoters"}, {"claim": "Phonographic Performance Ltd claims ₹10.00 mn against the company and individual promoters for unauthorised music; an injunction was granted, the original matter disposed on an apology, and a fresh contempt petition is pending with interim relief in force.", "page": 485, "quote": "The alleged amount claimed is ₹10.00 million."}, {"claim": "Promoter Kishan Tibrewalla (with Prem and Deval) is a counter-party in a pending Calcutta High Court criminal case brought by Star Den Media / MSM Discovery over unauthorised TV broadcast at a hotel owned by a company he was formerly a director of.", "page": 489, "quote": "Star Den Media Services Private Limited and MSM Discovery Private Limited initiated a case against our Promoter, Kishan Tibrewalla"}]}, {"key": "drhp_governance", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 130.917066, "len": 279.626961, "dur": "4.7 min", "error": null, "summary": "Governance axis should reflect promoter concentration and regulatory history.", "n_findings": 6, "findings": [{"claim": "Promoters collectively hold 57,872,997 shares out of 57,873,000 pre-issue (essentially 100%); the company is family-controlled with no institutional shareholder.", "page": 327, "quote": "As on the date of this Red Herring Prospectus, our Promoters collectively hold 57,872,997 Equity Shares"}, {"claim": "Board of six: three executive and three independent directors (including one woman). The Chairman is an executive director and the father of the CEO; no other directors are related.", "page": 308, "quote": "our Board comprises six Directors including three Executive Directors and three Non-Executive Directors, of which three are Independent Directors, including one woman Independent Director"}, {"claim": "Promoter-executive remuneration: Chairman Kishan Tibrewalla ₹11.00 mn p.a. plus 0.50% of net profit commission; CEO Deval Tibrewalla ₹17.00 mn p.a. plus 1.00% commission; both voluntarily foregone commission for FY26 per a May 2026 board resolution.", "page": 311, "quote": "he is entitled to receive an annual fixed remuneration of ₹11.00 million per annum"}, {"claim": "CFO and Whole-time Director Prashant Gupta was a director of Manor Floatel Ltd, which was delisted from the Calcutta Stock Exchange on 13 Feb 2024 through an NCLT insolvency resolution plan - Manor Floatel is now the company's subsidiary operating Polo Floatel.", "page": 311, "quote": "Date of delisting on stock exchanges February 13, 2024"}, {"claim": "Regulatory/investigative history: ED-frozen accounts of company and promoters, SFIO/CBI notices, and a SEBI PFUTP penalty against the company (late paid); SEBI also compelled identification of non-cooperative promoter-group members (Tantia brothers).", "page": 43, "quote": "the Relevant Persons stated that they do not wish to be identified or disclosed as part of our Promoter Group"}]}, {"key": "financial_interpretation", "role": "financial_analyst", "role_name": "Financial analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 261.267927, "len": 1.147053, "dur": "1 s", "error": null, "summary": "Treat 'strong' business quality as provisional: cash conversion and leverage were not evaluated by the rules engine and the RHP shows halved operating cash flow, rising borrowings and a falling EBITDA margin in Fiscal 2026. Carry the DSCR 0.51x and receivable build-up into risk scenarios.", "n_findings": 19, "findings": [{"claim": "Revenue from operations grew 11.27% in Fiscal 2026 (₹1,312.64 million vs ₹1,179.73 million) but the growth was mostly non-room: MD&A attributes it to a 3.76% rise in sale of services and products and a 94.68% rise in other operating revenues (rental income and ancillary revenue).", "page": 470, "quote": "Our revenue from operations increased by 11.27% to ₹1,312.64 million for Fiscal 2026 from ₹1,179.73 million for Fiscal 2025, which increase was due to a 3.76% increase in our revenue from sale of services and products and a 94.68% increase in other operating…"}, {"claim": "Platform ratio engine: revenue CAGR of 20.8% over the two years to March 31, 2026, which is higher than the latest-year growth because the earlier year grew faster.", "page": null, "quote": null}, {"claim": "Room revenue growth in Fiscal 2026 was rate-led: MD&A cites an 8.24% rise in Average Room Rate to ₹5,684.69 (from ₹5,251.95), with a smaller contribution from more room nights sold. Average Occupancy slipped to 68.34% in Fiscal 2026 from 69.63% in Fiscal 2025 (69.12% in Fiscal 2024). Footnotes disclose that Hotel Polo…", "page": 470, "quote": "primarily on account of an 8.24% increase in our Average Room Rate to ₹5,684.69 for Fiscal 2026 from ₹5,251.95 for Fiscal 2025, coupled with an increase in the number of room nights sold"}, {"claim": "Occupancy and ARR figures disclosed by the RHP: Average Occupancy 79.08% (three months ended June 30, 2026), 68.34% (Fiscal 2026), 69.63% (Fiscal 2025), 69.12% (Fiscal 2024); Average Room Rate ₹6,435.56, ₹5,684.69, ₹5,251.95 and ₹4,798.32 for the same periods. The six months ended September 30, 2026 show 73.40% total…", "page": 450, "quote": "Average Occupancy(15) (%) 79.08 68.34 69.63 69.12"}, {"claim": "Food and beverages revenue fell 2.20% in Fiscal 2026 to ₹522.61 million, which MD&A attributes to temporary downtime at certain F&B outlets during renovation; F&B contribution to revenue from operations fell from 45.30% to 39.81%, so the revenue mix shifted towards rent and other operating revenue.", "page": 470, "quote": "a 2.20% decrease in revenue from food and beverages to ₹522.61 million for Fiscal 2026 from ₹534.39 million for Fiscal 2025, primarily due to temporary operational downtime at certain of our F&B outlets during their renovation"}]}, {"key": "industry_analysis", "role": "industry_analyst", "role_name": "Industry analyst", "model": "claude-code-session/haiku", "status": "succeeded", "cls": "ok", "start": 124.487248, "len": 78.812563, "dur": "1.3 min", "error": null, "summary": "Use the industry picture as rate-led growth with flat-to-slightly-higher occupancy, and note the level disagreement across providers. Obtain the RHP industry section and peer FY26 investor releases for a like-for-like comparison. Regional Northeast demand data is a gap.", "n_findings": 10, "findings": [{"claim": "Hotelivate-Savills reports nationwide average room rate up about 6.4% to around Rs 8,962 and RevPAR up about 6.2% to Rs 6,099 in 2025/26 across 2,168 hotels; about one in four hotels in the sample still saw RevPAR decline.", "page": null, "quote": "In 2025/26, nationwide average room rates rose 6.4% to ₹8,962, while RevPAR increased 6.2% to ₹6,099."}, {"claim": "HVS ANAROCK reports calendar 2025 nationwide occupancy of roughly 63-65%, ARR of about Rs 8,500-8,700 and RevPAR of about Rs 5,400-5,600.", "page": null, "quote": "Nationwide occupancy was in the range of 63% to 65%, while Average Room Rate rose to approximately INR 8,500 to INR 8,700."}, {"claim": "HVS ANAROCK reports Q1 CY2026 occupancy of 67-69%, ARR of about Rs 10,000-10,200 and RevPAR of about Rs 6,700-7,038, a higher reading than calendar 2025 averages; monthly figures are volatile.", "page": null, "quote": "ARR at ₹10,000–10,200, occupancy of 67–69%, and RevPAR of ₹6,700–7,038."}, {"claim": "ICRA estimates October 2026 premium-hotel occupancy at 75-77% (74-76% a year earlier) and expects industry revenues to grow 7-9% in FY2027 (forward estimate, not an actual).", "page": null, "quote": "ICRA estimates industry occupancies at 75-77% in October 2026, compared with 74-76% in October 2025"}, {"claim": "Lemon Tree management describes FY26 as its best year on record across occupancy, ARR, revenue, EBITDA and profit; total FY26 revenue reported at Rs 1,452.7 crore, up 13%.", "page": null, "quote": "Total revenue for FY26 was INR 1,452.7 crore, up 13% year on year."}]}, {"key": "news_scan", "role": "news_analyst", "role_name": "News analyst", "model": "claude-code-session/haiku", "status": "succeeded", "cls": "ok", "start": 123.85803, "len": 59.417842, "dur": "59 s", "error": null, "summary": "Treat portfolio and litigation items as single-source reported claims. Verify price band, issue size, anchor book and subscription against the RHP and exchange pages before using them. Quotes here come from search snippets and were not fetched, so the verifier may downgrade some of them.", "n_findings": 6, "findings": [{"claim": "Northeast India accounted for 73.04% of Hotel Polo Towers revenue in FY2026, up from 67.34% in FY2025 (as reported by multibagg.ai from RHP-related coverage).", "page": null, "quote": "Northeast India accounted for 73.04% of Hotel Polo Towers revenue in Fiscal 2026, compared with 67.34% in Fiscal 2025."}, {"claim": "Hotel Polo Towers plans to grow from 459 operational keys at 30 Sep 2026 to more than 1,200 keys through 2030, with launches phased and subject to approvals (reported by multibagg.ai).", "page": null, "quote": "Hotel Polo Towers plans to expand from 459 operational keys at September 30, 2026 to more than 1,200 keys through 2030"}, {"claim": "A multibagg.ai article links the company to Rose Valley-related inquiries and reports that the ED withdrew withdrawal facilities on two Hotel Polo Towers bank accounts in June 2020; the article describes a 2021 PMLA application as pending. Single-source; not verified against ED, SFIO or SEBI records.", "page": null, "quote": "the ED withdrew withdrawal facilities on two Hotel Polo Towers bank accounts"}, {"claim": "A press item reports the IPO as a Rs 250 crore fresh issue opening 17 Dec 2026. Other sources give a different issue size (Rs 418 crore in one listing), so issue size is unresolved.", "page": null, "quote": "Hotel Polo Towers IPO: ₹250 Crore Fresh Issue Opens on December 17, 2026"}, {"claim": "Coverage shows no anchor investor book or day-1 subscription figures yet; anchor and subscription sections on aggregator pages are placeholders, so the anchor book and subscription remain unknown.", "page": null, "quote": null}]}, {"key": "valuation_narrative", "role": "valuation_analyst", "role_name": "Valuation analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 343.735733, "len": 0.904717, "dur": "1 s", "error": null, "summary": "Valuation axis stays 'insufficient evidence' in code. Record post-issue shares (derivable from RHP capital structure and the offer size) so the engine can compute P/E against the 33.15x-62.30x peer range; until then keep any expensive/cheap statement qualitative and labelled inference.", "n_findings": 11, "findings": [{"claim": "The platform's valuation engine could not compute any price-based multiple (market cap, P/E, P/B, EV/EBITDA, EV/sales, PEG: none of the twelve metrics) at the operator-recorded band of 255 to 268, because the post-issue share count is missing and no peer set was extracted. Valuation is therefore unscored by the rule t…", "page": null, "quote": null}, {"claim": "The RHP itself does not state a price band or any issuer P/E: the Floor and Cap Price are shown as [●], and the P/E at both ends of the band is left blank 'to be computed after finalization of Price Band'. The band of ₹255-268 comes from the operator's manual record (unverified, grade D), not from the RHP text read.", "page": 161, "quote": "The face value of the Equity Shares is ₹2 each and the Floor Price is [●] times the face value and the Cap Price is [●] times the face value."}, {"claim": "Issuer earnings per share used in the RHP: basic and diluted EPS of ₹3.40 for Fiscal 2026 (₹3.47 for Fiscal 2025, ₹2.01 for Fiscal 2024), and a weighted average of ₹3.19. EPS for earlier years is restated for the 3-for-1 bonus and the face-value split to ₹2, and the three-month June 2026 EPS of ₹1.46 is expressly not…", "page": 161, "quote": "March 31, 2026 3.40 3.40 3"}, {"claim": "The RHP's peer P/E range is 33.15x to 62.30x with an average of 46.05x, computed on closing prices as on November 20, 2026 over diluted EPS for the year ended March 31, 2026. These are issuer-compiled, third-party figures that the platform has not re-verified.", "page": 162, "quote": "Particulars P/E Ratio Highest 62.30 Lowest 33.15 Average 46.05"}, {"claim": "Qualitative reading (inference, not computed by code): with Fiscal 2026 EPS of ₹3.40, a band of ₹255-268 would appear to price the issue at a P/E that looks well above the RHP's own peer average of 46.05x. This should be confirmed by the code engine once post-issue shares (or the RHP's P/E at the band) are recorded; t…", "page": 161, "quote": "March 31, 2026 3.40 3.40 3"}]}, {"key": "risk_scenarios", "role": "risk_analyst", "role_name": "Risk analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 947.598585, "len": 0.947583, "dur": "1 s", "error": null, "summary": "Escalation consideration: drhp_risk_factors, drhp_litigation and drhp_governance each carry a high-materiality red_flag (ED/SFIO/CBI matters and the Floatel Port dispute). Per the run's rule, independent_review should go to Opus; synthesis should report them prominently while noting the rule engine…", "n_findings": 11, "findings": [{"claim": "Scenario 1 (business, years): an adverse turn in the Rose Valley / Chocolate Hotels investigations. Trigger: charges, attachment or further freezing of accounts. Mechanism: the ED withdrew withdrawal facilities on two company accounts and two personal accounts of each promoter in June 2020, and the challenge is still…", "page": 25, "quote": "in June 2020, the ED withdrew the withdrawal facilities on two bank accounts of our Company and two personal bank accounts of each of our Promoters"}, {"claim": "Scenario 2 (business, years): loss or disruption of the Kolkata floating hotel. Trigger: enforcement of the Port's claim on subsidiary Manor Floatel. Mechanism: the Port first alleged dues of about ₹580.00 million and monthly lease rentals of ₹6.40 million and now asks for ₹178.83 million including interest; a Supreme…", "page": 488, "quote": "alleged outstanding dues of approximately ₹580.00 million and monthly lease rentals of ₹6.40 million"}, {"claim": "Scenario 3 (business, years): land-tenure and lease risk. Trigger: lease expiry, non-renewal or re-pricing. Mechanism: every hotel is on leased, sub-leased or licensed land; the company does not own the underlying land, and Hotel Polo Orchid, Tura was already discontinued after its lease expired, with another property…", "page": 255, "quote": "We operate all our hotels through leased, sub-leased and other arrangements for the underlying land and/or buildings, and do not own the underlying land parcels."}, {"claim": "Scenario 4 (business, years): leverage and capex squeeze. Trigger: a weak demand year or delayed project openings while expansion continues. Mechanism: the RHP plans to take the portfolio above 1,200 keys through 2030 (from 459), borrowings rose to ₹711.50 million in Fiscal 2026, operating cash flow halved to ₹294.00…", "page": 237, "quote": "With these developments, our portfolio will expand to over 1,200 keys."}, {"claim": "Scenario 5 (business, years): regional demand shock. Trigger: disruption, slowdown or supply growth in Northeast India. Mechanism: five of eight hotels are in the region, which contributed 73.04% of revenue from operations in Fiscal 2026 (67.34% in Fiscal 2025) and 80.26% in the quarter to June 30, 2026, so concentrat…", "page": 27, "quote": "we have a portfolio of eight operational hotels and resorts, of which five hotels are located in Northeast India"}]}, {"key": "quant_explanation", "role": "quant_analyst", "role_name": "Quant analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 375.137861, "len": 0.650024, "dur": "1 s", "error": null, "summary": "Present only the stage-A base-rate view with its wide interval and the failed-gate caveat; do not present a point forecast.", "n_findings": 8, "findings": [{"claim": "Computed by the prediction service: only stage A (pre-subscription) is available for this IPO. Stage A uses no subscription or grey-market input; it is the empirical listing-gain distribution of IPOs in a trailing window (102 mainboard IPOs listed 2021-12-20 to 2023-12-29), shown as 'Not a forecast for this IPO'. No p…", "page": null, "quote": null}, {"claim": "Computed by the prediction service: the stage-A model did not pass its out-of-sample gate (CRPS skill CI lower bound -0.057 and Brier skill CI lower bound -0.177, both required to be above 0), so base rates and analogues are shown instead; the evidence status is 'insufficient'. This means the output describes how comp…", "page": null, "quote": null}, {"claim": "Computed by the prediction service (stage A base-rate distribution): probability of a loss on listing 0.2184, probability of a gain above zero 0.7427, above 10% 0.4903, above 20% 0.3641 and above 30% 0.2961. The 80% interval for listing gain runs from -0.0604 to 0.6, with a median (q50) of 0.0983 and a 25th percentile…", "page": null, "quote": null}, {"claim": "Computed by the base_rates task: across 418 listings from 2009-03-02 to 2023-12-29 (Ghosh et al. 2024, third-party data), the mean listing gain was 0.1661 and the median 0.0493; the share opening above the issue price was 0.6914 and the share opening at the issue price 0.067.", "page": null, "quote": null}, {"claim": "Computed by the prediction service: its own trailing-window baselines are higher than the all-history base rates (historical mean 0.1987, historical median 0.0974), so the window chosen matters.", "page": null, "quote": null}]}, {"key": "verify", "role": "independent_reviewer", "role_name": "Independent reviewer", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 943.288059, "len": 0.037386, "dur": "0 s", "error": null, "summary": "Quote-match every cited passage, recompute calculations and flag numbers that disagree.", "n_findings": 0, "findings": []}, {"key": "synthesis", "role": "orchestrator", "role_name": "Orchestrator", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 953.794048, "len": 35.373031, "dur": "35 s", "error": null, "summary": "Independent review should be run on Opus because high-materiality red flags (ED/SFIO/CBI matters, Port dispute) are present in the forensic tasks.", "n_findings": 9, "findings": [{"claim": "Rule table (axis_assessment): business quality is rated strong with a score of 0.833; the rule table could not evaluate cash conversion or leverage because inputs were missing.", "page": null, "quote": null}, {"claim": "Rule table (axis_assessment): valuation, governance and forensics, listing outlook and post-listing outlook are all 'insufficient evidence', and the summary is also insufficient evidence because only one axis could be scored when at least two are required.", "page": null, "quote": null}, {"claim": "Valuation: the valuation task computed no multiple because the post-issue share count and the RHP peer set were missing, and the RHP leaves its price band and issuer P/E blank. The valuation narrative's qualitative reading that the issue may price above the RHP peer average is an unverified inference awaiting a code c…", "page": null, "quote": null}, {"claim": "Governance and forensics (drhp_risk_factors, drhp_litigation, drhp_governance): the RHP discloses that the ED withdrew withdrawal facilities on company and promoter bank accounts in June 2020 in the Rose Valley and Chocolate Hotels matter, and the challenge remains pending; no charges are stated. The rule engine's own…", "page": 25, "quote": "in June 2020, the ED withdrew the withdrawal facilities on two bank accounts of our Company and two personal bank accounts of each of our Promoters"}, {"claim": "Litigation (drhp_litigation): subsidiary Manor Floatel faces a Port Trust claim; the latest demand cited is ₹178.83 million including interest, with an eviction route open, which could affect the Kolkata floating hotel.", "page": 489, "quote": "asked the Company to pay outstanding dues of ₹178.83 million, including accrued interest"}]}, {"key": "independent_review", "role": "independent_reviewer", "role_name": "Independent reviewer", "model": "claude-code-session/opus@low", "status": "succeeded", "cls": "ok", "start": 1012.413851, "len": 48.712213, "dur": "49 s", "error": null, "summary": "Downgrade business-quality label; keep governance as red-flag dominated; mark valuation/listing views low-confidence until price band and post-issue shares are confirmed.", "n_findings": 5, "findings": [{"claim": "Enforcement-agency exposure: the RHP discloses ED/PMLA inquiries tied to the Rose Valley transaction in which promoter and company bank details were sought; combined with SFIO/CBI/SEBI matters this is a high-materiality governance risk that the synthesis should not net against operating strength.", "page": 25, "quote": "Certain information was sought from our Promoters including bank account details and income tax returns of the said"}, {"claim": "Kolkata Port Trust Floatel dispute: ₹178.83 mn demanded including interest, matter adjourned to January 25, 2027 and pending; an adverse outcome could remove an asset and impose a cash outflow equal to a large share of FY26 CFO.", "page": 489, "quote": "asked the Company to pay outstanding dues of ₹178.83 million, including accrued interest"}, {"claim": "Geographic concentration is increasing: Northeast India was 73.04% of FY26 revenue and 80.26% in Q1 FY27; the synthesis should treat this as a worsening, not stable, concentration.", "page": 27, "quote": "We are subject to risks associated with the concentration of these hotels, resorts, cafés and restaurants located in"}, {"claim": "Use of proceeds visibility is limited: GCP plus unidentified acquisitions may reach 35% of gross proceeds.", "page": 129, "quote": "exceed 35% of the Gross"}, {"claim": "Opinion: the code's 'strong' business-quality rating (0.833) overstates quality given CFO falling from ₹596.25 mn to ₹294.00 mn, DSCR of 0.51x and borrowings of ₹711.50 mn, all assets on leased land, a 29-year promoter lease with 15% revenue share, and OFS cost of ₹0.14-0.35 per share. 'Moderate' with high leverage-ri…", "page": 27, "quote": "Northeast India"}]}, {"key": "assemble_report", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1064.017024, "len": 0.365642, "dur": "0 s", "error": null, "summary": "Build the 16-section report from task results; sections without results say why.", "n_findings": 0, "findings": []}]}, "report_ready": true, "state": "Finished (partial). Generated 2026-12-17 11:33 UTC."}</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const h=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const pc=(x,d)=>x==null?'n/a':(x*100).toFixed(d||0)+'%';
+const sp=(x,d)=>x==null?'n/a':(x>=0?'+':'−')+Math.abs(x*100).toFixed(d==null?1:d)+'%';
+const cr=x=>x==null?'n/a':'₹'+Math.round(x).toLocaleString('en-IN')+' cr';
+function empty(txt){return h('p','na',txt)}
+function bar(label,value,lo,hi,cls,valTxt,note){
+  const r=h('div','brow'),l=h('span','blab',label);if(note)l.append(h('span','note',note));r.append(l);
+  if(value==null){r.append(h('span','na','not available'));return r}
+  const span=(hi-lo)||1,z=(0-lo)/span*100,v=(value-lo)/span*100;
+  const a=Math.max(0,Math.min(100,Math.min(z,v))),b=Math.max(0,Math.min(100,Math.max(z,v)));
+  const t=h('span','track'),zr=h('span','zero');zr.style.left=z+'%';
+  const f=h('span','fill '+cls);f.style.left=a+'%';f.style.width=Math.max(b-a,0.8)+'%';
+  t.append(zr,f);r.append(t,h('span','val',valTxt));return r}
+function rows(parent,arr){for(const x of arr)parent.append(x)}
+
+/* ---------- hero ---------- */
+function fillHero(){const p=$('prospect');p.textContent=D.hero.prospect;p.className='chip big '+({positive:'positive',mixed:'mixed',negative:'negative'}[D.hero.prospect]||'mute')}
+
+/* ---------- overview ---------- */
+function overview(){
+  const o=D.overview,root=$('ov');root.replaceChildren();
+  const g=h('div','grid'),c1=h('div','card'),c2=h('div','card');
+  c1.append(h('h2',null,'Top red flags'));
+  if(!o.flags_ran)c1.append(empty('Red-flag rules did not run.'));
+  else if(!o.flags.length)c1.append(empty('No red flags triggered.'));
+  for(const f of o.flags){const d=h('div','flag');d.append(h('span','chip '+(f.severity==='critical'||f.severity==='concern'?'bad':'warn'),f.severity||'n/a'),h('b',null,f.title||'n/a'),h('br'),h('span','small',f.detail||''));c1.append(d)}
+  if(o.flags_ran)c1.append(h('p','small',o.flags_total+' triggered in total.'));
+  c2.append(h('h2',null,'Axis ratings'));
+  if(!o.axes.length)c2.append(empty('Axis assessment did not run.'));
+  for(const a of o.axes)c2.append(bar(a.label,a.value,0,1,{strong:'ok',adequate:'warn',weak:'bad'}[a.tag]||'mute',a.value==null?'n/a':a.value.toFixed(2),a.tag));
+  g.append(c1,c2);
+  const c3=h('div','card'),fg=h('div','figs');c3.append(h('h2',null,'Key figures'));
+  if(!o.figs.length)c3.append(empty('No issue figures stored.'));
+  for(const f of o.figs){const d=h('div','fig');d.append(h('span',null,f[0]),h('b',null,f[1]));fg.append(d)}
+  c3.append(fg);
+  const c4=h('div','card');c4.append(h('h2',null,'Status'));
+  c4.append(h('p',null,(o.open?'In progress':'Finished')+' ('+o.run_status+')'),h('p','small',o.state));
+  root.append(g,c3,c4)}
+
+/* ---------- charts ---------- */
+function hist(root){
+  const C=D.charts,card=h('div','card');card.append(h('h2',null,'Listing-gain distribution'));
+  if(!C.dist.length){card.append(empty('No distribution stored.'));root.append(card);return}
+  const top=Math.max(...C.dist.map(d=>d.prob||0))||1,ro=h('p','readout','Tap or hover a bar to see its value.');ro.setAttribute('aria-live','polite');
+  const wrap=h('div','hist'),n=C.dist.length,step=Math.max(1,Math.ceil(n/6));
+  C.dist.forEach((d,i)=>{
+    const b=h('button','hcol'),m=h('span','hbar '+((d.gain||0)>0?'ok':(d.gain||0)<0?'bad':'mute'));
+    m.style.height=((d.prob||0)/top*100).toFixed(1)+'%';b.append(m);
+    if(i%step===0||i===n-1)b.append(h('span','hx',sp(d.gain,0)));
+    const msg='Opening gain around '+sp(d.gain)+': '+pc(d.prob,1)+' of the distribution';
+    b.setAttribute('aria-label',msg);b.setAttribute('aria-pressed','false');
+    const pick=()=>{ro.textContent=msg;for(const x of wrap.children)x.setAttribute('aria-pressed',x===b?'true':'false')};
+    b.addEventListener('click',pick);b.addEventListener('mouseenter',pick);b.addEventListener('focus',pick);
+    wrap.append(b)});
+  card.append(ro,wrap);
+  const q=Object.entries(C.quant).map(k=>k[0]+' '+sp(k[1],0)).join(' · ');
+  if(q)card.append(h('p','small','Quantiles of listing-day open vs issue price: '+q));
+  if(C.method)card.append(h('p','small','Stage '+C.stage+': '+C.method));
+  root.append(card)}
+function ladder(root){
+  const card=h('div','card');card.append(h('h2',null,'Probability ladder'));
+  if(!D.charts.ladder.length)card.append(empty('No probabilities stored.'));
+  for(const r of D.charts.ladder)card.append(bar(r.label,r.value,0,1,r.cls,pc(r.value)));
+  root.append(card)}
+function fin(root){
+  const card=h('div','card');card.append(h('h2',null,'Financials (₹ crore, offer document)'));
+  const S=D.charts.fin;if(!S.length){card.append(empty('No annual financial lines were extracted.'));root.append(card);return}
+  const seg=h('div','seg'),out=h('div');seg.setAttribute('role','group');seg.setAttribute('aria-label','Financial series');
+  const draw=i=>{
+    out.replaceChildren();const s=S[i],vals=s.points.map(p=>p.value).filter(x=>x!=null);
+    const lo=Math.min(0,...vals),hi=Math.max(0.01,...vals);
+    for(const p of s.points)out.append(bar(p.period,p.value,lo,hi,(p.value||0)>=0?'ok':'bad',cr(p.value),p.page?'RHP p.'+p.page:null));
+    [...seg.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'))};
+  S.forEach((s,i)=>{const b=h('button',null,s.label);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>draw(i));seg.append(b)});
+  card.append(seg,out,h('p','small','One series at a time, each on its own scale. Each bar names the page it was read from.'));draw(0);root.append(card)}
+function val(root){
+  const card=h('div','card');card.append(h('h2',null,'Valuation ranges at the price band'));
+  const V=D.charts.val;if(!V.length)card.append(empty('Valuation task did not produce multiples.'));
+  const mx=Math.max(0.01,...V.map(r=>Math.max(r.lo||0,r.hi||0)))*1.1;
+  for(const r of V){
+    const row=h('div','brow'),l=h('span','blab',r.label);row.append(l);
+    const t=h('span','track'),a=r.lo==null?r.hi:r.lo,b=r.hi==null?r.lo:r.hi,rg=h('span','rng');
+    rg.style.left=(Math.min(a,b)/mx*100)+'%';rg.style.width=Math.max(Math.abs(b-a)/mx*100,1.2)+'%';t.append(rg);
+    row.append(t,h('span','val',(r.lo==null?'n/a':r.lo.toFixed(1))+'× to '+(r.hi==null?'n/a':r.hi.toFixed(1))+'×'));card.append(row)}
+  if(V.length)card.append(h('p','small','Peers with comparable multiples in the database: '+(D.charts.peers==null?'n/a':D.charts.peers)+'.'));
+  root.append(card)}
+function analogs(root){
+  const card=h('div','card');card.append(h('h2',null,'Closest historical analogs'));
+  const A=D.charts.analogs;if(!A.length){card.append(empty('Historical analogs task did not run.'));root.append(card);return}
+  const lo=Math.min(0,...A.map(a=>a.gain||0)),hi=Math.max(0.01,...A.map(a=>a.gain||0)),box=h('div');
+  const draw=all=>{box.replaceChildren();(all?A:A.slice(0,5)).forEach(a=>box.append(bar(a.label,a.gain,lo,hi,(a.gain||0)>0?'ok':'bad',sp(a.gain),'similarity '+(a.sim==null?'n/a':a.sim.toFixed(2)))))};
+  draw(false);card.append(box);
+  if(A.length>5){let all=false;const m=h('button','more','Show all '+A.length);m.setAttribute('aria-expanded','false');
+    m.addEventListener('click',()=>{all=!all;draw(all);m.textContent=all?'Show top 5':'Show all '+A.length;m.setAttribute('aria-expanded',String(all))});card.append(m)}
+  const s=D.charts.analog_summary;if(s)card.append(h('p','small','Median open gain '+sp(s.median)+'; '+pc(s.share_above)+' opened above issue.'));
+  root.append(card)}
+function charts(){const r=$('ch');r.replaceChildren();const g=h('div','grid');hist(g);ladder(g);fin(g);val(g);r.append(g);analogs(r)}
+
+/* ---------- how it works ---------- */
+function pipeline(){
+  const root=$('pipe'),det=$('pdetail');root.replaceChildren();let sel=null;
+  const show=(n,btn)=>{
+    if(sel)sel.setAttribute('aria-pressed','false');sel=btn;btn.setAttribute('aria-pressed','true');
+    det.replaceChildren(h('h3',null,n.title),h('p',null,n.text));
+    const dl=h('dl','kv');for(const kv of n.stats){dl.append(h('dt',null,kv[0]),h('dd',null,kv[1]))}det.append(dl)};
+  D.pipeline.cols.forEach((c,i)=>{
+    if(i)root.append(h('div','arrow'));
+    const col=h('div','pcol');col.append(h('h3',null,c.title));
+    for(const n of c.nodes){const b=h('button','node');b.append(h('b',null,n.title),h('span',null,n.meta));b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>show(n,b));col.append(b)}
+    root.append(col)});
+  det.append(h('p','small','Select a box to see what it does and this run’s numbers.'))}
+
+/* ---------- agents ---------- */
+function agents(){
+  const A=D.agents,root=$('gantt'),det=$('gdetail');root.replaceChildren();let sel=null;
+  const ax=h('div','axis');ax.append(h('span',null,'first task start'),h('span',null,A.span_text));root.append(ax);
+  const show=(t,btn)=>{
+    if(sel)sel.setAttribute('aria-pressed','false');sel=btn;btn.setAttribute('aria-pressed','true');
+    det.replaceChildren(h('h3',null,t.key));
+    const dl=h('dl','kv');
+    for(const kv of [['Role',t.role_name],['Model',t.model],['Status',t.status],['Duration',t.dur],['Findings',t.n_findings]])dl.append(h('dt',null,kv[0]),h('dd',null,String(kv[1])));
+    det.append(dl);
+    if(t.error)det.append(h('p','small','Reason: '+t.error));
+    if(t.summary)det.append(h('p','small',t.summary));
+    for(const f of t.findings){const d=h('div','fl');d.append(h('span','small',f.claim||'n/a'));
+      d.append(h('span','note',f.page!=null?'page '+f.page:'no page'));
+      if(f.quote)d.append(h('q',null,'“'+f.quote+'”'));det.append(d)}
+    if(t.n_findings>t.findings.length)det.append(h('p','small','Showing '+t.findings.length+' of '+t.n_findings+' findings.'))};
+  for(const t of A.tasks){
+    const b=h('button','grow'),l=h('span','gl'),tr=h('span','track');
+    l.append(h('b',null,t.key),h('span','note',t.status+' · '+t.dur));
+    if(t.start!=null){const f=h('span','fill '+t.cls),a=Math.min(t.start/A.span*100,99.2);f.style.left=a+'%';f.style.width=Math.min(Math.max(t.len/A.span*100,0.8),100-a)+'%';tr.append(f)}
+    b.append(l,tr);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t.key+', '+t.status+', '+t.dur);
+    b.addEventListener('click',()=>show(t,b));root.append(b)}
+  det.append(h('p','small','Select a task to see its role, model, duration and findings.'))}
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('.tab')],panels=tabs.map(t=>$(t.getAttribute('aria-controls')));
+function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',ev=>{
+  const k=ev.key,n=tabs.length;let j=null;
+  if(k==='ArrowRight')j=(i+1)%n;else if(k==='ArrowLeft')j=(i+n-1)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;
+  if(j!=null){ev.preventDefault();select(j,true)}})});
+fillHero();overview();charts();pipeline();agents();select(0);
+}</script>
+</body></html>
