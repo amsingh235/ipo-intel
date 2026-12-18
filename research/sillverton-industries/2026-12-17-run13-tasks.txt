@@ -1,4 +1,4 @@
-run 13 [external] status=partial ipo_id=449 report_id=8
+run 13 [external] status=partial ipo_id=449 report_id=11
 Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −7% to +60%).
 error: 4 task(s) skipped
 key                        exec  status     detail
@@ -9,7 +9,7 @@ financial_extract          code  succeeded  40 financial line(s); 40 newly parse
 ratios                     code  succeeded  22 ratio(s) computed
 red_flags                  code  succeeded  19 rule(s): 0 triggered, 4 passed, 15 not evaluated (missing inputs)
 valuation                  code  succeeded  0 of 12 metric(s) computed; 0 peer(s)
-historical_analogs         code  skipped    insufficient attributes for analogue search (sector and issue size unknown)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
 base_rates                 code  succeeded  historical listing base rates
 subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
 prediction                 code  succeeded  prediction stages available: A
@@ -31,4 +31,4 @@ quant_explanation          llm   succeeded  Platform prediction task output (sta
 verify                     code  succeeded  0 finding(s) checked in 22 task(s); 34 calculation(s) recomputed
 synthesis                  llm   succeeded  All completed task outputs: financial_interpretation, valuation_narrative, quant_explanation, risk_scenarios, 
 independent_review         llm   succeeded  Re-read p157, p402, p417 and p418 of document 6; all quotes matched the page text
-assemble_report            code  succeeded  report #8 v1
+assemble_report            code  succeeded  report #11 v2

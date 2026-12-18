@@ -14,3 +14,7 @@
 - p97, post-issue shares: "[●] Equity Shares bearing face value of ₹2 each": not stated, left null (fresh-issue share count is also [●])
 - p115, promoter_holding_pre 0.999999: "Total holding of Promoters (A) 57,872,997" and "The actual shareholding of the Promoters is 99.9999%." Post-offer is [●]: left null.
 - p1-3 (auto-extracted fact id 215), face value ₹2: "Equity Shares of face value of ₹2 each aggregating up to ₹ 2,500.00 million Up to 6,268,652 Equity Shares"
+
+## Sector and issue size added 2026-12-18 (for historical_analogs)
+- Sector "Consumer Services" (dataset vocabulary; business = hotels). RHP doc 8 p33: "We are engaged in the hospitality industry, where performance and quality of services at our hotels are instrumental to the success of our business and brand name." Mapping to the dataset label is our judgement (derived).
+- Issue size ₹418 cr (total; RHP leaves it [●]). Third-party: Ventura Securities, https://www.venturasecurities.com/news/ipo/hotel-polo-towers-ipo-opens-tomorrow-dec-17-price-band-financials-and-key-details/ (₹250 cr fresh + ~₹168 cr OFS; surfaced via web search, page not fetched directly: host blocked). Stored on the IPO with data_class "unverified" (manual_entry); not upgraded.

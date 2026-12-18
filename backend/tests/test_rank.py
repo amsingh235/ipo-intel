@@ -84,3 +84,75 @@ def test_html_json_blob_has_no_raw_closing_tag(monkeypatch):
     blob = page.split('id="data">')[1].split("</script>")[0]
     assert "</" not in blob and "\\u003c/script" in blob
     assert "Upcoming IPOs: research ranking" in page and "not a recommendation" in page
+
+
+def _items_from(tasks_by_run):
+    its = []
+    for rid, (tasks, ipo) in tasks_by_run.items():
+        sc = rank.score_tasks(tasks, [])
+        its.append({"run_id": rid, "company": f"Co{rid}", "p_open_above_issue": 0.74, "pe_high": 30.0, **sc, **ipo})
+    return its
+
+
+def test_common_axes_ordering_when_one_run_has_extra_axis():
+    a = {"axis_assessment": _axes(business_quality=0.8, governance_forensics=0.1)}   # extra rated axis, weak
+    b = {"axis_assessment": _axes(business_quality=0.6)}
+    its = _items_from({1: (a, {}), 2: (b, {})})
+    common = rank.apply_common(its)
+    assert common == ["business_quality"]
+    out = order(its)
+    assert [x["run_id"] for x in out] == [1, 2]            # all-axes would have put run 2 first (0.6 > 0.45)
+    assert abs(its[0]["score_all"] - 0.45) < 1e-9 and abs(its[0]["score_common"] - 0.8) < 1e-9
+    assert its[0]["axes_scored"] == 2 and its[0]["score"] == its[0]["score_common"]
+
+
+def test_common_axes_ignores_unranked_runs():
+    its = _items_from({1: ({"axis_assessment": _axes(business_quality=0.5)}, {}),
+                       2: ({"axis_assessment": _axes(business_quality=None)}, {})})
+    assert rank.apply_common(its) == ["business_quality"]
+    assert its[1]["score_common"] is None and order(its)[-1]["rank"] is None
+
+
+def _ha(**sm):
+    return NS(status="succeeded", executor="code", envelope={"output": {"summary": sm}}, error=None)
+
+
+def test_analog_stats_present_and_absent():
+    got = rank._analogs({"historical_analogs": _ha(n=10, share_listed_above_issue=0.7, median_listing_gain=0.05)})
+    assert got == {"available": True, "n": 10, "share_above": 0.7, "median_gain": 0.05, "reason": None}
+    sk = NS(status="skipped", executor="code", envelope={}, error="insufficient attributes for analogue search")
+    got = rank._analogs({"historical_analogs": sk})
+    assert not got["available"] and got["share_above"] is None and "insufficient attributes" in got["reason"]
+    assert not rank._analogs({})["available"]
+
+
+def test_compare_table_values_and_na():
+    its = _items_from({1: ({"axis_assessment": _axes(business_quality=0.5)},
+                           {"close_date": "2026-12-17", "issue_size_cr": 3672.8, "ofs_fraction": 1.0, "stage": "A",
+                            "analogs": {"available": True, "share_above": 0.7, "median_gain": 0.05}}),
+                       2: ({"axis_assessment": _axes(business_quality=0.4)}, {"analogs": {"available": False}})})
+    rank.apply_common(its)
+    c = rank.compare_table(its, [2, 1])
+    assert [x["run_id"] for x in c["columns"]] == [2, 1]
+    rows = {r["label"]: r["values"] for r in c["rows"]}
+    assert rows["OFS share of issue"] == ["n/a", "100%"] and rows["Issue size"][1] == "₹3,673 cr"
+    assert rows["Analogs: share above issue"] == ["n/a", "70%"] and rows["P(opens above issue)"][1] == "74% (stage A, base rate)"
+    assert rows["Top verified finding"] == ["n/a", "n/a"]
+    assert "n/a" in rank.compare_text(c)
+    import pytest
+    with pytest.raises(ValueError):
+        rank.compare_table(its, [1, 9])
+
+
+def test_page_with_compare_has_no_raw_close_tag(monkeypatch):
+    its = _items_from({1: ({"axis_assessment": _axes(business_quality=0.5)},
+                           {"close_date": "2026-12-17", "analogs": {"available": False, "reason": "</b> skipped"},
+                            "top_finding": "</script>x", "track": None})})
+    rank.apply_common(its)
+    rank.order(its)
+    monkeypatch.setattr(rank, "rank_runs", lambda ids, db_url=None: {"generated": "now", "formula": "f", "items": its,
+                                                                    "common_axes": ["business_quality"], "common_labels": ["business quality"]})
+    page = rank.build_rank_page([1], compare=[1])
+    blob = page.split('id="data">')[1].split("</script>")[0]
+    assert "</" not in blob and '"compare"' in blob
+    assert "Scores compare only the areas rated for every IPO here (business quality)" in page

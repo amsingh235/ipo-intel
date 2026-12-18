@@ -14,3 +14,7 @@
 - Post-issue shares: p.98 "[•] Equity Shares of face value of ₹ 5 each*" — fresh-issue share count not stated, left null.
 - p.1 fresh issue: "aggregating up to ₹ 2,558.00 million" (=255.8 cr); OFS: "Up to 23,500,000 Equity Shares of face value of ₹ 5 each aggregating up to ₹ [●] million" — ofs_cr not stated, left null.
 - p.1 face value: "face value of ₹ 5 each".
+
+## Sector and issue size added 2026-12-18 (for historical_analogs)
+- Sector "Process Industries" (dataset vocabulary; paper products). RHP doc 6 p44: "We are a manufacturer of speciality paper-based products which find applications in (i) retail, corporate, educational and government sectors". Mapping to the dataset label is our judgement (derived).
+- Issue size ₹425 cr (total; RHP leaves it [●]). Third-party: https://www.venturasecurities.com/news/ipo/sillverton-industries-ipo-opens-december-16-price-band-lot-size-financials-and-key-details/ and https://www.multibagg.ai/market-pulse/articles/ipo/sillverton-industries-ipo-2026-cmxindwiq000wuokym4a2o6yz (title "₹425 Crore Issue"; ₹255.8 cr fresh + ₹169.2 cr OFS per search summary; pages not fetched directly: hosts blocked). Stored with data_class "unverified" (manual_entry).
