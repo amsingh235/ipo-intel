@@ -42,10 +42,12 @@ _TITLE = re.compile(r"statement\s+of\s+(profit\s*(?:and|&)\s*loss|assets\s*(?:an
 # printed table markers that are not part of the label: '(C)', '(A)+(B)', '(G)=(E)-(F)', '(C = A+B)'
 _MARK = re.compile(r"(?:\s*[=+\-]?\s*\((?:[A-Za-z](?:\s*[-+=]\s*[A-Za-z])*)\))+\s*$")
 _ENUM = re.compile(r"^\(?(?:[ivx]{1,4}|[a-z])\)\s*", re.I)
+# serial numbers printed before a row label: 'I. Revenue from Operations', 'XI. Profit (after tax) for the Year', 'V.Total expenses'
+_SERIAL = re.compile(r"^(?:[IVX]{1,5}|[ivx]{1,5})\s*\.\s*(?=[A-Za-z(])")
 # the taxonomy would read these as a total; they are components or intermediate subtotals
 _NOT_TOTAL = {
     "tax": re.compile(r"^(current|deferred|adjustment)|provision for tax", re.I),
-    "pbt": re.compile(r"share of|associate|joint venture", re.I),
+    "pbt": re.compile(r"share of|associate|joint venture|before\s*\(?\s*extra-?ordinary", re.I),   # intermediate subtotals
     "total_borrowings": None,           # handled below: a bare 'Borrowings' is only the non-current OR current half
 }
 _TOTALISH = re.compile(r"\b(total|debt|gross)\b|long term and short term", re.I)
@@ -129,7 +131,7 @@ def _periods(hdr: str) -> list[tuple[str, date | None, int | None]]:
 
 def _clean(label: str) -> str:
     s = re.sub(r"\s+", " ", label).strip()
-    s = _ENUM.sub("", s)
+    s = _SERIAL.sub("", _ENUM.sub("", s))
     prev = None
     while prev != s:
         prev, s = s, _MARK.sub("", s).strip()
@@ -158,6 +160,15 @@ def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None
     head = " ".join(lines[:80])
     cut = next((k for k, x in enumerate(lines[:80]) if _AMOUNT.match(x)), 80)
     title = _TITLE.search(head)
+    if not title:
+        # PDF text order can put the statement's heading AFTER its rows (the heading is a separate text block laid out
+        # last): accept a short heading-like line anywhere on the page, so the page is not read as a continuation of the
+        # previous statement (e.g. a P&L page that follows the balance sheet)
+        for x in lines[80:]:
+            if len(x.split()) <= 16 and not any(_NUM.match(t) for t in x.split()) and _TITLE.search(x):
+                title = _TITLE.search(x)
+                head = head + " " + x
+                break
     t_end = 0                                       # column headers start after the title line(s): a title such as
     if title:                                       # '... PROFIT & LOSS FOR THE PERIOD ENDED 30TH JUNE 2026' is not a column
         t_end = next((k + 1 for k in range(min(cut, 12)) if _TITLE.search(" ".join(lines[:k + 1]))), 0)

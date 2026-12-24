@@ -58,7 +58,7 @@ _ALIASES: dict[str, list[str]] = {
             "net cash generated from/(used in) operating activities"],
     "capex": ["purchase of property, plant and equipment", "capital expenditure", "capex",
               "purchase of property plant and equipment and intangible assets",
-              "payments for property, plant and equipment"],
+              "payments for property, plant and equipment", "purchase of fixed assets"],
     "contingent_liabilities": ["contingent liabilities", "contingent liabilities and commitments",
                                "claims against the company not acknowledged as debt"],
     "related_party_revenue": ["revenue from related parties", "sales to related parties", "related party revenue",
@@ -82,7 +82,7 @@ for _c, _labels in _ALIASES.items():
 
 _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"^restated (profit|loss|profit/\(loss\)|profit / \(loss\)).*(year|period|tax)"), "pat"),
-    (re.compile(r"^(restated )?(net )?(profit|profit ?/ ?\(loss\)|loss)( after tax)? for the (year|period)( ?/ ?(year|period))?( \(a\))?$"), "pat"),
+    (re.compile(r"^(restated )?(net )?(profit|profit ?/ ?\(loss\)|loss)( \(?after tax\)?)? for the (year|period)( ?/ ?(year|period))?( \(a\))?$"), "pat"),
     (re.compile(r"^depreciation (and|&) amorti[sz]ation( expenses?)?$"), "depreciation"),
     (re.compile(r"^(total )?tax expenses?$"), "tax"),
     (re.compile(r"^(net )?cash.*operating activities"), "cfo"),

@@ -310,3 +310,37 @@ def test_vertical_table_bare_fiscal_year_headers_pl_and_cashflow():
     assert got[("pl", "pbt", 3)].value == 323.06 and got[("pl", "pat", 2)].value == 297.72
     assert got[("pl", "pat", 1)].unit == "million" and got[("pl", "pat", 1)].page == 1
     assert got[("cf", "cfo", 0)].value == -120.50 and got[("cf", "cfo", 3)].page == 2
+
+
+def test_vertical_table_serial_numbers_trailing_title_and_cash_flow_capex():
+    """Statements whose rows carry roman serials ('I. Revenue from Operations', 'XI. Profit (after tax) for the Year'),
+    whose heading is laid out AFTER the rows (so the page must not inherit the balance sheet above it), with a Notes
+    column and 'March , 2026' headers (stray space before the comma)."""
+    from ipo_intel.analytics.taxonomy import LINE_ITEMS, canonical_line_item
+    from ipo_intel.documents.vertical_tables import extract
+    stm = lambda it: LINE_ITEMS.get(it, ("?",))[0]
+    bs = ("Annexure I - Restated Consolidated Statement of Assets and Liabilities\n(All amounts in ₹ Lakhs, except as otherwise stated )\n"
+          "As at\nAs at\n31st March, 2026\n31st March, 2025\nTOTAL ASSETS\n63,725.00\n41,087.84\n")
+    pl = ("(All amounts in ₹ Lakhs, except as otherwise stated )\nNotes\nFor the year ended 31st\nMarch , 2026\n"
+          "For the year ended 31st\nMarch , 2025\n"
+          "I. Revenue from operations\n27\n1,34,614.73\n1,35,944.79\nII. Other income\n28\n2,947.32\n1,126.45\n"
+          "III. Total Income(I+II)\n1,37,562.05\n1,37,071.24\n"
+          "VII. Profit before (Extraordinary Items & TaxV-VI)\n4,209.55\n5,736.01\n"
+          "IX. Profit Before Taxes (VII-VIII)\n4,209.55\n5,736.01\nX. Total Tax Expense\n974.44\n1,459.90\n"
+          "XI. Profit (after tax) for the Year\n3,235.11\n4,276.11\n"
+          "Shriram Foods Limited\nAnnexure II : Restated Consolidated Statement of Profit and Loss\nParticulars\n")
+    cf = ("Annexure III : Restated consolidated Statement of Cash Flow\n(All amounts in ₹ Lakhs, except as otherwise stated )\n"
+          "For the year ended 31st\nMarch , 2026\nFor the year ended 31st\nMarch , 2025\n"
+          "Net Cash flow from Operating activities (A)\n8,868.17\n(15,534.22)\n"
+          "Purchase of Fixed Assets\n(157.17)\n(20.12)\n")
+    hits = extract([bs, pl, cf], (1, 3), canonical_line_item, stm)
+    got = {(h.statement, canonical_line_item(h.line_item), h.period_index): h for h in hits}
+    for item in ("revenue_from_operations", "other_income", "total_income", "pbt", "tax", "pat"):
+        assert ("pl", item, 0) in got and ("pl", item, 1) in got, item
+    rev = got[("pl", "revenue_from_operations", 0)]
+    assert rev.value == 134614.73 and rev.unit == "lakh" and rev.page == 2 and rev.period_months == 12 and rev.consolidated is True
+    assert rev.period_end.isoformat() == "2026-03-31"
+    assert got[("pl", "pbt", 1)].line_item.startswith("Profit Before Taxes") and got[("pl", "pbt", 1)].value == 5736.01
+    assert got[("pl", "pat", 0)].value == 3235.11 and got[("pl", "pat", 1)].value == 4276.11
+    assert got[("cf", "cfo", 0)].value == 8868.17 and got[("cf", "capex", 1)].value == -20.12 and got[("cf", "capex", 0)].page == 3
+    assert got[("bs", "total_assets", 0)].value == 63725.0
