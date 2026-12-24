@@ -1,0 +1,34 @@
+run 19 [external] status=partial ipo_id=452 report_id=15
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 76% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #452 (Supreet Chemicals Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #9 (436 pages)
+offer_terms                code  succeeded  10 offer-term fact(s)
+financial_extract          code  succeeded  68 financial line(s); 68 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 1 triggered, 7 passed, 11 not evaluated (missing inputs)
+valuation                  code  succeeded  0 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  Revenue by product family, end-use, domestic/export, China share; Top customer/supplier concentration
+drhp_risk_factors          llm   succeeded  Internal risk factors 1-45 read selectively (pp 22-49); Litigation summary table p32-33
+drhp_objects               llm   succeeded  Objects, utilisation and deployment schedule; Greenfield cost break-down and orders placed
+drhp_rpt                   llm   succeeded  Summary of RPT (p64-65) and Note 36 (pp 288-289); Borrowings note (p279)
+drhp_litigation            llm   succeeded  Outstanding litigation section pp343-347; Tax proceedings table
+drhp_governance            llm   succeeded  Board and committees pp219-228; Capital history and secondary transfers pp80-82
+financial_interpretation   llm   succeeded  RHP MD&A pages 329-337 (document 9); Platform ratios (system://ratios), crore basis
+industry_analysis          llm   succeeded  Aarti Industries: ₹444.85 on 11 Dec 2026 (prev close ₹450.60; 52-week high ₹551.75), per Rupeezy snippet. Up a
+news_scan                  llm   succeeded  Day-1 (22 Dec 2026) overall subscription: 0.80x (HDFC Sky, at 5:04 PM IST); 0.69x (Choice India, NSE data); 76
+valuation_narrative        llm   succeeded  RHP Basis for Issue Price pages 115-125 (document 9); system://valuation output (all multiples null)
+risk_scenarios             llm   succeeded  RHP risk, objects, MD&A, litigation and related-party pages (document 9); system://red_flags, system://ratios,
+quant_explanation          llm   succeeded  system://prediction stage A; system://base_rates
+verify                     code  succeeded  1 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  All 22 completed tasks of run 19 (code and LLM workers)
+independent_review         llm   succeeded  Re-read RHP pp25, 97-100, 177, 335, 336 (document 9)
+assemble_report            code  succeeded  report #15 v1

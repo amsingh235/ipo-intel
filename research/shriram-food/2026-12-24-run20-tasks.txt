@@ -1,0 +1,34 @@
+run 20 [external] status=partial ipo_id=456 report_id=13
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +65%).
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #456 (Shriram Food Industry Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #13 (480 pages)
+offer_terms                code  succeeded  8 offer-term fact(s)
+financial_extract          code  succeeded  32 financial line(s); 32 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 0 triggered, 2 passed, 17 not evaluated (missing inputs)
+valuation                  code  succeeded  4 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  Segment revenue (trading/manufacturing), export/domestic split, customer concentration, FIN performance indica
+drhp_risk_factors          llm   succeeded  Risk factor text pp31-60 including customer, geography, product, cash flow, receivable, auditor, compliance an
+drhp_objects               llm   succeeded  Offer split, OFS sellers and cost of acquisition, utilisation table, borrowing repayment table, expense sharin
+drhp_rpt                   llm   succeeded  RPT summary pp89-90; Note 41 pp322-323; trade receivable ageing p324; indebtedness p335
+drhp_litigation            llm   succeeded  Litigation summary and matter descriptions RHP pp369-380; risk factor summary p44; contingent liability p37
+drhp_governance            llm   succeeded  Board, KMP and director changes RHP pp254-270; promoter holding and cost p112, p117; auditor change p94; empha
+financial_interpretation   llm   succeeded  RHP MD&A pages 341-364 (KPIs, results of operations, liquidity); RHP page 52 receivables risk factor, page 127
+industry_analysis          llm   succeeded  Policy: DGFT / APEDA non-basmati registration change (Sept 2025) via a business-standard article.; Volume esti
+news_scan                  llm   succeeded  Search results for anchor investors, GMP, controversies and recent news (WebSearch, 3 queries, plus 1 controve
+valuation_narrative        llm   succeeded  RHP Basis for Offer Price pages 126-136; Platform valuation and axis_assessment outputs
+risk_scenarios             llm   succeeded  RHP pages 34-37, 52, 58, 90, 118-119, 127, 211, 362, 373-374; Forensic task outputs (drhp_business, risk_facto
+quant_explanation          llm   succeeded  system://prediction stage A base-rate distribution, quantiles, probabilities, warnings and model gate; system:
+verify                     code  succeeded  0 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  All completed code and LLM task outputs in run 20; Rule-table axis ratings, stage A prediction, base rates and
+independent_review         llm   succeeded  Spot-checks of pp34, 52, 373 held (quotes matched).
+assemble_report            code  succeeded  report #13 v1

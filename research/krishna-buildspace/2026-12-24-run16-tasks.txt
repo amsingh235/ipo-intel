@@ -1,0 +1,34 @@
+run 16 [external] status=partial ipo_id=454 report_id=12
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 76% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #454 (Krishna Buildspace Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #11 (609 pages)
+offer_terms                code  succeeded  9 offer-term fact(s)
+financial_extract          code  succeeded  60 financial line(s); 60 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 1 triggered, 4 passed, 14 not evaluated (missing inputs)
+valuation                  code  succeeded  4 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  Top-10 customer share FY24-H1 FY27; Customer-level FY24-FY26 revenue
+drhp_risk_factors          llm   succeeded  Customer category and PSU dependence; Litigation summary table
+drhp_objects               llm   succeeded  Objects split and schedule; OFS size
+drhp_rpt                   llm   succeeded  Summary RPT table with ratios; Loans from directors
+drhp_litigation            llm   succeeded  Litigation against and by Company and Promoters; Tax matters
+drhp_governance            llm   succeeded  Board composition; Promoter holding
+financial_interpretation   llm   succeeded  RHP MD&A pages 459-488 (results of operations Fiscal 2026 vs 2025 and 2025 vs 2024, cash flows, inventories, r
+industry_analysis          llm   succeeded  Web search results on Indian EPC demand, payment cycles and receivables (FY26-FY27).; Web search results on li
+news_scan                  llm   succeeded  Search results for Day 1 and Day 2 subscription status, and for anchor investors and GMP.
+valuation_narrative        llm   succeeded  RHP basis for offer price pages 161-169; Platform valuation output
+risk_scenarios             llm   succeeded  Platform red_flags, prediction, historical_analogs, news_scan outputs; Task findings from drhp_* and financial
+quant_explanation          llm   succeeded  prediction stage A output; base_rates
+verify                     code  succeeded  1 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  All code-task outputs (ratios, red_flags, valuation, prediction, base_rates, analogs, axis_assessment); Output
+independent_review         llm   succeeded  RHP pages 37, 295, 503 re-read
+assemble_report            code  succeeded  report #12 v1

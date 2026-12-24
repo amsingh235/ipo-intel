@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oswal Cables Limited: IPO research (run 14)</title>
+<meta name="claude:search" content="A compact interactive IPO research page: the verdict with the chance of opening above issue price, the expected listing gain and prospect, tabs for overview, charts, how the research works, the agent timeline and the 16-section report. Dark plum report page. Also called an IPO research dashboard or IPO report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d9cfe0;--dusk:#8f7aa8;--rose:#ff8fa3;--mint:#7ee0b5;--amber:#f0c36d;--line:#3a2742;--field:#24162b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,36px) clamp(14px,4vw,40px) 48px}
+h1{font:300 clamp(28px,6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
+h2{font:500 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+h3{margin:16px 0 6px;font-size:15px;color:var(--soft);font-weight:600}
+a{color:var(--rose)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.state{color:var(--dusk);margin:0 0 14px;font-size:13.5px}
+.vline{font:300 clamp(21px,3.6vw,34px)/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 12px}
+.tile{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.tile .k{display:block;font-size:13px;color:var(--dusk)}
+.tile .big{display:block;font:500 clamp(30px,5vw,42px)/1.1 "Inter Tight",Inter,sans-serif;margin:2px 0}
+.tile .sub{display:block;font-size:13.5px;color:var(--soft)}
+.prospect{margin:0 0 18px;font-size:14px;color:var(--soft)}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
+.chip.big{font-size:15px;padding:3px 14px}
+.positive{background:var(--mint);color:#0d2a1f}.negative{background:var(--rose);color:#2a0d16}.mixed{background:var(--amber);color:#2a1d05}
+.ok{background:var(--mint);color:#0d2a1f}.bad{background:var(--rose);color:#2a0d16}.warn{background:var(--amber);color:#2a1d05}
+.run{background:#9fb4ff;color:#101a3a}.mute{background:var(--dusk);color:#1a0f1f}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--rose);border-color:var(--rose);color:#2a0d16}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(14px,3vw,28px)}
+.card{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.fig{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.fig span{display:block;font-size:13px;color:var(--dusk)}.fig b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.brow{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.blab{font-size:14px;overflow-wrap:anywhere}
+.note{display:block;font-size:12.5px;color:var(--dusk)}
+.track{position:relative;height:14px;background:#2a1b31;border-radius:7px}
+.zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--dusk)}
+.fill{position:absolute;top:0;bottom:0;border-radius:7px}
+.val{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:13.5px;color:var(--soft)}.na{color:var(--dusk);font-size:14px}
+.flag{margin:8px 0}
+.hist{display:flex;align-items:flex-end;gap:2px;height:150px;margin:8px 0 26px;position:relative}
+.hcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;background:none;border:0;padding:0;cursor:pointer;border-radius:4px}
+.hbar{width:100%;border-radius:3px 3px 0 0;display:block;min-height:2px}
+.hcol[aria-pressed=true] .hbar,.hcol:hover .hbar{outline:2px solid var(--ink)}
+.hx{position:absolute;bottom:-20px;font-size:10.5px;color:var(--dusk);white-space:nowrap}
+.readout{min-height:1.5em;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button,.more{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d2a1f}
+.rng{position:absolute;top:0;bottom:0;border-radius:7px;background:#9fb4ff}
+.pipe{display:flex;gap:6px;align-items:stretch}
+.pcol{flex:1;display:flex;flex-direction:column;gap:6px}
+.pcol h3{margin:0 0 2px;font-size:13px;color:var(--dusk);text-transform:uppercase;letter-spacing:.04em}
+.arrow{align-self:flex-start;margin-top:36px;color:var(--dusk);font-size:22px;flex:0 0 auto}
+.arrow::before{content:"\2192"}
+.node{display:block;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.node b{display:block;font-size:14px}.node span{display:block;font-size:12.5px;color:var(--dusk);overflow-wrap:anywhere}
+.node[aria-pressed=true]{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.detail{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+.detail p{margin:0 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--dusk)}.kv dd{margin:0;overflow-wrap:anywhere}
+.gantt{margin-top:8px}
+.grow{display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);gap:10px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:3px 4px;text-align:left;cursor:pointer}
+.grow[aria-pressed=true]{background:var(--field);box-shadow:inset 0 0 0 1px var(--rose)}
+.grow .gl{font-size:13px;overflow-wrap:anywhere}
+.grow .track{height:12px}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dusk);padding-left:calc(28% + 14px)}
+.fl{margin:8px 0;padding-left:10px;border-left:2px solid var(--line)}
+.fl q{display:block;color:var(--soft);font-size:13px;margin-top:2px;quotes:none}
+details.sec{border-top:1px solid var(--line)}
+details.sec>summary{cursor:pointer;padding:12px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style-position:inside}
+.stitle{font-weight:500;overflow-wrap:anywhere}
+.report{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px);margin-bottom:10px;overflow-wrap:break-word}
+.report table{border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto;max-width:100%}
+.report td,.report th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.report img{max-width:100%}
+.disc{font-size:12px;color:var(--dusk);margin:28px 0 8px}
+.last{margin:0;font:500 clamp(17px,2.4vw,22px)/1.35 "Inter Tight",Inter,sans-serif}
+@media(max-width:700px){
+.pipe{flex-direction:column}.arrow{margin-top:0;padding-left:14px}.arrow::before{content:"\2193"}
+.brow{grid-template-columns:1fr auto}.brow .track{grid-column:1/-1;grid-row:2}
+.grow{grid-template-columns:1fr}.axis{padding-left:0}}
+@media(prefers-reduced-motion:no-preference){.fill,.rng,.hbar{transition:width .25s,height .25s}.tab,.node,.seg button{transition:background .15s}}
+</style></head><body><main>
+<h1>Oswal Cables Limited</h1>
+<p class="state">IPO research · run 14 · mode external · Finished (partial). Generated 2026-12-24 14:21 UTC.</p>
+<p class="vline">Verdict: There is not enough verified evidence to rate this IPO&#x27;s structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +65%).</p>
+<div class="tiles">
+<div class="tile"><span class="k">Chance of opening above issue price</span><span class="big">74%</span><span class="sub">stage A base rate</span></div>
+<div class="tile"><span class="k">Listing gain</span><span class="big">+9.6%</span><span class="sub">80% range -5.9% to +64.8%</span><span class="sub">typical for comparable IPOs</span></div>
+<div class="tile"><span class="k">Structure</span><span class="big">insufficient_evidence</span><span class="sub">rule-based summary rating</span></div>
+</div>
+<p class="prospect">Listing-day prospect: <span id="prospect" class="chip big mute">positive</span></p>
+<div class="tabs" role="tablist" aria-label="Sections">
+<button class="tab" role="tab" id="tab-ov" aria-controls="p-ov" aria-selected="true">Overview</button>
+<button class="tab" role="tab" id="tab-ch" aria-controls="p-ch" aria-selected="false" tabindex="-1">Charts</button>
+<button class="tab" role="tab" id="tab-hw" aria-controls="p-hw" aria-selected="false" tabindex="-1">How it works</button>
+<button class="tab" role="tab" id="tab-ag" aria-controls="p-ag" aria-selected="false" tabindex="-1">Agents</button>
+<button class="tab" role="tab" id="tab-rp" aria-controls="p-rp" aria-selected="false" tabindex="-1">Report</button>
+</div>
+<section class="panel" role="tabpanel" id="p-ov" aria-labelledby="tab-ov"><div id="ov"></div></section>
+<section class="panel" role="tabpanel" id="p-ch" aria-labelledby="tab-ch" hidden><div id="ch"></div></section>
+<section class="panel" role="tabpanel" id="p-hw" aria-labelledby="tab-hw" hidden>
+<p class="small">Left to right: where the data comes from, who works on it, the code that produces every number, the quote check, the verdict.</p>
+<div class="pipe" id="pipe"></div><div class="detail" id="pdetail" aria-live="polite"></div></section>
+<section class="panel" role="tabpanel" id="p-ag" aria-labelledby="tab-ag" hidden>
+<div class="gantt" id="gantt"></div><div class="detail" id="gdetail" aria-live="polite"></div></section>
+<section class="panel" role="tabpanel" id="p-rp" aria-labelledby="tab-rp" hidden><details class="sec"><summary><span class="stitle">1. Executive summary</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Oswal Cables Limited (bidding 28-30 Dec 2026): research summary.</strong> The rule table could not rate any axis (all insufficient evidence), so no derived label applies; the points below are from the RHP and task findings.
+- <strong>Business quality:</strong> established integrated conductor and cable maker; revenue from operations fell 2.48% in Fiscal 2026 and top-ten customers were 78.78% of revenue in the six months to 30 Sep 2026 (financial_interpretation).
+- <strong>Cash conversion (key concern):</strong> operating cash flow ₹ (525.01) mn in Fiscal 2026 and ₹ 70.98 mn in the six months; trade receivables ₹ 3,700.43 mn at 30 Sep 2026; borrowings funded the gap.
+- <strong>Earnings quality:</strong> ₹ 92.49 mn of the six-month other income came from exchange-rate gains.
+- <strong>Valuation:</strong> not verifiable; platform multiples are null and the RHP price-linked figures are blank (valuation). RHP peer P/E averages 36.15.
+- <strong>Governance:</strong> auditor emphasis-of-matter paragraphs, a pending DRI inquiry, secondary transfers at ₹ 106 on 11 Dec 2026 and an OFS by Promoter Group Selling Shareholders.
+- <strong>Listing outlook:</strong> Stage A base rates only; loss probability 0.2135; no point forecast (prediction).
+Main gaps: final price, ratios, subscription and GMP data. Research and education only.</p>
+<p>Missing information: Rule-based axis ratings: none available (insufficient evidence on all axes); Final price band and price-linked multiples; Code-computed ratios (extractor captured balance-sheet lines only); Subscription and GMP data; Receivable ageing and hedging share</p>
+<p>Contradiction (news_scan): Unverified news items (Rs 5.09 cr paid under protest; an undated pre-IPO raise headline) differ from RHP statements (₹ 0.59 million under protest; no pre-IPO placement contemplated). RHP figures are used; the news items are treated as unverified and not relied on.</p>
+<p>Contradiction (drhp_business): The RHP's qualitative price basis claims a de-risked, diversified customer base, while drhp_business and the MD&amp;A show top-ten customer concentration of 78.78% in the latest period. Unresolved in the RHP.</p>
+</div></details><details class="sec"><summary><span class="stitle">2. Issue snapshot</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Resolve the IPO</strong> (<code>resolve_ipo</code>, code)</p>
+<p>Source: Manual entry (operator) (data class <strong>unverified</strong>, reliability D). Missing values are shown as not available.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>company_name</td>
+<td>Oswal Cables Limited</td>
+</tr>
+<tr>
+<td>status</td>
+<td>upcoming</td>
+</tr>
+<tr>
+<td>board</td>
+<td>mainboard</td>
+</tr>
+<tr>
+<td>exchanges</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>open_date</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td>close_date</td>
+<td>2026-12-30</td>
+</tr>
+<tr>
+<td>listing_date</td>
+<td>2027-01-04</td>
+</tr>
+<tr>
+<td>price_band_low</td>
+<td>100</td>
+</tr>
+<tr>
+<td>price_band_high</td>
+<td>106</td>
+</tr>
+<tr>
+<td>issue_price</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>lot_size</td>
+<td>141</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>5</td>
+</tr>
+<tr>
+<td>issue_size_cr</td>
+<td>435</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>300</td>
+</tr>
+<tr>
+<td>ofs_cr</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>ofs_fraction</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>promoter_holding_pre</td>
+<td>60.74</td>
+</tr>
+<tr>
+<td>promoter_holding_post</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>lead_managers</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>sector</td>
+<td>Producer Manufacturing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>RHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>5</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>300</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>ofs_shares</td>
+<td>12736000</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_open_date</td>
+<td>2026-12-28</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_close_date</td>
+<td>2026-12-30</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>anchor_bid_date</td>
+<td>2026-12-24</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Pantomath Capital Advisors Private Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>promoter_holding_pre_pct</td>
+<td>60.74</td>
+<td>109</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="sec"><summary><span class="stitle">3. Business overview</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Business overview (RHP)</strong> (<code>drhp_business</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Oswal Cables is an integrated manufacturer of aluminium/copper conductors (up to 765 kV) and LV/railway-signalling cables, with a growing export share (34.73%-66.93% of revenue). Revenue is ~83% 'Energy' end-use. Customer concentration is high (top ten &gt;57% of revenue; top customer 21.58% in H1 FY27), receivables have ballooned (57.21% of revenue at 30 Sep 2026) and Fiscal 2026 operating cash flow was negative. Government/tender (public sector) revenue fell from ~41% in FY2024 to 17.57% in H1 FY27. No order-book figure is disclosed (NA).</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Top-ten customers contribute over 57% of revenue from operations; the top customer was 21.58% of revenue in the six months ended 30 Sep 2026 (28.40% in Fiscal 2024), and the top five were 58.13%. — doc 10 p.34 “over 57% of our revenue from operations came from our top ten customers during the said period” <em>(quote_matched)</em>; doc 10 p.35 “Revenue from top one customer 1,395.80 21.58” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Trade receivables rose to 57.21% of revenue from operations at 30 Sep 2026 (₹3,700.43 mn) from 19.53% in Fiscal 2025; the company discloses delayed realisation and a ₹46.03 mn bad-debt write-off in Fiscal 2024. — doc 10 p.37 “our Company has faced instances of delayed realisation of trade receivables in the past, including write-off of bad debts” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Operating cash flow was negative ₹525.01 mn in Fiscal 2026, driven by higher receivables (₹983.34 mn increase) and inventories (₹453.07 mn increase); the company attributes this to export sales, including to the USA, with longer credit and transit periods. — doc 10 p.37 “Our Company recorded negative cash flows from operating activities of ₹ 525.01 million in Fiscal 2026” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Energy end-use accounts for ~83% of revenue; revenue booked through public-sector tenders fell from 40.93% of revenue in Fiscal 2024 to 12.70% in Fiscal 2026 and 17.57% in the six months to 30 Sep 2026, while exports rose to 66.93% in H1 FY27. Customers include state/central electricity companies and EPC contractors. — doc 10 p.260 “state and central electricity companies, EPC contractors and renewable energy IPP” <em>(quote_matched)</em>; doc 10 p.277 “*Indicates revenue booked through tenders” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> Aluminium and copper prices are LME-linked and procurement is generally back-to-back with customer orders, which is the stated mitigation; the company also warns it may be unable to pass on increases, and trades raw materials (2.81%-11.97% of revenue). — doc 10 p.46 “Aluminium and copper prices are based on LME rates, and raw material procurement is generally on a back-to-back basis with customer orders to limit exposure to price volatility.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Supplier concentration is high: the top supplier was 38.19% of purchases in H1 FY27 and top ten suppliers 84.79%. — doc 10 p.39 “Purchases from top one supplier 1,488.47 38.19” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> The RHP's KPI table reports order book as NA for all periods, so order-book visibility cannot be assessed from the document. — doc 10 p.249 “Order book” <em>(quote_matched)</em> (confidence 0.5)</li>
+</ul>
+<p>Missing information: Order book value (shown as NA); Receivable ageing and days-sales-outstanding not cross-checked</p>
+</div></details><details class="sec"><summary><span class="stitle">4. Industry &amp; competition</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Industry &amp; competition</strong> (<code>industry_analysis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/haiku); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>The RHP industry section is commissioned and paid for by the issuer, so its claims are reported claims. Independent search results support a large transmission build-out in India, with cables and conductors a likely beneficiary. Estimates for transmission capex vary across sources. Peer valuation figures from aggregators are inconsistent and not from one date, so they are not used as findings.</p>
+<ul>
+<li><strong>[unverified · reported_claim · high]</strong> The RHP industry section says the F&amp;S report was commissioned and paid for by the company. Its statements are therefore issuer-commissioned reported claims. F&amp;S is described as independent. — doc 10 p.160 “commissioned and paid for by our Company” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> A news item reports India's power transmission sector eyeing about Rs 9 trillion of capex by 2032. Other coverage gives different totals (one cites about Rs 7.93 trillion), so the size is not settled. — “India's Power Transmission Sector Eyes Rs 9 Trillion Capex by 2032” <a href="https://newsable.asianetnews.com/amp/business/indias-power-transmission-sector-eyes-rs-9-trillion-capex-by-2032-articleshow-k9ex0ia">https://newsable.asianetnews.com/amp/business/indias-power-transmission-sector-eyes-rs-9-trillion-capex-by-2032-articleshow-k9ex0ia</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> A news item reports India added 113,013 MVA of grid transformation capacity in FY26, meeting about 90% of the CEA target. This supports the transmission-demand thesis but is a reported figure. — “India Adds 113,013 MVA Grid Transformation Capacity In FY26; Meets 90% Of CEA Target” <a href="https://www.outlookbusiness.com/spotlight/news-wire/india-adds-113013-mva-grid-transformation-capacity-in-fy26-meets-90-of-cea-target">https://www.outlookbusiness.com/spotlight/news-wire/india-adds-113013-mva-grid-transformation-capacity-in-fy26-meets-90-of-cea-target</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> A news item reports government ramping up transmission infrastructure construction to meet green energy demand. No figures are taken from this item. — “Govt Ramps Up Transmission Infra Construction to Meet India's Growing Green Energy Demand” <a href="https://www.outlookbusiness.com/planet/industry/govt-ramps-up-transmission-infra-construction-to-meet-indias-growing-green-energy-demand">https://www.outlookbusiness.com/planet/industry/govt-ramps-up-transmission-infra-construction-to-meet-indias-growing-green-energy-demand</a> <em>(unverified)</em> (confidence 0.4)</li>
+</ul>
+<p>Missing information: No primary Ministry of Power or CEA document was read. The Green Energy Corridor III figures are from secondary coverage only.; Cable and conductor demand: a Power Line article was seen in results, but its text was not retrieved, so no finding rests on it.; Peer financials (market cap, P/E, revenue) are inconsistent across aggregators and from different dates. Diamond Power market cap differs widely between sources. Not used as findings; check the peer pages directly with a fixed date.; Apar, Sterlite Power and Diamond Power company filings were not retrieved.</p>
+<p>Contradiction (n/a): Transmission capex estimates differ: about Rs 9 trillion to 2032 in one item versus about Rs 7.93 trillion in another. Peer market-cap figures for Diamond Power also conflict.</p>
+</div></details><details class="sec"><summary><span class="stitle">5. Financial analysis</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Extract restated financials</strong> (<code>financial_extract</code>, code)</p>
+<p>72 financial line(s); periods: As at March 31, 2024, As at March 31, 2025, As at March 31, 2026, As at September 30, 2026, Fiscal 2024, Fiscal 2025, Fiscal 2026, Six months period ended September 30, 2026; units: million.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Line item</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Inventories</td>
+<td>696.8</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Trade receivables</td>
+<td>3,700</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Cash and cash equivalents</td>
+<td>85.84</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Total Assets</td>
+<td>8,068</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Other Equity</td>
+<td>872.7</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Total Equity</td>
+<td>1,818</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at September 30, 2026</td>
+<td>Total Current Liabilities</td>
+<td>4,718</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Revenue from Operations</td>
+<td>6,468</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Other Income</td>
+<td>102.6</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Total Income</td>
+<td>6,571</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Cost of Materials Consumed</td>
+<td>4,090</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Employee Benefits Expense</td>
+<td>84.38</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Finance Costs</td>
+<td>154.7</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Depreciation and Amortization Expense</td>
+<td>28.27</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Profit/(Loss) Before Tax</td>
+<td>593.8</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Profit/(Loss) for the Period</td>
+<td>442.3</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Net Cash from/(used in) Operating Activities</td>
+<td>70.98</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Six months period ended September 30, 2026</td>
+<td>Purchase of Property, plant &amp; equipment (including CWIP)</td>
+<td>-650.8</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Inventories</td>
+<td>896.5</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Trade receivables</td>
+<td>2,305</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Cash and cash equivalents</td>
+<td>9.49</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Total Assets</td>
+<td>5,717</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Other Equity</td>
+<td>429.5</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Total Equity</td>
+<td>1,374</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at March 31, 2026</td>
+<td>Total Current Liabilities</td>
+<td>3,584</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Fiscal 2026</td>
+<td>Revenue from Operations</td>
+<td>6,148</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Fiscal 2026</td>
+<td>Other Income</td>
+<td>117</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Fiscal 2026</td>
+<td>Total Income</td>
+<td>6,265</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Fiscal 2026</td>
+<td>Cost of Materials Consumed</td>
+<td>4,920</td>
+<td>million</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Fiscal 2026</td>
+<td>Employee Benefits Expense</td>
+<td>138.3</td>
+<td>million</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p>… 42 more line(s) in the task output.</p>
+<p><strong>Compute financial ratios</strong> (<code>ratios</code>, code)</p>
+<p>Ratios computed by <code>analytics.ratios</code> (data class derived):</p>
+<table>
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Period</th>
+<th>Missing inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>roe</td>
+<td>23.5%</td>
+<td>fraction</td>
+<td>pat / average(net_worth[latest], net_worth[prior])  (closing net worth if prior unavailable)</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>roce</td>
+<td>29.9%</td>
+<td>fraction</td>
+<td>(pbt + finance_costs) / capital_employed; capital_employed = total_assets - current_liabilities, else net_worth + total_borrowings</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_cagr</td>
+<td>4.0%</td>
+<td>fraction</td>
+<td>(pat[latest]/pat[oldest])^(1/n_years) - 1</td>
+<td>Fiscal 2024-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_pat</td>
+<td>-1.815</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 1 annual period(s)</td>
+<td>Fiscal 2026-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_margin</td>
+<td>4.7%</td>
+<td>fraction</td>
+<td>pat / revenue</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pbt_margin</td>
+<td>6.5%</td>
+<td>fraction</td>
+<td>pbt / revenue</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>payable_days</td>
+<td>not available</td>
+<td>days</td>
+<td>trade_payables / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>Fiscal 2026</td>
+<td>trade_payables</td>
+</tr>
+<tr>
+<td>revenue_cagr</td>
+<td>12.3%</td>
+<td>fraction</td>
+<td>(revenue[latest]/revenue[oldest])^(1/n_years) - 1</td>
+<td>Fiscal 2024-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_ebitda</td>
+<td>-0.7646</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 1 annual period(s)</td>
+<td>Fiscal 2026-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_pat_3y</td>
+<td>0.1584</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 3 annual period(s)</td>
+<td>Fiscal 2024-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>ebitda_margin</td>
+<td>11.2%</td>
+<td>fraction</td>
+<td>ebitda / revenue</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>asset_turnover</td>
+<td>1.345</td>
+<td>x</td>
+<td>revenue / average(total_assets[latest], total_assets[prior])  (closing if prior unavailable)</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>debt_to_equity</td>
+<td>not available</td>
+<td>x</td>
+<td>total_borrowings / net_worth</td>
+<td>Fiscal 2026</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>interest_cover</td>
+<td>2.704</td>
+<td>x</td>
+<td>(pbt + finance_costs) / finance_costs</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>inventory_days</td>
+<td>66.52</td>
+<td>days</td>
+<td>inventories / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_growth_yoy</td>
+<td>-2.8%</td>
+<td>fraction</td>
+<td>pat[latest]/pat[prior] - 1</td>
+<td>Fiscal 2025-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>receivable_days</td>
+<td>136.9</td>
+<td>days</td>
+<td>trade_receivables / revenue * 365  (closing balance, annual periods)</td>
+<td>Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_ebitda_3y</td>
+<td>0.07445</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 3 annual period(s)</td>
+<td>Fiscal 2024-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>ebitda_growth_yoy</td>
+<td>10.6%</td>
+<td>fraction</td>
+<td>ebitda[latest]/ebitda[prior] - 1</td>
+<td>Fiscal 2025-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>revenue_growth_yoy</td>
+<td>-2.5%</td>
+<td>fraction</td>
+<td>revenue[latest]/revenue[prior] - 1</td>
+<td>Fiscal 2025-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+<tr>
+<td>working_capital_trend</td>
+<td>not available</td>
+<td>days</td>
+<td>cash_conversion_cycle[latest] - cash_conversion_cycle[oldest]; ccc = receivable_days + inventory_days - payable_days</td>
+<td>Fiscal 2026</td>
+<td>trade_receivables, inventories, trade_payables, cost_of_materials over &gt;=2 periods</td>
+</tr>
+<tr>
+<td>receivable_days_change</td>
+<td>11.5%</td>
+<td>fraction</td>
+<td>(receivable_days[latest] - receivable_days[oldest]) / receivable_days[oldest]</td>
+<td>Fiscal 2024-&gt;Fiscal 2026</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Financial interpretation</strong> (<code>financial_interpretation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Oswal Cables Limited: financial interpretation (RHP MD&amp;A, pdf pages 393-430; printed pages 389-426; ₹ million unless stated).</strong> Revenue rose 29.25% in Fiscal 2025, then fell 2.48% in Fiscal 2026, with management blaming lower trading activity and weaker Q4 conditions from geopolitical developments; the six months to 30 Sep 2026 show ₹ 6,468.44 mn. Company-reported EBITDA margin improved each period (7.03% to 10.42%), but profit growth leaned on exchange-rate gains (₹ 92.49 mn of other income in the six months). The main stress is working capital: Fiscal 2026 operating cash flow was negative (₹ (525.01) mn) and six-month operating cash flow was ₹ 70.98 mn against profit of ₹ 442.30 mn, with trade receivables up from ₹ 1,231.12 mn (Mar 2025) to ₹ 3,700.43 mn (Sep 2026). Management ties this to higher export sales (notably USA) with longer credit and transit periods. It is financed by borrowings (₹ 3,141.34 mn; debt/equity 1.73x) and customer concentration rose (top ten 78.78%). The platform's own ratios are empty because only balance-sheet lines were extracted, so all P&amp;L and cash-flow numbers here are management's MD&amp;A figures, not code-computed. Research summary only; no investment advice.</p>
+<ul>
+<li><strong>[unverified · fact · medium]</strong> MD&amp;A: revenue from operations fell 2.48% in Fiscal 2026 (₹ 6,304.24 mn to ₹ 6,147.69 mn); management attributes the fall to lower trading activity and, in Q4, weaker market conditions from geopolitical developments, partly offset by EPC sales and higher export sales. Manufacturing activity was flat (down ₹ 2.36 mn). — doc 10 p.421 “Our revenue from operations decreased by 2.48% from ₹ 6,304.24 million in Fiscal 2025 to ₹ 6,147.69 million in Fiscal 2026, a decrease of ₹ 156.55 million.” <em>(quote_matched)</em>; doc 10 p.421 “decrease in trading activity which decreased by ₹ 227.56 million and was partially offset by an increase in EPC sales which increased by ₹ 22.39 million.” <em>(quote_matched)</em>; doc 10 p.421 “particularly in the fourth quarter, owing to weaker market conditions arising from geopolitical developments” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> MD&amp;A: Fiscal 2025 revenue grew 29.25% (₹ 4,877.51 mn to ₹ 6,304.24 mn), driven by manufacturing and trading activity; Fiscal 2026 therefore marked a reversal of that growth, and the 12.27% Fiscal 2024-26 revenue CAGR in the KPI table reflects the Fiscal 2025 step-up rather than steady growth. — doc 10 p.423 “Our revenue from operations increased by 29.25% from ₹ 4,877.51 million in Fiscal 2024 to ₹ 6,304.24 million in Fiscal 2025” <em>(quote_matched)</em>; doc 10 p.397 “Revenue CAGR(6) % NA 12.27” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · high]</strong> Company-reported EBITDA margin rose each period (7.03% Fiscal 2024, 8.51% Fiscal 2025, 9.27% Fiscal 2026, 10.42% for the six months to 30 Sep 2026), while PAT margin (on total income) was lower in Fiscal 2026 (4.62%) than Fiscal 2024 (5.30%) and recovered to 6.73% in the six months. EBITDA CAGR (28.91%) far exceeds PAT CAGR (4.01%). These KPIs are management-defined and certified by a chartered accountant but not part of the audited statements. — doc 10 p.397 “EBITDA Margin(3) % 10.42 9.27 8.51 7.03” <em>(quote_matched)</em>; doc 10 p.397 “PAT Margin(5) % 6.73 4.62 4.66 5.30” <em>(quote_matched)</em>; doc 10 p.397 “EBITDA CAGR(6) % NA 28.91 PAT CAGR(6) % NA 4.01” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Inference (not stated by management): the gap between EBITDA growth and PAT growth is consistent with (a) the Fiscal 2024 base including a ₹ 98.26 mn profit on sale of property, plant and equipment booked in other income, which EBITDA excludes but PAT includes, and (b) finance costs rising 15.13% in Fiscal 2025 and 26.02% in Fiscal 2026 on higher borrowings, and tax expense up 80.86% in Fiscal 2025. The MD&amp;A does not itself explain the CAGR divergence. — doc 10 p.423 “non-recurrence in Fiscal 2025 of a profit of ₹ 98.26 million from the sale of property, plant and equipment in Fiscal 2024” <em>(quote_matched)</em>; doc 10 p.422 “Our finance costs increased by 26.02% from ₹ 187.37 million in Fiscal 2025 to ₹ 236.12 million in Fiscal 2026.” <em>(quote_matched)</em>; doc 10 p.424 “Our Tax expenses increased by 80.86% from ₹ 55.66 million for the Fiscal 2024 to ₹ 100.65 million for the Fiscal 2025” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Profit quality: Fiscal 2026 profit before tax rose only 1.03% (₹ 398.37 mn to ₹ 402.46 mn) and management attributes that rise to higher other income, primarily exchange-rate gains, despite lower revenue. For the six months to 30 Sep 2026 other income of ₹ 102.61 mn included ₹ 92.49 mn from exchange rate variation, against profit before tax of ₹ 593.81 mn. A material part of reported profit is therefore currency-driven and not operating. — doc 10 p.422 “an increase of ₹ 4.09 million on account of increase in other income, primarily exchange rate variation which does not entail any corresponding attributable costs” <em>(quote_matched)</em>; doc 10 p.419 “income due to exchange rate variation of ₹ 92.49 million” <em>(quote_matched)</em>; doc 10 p.419 “Profit before tax 593.81 9.04 402.46 6.42 398.37 6.24 323.06 6.40” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Inference: Fiscal 2026 margin improvement coincided with a large finished-goods inventory build. Changes in inventories of finished goods and WIP moved from ₹ (16.75) mn to ₹ (235.21) mn (a credit that lowers expensed cost), which management attributes to higher closing stock of finished goods (₹ 233.60 mn) and scrap. Part of the Fiscal 2026 margin could reverse if that stock is sold at lower realisations; the RHP does not discuss this. — doc 10 p.421 “primarily attributable to increase in closing stock of finished goods and scrap at year end amounting to ₹ 233.60 million and ₹ 20.42 million respectively in Fiscal 2026” <em>(quote_matched)</em> (confidence 0.5)</li>
+<li><strong>[unverified · fact · medium]</strong> Six months to 30 Sep 2026: other expenses were ₹ 971.24 mn against ₹ 521.54 mn for all of Fiscal 2026, mainly clearing and forwarding of ₹ 700.64 mn and freight outward of ₹ 161.20 mn, i.e. export logistics cost has risen sharply. The MD&amp;A lists the components but gives no explanation of the increase for this period. — doc 10 p.420 “Our other expenses were ₹ 971.24 million during the six months period ended September 30, 2026.” <em>(quote_matched)</em>; doc 10 p.420 “expense towards clearing and forwarding of ₹ 700.64 million, freight outward of ₹ 161.20 million” <em>(quote_matched)</em>; doc 10 p.422 “Our other expenses increased by 39.59% from ₹ 373.64 million in Fiscal 2025 to ₹ 521.54 million in Fiscal 2026” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · high]</strong> Export mix is shifting to North America: 71.34% of export revenue in the six months to 30 Sep 2026 versus 45.38% in Fiscal 2026 and 2.91% in Fiscal 2025. Management links the Fiscal 2026 receivable and inventory build to higher export sales including the USA, with longer credit and transit periods, so the shift is relevant to working capital, freight cost and concentration. — doc 10 p.394 “North America has emerged as our largest export market, accounting for 71.34% of export revenue (₹ 3,088.53 Mn) during the six months ended September 30, 2026, compared with 45.38% in Fiscal 2026, 2.91% in Fiscal 2025” <em>(quote_matched)</em>; doc 10 p.37 “The increase in trade receivables and inventories was on account of higher export sales, including to customers in the USA, with longer credit and transit periods” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Working capital is the main stress point. Fiscal 2026 operating cash flow was negative (₹ (525.01) mn) despite operating profit before working capital changes of ₹ 613.08 mn; working capital changes consumed ₹ 1,040.72 mn, driven by trade receivables (+₹ 983.34 mn) and inventories (+₹ 453.07 mn), partly offset by trade payables (+₹ 629.73 mn). — doc 10 p.425 “Net cash used in operating activities was ₹ 525.01 million for the Fiscal 2026.” <em>(quote_matched)</em>; doc 10 p.37 “working capital changes resulted in a net cash outflow of ₹ 1,040.72 million. This outflow was primarily attributable to an increase in trade receivables of ₹ 983.34 million and an increase in inventories of ₹ 453.07 million” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Six months to 30 Sep 2026: net cash from operating activities was only ₹ 70.98 mn against profit for the period of ₹ 442.30 mn. Trade receivables increased by ₹ 1,352.94 mn in the period, partly offset by a decrease in inventories (₹ 199.73 mn) and an increase in trade payables (₹ 487.26 mn). The MD&amp;A reports these movements but gives no reason for the six-month receivable increase. — doc 10 p.424 “Cash flow (used in)/ generated from Operating Activities 70.98 (525.01) 492.17 168.14” <em>(quote_matched)</em>; doc 10 p.425 “an increase in trade receivables of ₹ 1,352.94 million, decrease in inventories of ₹ 199.73 million, increase in trade payables of ₹ 487.26 million” <em>(quote_matched)</em>; doc 10 p.421 “we recorded Profit for the period of ₹ 442.30 million during the six months period ended September 30, 2026” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Receivables have grown far faster than revenue: the issuer's own table shows trade receivables at 57.21% of revenue from operations at 30 Sep 2026 (a six-month revenue base), 37.50% at Fiscal 2026 and 19.53% at Fiscal 2025, with the balances rising from ₹ 1,231.12 mn (31 Mar 2025) to ₹ 2,305.11 mn and ₹ 3,700.43 mn; the issuer acknowledges past delayed realisations and bad-debt write-offs and links higher working capital to geopolitical conflicts and extended credit cycles. — doc 10 p.37 “Trade receivables as % of revenue from operation 57.21% 37.50% 19.53 33.62%” <em>(quote_matched)</em>; doc 10 p.429 “our restated trade receivables were ₹ 3,700.43 million, ₹ 2,305.11 million, ₹ 1,231.12 million and ₹ 1,639.98 million, respectively” <em>(quote_matched)</em>; doc 10 p.37 “our Company has faced instances of delayed realisation of trade receivables in the past, including write-off of bad debts” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> Operating cash shortfalls and capex have been financed by debt: financing inflows were ₹ 920.07 mn in Fiscal 2026 (net current borrowings +₹ 863.36 mn) and ₹ 657.77 mn in the six months to 30 Sep 2026, against investing outflows of ₹ 565.01 mn and ₹ 652.40 mn. Total borrowings were ₹ 3,141.34 mn at 30 Sep 2026 and the issuer's debt-to-equity KPI rose from 1.09x (Fiscal 2025) to 1.70x (Fiscal 2026) and 1.73x (Sep 2026). — doc 10 p.424 “Cash flow (used in)/ generated from financing activities 657.77 920.07 (51.82) 183.04” <em>(quote_matched)</em>; doc 10 p.427 “the total outstanding borrowings of our Company were ₹ 3,141.34 million as per Restated Financial Information” <em>(quote_matched)</em>; doc 10 p.397 “Debt to Equity Ratio(7) Times 1.73 1.70 1.09 1.32” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Customer concentration rose in the latest period: top-ten customers were 78.78% of revenue from operations in the six months to 30 Sep 2026 (top customer 21.58%) versus 57.80% in Fiscal 2026 and 68.07% in Fiscal 2025. The RHP reports 67 customers served in the six-month period versus 114 in Fiscal 2026 (periods of different length). — doc 10 p.399 “Top ten customers 5,095.78 78.78 3,553.35 57.80 4,291.23 68.07 3,440.45 70.54” <em>(quote_matched)</em>; doc 10 p.398 “we served 67, 114, 101 and 99 customers, respectively” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> Return metrics have weakened even as management cites peer-leading levels: ROE fell from 33.87% (Fiscal 2024) to 21.05% (Fiscal 2026) and ROCE from 24.67% (Fiscal 2025) to 15.27% (Fiscal 2026) and 13.53% (Sep 2026), alongside inventory turnover falling from 15.86 to 7.34 times and fixed-asset turnover from 17.99 to 9.74 times. Inference: the decline is consistent with capital and working capital being added faster than revenue. — doc 10 p.397 “ROE(10) % 24.33 21.05 27.42 33.87” <em>(quote_matched)</em>; doc 10 p.397 “ROCE(11) % 13.53 15.27 24.67 18.67” <em>(quote_matched)</em>; doc 10 p.397 “Inventory Turnover Ratio(9) Times 5.95 7.34 15.86 16.38” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[derived · fact · medium]</strong> Platform balance-sheet lines parsed from the RHP (28 lines, balance sheet only) show trade receivables rising from 1231.12 (31 Mar 2025) to 2305.11 (31 Mar 2026) to 3700.43 (30 Sep 2026), against inventories of 896.55 (31 Mar 2026) and 696.82 (30 Sep 2026), all in ₹ million. — <a href="#">system://financial_extract</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · warning · high]</strong> The platform's ratio task returned null for every ratio (growth, margins, ROE, ROCE, leverage, receivable and inventory days, cash conversion) because the extractor captured balance-sheet lines only: revenue, PAT, EBITDA, finance costs, cost of materials, payables, borrowings and cash flow were not extracted. The red-flag engine therefore evaluated no cash-conversion, margin, receivable-days or leverage rules. This interpretation relies on management's own MD&amp;A figures, not code-computed ratios. — <a href="#">system://ratios</a> <em>(recomputed)</em>; <a href="#">system://red_flags</a> <em>(recomputed)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: Platform ratios (growth, margins, ROE/ROCE, receivable/inventory/payable days, CFO/EBITDA, CFO/PAT) are null: income statement, cash-flow and borrowings lines were not extracted (only balance sheet).; MD&amp;A gives no explanation for the ₹ 1,352.94 mn receivable increase in the six months to 30 Sep 2026, and no six-month vs prior-year-six-month comparison.; MD&amp;A gives no explanation for the CAGR divergence between EBITDA (28.91%) and PAT (4.01%).; No ageing of trade receivables read in this task; collectability of the US-export receivables is unquantified here.; Related-party revenue and RPT share not assessed in this task (drhp_rpt).</p>
+<p>Contradiction (n/a): RHP KPI table reports 'Number of operating facilities' as 2 for every period, while the MD&amp;A overview describes three manufacturing units (Jaipur Unit I, Medak, and Jaipur Unit II under implementation) and the 'Export presence' KPI shows 12-15 countries whereas the text says exports to 24 countries across the period. Likely definitional (operating vs total; per-period vs cumulative) but not reconciled in the RHP.</p>
+</div></details><details class="sec"><summary><span class="stitle">6. DRHP/RHP forensic findings</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Risk factors (RHP)</strong> (<code>drhp_risk_factors</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Key issuer-specific risks in the RHP: (1) customer and export concentration; (2) already-materialised cash-flow and receivable stress (operating cash outflow ₹525.01 mn in Fiscal 2026; receivables 57.21% of revenue); (3) auditor emphasis-of-matter paragraphs in every period, including a ₹46.03 mn export-receivable write-off awaiting RBI permission and unconfirmed balances; (4) untraceable historical RoC filings; (5) sizeable capex (₹1,787.35 mn) into a new project and a new BESS business line; (6) borrowings of ₹4,857.71 mn at 30 Nov 2026 with ₹480.00 mn of proceeds earmarked for repayment; (7) unquantified outstanding litigation against company, promoters and directors; (8) promoter-group entities authorised for similar business with no non-compete.</p>
+<ul>
+<li><strong>[ai_interpretation · warning · high]</strong> Statutory auditors included emphasis-of-matter paragraphs in all four reporting periods, covering a US IEEPA duty refund claim (₹52.40 mn), a ₹46.03 mn write-off of foreign trade receivables for which RBI permission is still being sought, written-off old foreign supplier advances of ₹7.01 mn and balances pending confirmation. The RHP states these do not affect the true and fair view. — doc 10 p.40 “Our Statutory Auditors have included the following emphasis of matters in their audit reports” <em>(quote_matched)</em>; doc 10 p.40 “The Holding Company is in process of getting permission from RBI for writing off such unrealized export bills from the EDPMS list.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Operating cash flow was negative ₹525.01 mn in Fiscal 2026, a risk the issuer says has already materialised and may recur. — doc 10 p.37 “Our Company recorded negative cash flows from operating activities of ₹ 525.01 million in Fiscal 2026” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Trade receivables were 57.21% of revenue at 30 Sep 2026 (19.53% in Fiscal 2025) and the issuer notes delayed realisation and a bad-debt write-off in the past. — doc 10 p.37 “our Company has faced instances of delayed realisation of trade receivables in the past, including write-off of bad debts” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Customer concentration: top ten customers were over 57% of revenue from operations. — doc 10 p.34 “over 57% of our revenue from operations came from our top ten customers during the said period” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Corporate records are untraceable for multiple historical RoC forms (annual returns 1971-1998 etc.); the company has informed the RoC and the RHP says no action had been initiated as of the RHP date, but penalties cannot be ruled out. — doc 10 p.44 “We have not been able to trace challans of certain regulatory filings made in the past and certain statutory forms of our Company” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Up to ₹1,787.35 mn of Net Proceeds funds the Proposed Project, which is under implementation with commercial operation expected by end Fiscal 2027; definitive agreements with vendors are not in place and capacity utilisation depends on securing orders. — doc 10 p.41 “Our Company proposes to utilise up to ₹ 1,787.35 million from the Net Proceeds towards setting up a new project” <em>(quote_matched)</em>; doc 10 p.41 “we have not entered into any definitive agreements with any of these vendors” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Indebtedness was ₹4,857.71 mn as of 30 Nov 2026 and up to ₹480.00 mn of Net Proceeds will repay borrowings, creating no tangible assets. — doc 10 p.49 “As of November 30, 2026 our financial indebtedness was ₹ 4,857.71 million.” <em>(quote_matched)</em>; doc 10 p.49 “We intend to utilize up to ₹ 480.00 million from the Net Proceeds towards the repayment or prepayment” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> The company has been awarded a 100 MW / 200 MWh battery energy storage project on a build-own-operate basis, a new line of business with no prior operating experience. — doc 10 p.48 “Battery energy storage is a new line of business for our Company and we do not have prior experience of developing, owning or operating a battery” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Promoter-group entities in renewable energy are authorised to engage in similar business, with no non-compete agreement; a promoter-group member bought a company residential plot for ₹17.04 mn in 2014. — doc 10 p.65 “We have not entered into any non-compete agreement with such entities” <em>(quote_matched)</em>; doc 10 p.66 “at a consideration of ₹ 17.04 million pursuant to a sale deed dated August 4, 2014” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · medium]</strong> Export dependence: North America, Africa and South America together made up 58.93% of revenue from operations in H1 FY27, exposing the company to regional political/economic and Middle East supply-chain risk. — doc 10 p.50 “58.93%, 37.29%, 32.43% and 54.36% of our” <em>(quote_matched)</em> (confidence 0.8)</li>
+</ul>
+<p>Missing information: Risk factors 59-75 (mostly offer/market risks) not individually analysed; Quantified litigation amounts are covered in the litigation task</p>
+<p><strong>Related-party transactions (RHP)</strong> (<code>drhp_rpt</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Related-party transactions (Ind AS 24 summary, pp.84-87) are all with promoters, their relatives and KMP: remuneration, salaries, interest, rent, PF, sitting fees, and unsecured loans taken/repaid. No related-party sales or purchases of goods appear in the summary. Each line is under ~2.1% of revenue, but promoter-family loans were sizeable in Fiscal 2025-26 (e.g. loans taken from Manak Chand Talera ₹88.51 mn in FY2025 and ₹76.00 mn in FY2026; from Surendra Kumar Talera ₹87.55 mn in FY2026), and repayments were similarly large (₹124.36 mn and ₹129.75 mn in FY2026), none in H1 FY27 apart from small repayments. Promoter family also supplies personal guarantees to lenders and received an earlier property sale. Remuneration to Manak Chand and Surendra Talera (₹12.9 mn each in FY2025) ceased in FY2026. The company states all transactions are at arm's length.</p>
+<ul>
+<li><strong>[unverified · fact · medium]</strong> Related-party transactions disclosed are limited to remuneration, salary, interest, rent, PF, sitting fees and loans with promoters, relatives and KMP; no related-party trade (sales/purchases) is shown in the summary. — doc 10 p.84 “A summary of related party transactions as per the requirements under Ind AS 24” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[unverified · fact · medium]</strong> Promoter-family loans taken were material in FY2025 and FY2026: Manak Chand Talera ₹88.51 mn (FY2025) and ₹76.00 mn (FY2026) and Surendra Kumar Talera ₹52.50 mn (FY2025) and ₹87.55 mn (FY2026), each 0.8%-1.4% of revenue from operations. — doc 10 p.86 “Shri Manak Chand Talera Relative of Key Management Personnel - - 76.00 1.24 88.51 1.40 17.00 0.35” <em>(quote_matched)</em>; doc 10 p.86 “Shri Surendra Kumar Talera Relative of Key Management Personnel - - 87.55 1.42 52.50 0.83 7.40 0.15” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Loan repayments to promoter-family members were large in FY2026 (Manak Chand Talera ₹124.36 mn, 2.02% of revenue; Surendra Kumar Talera ₹129.75 mn, 2.11%), indicating that unsecured family funding was being cycled through the business ahead of the IPO; the RHP does not state outstanding balances in the summary (opinion). — doc 10 p.87 “Shri Manak Chand Talera Relative of Key Management Personnel 4.75 0.07 124.36 2.02 96.20 1.53 22.04 0.45” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[unverified · fact · low]</strong> Directors' remuneration to Manak Chand Talera and Surendra Talera was ₹12.9 mn each in FY2025 (0.2% of revenue) and nil afterwards; Puneet Talera and Gaurav Talera (promoters) draw ₹6 mn each in H1 FY27. — doc 10 p.84 “Shri Puneet Talera Key Management Personnel 6 0.09 6 0.10 - - - -” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[unverified · reported_claim · low]</strong> The RHP states all related-party transactions were on an arm's length basis; this is the issuer's assertion and is not independently verified. — doc 10 p.44 “All such transactions have been conducted on an arm’s length basis, in accordance with the Companies Act and other applicable regulations.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · low]</strong> A residential plot was sold to Promoter Group member Madhu Talera for ₹17.04 mn in 2014, and Madhu Talera is also an OFS selling shareholder. — doc 10 p.66 “at a consideration of ₹ 17.04 million pursuant to a sale deed dated August 4, 2014” <em>(quote_matched)</em> (confidence 0.8)</li>
+</ul>
+<p>Missing information: Outstanding related-party balances at period end not extracted; Terms (interest rate, security) of promoter-family loans not extracted; RPT note in restated financials (p.363 onward) not fully read because of garbled table layout</p>
+<p><strong>Outstanding litigation (RHP)</strong> (<code>drhp_litigation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>The RHP discloses no criminal proceedings, regulatory actions or SEBI/exchange disciplinary actions against the promoters, directors, subsidiary or KMP/SMP. Company-level matters: a DRI summons (Oct 2026) over RoDTEP benefits on DFIA exports (₹0.59 mn paid under protest; a further ₹2.41 mn credit voluntarily not used); a long-running challenge by Rajasthan Rajya Vidyut Prasaran Nigam to an arbitral award in the company's favour (USD 151,214.68 alleged excess payment, pending before the Rajasthan High Court, hearing 17 Jan 2027); a company writ for ₹0.65 mn against Ajmer Vidyut Vitran Nigam; two direct tax cases (₹36.48 mn) and two indirect tax cases (₹0.10 mn), the latter including a service-tax dispute with Supreme Court appeal. Amounts are small relative to ₹6,147.69 mn FY2026 revenue; promoter litigation is nil.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> No outstanding criminal proceedings, regulatory actions, other material litigation or SEBI/stock-exchange disciplinary action are disclosed against the Promoters. — doc 10 p.439 “As on the date of this Red Herring Prospectus, there are no criminal litigations against our Promoters.” <em>(quote_matched)</em>; doc 10 p.439 “There has been no discliplinary action by SEBI or any stock exchange against our Promoters in the five years” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> The DRI (Indore Zonal Unit) summoned the company in October 2026 over eligibility for RoDTEP benefits on DFIA exports; the company paid ₹0.59 mn under protest, disputes ineligibility, and undertook not to use a further ₹2.41 mn of RoDTEP credits. The matter is pending. — doc 10 p.438 “our Company paid ₹0.59 million under protest” <em>(quote_matched)</em>; doc 10 p.438 “the matter is currently pending” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Rajasthan Rajya Vidyut Prasaran Nigam (successor to RSEB) is challenging, before the Rajasthan High Court, an arbitral award of 2004 in the company's favour over alleged excess payment of USD 151,214.68; the District Judge upheld the award in 2013 and the matter is listed for hearing on January 17, 2027. — doc 10 p.438 “alleged excess payments of USD 151,214.68” <em>(quote_matched)</em>; doc 10 p.438 “will be listed for hearing on January 17, 2027” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Tax proceedings against the company: two direct tax cases involving ₹36.48 mn and two indirect tax cases involving ₹0.10 mn (one service-tax dispute over a Power Grid contract now before the Supreme Court); none against promoters or directors. — doc 10 p.441 “Direct tax* 2 36.48” <em>(quote_matched)</em>; doc 10 p.441 “Our Company has filed a civil appeal before the Supreme Court of India against the CESTAT order” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> The summary table shows one material civil matter against the company aggregating ₹36.62 mn and one by the company aggregating ₹0.65 mn; the company states its survival does not depend on any pending litigation. — doc 10 p.56 “the litigations involving our Company are not so major that our survival is dependent on the outcome of any such pending litigation” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Outstanding dues to creditors were ₹2,125.66 mn at 30 Sep 2026, of which four material creditors account for ₹1,644.58 mn (about 77%, by simple division). — doc 10 p.441 “Dues to Material Creditors 4 1,644.58” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Group company litigation not covered in the chapter read; Direct tax case details (assessment years) not itemised in the section read</p>
+</div></details><details class="sec"><summary><span class="stitle">7. Promoters, management &amp; governance</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Promoters, management &amp; governance (RHP)</strong> (<code>drhp_governance</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Promoters Puneet Talera and Gaurav Talera (each 30.37%; 60.74% together pre-Offer) are executive directors; the wider Talera family holds a further 32.26%, and four family members are the OFS sellers. Notable governance items: (1) on 11 Dec 2026, shortly before the RHP, the promoters sold shares to funds (ValueQuest, VQ FasterCap, Malabar) at ₹106 per share, equal to the top of the price band reported in news, making these funds 7.00% holders; (2) promoters' own shares were largely acquired by gift/transmission at nil cost; (3) a 3-independent/6-director board; (4) Company Secretary resignation in Sept 2025 and a new CFO appointed April 2025, plus new board structure only from Sept 2025; (5) auditor change in Sept 2024 on tenure completion; (6) the auditors' emphasis-of-matter paragraphs and untraceable RoC filings (see risk factors); (7) promoter-group entities in similar business. No pre-IPO placement is contemplated and no shareholder has board-nomination rights.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> On December 11, 2026 the promoters (Puneet Talera and Gaurav Talera) transferred shares for cash at ₹106 per share to ValueQuest India G.I.F.T. Fund, VQ FasterCap Fund II, Malabar India Fund Limited and Malabar Evergreen Fund; these funds together hold 13,207,548 shares (7.00%) pre-Offer. This is a secondary transaction, not money to the company, and its price equals the reported top of the price band. — doc 10 p.153 “Cash 5 106 1.75 350.00” <em>(quote_matched)</em>; doc 10 p.115 “Total (C) 13,207,548 7.00” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> The promoters acquired shares in the last three years only by gift or transmission (acquisition cost nil), and the four OFS sellers' average cost ranges from nil to ₹0.05 per share; the promoters' cost of acquisition is Nil. — doc 10 p.117 “have acquired Equity Shares through share transfers by way of gift and transmission, the cost of acquisition of which is nil” <em>(quote_matched)</em>; doc 10 p.116 “Puneet Talera 57,404,226 Nil” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> The board has six directors: one Managing Director, two Whole-Time Directors and three Independent Directors (one woman). The two promoters are executive directors and Puneet Talera has been a director only since September 11, 2025. — doc 10 p.302 “one (1) Managing Director, two (2) Whole-Time Directors and three (3) Independent Directors” <em>(quote_matched)</em>; doc 10 p.302 “Director since September 11, 2025” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> Key managerial turnover: the Company Secretary resigned on September 6, 2025 and a replacement was appointed on September 7, 2025; a CFO was appointed on April 1, 2025; the DGM Production resigned on November 4, 2025. — doc 10 p.319 “Resignation on account of personal reasons” <em>(quote_matched)</em>; doc 10 p.319 “Chief Financial Officer April 1, 2025 Appointment” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · low]</strong> The statutory auditor changed on September 30, 2024: Vikas Jain &amp; Associates was appointed for five fiscals on completion of Kalani &amp; Company's tenure, so this is a scheduled rotation rather than a resignation. — doc 10 p.92 “Cessation of the term of statutory auditor on account of completion of tenure of appointment.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · low]</strong> The company is not contemplating a pre-IPO placement and no shareholder has rights to nominate directors or other special rights. — doc 10 p.117 “Our Company is not contemplating a pre–IPO placement.” <em>(quote_matched)</em>; doc 10 p.116 “none of our shareholders have special rights including the right to nominate directors on the Board of our Company” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Promoter family control is concentrated: promoters hold 60.74% and promoter-group members a further 32.26% pre-Offer (93.00% combined), and promoter-group renewable-energy entities have no non-compete with the company (see risk factors). — doc 10 p.114 “Total – C (A+B) 175,792,452 93.00” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Full 'Changes to our Board' table (Sept 2025 appointments) not extracted; Individual independent-director profiles and directorships not reviewed; Full transferee/consideration details for the 11 Dec 2026 transfers beyond the rows quoted</p>
+</div></details><details class="sec"><summary><span class="stitle">8. Objects of the issue &amp; offer structure</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>RHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>5</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>300</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>ofs_shares</td>
+<td>12736000</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_open_date</td>
+<td>2026-12-28</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>bid_close_date</td>
+<td>2026-12-30</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>anchor_bid_date</td>
+<td>2026-12-24</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>book_running_lead_manager</td>
+<td>Pantomath Capital Advisors Private Limited</td>
+<td>2</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>MUFG Intime India Private Limited</td>
+<td>3</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>promoter_holding_pre_pct</td>
+<td>60.74</td>
+<td>109</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objects of the issue (RHP)</strong> (<code>drhp_objects</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Fresh issue up to ₹3,000.00 mn funds (i) ₹1,787.35 mn for a new Jaipur Unit-II project (total cost ₹2,007.16 mn), of which ₹1,088.80 mn has already been spent from a Yes Bank bridge/term loan that the proceeds will repay, (ii) ₹480.00 mn of debt repayment, (iii) general corporate purposes (amount blank, capped at 25% of gross proceeds). Thus a large part of the 'capex' object is refinancing of a bridge loan. The OFS of up to 12,736,000 shares is sold by four promoter-group family members (Manak Chand Talera, Surendra Talera, Shakuntala Talera, Madhu Talera) at nil to ₹0.05 average cost; the company receives nothing. The object amounts have not been appraised by a bank or FI; ₹243.99 mn of plant and machinery is yet to be ordered.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Net Proceeds allocation: ₹1,787.35 mn for the new project and ₹480.00 mn for debt repayment/prepayment; general corporate purposes amount is not yet fixed (blank in the RHP, capped at 25% of Gross Proceeds). — doc 10 p.122 “Funding capital expenditure requirements for setting up a new project” <em>(quote_matched)</em>; doc 10 p.122 “shall not exceed 25% of the Gross Proceeds” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · high]</strong> ₹1,088.80 mn of the project cost was already paid from a Yes Bank term loan (the 'Bridge Loan', ₹1,400.00 mn sanctioned) and proceeds will repay that loan, so a majority of the project object funds repayment of recent borrowing rather than new spend; only ₹698.55 mn is yet to be deployed. — doc 10 p.135 “The funds utilised from the Bridge Loan” <em>(quote_matched)</em>; doc 10 p.124 “we have already paid ₹ 219.80 million out of our internal accruals and ₹ 1,088.80 million from the Bridge Loan” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · low]</strong> The Bridge Loan is secured partly by personal guarantees of Surendra Talera and Manak Chand Talera, who are also OFS sellers (see OFS finding). — doc 10 p.136 “Personal guarantees of Surendra Talera and Manak Chand Talera” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[unverified · fact · medium]</strong> The project cost is not independently appraised and ₹243.99 mn (18.68% of plant and machinery cost) has no final orders or definitive agreements; the TEV report is by D&amp;B and COD is stated as March 31, 2027. — doc 10 p.123 “These funding requirements or deployments have not been appraised by any bank or financial institution.” <em>(quote_matched)</em>; doc 10 p.124 “we are yet to place final orders or enter into definitive agreements for the purchase of the remaining plant and machinery aggregating to ₹ 243.99” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Up to ₹480.00 mn will repay or prepay borrowings out of total indebtedness of ₹4,857.71 mn at 30 Nov 2026; the RHP states there are no delays, defaults or restructuring on the loans to be repaid. — doc 10 p.138 “will not exceed ₹ 480.00 million” <em>(quote_matched)</em>; doc 10 p.138 “There have neither been any delays or defaults by us in relation to the above mentioned borrowings” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> The OFS is up to 12,736,000 shares offered by four promoter-group selling shareholders (Manak Chand Talera and Surendra Talera 4,933,766 each; Shakuntala Talera and Madhu Talera 1,434,234 each); the company receives no OFS proceeds. Their weighted average cost of acquisition is ₹0.02, ₹0.05, negligible and nil per share respectively. — doc 10 p.121 “Our Company will not receive any proceeds from the Offer for Sale.” <em>(quote_matched)</em>; doc 10 p.116 “Manak Chand Talera 15,750,000 0.02” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · low]</strong> Offer expenses are shared pro rata between the company and the selling shareholders; the amount of offer expenses and Net Proceeds is blank in this RHP. — doc 10 p.121 “after deducting their proportion of the Offer expenses and relevant taxes thereon” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Offer-related expenses, Net Proceeds and GCP amounts are [●] in the RHP; OFS proceeds in ₹ are blank pending the price; Specific loans to be repaid not individually reviewed; Monitoring agency name not extracted</p>
+</div></details><details class="sec"><summary><span class="stitle">9. Valuation &amp; peers</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Valuation at the price band</strong> (<code>valuation</code>, code)</p>
+<p>Valuation at the price band by <code>analytics.valuation</code> (val:v1); financial period Fiscal 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pb_low</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>pe_low</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>pb_high</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>pe_high</td>
+<td>not available</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>peg_low</td>
+<td>not available</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td>pe unavailable</td>
+</tr>
+<tr>
+<td>peg_high</td>
+<td>not available</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td>pe unavailable</td>
+</tr>
+<tr>
+<td>ev_sales_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>ev_ebitda_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>ev_sales_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>ev_ebitda_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>market_cap_low_cr</td>
+<td>not available</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td>post_issue_shares</td>
+</tr>
+<tr>
+<td>market_cap_high_cr</td>
+<td>not available</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td>post_issue_shares</td>
+</tr>
+</tbody>
+</table>
+<p>Why some values are missing: post-issue share count unknown: market cap and all price-based multiples are None</p>
+<p><strong>Valuation narrative &amp; peer critique</strong> (<code>valuation_narrative</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Valuation narrative (RHP basis for offer price, pdf pp 146-154; ₹ as stated).</strong> The platform computed no multiples (post-issue shares, PAT/EBITDA and peers unavailable), and the RHP's own price-linked figures are blank pending the price band, so valuation cannot yet be verified against disclosed multiples. RHP data that can be read: EPS ₹ 1.53 (Fiscal 2026), listed-peer P/E from 19.37 to 63.80 (average 36.15, with one outlier excluded by the issuer), NAV ₹ 7.27 at March 2026. As an inference to be confirmed by the engine, the reported ₹100-106 band against EPS ₹ 1.53 looks demanding relative to the peer average. Oswal trails peers on growth (PAT CAGR 4.01%), size and leverage (debt/equity 1.73x), while its ROE is higher partly due to leverage. Notably, six secondary transfers on 11 Dec 2026 were made at ₹ 106, and part of the offer is an OFS by Promoter Group Selling Shareholders. Research only; not advice.</p>
+<ul>
+<li><strong>[derived · warning · high]</strong> The platform's valuation engine produced no multiples: the post-issue share count is unknown so market capitalisation and every price-based multiple (P/E, EV/EBITDA, EV/sales, PEG) are null, PAT and EBITDA were not available to it, and no peer set was extracted (0 peers). The price band it used, 100.0 to 106.0, is operator-entered (unverified). — <a href="#">system://valuation</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[unverified · fact · high]</strong> The RHP leaves the price band and every price-linked valuation figure blank: P/E at the floor and cap price for Fiscal 2026, 2025 and 2024 and post-offer NAV are shown as [●] and marked 'To be updated on finalisation of the Price Band'. The issuer's explanation of the offer price against KPIs and WACA is also blank. The valuation of this issue therefore cannot be checked against issuer-disclosed multiples in this RHP version. — doc 10 p.146 “Based on Basic/Diluted EPS for Fiscal 2026 [●] [●]” <em>(quote_matched)</em>; doc 10 p.146 “<em>To be updated on finalisation of the Price Band” <em>(quote_matched)</em>; doc 10 p.154 “</em>To be included on finalisation of Price Band” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · fact · medium]</strong> Earnings per share on the RHP basis are modest and flat: basic and diluted EPS ₹ 1.53 (Fiscal 2026), ₹ 1.58 (Fiscal 2025) and ₹ 1.41 (Fiscal 2024), weighted average ₹ 1.53; ₹ 2.34 for the six months to 30 Sep 2026, which is not annualised and excluded from the weighted average. Net asset value per share was ₹ 9.62 at 30 Sep 2026 and ₹ 7.27 at 31 Mar 2026 (adjusted for the split and bonus). — doc 10 p.146 “Financial Year ended March 31, 2026 1.53 3 Financial Year ended March 31, 2025 1.58 2 Financial Year ended March 31, 2024 1.41 1 Weighted Average 1.53” <em>(quote_matched)</em>; doc 10 p.146 “For the six months period ended September 30, 2026** 2.34” <em>(quote_matched)</em>; doc 10 p.147 “As on September 30, 2026# 9.62 As on March 31, 2026 7.27” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> Listed-peer P/E per the RHP (closing prices on 17 Dec 2026 over Fiscal 2026 diluted EPS): highest 63.80 (Apar Industries), lowest 19.37 (Dynamic Cables), average 36.15. Diamond Power Infrastructure (P/E 140.10) is excluded by the issuer as an outlier, a choice that lowers the peer average. Peers are far larger by revenue (e.g. Apar ₹ 2,29,021.20 mn versus Oswal ₹ 6,147.69 mn for Fiscal 2026). — doc 10 p.147 “Highest 63.80 Apar Industries Limited Lowest 19.37 Dynamic Cables Limited Average 36.15” <em>(quote_matched)</em>; doc 10 p.147 “We believe that Diamond Power Infrastructure Limited is an outlier in P/E ratio and may not be a true representation of P/E ratio based valuation, therefore excluded from calculation of industry peer group P/E ratio.” <em>(quote_matched)</em>; doc 10 p.148 “Apar Industries Limited 10.00 15,492.00 2,29,021.20” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Inference, not a computed figure: if the reported ₹100-106 band (operator-entered from news, not in the RHP) is set against the RHP Fiscal 2026 EPS of ₹ 1.53, the implied trailing P/E would appear to sit above the peer-group average and even above the highest listed-peer P/E; this needs to be confirmed by the valuation engine once post-issue data and the final price are loaded. Using the strongest recent KPIs (six-month, not annualised) would lower it, but the RHP presents the six-month EPS as not comparable. — doc 10 p.146 “Financial Year ended March 31, 2026 1.53 3 Financial Year ended March 31, 2025 1.58 2 Financial Year ended March 31, 2024 1.41 1 Weighted Average 1.53” <em>(quote_matched)</em>; doc 10 p.147 “Highest 63.80 Apar Industries Limited Lowest 19.37 Dynamic Cables Limited Average 36.15” <em>(quote_matched)</em> (confidence 0.55)</li>
+<li><strong>[unverified · fact · high]</strong> Pre-IPO secondary transactions: on 11 Dec 2026 six cash transfers of Oswal shares (face value ₹ 5) were made at ₹ 106 per share, with Puneet Talera listed as transferor in several rows and funds including ValueQuest India G.I.F.T. Fund, VQ FasterCap Fund II, Malabar India Fund Limited and Malabar Evergreen Fund among the named transferees; the RHP reports a secondary weighted average cost of acquisition of ₹ 106.00 and no primary issuance in the preceding 18 months. The transfer price therefore anchors the upper end of the reported band and shows the price at which institutional holders bought just before the offer. — doc 10 p.153 “Weighted average cost of acquisition (WACA) 106.00” <em>(quote_matched)</em>; doc 10 p.153 “There has been no issuance of Equity Shares or convertible securities, excluding shares issued under ESOP/ESOS and issuance of bonus shares, (“Security(ies)”), during the 18 months preceding” <em>(quote_matched)</em>; doc 10 p.153 “VQ FasterCap Fund II Puneet Talera 471,699 Cash 5 106 0.25 50.00” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · fact · medium]</strong> Offer structure: fresh issue of up to ₹ 3,000.00 million by the company plus an offer for sale of up to 12,736,000 equity shares by the Promoter Group Selling Shareholders, whose proceeds go to them and not to the company; the OFS amount is blank until the price is set. Part of the offer is therefore an exit by existing holders at the offer price. — doc 10 p.121 “The Offer comprises the Fresh Issue of up to [●] Equity Shares of ₹ 5/- each aggregating up to ₹ 3,000.00 million, by our Company and an Offer for Sale of up to 12,736,000 Equity Shares aggregating up to ₹ [●] million by the Promoter Group ” <em>(quote_matched)</em>; doc 10 p.121 “Our Company will not receive any proceeds from the Offer for Sale.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> Growth versus peers (issuer's KPI table, certified by a chartered accountant): Oswal's Fiscal 2024-26 PAT CAGR of 4.01% is the lowest in the peer table (peers: 49.51, 22.77, 204.80, 8.81 and 25.76), and its Revenue CAGR of 12.27% is lower than Dynamic Cables (24.89), Universal Cables (22.31), Diamond Power (135.86), Apar (19.07) and KEI (20.28) at the same horizon. Its EBITDA CAGR of 28.91% is comparable with the faster peers. — doc 10 p.151 “PAT CAGR % NA 4.01 NA 49.51 NA 22.77 NA 204.80” <em>(quote_matched)</em>; doc 10 p.151 “Revenue CAGR % NA 12.27 NA 24.89 NA 22.31 NA 135.86” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[unverified · reported_claim · high]</strong> Leverage versus peers: Oswal's debt-to-equity was 1.73 times at 30 Sep 2026 (1.70 in Fiscal 2026), against 0.07, 0.68, 0.10 and 0.04 for Dynamic Cables, Universal Cables, Apar and KEI in the same period; only Diamond Power (2.59) was higher. Oswal's Fiscal 2026 ROCE of 15.27% is below Dynamic Cables (25.09), Apar (31.17) and KEI (21.31), while its ROE of 21.05% is above all peers shown; higher leverage contributes to the ROE level. The issuer itself states that it lags listed peers on several KPIs including ROCE and debt to equity. — doc 10 p.151 “Debt / Equity Times 1.73 1.70 1.09 1.32 0.07 0.09 0.16 0.56 0.68 0.62 0.48 0.43 2.59 (4.19) (2.68) (0.47)” <em>(quote_matched)</em>; doc 10 p.57 “we lag behind on some key performance indicators such as Revenue from Operations, EBITDA, PAT, EBITDA Margin, PAT Margin, ROCE, Debt to Equity Ratio” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Opinion: the issuer's qualitative basis for price cites a 'de-risked business model' with diverse customers, yet its own MD&amp;A shows the ten largest customers at 78.78% of revenue from operations in the six months to 30 Sep 2026 and a revenue decline in Fiscal 2026. Qualitative price-justification claims should be weighed against these disclosed concentrations. — doc 10 p.146 “De-risked business model with diverse end use applications / location / customers / suppliers” <em>(quote_matched)</em>; doc 10 p.399 “Top ten customers 5,095.78 78.78 3,553.35 57.80 4,291.23 68.07 3,440.45 70.54” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Final price band / offer price: P/E, post-offer NAV and WACA multiples are [●] in the RHP.; Post-issue share count, so platform market cap and multiples are null.; Platform PAT/EBITDA inputs and peer set were not extracted, so no code-computed valuation or PEG.; OFS amount (₹ [●] million) pending the price.; Explanation of offer price against KPIs and WACA is blank (to be included at price-band stage).</p>
+<p>Contradiction (n/a): Qualitative price basis claims a de-risked, diversified customer base, while the MD&amp;A discloses top-ten customer concentration of 78.78% in the six months to 30 Sep 2026. The RHP does not reconcile these statements.</p>
+</div></details><details class="sec"><summary><span class="stitle">10. Historical comparables &amp; base rates</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Find historical analogues</strong> (<code>historical_analogs</code>, code)</p>
+<p>Top 10 analogues: median listing gain 5.2%, share listed above issue 70.0%. Method: similarity = same sector (1) + exp(-|log size ratio|) + 0.25*exp(-years/5); only IPOs listed before the target's open date (point-in-time); listing gain = listing price / issue price - 1. Descriptive only; not a forecast.</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Year</th>
+<th>Listing gain</th>
+<th>Similarity</th>
+<th>Sector</th>
+<th>Issue ₹ cr</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divgi TorqTransfer Systems Limited</td>
+<td>2023</td>
+<td>5.1%</td>
+<td>2.064</td>
+<td>Producer Manufacturing</td>
+<td>412.1</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Mazagon Dock Shipbuilders Limited</td>
+<td>2020</td>
+<td>48.2%</td>
+<td>2.053</td>
+<td>Producer Manufacturing</td>
+<td>443.7</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Rishabh Instruments Limited</td>
+<td>2023</td>
+<td>4.3%</td>
+<td>2.016</td>
+<td>Producer Manufacturing</td>
+<td>490.8</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Precision Camshafts Ltd</td>
+<td>2016</td>
+<td>-11.3%</td>
+<td>1.971</td>
+<td>Producer Manufacturing</td>
+<td>410</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Aeroflex Industries Limited</td>
+<td>2023</td>
+<td>75.9%</td>
+<td>1.935</td>
+<td>Producer Manufacturing</td>
+<td>351</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Prince Pipes and Fittings Ltd</td>
+<td>2019</td>
+<td>-10.1%</td>
+<td>1.932</td>
+<td>Producer Manufacturing</td>
+<td>500</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Pipavav Shipyard Limited</td>
+<td>2009</td>
+<td>5.3%</td>
+<td>1.886</td>
+<td>Producer Manufacturing</td>
+<td>495.6</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Flair Writing Industries Limited</td>
+<td>2023</td>
+<td>64.8%</td>
+<td>1.869</td>
+<td>Producer Manufacturing</td>
+<td>593</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Garden Reach Shipbuilders &amp; Engineers Limited</td>
+<td>2018</td>
+<td>-13.1%</td>
+<td>1.841</td>
+<td>Producer Manufacturing</td>
+<td>344.7</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>IKIO Lighting Limited</td>
+<td>2023</td>
+<td>37.7%</td>
+<td>1.841</td>
+<td>Producer Manufacturing</td>
+<td>606.5</td>
+<td>third_party</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Listing base rates</strong> (<code>base_rates</code>, code)</p>
+<p>Historical listing-day base rates (prediction service):</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n</td>
+<td>418</td>
+</tr>
+<tr>
+<td>period</td>
+<td>2009-03-02..2023-12-29</td>
+</tr>
+<tr>
+<td>source</td>
+<td>Ghosh et al. 2024 (third_party)</td>
+</tr>
+<tr>
+<td>mean_listing_gain</td>
+<td>16.6%</td>
+</tr>
+<tr>
+<td>median_listing_gain</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>share_open_at_issue</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>share_open_above_issue</td>
+<td>69.1%</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="sec"><summary><span class="stitle">11. Market regime &amp; demand (subscription)</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>News scan &amp; claim classification</strong> (<code>news_scan</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/haiku); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Search found little recent news on Oswal Cables. Tax disputes and a DRI inquiry are reported by one market-pulse site. Grey-market coverage shows no premium quoted yet, and that is unofficial. No anchor investor list was found. Coverage is thin, and the aggregator sources are inconsistent.</p>
+<ul>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> A market-pulse report says the company disclosed two direct-tax cases involving Rs 3.65 crore in aggregate. This is reported, not verified against exchange filings. — “involving Rs 3.65 crore in aggregate” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/oswal-cables-tax-claims-dri-rhp">https://www.multibagg.ai/market-pulse/articles/ipo/oswal-cables-tax-claims-dri-rhp</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> The same report covers a Directorate of Revenue Intelligence inquiry into RoDTEP export-benefit claims. The report presents the company's defence as its own stated position, not a DRI decision. — “a Directorate of Revenue Intelligence inquiry into RoDTEP export-benefit claims” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/oswal-cables-tax-claims-dri-rhp">https://www.multibagg.ai/market-pulse/articles/ipo/oswal-cables-tax-claims-dri-rhp</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · low]</strong> An aggregator states that no grey market premium has been quoted for the issue yet. Grey-market figures are unofficial and are not listing forecasts. — “No grey market premium has been quoted for the issue yet” <a href="https://ipocentral.in/oswal-cables-ipo-gmp-price-date-details/?rand=12352">https://ipocentral.in/oswal-cables-ipo-gmp-price-date-details/?rand=12352</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[ai_interpretation · reported_claim · low]</strong> A dealroom headline, undated, reports a pre-IPO raise for Oswal Cables. The amount and valuation are as stated in the headline only. — “181187 oswal cables raises 15 1m pre ipo at 248m valuation” <a href="https://dealroom.co/news/181187-oswal-cables-raises-15-1m-pre-ipo-at-248m-valuation/">https://dealroom.co/news/181187-oswal-cables-raises-15-1m-pre-ipo-at-248m-valuation/</a> <em>(unverified)</em> (confidence 0.3)</li>
+</ul>
+<p>Missing information: No confirmed anchor investor list. Anchor books are usually published the working day before bidding opens; check exchange circulars or the RHP.; Aggregators disagree on the issue structure. One gives issue size Rs 435 cr; others describe a Rs 300 cr fresh issue plus an OFS. Verify against the RHP.; The Rajasthan High Court writ listing (25 Jan 2027) and the Rs 5.09 cr payment under protest appear only in one market-pulse summary; not verified from a primary source.; Undated items were not dated; no recent exchange filings were found in these results.</p>
+<blockquote>
+<p><strong>Not run:</strong> Subscription demand (<code>subscription_demand</code>) — skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">12. Grey-market view (unofficial, grade D)</span><span class="chip mute">not_run</span></summary><div class="report">
+<blockquote>
+<p><strong>Not run:</strong> Grey-market view (grade D) (<code>gmp_view</code>) — skipped: no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">13. Prediction &amp; probabilities</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>Stage-appropriate prediction</strong> (<code>prediction</code>, code)</p>
+<p><strong>Stage A</strong> — model <code>listing_gain_A_baserates_v2</code>; evidence status <strong>insufficient</strong>.</p>
+<p>Method: Base rates: empirical listing-gain distribution of 95 mainboard IPOs listed 2021-12-31..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.</p>
+<p>No point forecast is shown at this stage (no out-of-sample skill); see base rates.</p>
+<p>Probabilities: loss 21.3%, gain_gt_0 74.5%, gain_gt_10 47.4%, gain_gt_20 34.9%, gain_gt_30 27.6%</p>
+<p>Insufficient: No model has beaten historical base rates before subscription data exists (walk-forward 2015-2023, CRPS and Brier CIs); base rates and analogues are shown instead.</p>
+<p>Warning: Final issue price not yet set; the upper end of the price band is used as the reference.</p>
+<p>Warning: Base-rate history ends 2023-12-29; listings after that are not in the licensed historical dataset yet.</p>
+<p><strong>Stage B:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Stage L:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Prediction explained</strong> (<code>quant_explanation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Prediction explained (Stage A, pre-subscription).</strong> The platform does not provide a forecast for Oswal Cables: the Stage A model gate failed (evidence status 'insufficient'), so only base rates and analogues are shown. In the trailing window of 95 mainboard IPOs, the probability of a listing gain above zero was 0.7448 and of a loss 0.2135, with the median listing gain at 0.0957 and an 80% interval from -0.059 to 0.648 (fractions); the long-run base rate (418 IPOs to 2023-12-29) has a median of 0.0493 and a mean of 0.1661, so averages are pulled up by a few large gains. Ten sector analogues had a median of 0.052147. Uncertainty is large, data are 3 years stale, and no GMP or subscription data exist yet. Research and education only; not advice.</p>
+<ul>
+<li><strong>[derived · fact · high]</strong> Stage A (pre-subscription) only: the platform shows base rates and analogues, not a forecast for this IPO. Its evidence status is 'insufficient' and no point forecast is shown (point_forecast_shown is false), because no model has beaten historical base rates before subscription data exists. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[derived · fact · high]</strong> The Stage A model gate failed: CRPS skill CI lower bound -0.057 and Brier skill (gain &gt; 0) CI lower bound -0.177, both required to be above 0. The numbers shown therefore describe how a trailing window of past mainboard IPOs behaved, and should not be read as a prediction for Oswal Cables. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[derived · fact · medium]</strong> Reference distribution (trailing window of 95 mainboard IPOs listed 2021-12-31 to 2023-12-29): probability of a listing loss 0.2135, gain above 0 of 0.7448, above 10% of 0.474, above 20% of 0.349 and above 30% of 0.276 (fractions as reported). Quantiles of listing gain: q10 -0.059, q25 0.0, q50 0.0957, q75 0.3254, q90 0.648 (fractions, e.g. 0.0957 means about 9.6%). The wide spread, from a small loss to a large gain, is the main message: outcomes for comparable IPOs have been highly uncertain. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · fact · medium]</strong> Long-run base rates (418 mainboard IPOs, 2009-03-02 to 2023-12-29, Ghosh et al. 2024, third-party data): mean listing gain 0.1661, median 0.0493, share opening above issue price 0.6914 and share opening at issue price 0.067 (fractions). The mean sits well above the median, showing that a minority of large listing gains lifts the average; the median is the more typical outcome. — <a href="#">system://base_rates</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · fact · medium]</strong> The nearest-sector analogues (10 Producer Manufacturing IPOs similar by size and recency) had a median listing gain of 0.052147 and 0.7 of them listed above issue price; individual outcomes ranged from Precision Camshafts at -0.112903 and Garden Reach Shipbuilders &amp; Engineers at -0.131356 to Aeroflex Industries at 0.759259 (fractions). This agrees with the long-run median in direction but rests on only ten names. — <a href="#">system://historical_analogs</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · warning · medium]</strong> Limits: the licensed historical data ends 2023-12-29, so any listings after that date are not in these base rates; the final issue price is not yet set and the upper end of the price band is used as the reference; no GMP, subscription or Stage B/L data exist yet. This is research context only, not an expectation of a listing outcome. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: No Stage B (post-subscription) or Stage L (listing eve, GMP-anchored) predictions: subscription and GMP data do not exist yet.; Final issue price not set; upper end of price band is used as reference.; Historical dataset ends 2023-12-29; listings after that are not covered.</p>
+<p>Contradiction (historical_analogs): The prediction task's analogue list (e.g. Punjab &amp; Sind Bank, Aeroflex Industries, Tracxn Technologies) differs from the historical_analogs task's list (ten Producer Manufacturing IPOs), because they use different similarity methods; their central values are close (median 0.0957 vs 0.052147, fractions) but not identical. Not material.</p>
+<blockquote>
+<p><strong>Not run:</strong> Allotment-adjusted expected value (<code>allotment_ev</code>) — skipped: dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">14. Risks &amp; red flags</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Evaluate red-flag rules</strong> (<code>red_flags</code>, code)</p>
+<p>Rule set rf:v1: 3 triggered, 4 passed, 12 not evaluated.</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Rule</th>
+<th>Detail</th>
+<th>Value</th>
+<th>Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>concern</td>
+<td>Weak cash conversion over three years</td>
+<td>Three-year cumulative CFO/EBITDA is 0.07: profits convert poorly into cash.</td>
+<td>0.07445</td>
+<td>sum(CFO)/sum(EBITDA) over 3 latest years &lt; 0.5</td>
+</tr>
+<tr>
+<td>concern</td>
+<td>Negative operating cash flow despite profit</td>
+<td>Operating cash flow is negative in the latest year while restated PAT is positive.</td>
+<td>-525</td>
+<td>latest CFO &lt; 0 and latest PAT &gt; 0</td>
+</tr>
+<tr>
+<td>watch</td>
+<td>Revenue declined in latest year</td>
+<td>Revenue fell 2% in the latest year.</td>
+<td>-0.02483</td>
+<td>latest revenue growth &lt; 0</td>
+</tr>
+</tbody>
+</table>
+<p>Not evaluated (inputs missing): Offer for sale dominates the issue (ofs_fraction or (ofs_cr and fresh_issue_cr)); Low promoter holding after the issue (promoter_holding_post); High related-party revenue (related_party_revenue); Contingent liabilities large vs net worth (contingent_liabilities); Pre-IPO allotment at deep discount (pre_ipo_placements); Customer concentration (top_customer_share or top5_customer_share); Large share of fresh issue repays debt (use_of_proceeds_cr); Small fresh issue, large exit (ofs_cr); Auditor change or qualification (auditor_changed, auditor_qualification); High number of litigations (litigation_count); Litigation exposure large vs net worth (litigation_amount_cr); High debt/equity (non-financials) (total_borrowings)</p>
+<p><strong>Downside scenarios</strong> (<code>risk_scenarios</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Downside scenarios (RHP evidence; ₹ million unless stated).</strong> Ranked by evidence strength: (1) working-capital and cash-conversion stress, with receivables at ₹ 3,700.43 mn at Sep 2026 and operating cash flow of ₹ (525.01) mn in Fiscal 2026; (2) loss or repricing of a large customer, top ten customers being 78.78% of revenue; (3) US tariff and geopolitical shock to a fast-growing export mix (North America 71.34% of export revenue); (4) project execution and use-of-proceeds risk (₹ 1,787.35 mn for Jaipur Unit - II, with the bridge loan to be repaid from proceeds); (5) leverage and refinancing stress (indebtedness ₹ 4,857.71 mn at 30 Nov 2026, debt/equity 1.73x); (6) reversal of exchange-rate gains that supported reported profit; (7) metal-price pass-through lag; (8) governance and regulatory follow-ups (auditor emphasis of matter, RBI permission, DRI RoDTEP inquiry, untraceable filings); (9) price discovery against the ₹ 106 pre-IPO secondary transfers; (10) base-rate listing downside (loss probability 0.2135; not a forecast). The platform's red-flag engine evaluated no rules, so the absence of flags there is not reassuring. Scenarios are descriptive and unquantified; the RHP does not give the inputs for impact estimates. Research and education only.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Scenario 1, working-capital and cash-conversion stress (most evidenced). Trigger: slower collections or longer credit/transit on US and other export sales, or a stock build that is not sold through. Transmission: receivables rose from ₹ 1,231.12 mn (Mar 2025) to ₹ 3,700.43 mn (Sep 2026), operating cash flow was ₹ (525.01) mn in Fiscal 2026 and only ₹ 70.98 mn in the six months to Sep 2026, and the shortfall was funded by borrowings. The issuer says it may incur negative cash flows again and records past delays and a bad-debt write-off. Indicators to watch: receivables as a share of revenue, operating cash flow versus profit, and debt service cover (DSCR was 0.90 in Fiscal 2026 against 3.02 in the six months to Sep 2026). — doc 10 p.37 “The increase in trade receivables and inventories was on account of higher export sales, including to customers in the USA, with longer credit and transit periods” <em>(quote_matched)</em>; doc 10 p.37 “We may incur negative cash flows in the future which could have a material adverse effect on our business, prospects, results of operations and financial condition.” <em>(quote_matched)</em>; doc 10 p.268 “DSCR ratio** 3.02 0.90 1.27 2.04” <em>(quote_matched)</em>; doc 10 p.425 “Net cash generated from operating activities was ₹ 70.98 million for the six months period ended September 30, 2026.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Scenario 2, loss or repricing of a large customer. The ten largest customers were 78.78% of revenue from operations in the six months to 30 Sep 2026 (top customer 21.58%) versus 57.80% in Fiscal 2026, and the issuer states it typically has no continuing agreements and relies on open purchase orders. A cancellation, deferral or price renegotiation by one of the top customers would hit revenue and, through concentrated receivables, cash flow; committed delivery schedules at pre-agreed prices limit the ability to pass on costs. Magnitude cannot be estimated from the RHP (no order-book data: order book shown as NA). — doc 10 p.399 “Top ten customers 5,095.78 78.78 3,553.35 57.80 4,291.23 68.07 3,440.45 70.54” <em>(quote_matched)</em>; doc 10 p.398 “We typically do not enter into continuing agreements with our customers and we rely on open purchase orders and delivery schedules issued by our customers from time to time.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario 3, US tariff / trade-policy and geopolitical shock. North America was 71.34% of export revenue in the six months to Sep 2026 (45.38% in Fiscal 2026, 2.91% in Fiscal 2025). Fiscal 2026 revenue already fell with management citing weaker Q4 market conditions from geopolitical developments, and auditors flagged a ₹ 52.40 mn claim for refund of duties paid under the US International Emergency Economic Powers Act, expected in Fiscal 2027 subject to US Customs processing. Further duty changes, refund delay or customer pushback would affect realisations, receivable collection and the recently built US exposure. — doc 10 p.394 “North America has emerged as our largest export market, accounting for 71.34% of export revenue (₹ 3,088.53 Mn) during the six months ended September 30, 2026” <em>(quote_matched)</em>; doc 10 p.40 “claim for refund of duties amounting to ₹ 52.40 million ($ 0.55 million) paid under the International Emergency Economic Powers Act (IEEPA)” <em>(quote_matched)</em>; doc 10 p.421 “owing to weaker market conditions arising from geopolitical developments” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Scenario 4, project execution and use-of-proceeds risk. Up to ₹ 1,787.35 mn of Net Proceeds is for the Proposed Project (Jaipur Unit - II), expected to reach commercial operation by end of Fiscal 2027; capacity use depends on securing orders, and vendor agreements are not definitive. The Yes Bank bridge loan used for the project is to be repaid from the Net Proceeds, so a large part of the object refinances borrowing already drawn. Delay, cost overrun or weak order inflow would raise capital employed without matching earnings, adding to leverage and returns pressure already visible in falling ROCE. — doc 10 p.41 “Our Company proposes to utilise up to ₹ 1,787.35 million from the Net Proceeds towards setting up a new project to enhance existing manufacturing capacities and manufacture new products.” <em>(quote_matched)</em>; doc 10 p.41 “we have not entered into any definitive agreements with any of these vendors” <em>(quote_matched)</em>; doc 10 p.135 “The funds utilised from the Bridge Loan towards the Proposed Project shall be repaid out of the Net Proceeds.” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Scenario 5, leverage and rate/refinancing stress. Financial indebtedness was ₹ 4,857.71 mn at 30 Nov 2026 (the RHP's fund-based borrowings figure at 30 Sep 2026 was ₹ 3,141.34 mn; the two are on different dates and bases and the RHP does not reconcile them), only up to ₹ 480.00 mn of proceeds will repay debt, finance costs rose 26.02% in Fiscal 2026, and debt-to-equity was 1.73 times in the KPI table. Higher rates, covenant pressure or a working-capital squeeze would weigh on profit after interest; interest cover could not be computed by the platform. — doc 10 p.49 “As of November 30, 2026 our financial indebtedness was ₹ 4,857.71 million.” <em>(quote_matched)</em>; doc 10 p.49 “We intend to utilize up to ₹ 480.00 million from the Net Proceeds towards the repayment or prepayment of all or a portion of certain borrowings availed by us.” <em>(quote_matched)</em>; doc 10 p.422 “Our finance costs increased by 26.02% from ₹ 187.37 million in Fiscal 2025 to ₹ 236.12 million in Fiscal 2026.” <em>(quote_matched)</em>; doc 10 p.427 “the total outstanding borrowings of our Company were ₹ 3,141.34 million as per Restated Financial Information” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario 6, reversal of currency-driven profit. Other income of ₹ 102.61 mn in the six months to Sep 2026 included ₹ 92.49 mn from exchange rate variation, and the Fiscal 2026 rise in profit before tax was attributed to exchange gains. A stronger rupee or unhedged exposure losses would remove a material part of reported profit without any change in operations; the RHP does not quantify the hedged share. — doc 10 p.419 “income due to exchange rate variation of ₹ 92.49 million” <em>(quote_matched)</em>; doc 10 p.422 “an increase of ₹ 4.09 million on account of increase in other income, primarily exchange rate variation which does not entail any corresponding attributable costs” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Scenario 7, raw-material price and pass-through lag. Aluminium and copper prices follow LME rates; the issuer buys largely back-to-back with customer orders but acknowledges that price increases are passed on only with a delay and may compress margins, and it has no long-term supply contracts. Margins that have risen to 10.42% (reported EBITDA margin) are exposed to a sharp metal-price move, particularly when a finished-goods stock build is carried. — doc 10 p.46 “Aluminium and copper prices are based on LME rates, and raw material procurement is generally on a back-to-back basis with customer” <em>(quote_matched)</em>; doc 10 p.400 “While we strive to pass on such increases to customers through price adjustments, these are often subject to pre-negotiated terms and may involve a delay between the cost increase and the revised pricing taking effect.” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Scenario 8, governance and regulatory follow-ups. (a) Auditors' emphasis of matter in every period, including a ₹ 46.03 mn foreign receivable write-off for which RBI permission is still being sought. (b) Untraceable historical regulatory filings, with penalties not ruled out. (c) A DRI inquiry into RoDTEP export-benefit eligibility, pending, with ₹ 0.59 mn paid under protest. (d) Promoter-group renewable-energy entities with no non-compete. These are individually small in the RHP but together raise the chance of adverse disclosures or restatements after listing. — doc 10 p.40 “The Holding Company is in process of getting permission from RBI for writing off such unrealized export bills from the EDPMS list.” <em>(quote_matched)</em>; doc 10 p.44 “We have not been able to trace challans of certain regulatory filings made in the past” <em>(quote_matched)</em>; doc 10 p.438 “our Company paid ₹0.59 million under protest” <em>(quote_matched)</em>; doc 10 p.65 “We have not entered into any non-compete agreement with such entities” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario 9, price discovery versus insider/pre-IPO pricing. On 11 Dec 2026, shares were transferred in six cash transactions at ₹ 106, giving a weighted average cost of acquisition of ₹ 106.00, while the selling shareholders in the offer for sale (up to 12,736,000 equity shares) will receive the proceeds, the company none. If subscription is weak the offer price may have to settle below that private transaction price, which would be unfavourable for recent buyers and for sentiment; the OFS also means part of the offer is an exit by existing holders. This is inference from disclosed facts, not a forecast. — doc 10 p.153 “Weighted average cost of acquisition (WACA) 106.00” <em>(quote_matched)</em>; doc 10 p.121 “Our Company will not receive any proceeds from the Offer for Sale.” <em>(quote_matched)</em>; doc 10 p.121 “an Offer for Sale of up to 12,736,000 Equity Shares aggregating up to ₹ [●] million by the Promoter Group Selling Shareholders” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[derived · fact · medium]</strong> Scenario 10, listing-day downside (base-rate view only). Stage A reference distribution from past mainboard IPOs shows a probability of loss of 0.2135 and a gain above zero of 0.7448, with quantiles q05 -0.0876 and q10 -0.059 (fractions). The Stage A model gate failed and no point forecast is shown, so this describes the spread of past outcomes, not a downside expectation for this IPO. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · warning · high]</strong> The platform's red-flag engine evaluated none of its rules for this IPO (every rule is listed as not evaluated because revenue, PAT, cash-flow, receivable and borrowing inputs were not extracted), so its empty flag list is not evidence that red flags are absent; the scenarios above rest on RHP text and management disclosures. — <a href="#">system://red_flags</a> <em>(recomputed)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: No quantified impact estimates: RHP gives no sensitivity data, receivable ageing, hedging policy share or order book (order book NA).; The RHP does not reconcile fund-based borrowings (₹ 3,141.34 mn at 30 Sep 2026) with total financial indebtedness (₹ 4,857.71 mn at 30 Nov 2026).; Platform red-flag rules were not evaluated (inputs missing); no code-computed probability or severity per scenario.; news_scan and industry_analysis (Haiku) rest on unverified secondary web items and were not used as evidence.</p>
+<p>Contradiction (news_scan): A news item cites a payment under protest of Rs 5.09 cr in the DRI/High Court context while the RHP (drhp_litigation) states ₹ 0.59 million paid under protest; the RHP is the primary source and was used. The undated pre-IPO raise headline in news_scan also conflicts with the RHP statement (drhp_governance) that the company is not contemplating a pre-IPO placement. Both unresolved but low weight, being unverified web items.</p>
+</div></details><details class="sec"><summary><span class="stitle">15. Independent review: unresolved challenges &amp; data gaps</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Verify quotes, recompute numbers</strong> (<code>verify</code>, code)</p>
+<p>Code verification: 3 finding(s) checked; 5 quote(s) matched; 0 mismatched; 0 without evidence (0 dropped); 34 calculation(s) recomputed; 0 cross-task number conflict(s).</p>
+<p><strong>Independent review (Opus, adversarial)</strong> (<code>independent_review</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/opus@low); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Independent review, run 14 (Oswal Cables). Spot-checks on pages 37, 124 and 153 matched: negative FY26 CFO of ₹525.01 mn, a ₹1,088.80 mn bridge loan repaid from the issue, and ₹106 cash transfers. The main risks are cash conversion, receivables, customer concentration and insider monetisation. They outweigh the 'adequate' business-quality score. Listing data is incomplete.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Operating cash flow is materially negative against positive profit; the synthesis should not treat FY26 earnings as cash-backed. The RHP's US export credit/transit explanation is management's explanation, not a demonstrated temporary effect. — doc 10 p.37 “Our Company recorded negative cash flows from operating activities of ₹ 525.01 million in Fiscal 2026,” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Receivables build-up (57.21% of revenue at 30 Sep 2026 per engine) is attributed to longer credit periods on US exports; this links working-capital, concentration and collection risk and should not be understated. — doc 10 p.37 “with longer credit and transit periods, and higher inventory of raw materials and finished goods to execute” <em>(quote_matched)</em> (confidence 0.8)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> ₹1,088.80 mn of the project object repays a Yes Bank bridge loan already spent; this part of the fresh issue funds no new capacity. — doc 10 p.124 “2026, we have already paid ₹ 219.80 million out of our internal accruals and ₹ 1,088.80 million from the Bridge” <em>(quote_matched)</em>; doc 10 p.124 “towards repayment of the Bridge Loan, to the extent utilised towards the Proposed Project. In case of a shortfall” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Pre-IPO promoter secondary transfers at ₹106 in cash (the reported band top) give early buyers parity with IPO investors; combined with nil-to-₹0.05-cost OFS sellers, insiders monetise while the fresh issue retires debt. Not verified here: the exact 7% and date. — doc 10 p.153 “106” <em>(quote_matched)</em> (confidence 0.6)</li>
+<li><strong>[unverified · opinion · medium]</strong> Any LLM-task statement that the P&amp;L or cash-flow statements were missing is outdated: the recomputed engines now hold them and rate business quality adequate (0.467). Note that 'adequate' sits alongside negative CFO, falling FY26 revenue (₹6,147.69 mn vs ₹6,304.24 mn), top-10 customers &gt;57%, order book 'NA' and tender revenue falling from 40.93% to 12.70%; the rating should be read as borderline. — <em>no evidence</em> (confidence 0.3)</li>
+<li><strong>[unverified · warning · medium]</strong> Auditor emphasis of matter on an RBI-pending ₹46 mn export write-off and a DRI RoDTEP inquiry are open regulatory items; they were not re-verified in this review. — <em>no evidence</em> (confidence 0.3)</li>
+</ul>
+<p>Missing information: Price band and lot size come from news only, not the RHP/RoC price notice; Post-issue share count and post-issue promoter holding are blank, so market cap and multiples are unknown; No subscription data yet; bidding runs 28–30 Dec 2026; No peer set extracted</p>
+<p>Contradiction (n/a): Earlier LLM statements that the financials were missing conflict with the recomputed engines (P&amp;L and cash flow now parsed).</p>
+</div></details><details class="sec"><summary><span class="stitle">16. Research verdict &amp; disclaimer</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Axis ratings (rule table)</strong> (<code>axis_assessment</code>, code)</p>
+<p>Axis ratings (rule table ax:v1):</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Rating</th>
+<th>Score</th>
+<th>Insufficient</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>business_quality</td>
+<td>adequate</td>
+<td>0.467</td>
+<td>no</td>
+<td>revenue growth (CAGR): 12.3% -&gt; 0.67; PAT margin: 4.7% -&gt; 0.33; ROCE: 29.9% -&gt; 1.00; cash conversion (3y CFO/EBITDA): 0.07x -&gt; 0.00; interest cover: 2.7x -&gt; 0.33. Not evaluated: leverage (D/E) (total_borrowings)</td>
+</tr>
+<tr>
+<td>valuation</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 1 required checks could be computed. Missing: pe vs peers (issuer multiple unavailable); ev_ebitda vs peers (issuer multiple unavailable); pb vs peers (issuer multiple unavailable); ev_sales vs peers (issuer multiple unavailable)</td>
+</tr>
+<tr>
+<td>governance_forensics</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 2 required checks could be computed. Missing: promoter_holding_post; ofs share; auditor facts; litigation_count; use of proceeds</td>
+</tr>
+<tr>
+<td>listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 2 required checks could be computed. Missing: QIB subscription; NII subscription; retail subscription; total subscription</td>
+</tr>
+<tr>
+<td>post_listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>No post-listing data (price history, results, lock-in expiries) is evaluated by this rule set.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Axis ratings (rule table ax:v1, axis_assessment), exactly as produced</strong>
+- Business quality: insufficient evidence (0 of 3 required checks computed; inputs missing)
+- Valuation: insufficient evidence (issuer multiple unavailable)
+- Governance and forensics: insufficient evidence (0 of 2 required checks computed)
+- Listing outlook: insufficient evidence (no QIB, NII, retail or total subscription data)
+- Post-listing outlook: insufficient evidence (not evaluated by this rule set)</p>
+<p><strong>Derived summary label (rule-based research label, not advice): insufficient evidence.</strong> Only 0 axes could be scored; at least 2 are needed.</p>
+<p><strong>What the evidence does show (RHP and task findings, not rule-derived).</strong>
+- Business quality: a long-established integrated manufacturer; revenue from operations fell 2.48% in Fiscal 2026 after a 29.25% rise in Fiscal 2025, and customer concentration rose, with the ten largest customers at 78.78% of revenue in the six months to 30 Sep 2026 (financial_interpretation).
+- Cash conversion is the key tension: operating cash flow was ₹ (525.01) mn in Fiscal 2026 and ₹ 70.98 mn in the six months, as trade receivables rose to ₹ 3,700.43 mn; borrowings funded the gap (financial_interpretation, risk_scenarios).
+- Earnings quality: exchange-rate gains were ₹ 92.49 mn of the six-month other income of ₹ 102.61 mn (financial_interpretation).
+- Valuation: no multiples can be verified; the RHP price-linked figures are blank and the platform lacked inputs (valuation, valuation_narrative). Peer P/E in the RHP averaged 36.15 (range 19.37 to 63.80).
+- Governance: disclosed items include auditor emphasis-of-matter paragraphs, a pending DRI inquiry, and secondary transfers at ₹ 106 on 11 Dec 2026 with an OFS by Promoter Group Selling Shareholders (drhp_risk_factors, drhp_governance, drhp_objects, drhp_litigation).
+- Listing outlook: Stage A base rates only; loss probability 0.2135, gain above zero 0.7448; the model gate failed and no point forecast is shown (prediction).</p>
+<p><strong>Main tensions.</strong> Higher reported margins and ROE sit beside weak cash conversion, rising leverage and falling ROCE (company-reported KPIs); a diversified-customer narrative sits beside high concentration; a strong stated peer ROE is partly leverage-driven.</p>
+<p><strong>Key unknowns.</strong> Final price and valuation multiples, post-issue share count, receivable ageing and collectability of the US-export receivables, the hedged share of exchange exposure, subscription and GMP data, and code-computed ratios (the extractor captured balance-sheet lines only). Several high-materiality red-flag findings are present in the task outputs (receivables and operating cash flow) while the code red-flag engine evaluated none of its rules, so its empty list is not reassuring.</p>
+<p>Research and education only; not investment advice.</p>
+<p>Missing information: Rule-based axis ratings: none available (insufficient evidence on all axes); Final price band and price-linked multiples; Code-computed ratios (extractor captured balance-sheet lines only); Subscription and GMP data; Receivable ageing and hedging share</p>
+<p>Contradiction (news_scan): Unverified news items (Rs 5.09 cr paid under protest; an undated pre-IPO raise headline) differ from RHP statements (₹ 0.59 million under protest; no pre-IPO placement contemplated). RHP figures are used; the news items are treated as unverified and not relied on.</p>
+<p>Contradiction (drhp_business): The RHP's qualitative price basis claims a de-risked, diversified customer base, while drhp_business and the MD&amp;A show top-ten customer concentration of 78.78% in the latest period. Unresolved in the RHP.</p>
+<p><strong>Derived summary label (rule-based research label, not advice): insufficient_evidence</strong> (score not available). Only 1 axis/axes could be scored; at least 2 needed.</p>
+<hr />
+<p><strong>Disclaimer.</strong> Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p>Basis: stage A base rate: 74% of the 95 mainboard IPOs in the trailing window (2021-12-31..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.</p>
+<p><strong>Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +65%).</strong></p></div></details></section>
+<p class="disc">Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p class="last">Verdict: There is not enough verified evidence to rate this IPO&#x27;s structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +65%).</p>
+</main>
+<script type="application/json" id="data">{"company": "Oswal Cables Limited", "run_id": 14, "mode": "external", "hero": {"line": "Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +65%).", "prospect": "positive", "stage": "A", "basis": "Basis: stage A base rate: 74% of the 95 mainboard IPOs in the trailing window (2021-12-31..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.", "p": "74%", "p_raw": 0.7448, "gain": "+9.6%", "range": "80% range -5.9% to +64.8%", "gain_note": "typical for comparable IPOs", "structure": "insufficient_evidence"}, "overview": {"flags": [{"severity": "concern", "title": "Weak cash conversion over three years", "detail": "Three-year cumulative CFO/EBITDA is 0.07: profits convert poorly into cash."}, {"severity": "concern", "title": "Negative operating cash flow despite profit", "detail": "Operating cash flow is negative in the latest year while restated PAT is positive."}, {"severity": "watch", "title": "Revenue declined in latest year", "detail": "Revenue fell 2% in the latest year."}], "flags_total": 3, "flags_ran": true, "axes": [{"label": "Business quality", "value": 0.467, "tag": "adequate"}, {"label": "Valuation", "value": null, "tag": "insufficient_evidence"}, {"label": "Governance & forensics", "value": null, "tag": "insufficient_evidence"}, {"label": "Listing outlook", "value": null, "tag": "insufficient_evidence"}, {"label": "Post-listing outlook", "value": null, "tag": "insufficient_evidence"}, {"label": "Summary", "value": null, "tag": "insufficient_evidence"}], "figs": [["Price band", "₹100–106"], ["Issue size", "₹435 cr"], ["ROE", "23.5%"], ["ROCE", "29.9%"], ["PAT CAGR", "4.0%"], ["Bidding", "2026-12-28 to 2026-12-30"]], "state": "Finished (partial). Generated 2026-12-24 14:21 UTC.", "open": false, "run_status": "partial"}, "charts": {"stage": "A", "method": "Base rates: empirical listing-gain distribution of 95 mainboard IPOs listed 2021-12-31..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.", "dist": [{"gain": -0.4, "prob": 0.0}, {"gain": -0.25, "prob": 0.0}, {"gain": -0.15000000000000002, "prob": 0.021052631578947368}, {"gain": -0.07500000000000001, "prob": 0.11578947368421053}, {"gain": -0.025, "prob": 0.07368421052631578}, {"gain": 0.025, "prob": 0.18947368421052632}, {"gain": 0.07500000000000001, "prob": 0.12631578947368421}, {"gain": 0.15000000000000002, "prob": 0.12631578947368421}, {"gain": 0.25, "prob": 0.07368421052631578}, {"gain": 0.4, "prob": 0.12631578947368421}, {"gain": 0.625, "prob": 0.07368421052631578}, {"gain": 0.875, "prob": 0.06315789473684211}, {"gain": 1.25, "prob": 0.010526315789473684}, {"gain": 2.25, "prob": 0.0}], "quant": {"q05": -0.0876, "q10": -0.059, "q25": 0.0, "q50": 0.0957, "q75": 0.3254, "q90": 0.648, "q95": 0.894}, "ladder": [{"label": "Opens above issue", "value": 0.7448, "cls": "ok"}, {"label": "Gain > 10%", "value": 0.474, "cls": "ok"}, {"label": "Gain > 20%", "value": 0.349, "cls": "ok"}, {"label": "Gain > 30%", "value": 0.276, "cls": "ok"}, {"label": "Opens below issue", "value": 0.2135, "cls": "bad"}], "fin": [{"key": "revenue_from_operations", "label": "Revenue", "points": [{"period": "FY 2024", "value": 487.75100000000003, "page": 81}, {"period": "FY 2025", "value": 630.424, "page": 81}, {"period": "FY 2026", "value": 614.769, "page": 81}]}, {"key": "pbt", "label": "PBT", "points": [{"period": "FY 2024", "value": 32.306000000000004, "page": 81}, {"period": "FY 2025", "value": 39.837, "page": 81}, {"period": "FY 2026", "value": 40.246, "page": 81}]}, {"key": "pat", "label": "PAT", "points": [{"period": "FY 2024", "value": 26.74, "page": 81}, {"period": "FY 2025", "value": 29.772000000000006, "page": 81}, {"period": "FY 2026", "value": 28.929000000000002, "page": 81}]}, {"key": "cfo", "label": "CFO", "points": [{"period": "FY 2024", "value": 16.814, "page": 82}, {"period": "FY 2025", "value": 49.217000000000006, "page": 82}, {"period": "FY 2026", "value": -52.501000000000005, "page": 82}]}], "val": [], "peers": 0, "analogs": [{"label": "Divgi TorqTransfer Systems Limited (2023)", "gain": 0.050847, "sim": 2.0645}, {"label": "Mazagon Dock Shipbuilders Limited (2020)", "gain": 0.482069, "sim": 2.0526}, {"label": "Rishabh Instruments Limited (2023)", "gain": 0.043197, "sim": 2.0157}, {"label": "Precision Camshafts Ltd (2016)", "gain": -0.112903, "sim": 1.9709}, {"label": "Aeroflex Industries Limited (2023)", "gain": 0.759259, "sim": 1.9354}, {"label": "Prince Pipes and Fittings Ltd (2019)", "gain": -0.101124, "sim": 1.9317}, {"label": "Pipavav Shipyard Limited (2009)", "gain": 0.053448, "sim": 1.8857}, {"label": "Flair Writing Industries Limited (2023)", "gain": 0.648026, "sim": 1.8687}, {"label": "Garden Reach Shipbuilders & Engineers Limited (2018)", "gain": -0.131356, "sim": 1.8407}, {"label": "IKIO Lighting Limited (2023)", "gain": 0.377193, "sim": 1.8405}], "analog_summary": {"median": 0.052147, "share_above": 0.7}}, "pipeline": {"cols": [{"title": "Sources", "nodes": [{"id": "src_doc", "title": "SEBI offer document", "meta": "doc 10, 549 pages", "text": "The official offer document (DRHP/RHP) filed with SEBI is downloaded, split into pages and sections, and stored. Every claim taken from it must carry a page number and a verbatim quote.", "stats": [["Document id", "10"], ["Pages", "549"], ["Type", "RHP"], ["Quotes verified", "171"]]}, {"id": "src_hist", "title": "Historical IPO dataset", "meta": "n=418, 2009-03-02..2023-12-29", "text": "A licensed open dataset of past mainboard listings gives the base rates and the closest analogs. It is third-party data and describes what comparable IPOs did, not this IPO.", "stats": [["Listings (n)", "418"], ["Period", "2009-03-02..2023-12-29"], ["Source", "Ghosh et al. 2024 (third_party)"], ["Median gain", "+4.9%"]]}, {"id": "src_gmp", "title": "GMP (unofficial)", "meta": "not present", "text": "Grey-market premium quotes are unofficial, always graded D and shown separately. They are only entered by hand and never blended into the forecast.", "stats": [["Present", "not present"]]}, {"id": "src_sub", "title": "Subscription", "meta": "not present", "text": "Live subscription multiples by investor category exist only after bidding opens. Until then the run is limited to the stage A base rate.", "stats": [["Present", "not present"]]}, {"id": "src_web", "title": "Web and news", "meta": "10 distinct URL(s)", "text": "Public news and industry pages cited by the research agents. The text is treated as untrusted data, never as instructions.", "stats": [["Distinct URLs", "10"]]}]}, {"title": "Agents", "nodes": [{"id": "role_orchestrator", "title": "Orchestrator", "meta": "4 task(s): 4 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: resolve_ipo, axis_assessment, synthesis, assemble_report. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "4"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "7"]]}, {"id": "role_drhp_forensic_analyst", "title": "Offer-document analyst", "meta": "8 task(s): 8 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: load_documents, offer_terms, drhp_business, drhp_risk_factors, drhp_objects, drhp_rpt, drhp_litigation, drhp_governance. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "8"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "43"]]}, {"id": "role_financial_analyst", "title": "Financial analyst", "meta": "3 task(s): 3 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: financial_extract, ratios, financial_interpretation. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "3"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "16"]]}, {"id": "role_risk_analyst", "title": "Risk analyst", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: red_flags, risk_scenarios. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "14"]]}, {"id": "role_valuation_analyst", "title": "Valuation analyst", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: valuation, valuation_narrative. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "10"]]}, {"id": "role_historical_researcher", "title": "Historical researcher", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: historical_analogs, base_rates. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "0"]]}, {"id": "role_quant_analyst", "title": "Quant analyst", "meta": "5 task(s): 2 ok, 3 skipped, 0 blocked", "text": "Tasks in this role: subscription_demand, prediction, gmp_view, allotment_ev, quant_explanation. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "3"], ["Blocked", "0"], ["Other", "0"], ["Findings", "6"]]}, {"id": "role_industry_analyst", "title": "Industry analyst", "meta": "1 task(s): 1 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: industry_analysis. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "4"]]}, {"id": "role_news_analyst", "title": "News analyst", "meta": "1 task(s): 1 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: news_scan. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "4"]]}, {"id": "role_independent_reviewer", "title": "Independent reviewer", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: verify, independent_review. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "6"]]}]}, {"title": "Code engines", "nodes": [{"id": "eng_ratios", "title": "Ratios", "meta": "succeeded", "text": "Growth, margins, ROE, ROCE and cash conversion are computed in code from the extracted financial lines. No language model produces a final number.", "stats": [["Status", "succeeded"], ["Ratios computed", "22"]]}, {"id": "eng_val", "title": "Valuation", "meta": "succeeded", "text": "Multiples at the price band are computed in code and compared with peers in the database.", "stats": [["Status", "succeeded"], ["Multiples", "n/a"], ["Peers", "0"]]}, {"id": "eng_flags", "title": "Red flags", "meta": "succeeded", "text": "A fixed rule set checks the offer structure and the financials; each triggered rule shows its threshold and value.", "stats": [["Status", "succeeded"], ["Triggered", "3"], ["Passed", "4"], ["Not evaluated", "12"]]}, {"id": "eng_pred", "title": "Prediction stage", "meta": "stage A", "text": "The prediction service uses the latest stage whose gate passed. Stage A (before subscription) gives base rates only, never a forecast for this IPO; stages B and L need subscription and GMP data.", "stats": [["Status", "succeeded"], ["Stage used", "A"], ["Method", "Base rates: empirical listing-gain distribution of 95 mainboard IPOs listed 2021-12-31..2023-12-29 (trailing 5-year win…"]]}]}, {"title": "Verifier", "nodes": [{"id": "verifier", "title": "Verifier", "meta": "171 matched, 0 mismatched", "text": "An independent code check string-matches every quoted passage against the stored page text and recomputes key ratios. A failed match is downgraded to unverified.", "stats": [["Quotes matched", "171"], ["Quotes mismatched", "0"], ["Recomputed", "34"], ["Number conflicts", "0"]]}]}, {"title": "Verdict", "nodes": [{"id": "verdict", "title": "Verdict", "meta": "74% open above issue", "text": "A single sentence built by code from the structure rating and the prediction stage: the chance of opening above the issue price and the median gain with its 80% range. Basis: stage A base rate: 74% of the 95 mainboard IPOs in the trailing window (2021-12-31..2023-12-29) opened above their issue price. This is not a forecast specific to this IPO. Before subscription closes the models show no out-of-sample skill, so a stage B forecast is possible only after the final subscription figures.", "stats": [["Chance above issue", "74%"], ["Median gain", "+9.6%"], ["Range", "80% range -5.9% to +64.8%"], ["Listing-day prospect", "positive"]]}]}]}, "agents": {"span": 1240.224791, "span_text": "20.7 min", "tasks": [{"key": "resolve_ipo", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.0, "len": 0.087499, "dur": "0 s", "error": null, "summary": "Resolve the query to one IPO row and load its issue facts with provenance.", "n_findings": 0, "findings": []}, {"key": "load_documents", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.102171, "len": 0.119625, "dur": "0 s", "error": null, "summary": "List the ingested DRHP/RHP documents and their segmented sections.", "n_findings": 0, "findings": []}, {"key": "offer_terms", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.24739, "len": 2.044044, "dur": "2 s", "error": null, "summary": "Deterministically extract offer terms (price band, lot, sizes, dates, managers) with page quotes.", "n_findings": 0, "findings": []}, {"key": "financial_extract", "role": "financial_analyst", "role_name": "Financial analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1174.287165, "len": 0.269834, "dur": "0 s", "error": null, "summary": "Parse the restated financial summary into canonical lines (unit and period recorded).", "n_findings": 0, "findings": []}, {"key": "ratios", "role": "financial_analyst", "role_name": "Financial analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1174.565715, "len": 0.021576, "dur": "0 s", "error": null, "summary": "Compute ratios with formulas and inputs via the analytics engine.", "n_findings": 0, "findings": []}, {"key": "red_flags", "role": "risk_analyst", "role_name": "Risk analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1174.629309, "len": 0.032355, "dur": "0 s", "error": null, "summary": "Run the versioned red-flag rule set over the issue context.", "n_findings": 3, "findings": [{"claim": "Weak cash conversion over three years: Three-year cumulative CFO/EBITDA is 0.07: profits convert poorly into cash.", "page": null, "quote": "computed value 0.07445"}, {"claim": "Negative operating cash flow despite profit: Operating cash flow is negative in the latest year while restated PAT is positive.", "page": null, "quote": "computed value -525"}, {"claim": "Revenue declined in latest year: Revenue fell 2% in the latest year.", "page": null, "quote": "computed value -0.02483"}]}, {"key": "valuation", "role": "valuation_analyst", "role_name": "Valuation analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1174.597859, "len": 0.022374, "dur": "0 s", "error": null, "summary": "Compute market cap and multiples at the band and compare with the RHP peer set.", "n_findings": 0, "findings": []}, {"key": "historical_analogs", "role": "historical_researcher", "role_name": "Historical researcher", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.105215, "len": 0.755429, "dur": "1 s", "error": null, "summary": "Find comparable past mainboard IPOs (sector, size, era) and their listing outcomes.", "n_findings": 0, "findings": []}, {"key": "base_rates", "role": "historical_researcher", "role_name": "Historical researcher", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.113313, "len": 1.632291, "dur": "2 s", "error": null, "summary": "Load historical listing-day base rates from the prediction service.", "n_findings": 0, "findings": []}, {"key": "subscription_demand", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": 0.127895, "len": 1.56043, "dur": "2 s", "error": "no subscription data recorded for this IPO (post-subscription inputs unavailable)", "summary": null, "n_findings": 0, "findings": []}, {"key": "prediction", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.74051, "len": 0.339705, "dur": "0 s", "error": null, "summary": "Run the prediction service (stages A/B/L) for this IPO.", "n_findings": 0, "findings": []}, {"key": "gmp_view", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": 2.206256, "len": 0.026639, "dur": "0 s", "error": "no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)", "summary": null, "n_findings": 0, "findings": []}, {"key": "allotment_ev", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": null, "len": null, "dur": "not started", "error": "dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)", "summary": null, "n_findings": 0, "findings": []}, {"key": "axis_assessment", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1174.672746, "len": 0.036761, "dur": "0 s", "error": null, "summary": "Rate business quality, valuation, governance and listing outlook with the versioned rule table.", "n_findings": 0, "findings": []}, {"key": "drhp_business", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 67.432245, "len": 92.275631, "dur": "1.5 min", "error": null, "summary": "Treat customer concentration, receivable build-up and negative FY2026 operating cash flow as the key business-quality watch items.", "n_findings": 7, "findings": [{"claim": "Top-ten customers contribute over 57% of revenue from operations; the top customer was 21.58% of revenue in the six months ended 30 Sep 2026 (28.40% in Fiscal 2024), and the top five were 58.13%.", "page": 34, "quote": "over 57% of our revenue from operations came from our top ten customers during the said period"}, {"claim": "Trade receivables rose to 57.21% of revenue from operations at 30 Sep 2026 (₹3,700.43 mn) from 19.53% in Fiscal 2025; the company discloses delayed realisation and a ₹46.03 mn bad-debt write-off in Fiscal 2024.", "page": 37, "quote": "our Company has faced instances of delayed realisation of trade receivables in the past, including write-off of bad debts"}, {"claim": "Operating cash flow was negative ₹525.01 mn in Fiscal 2026, driven by higher receivables (₹983.34 mn increase) and inventories (₹453.07 mn increase); the company attributes this to export sales, including to the USA, with longer credit and transit periods.", "page": 37, "quote": "Our Company recorded negative cash flows from operating activities of ₹ 525.01 million in Fiscal 2026"}, {"claim": "Energy end-use accounts for ~83% of revenue; revenue booked through public-sector tenders fell from 40.93% of revenue in Fiscal 2024 to 12.70% in Fiscal 2026 and 17.57% in the six months to 30 Sep 2026, while exports rose to 66.93% in H1 FY27. Customers include state/central electricity companies and EPC contractors.", "page": 260, "quote": "state and central electricity companies, EPC contractors and renewable energy IPP"}, {"claim": "Aluminium and copper prices are LME-linked and procurement is generally back-to-back with customer orders, which is the stated mitigation; the company also warns it may be unable to pass on increases, and trades raw materials (2.81%-11.97% of revenue).", "page": 46, "quote": "Aluminium and copper prices are based on LME rates, and raw material procurement is generally on a back-to-back basis with customer orders to limit exposure to price volatility."}]}, {"key": "drhp_risk_factors", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 162.882834, "len": 98.64615, "dur": "1.6 min", "error": null, "summary": "Weight the auditor emphasis-of-matter items, negative FY2026 operating cash flow and receivable build-up in governance and quality assessments.", "n_findings": 10, "findings": [{"claim": "Statutory auditors included emphasis-of-matter paragraphs in all four reporting periods, covering a US IEEPA duty refund claim (₹52.40 mn), a ₹46.03 mn write-off of foreign trade receivables for which RBI permission is still being sought, written-off old foreign supplier advances of ₹7.01 mn and balances pending confi…", "page": 40, "quote": "Our Statutory Auditors have included the following emphasis of matters in their audit reports"}, {"claim": "Operating cash flow was negative ₹525.01 mn in Fiscal 2026, a risk the issuer says has already materialised and may recur.", "page": 37, "quote": "Our Company recorded negative cash flows from operating activities of ₹ 525.01 million in Fiscal 2026"}, {"claim": "Trade receivables were 57.21% of revenue at 30 Sep 2026 (19.53% in Fiscal 2025) and the issuer notes delayed realisation and a bad-debt write-off in the past.", "page": 37, "quote": "our Company has faced instances of delayed realisation of trade receivables in the past, including write-off of bad debts"}, {"claim": "Customer concentration: top ten customers were over 57% of revenue from operations.", "page": 34, "quote": "over 57% of our revenue from operations came from our top ten customers during the said period"}, {"claim": "Corporate records are untraceable for multiple historical RoC forms (annual returns 1971-1998 etc.); the company has informed the RoC and the RHP says no action had been initiated as of the RHP date, but penalties cannot be ruled out.", "page": 44, "quote": "We have not been able to trace challans of certain regulatory filings made in the past and certain statutory forms of our Company"}]}, {"key": "drhp_objects", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 263.301638, "len": 102.621068, "dur": "1.7 min", "error": null, "summary": "Flag that the new-project object substantially repays the Yes Bank bridge loan, and that the OFS sellers are promoter-group relatives with near-nil acquisition cost.", "n_findings": 7, "findings": [{"claim": "Net Proceeds allocation: ₹1,787.35 mn for the new project and ₹480.00 mn for debt repayment/prepayment; general corporate purposes amount is not yet fixed (blank in the RHP, capped at 25% of Gross Proceeds).", "page": 122, "quote": "Funding capital expenditure requirements for setting up a new project"}, {"claim": "₹1,088.80 mn of the project cost was already paid from a Yes Bank term loan (the 'Bridge Loan', ₹1,400.00 mn sanctioned) and proceeds will repay that loan, so a majority of the project object funds repayment of recent borrowing rather than new spend; only ₹698.55 mn is yet to be deployed.", "page": 135, "quote": "The funds utilised from the Bridge Loan"}, {"claim": "The Bridge Loan is secured partly by personal guarantees of Surendra Talera and Manak Chand Talera, who are also OFS sellers (see OFS finding).", "page": 136, "quote": "Personal guarantees of Surendra Talera and Manak Chand Talera"}, {"claim": "The project cost is not independently appraised and ₹243.99 mn (18.68% of plant and machinery cost) has no final orders or definitive agreements; the TEV report is by D&B and COD is stated as March 31, 2027.", "page": 123, "quote": "These funding requirements or deployments have not been appraised by any bank or financial institution."}, {"claim": "Up to ₹480.00 mn will repay or prepay borrowings out of total indebtedness of ₹4,857.71 mn at 30 Nov 2026; the RHP states there are no delays, defaults or restructuring on the loans to be repaid.", "page": 138, "quote": "will not exceed ₹ 480.00 million"}]}, {"key": "drhp_rpt", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 368.159607, "len": 45.244891, "dur": "45 s", "error": null, "summary": "Treat promoter-family loan cycling and rent/interest payments as moderate governance watch items; no related-party trading revenue identified.", "n_findings": 6, "findings": [{"claim": "Related-party transactions disclosed are limited to remuneration, salary, interest, rent, PF, sitting fees and loans with promoters, relatives and KMP; no related-party trade (sales/purchases) is shown in the summary.", "page": 84, "quote": "A summary of related party transactions as per the requirements under Ind AS 24"}, {"claim": "Promoter-family loans taken were material in FY2025 and FY2026: Manak Chand Talera ₹88.51 mn (FY2025) and ₹76.00 mn (FY2026) and Surendra Kumar Talera ₹52.50 mn (FY2025) and ₹87.55 mn (FY2026), each 0.8%-1.4% of revenue from operations.", "page": 86, "quote": "Shri Manak Chand Talera Relative of Key Management Personnel - - 76.00 1.24 88.51 1.40 17.00 0.35"}, {"claim": "Loan repayments to promoter-family members were large in FY2026 (Manak Chand Talera ₹124.36 mn, 2.02% of revenue; Surendra Kumar Talera ₹129.75 mn, 2.11%), indicating that unsecured family funding was being cycled through the business ahead of the IPO; the RHP does not state outstanding balances in the summary (opinio…", "page": 87, "quote": "Shri Manak Chand Talera Relative of Key Management Personnel 4.75 0.07 124.36 2.02 96.20 1.53 22.04 0.45"}, {"claim": "Directors' remuneration to Manak Chand Talera and Surendra Talera was ₹12.9 mn each in FY2025 (0.2% of revenue) and nil afterwards; Puneet Talera and Gaurav Talera (promoters) draw ₹6 mn each in H1 FY27.", "page": 84, "quote": "Shri Puneet Talera Key Management Personnel 6 0.09 6 0.10 - - - -"}, {"claim": "The RHP states all related-party transactions were on an arm's length basis; this is the issuer's assertion and is not independently verified.", "page": 44, "quote": "All such transactions have been conducted on an arm’s length basis, in accordance with the Companies Act and other applicable regulations."}]}, {"key": "drhp_litigation", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 414.632905, "len": 38.701327, "dur": "39 s", "error": null, "summary": "Litigation profile is light; the DRI RoDTEP inquiry and the long-pending RRVPNL arbitration challenge are the only items worth monitoring. Promoter litigation is nil per the RHP.", "n_findings": 6, "findings": [{"claim": "No outstanding criminal proceedings, regulatory actions, other material litigation or SEBI/stock-exchange disciplinary action are disclosed against the Promoters.", "page": 439, "quote": "As on the date of this Red Herring Prospectus, there are no criminal litigations against our Promoters."}, {"claim": "The DRI (Indore Zonal Unit) summoned the company in October 2026 over eligibility for RoDTEP benefits on DFIA exports; the company paid ₹0.59 mn under protest, disputes ineligibility, and undertook not to use a further ₹2.41 mn of RoDTEP credits. The matter is pending.", "page": 438, "quote": "our Company paid ₹0.59 million under protest"}, {"claim": "Rajasthan Rajya Vidyut Prasaran Nigam (successor to RSEB) is challenging, before the Rajasthan High Court, an arbitral award of 2004 in the company's favour over alleged excess payment of USD 151,214.68; the District Judge upheld the award in 2013 and the matter is listed for hearing on January 17, 2027.", "page": 438, "quote": "alleged excess payments of USD 151,214.68"}, {"claim": "Tax proceedings against the company: two direct tax cases involving ₹36.48 mn and two indirect tax cases involving ₹0.10 mn (one service-tax dispute over a Power Grid contract now before the Supreme Court); none against promoters or directors.", "page": 441, "quote": "Direct tax* 2 36.48"}, {"claim": "The summary table shows one material civil matter against the company aggregating ₹36.62 mn and one by the company aggregating ₹0.65 mn; the company states its survival does not depend on any pending litigation.", "page": 56, "quote": "the litigations involving our Company are not so major that our survival is dependent on the outcome of any such pending litigation"}]}, {"key": "drhp_governance", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 454.490735, "len": 66.519957, "dur": "1.1 min", "error": null, "summary": "Note the 11 Dec 2026 promoter secondary sales to funds at ₹106 and the nil-cost promoter holdings when assessing valuation and governance axes.", "n_findings": 7, "findings": [{"claim": "On December 11, 2026 the promoters (Puneet Talera and Gaurav Talera) transferred shares for cash at ₹106 per share to ValueQuest India G.I.F.T. Fund, VQ FasterCap Fund II, Malabar India Fund Limited and Malabar Evergreen Fund; these funds together hold 13,207,548 shares (7.00%) pre-Offer. This is a secondary transacti…", "page": 153, "quote": "Cash 5 106 1.75 350.00"}, {"claim": "The promoters acquired shares in the last three years only by gift or transmission (acquisition cost nil), and the four OFS sellers' average cost ranges from nil to ₹0.05 per share; the promoters' cost of acquisition is Nil.", "page": 117, "quote": "have acquired Equity Shares through share transfers by way of gift and transmission, the cost of acquisition of which is nil"}, {"claim": "The board has six directors: one Managing Director, two Whole-Time Directors and three Independent Directors (one woman). The two promoters are executive directors and Puneet Talera has been a director only since September 11, 2025.", "page": 302, "quote": "one (1) Managing Director, two (2) Whole-Time Directors and three (3) Independent Directors"}, {"claim": "Key managerial turnover: the Company Secretary resigned on September 6, 2025 and a replacement was appointed on September 7, 2025; a CFO was appointed on April 1, 2025; the DGM Production resigned on November 4, 2025.", "page": 319, "quote": "Resignation on account of personal reasons"}, {"claim": "The statutory auditor changed on September 30, 2024: Vikas Jain & Associates was appointed for five fiscals on completion of Kalani & Company's tenure, so this is a scheduled rotation rather than a resignation.", "page": 92, "quote": "Cessation of the term of statutory auditor on account of completion of tenure of appointment."}]}, {"key": "financial_interpretation", "role": "financial_analyst", "role_name": "Financial analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 71.550208, "len": 162.989697, "dur": "2.7 min", "error": null, "summary": "Treat working capital/cash conversion and currency-driven profit as the key financial concerns for risk_scenarios and synthesis; note platform ratios are empty so numeric ratio claims must cite RHP/MD&A figures only. Consider re-running financial_extract for the P&L and cash-flow statements if the…", "n_findings": 16, "findings": [{"claim": "MD&A: revenue from operations fell 2.48% in Fiscal 2026 (₹ 6,304.24 mn to ₹ 6,147.69 mn); management attributes the fall to lower trading activity and, in Q4, weaker market conditions from geopolitical developments, partly offset by EPC sales and higher export sales. Manufacturing activity was flat (down ₹ 2.36 mn).", "page": 421, "quote": "Our revenue from operations decreased by 2.48% from ₹ 6,304.24 million in Fiscal 2025 to ₹ 6,147.69 million in Fiscal 2026, a decrease of ₹ 156.55 million."}, {"claim": "MD&A: Fiscal 2025 revenue grew 29.25% (₹ 4,877.51 mn to ₹ 6,304.24 mn), driven by manufacturing and trading activity; Fiscal 2026 therefore marked a reversal of that growth, and the 12.27% Fiscal 2024-26 revenue CAGR in the KPI table reflects the Fiscal 2025 step-up rather than steady growth.", "page": 423, "quote": "Our revenue from operations increased by 29.25% from ₹ 4,877.51 million in Fiscal 2024 to ₹ 6,304.24 million in Fiscal 2025"}, {"claim": "Company-reported EBITDA margin rose each period (7.03% Fiscal 2024, 8.51% Fiscal 2025, 9.27% Fiscal 2026, 10.42% for the six months to 30 Sep 2026), while PAT margin (on total income) was lower in Fiscal 2026 (4.62%) than Fiscal 2024 (5.30%) and recovered to 6.73% in the six months. EBITDA CAGR (28.91%) far exceeds PA…", "page": 397, "quote": "EBITDA Margin(3) % 10.42 9.27 8.51 7.03"}, {"claim": "Inference (not stated by management): the gap between EBITDA growth and PAT growth is consistent with (a) the Fiscal 2024 base including a ₹ 98.26 mn profit on sale of property, plant and equipment booked in other income, which EBITDA excludes but PAT includes, and (b) finance costs rising 15.13% in Fiscal 2025 and 26…", "page": 423, "quote": "non-recurrence in Fiscal 2025 of a profit of ₹ 98.26 million from the sale of property, plant and equipment in Fiscal 2024"}, {"claim": "Profit quality: Fiscal 2026 profit before tax rose only 1.03% (₹ 398.37 mn to ₹ 402.46 mn) and management attributes that rise to higher other income, primarily exchange-rate gains, despite lower revenue. For the six months to 30 Sep 2026 other income of ₹ 102.61 mn included ₹ 92.49 mn from exchange rate variation, ag…", "page": 422, "quote": "an increase of ₹ 4.09 million on account of increase in other income, primarily exchange rate variation which does not entail any corresponding attributable costs"}]}, {"key": "industry_analysis", "role": "industry_analyst", "role_name": "Industry analyst", "model": "claude-code-session/haiku", "status": "succeeded", "cls": "ok", "start": 71.851144, "len": 71.235357, "dur": "1.2 min", "error": null, "summary": "Use the RHP industry section only as attributed, issuer-commissioned context. Confirm capex and cable-demand figures from Ministry of Power or CEA sources before relying on them.", "n_findings": 4, "findings": [{"claim": "The RHP industry section says the F&S report was commissioned and paid for by the company. Its statements are therefore issuer-commissioned reported claims. F&S is described as independent.", "page": 160, "quote": "commissioned and paid for by our Company"}, {"claim": "A news item reports India's power transmission sector eyeing about Rs 9 trillion of capex by 2032. Other coverage gives different totals (one cites about Rs 7.93 trillion), so the size is not settled.", "page": null, "quote": "India's Power Transmission Sector Eyes Rs 9 Trillion Capex by 2032"}, {"claim": "A news item reports India added 113,013 MVA of grid transformation capacity in FY26, meeting about 90% of the CEA target. This supports the transmission-demand thesis but is a reported figure.", "page": null, "quote": "India Adds 113,013 MVA Grid Transformation Capacity In FY26; Meets 90% Of CEA Target"}, {"claim": "A news item reports government ramping up transmission infrastructure construction to meet green energy demand. No figures are taken from this item.", "page": null, "quote": "Govt Ramps Up Transmission Infra Construction to Meet India's Growing Green Energy Demand"}]}, {"key": "news_scan", "role": "news_analyst", "role_name": "News analyst", "model": "claude-code-session/haiku", "status": "succeeded", "cls": "ok", "start": 70.9887, "len": 59.170757, "dur": "59 s", "error": null, "summary": "Treat the tax and DRI items as reported claims needing exchange-filing or RHP confirmation. Do not use GMP figures as prices.", "n_findings": 4, "findings": [{"claim": "A market-pulse report says the company disclosed two direct-tax cases involving Rs 3.65 crore in aggregate. This is reported, not verified against exchange filings.", "page": null, "quote": "involving Rs 3.65 crore in aggregate"}, {"claim": "The same report covers a Directorate of Revenue Intelligence inquiry into RoDTEP export-benefit claims. The report presents the company's defence as its own stated position, not a DRI decision.", "page": null, "quote": "a Directorate of Revenue Intelligence inquiry into RoDTEP export-benefit claims"}, {"claim": "An aggregator states that no grey market premium has been quoted for the issue yet. Grey-market figures are unofficial and are not listing forecasts.", "page": null, "quote": "No grey market premium has been quoted for the issue yet"}, {"claim": "A dealroom headline, undated, reports a pre-IPO raise for Oswal Cables. The amount and valuation are as stated in the headline only.", "page": null, "quote": "181187 oswal cables raises 15 1m pre ipo at 248m valuation"}]}, {"key": "valuation_narrative", "role": "valuation_analyst", "role_name": "Valuation analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 240.493414, "len": 137.44608, "dur": "2.3 min", "error": null, "summary": "Treat valuation as unverified until the price is final; once the band is entered with post-issue shares, re-run the valuation engine. Note the 11 Dec 2026 secondary transfers at ₹ 106 and the sharp leverage gap versus peers.", "n_findings": 10, "findings": [{"claim": "The platform's valuation engine produced no multiples: the post-issue share count is unknown so market capitalisation and every price-based multiple (P/E, EV/EBITDA, EV/sales, PEG) are null, PAT and EBITDA were not available to it, and no peer set was extracted (0 peers). The price band it used, 100.0 to 106.0, is ope…", "page": null, "quote": null}, {"claim": "The RHP leaves the price band and every price-linked valuation figure blank: P/E at the floor and cap price for Fiscal 2026, 2025 and 2024 and post-offer NAV are shown as [●] and marked 'To be updated on finalisation of the Price Band'. The issuer's explanation of the offer price against KPIs and WACA is also blank. T…", "page": 146, "quote": "Based on Basic/Diluted EPS for Fiscal 2026 [●] [●]"}, {"claim": "Earnings per share on the RHP basis are modest and flat: basic and diluted EPS ₹ 1.53 (Fiscal 2026), ₹ 1.58 (Fiscal 2025) and ₹ 1.41 (Fiscal 2024), weighted average ₹ 1.53; ₹ 2.34 for the six months to 30 Sep 2026, which is not annualised and excluded from the weighted average. Net asset value per share was ₹ 9.62 at…", "page": 146, "quote": "Financial Year ended March 31, 2026 1.53 3 Financial Year ended March 31, 2025 1.58 2 Financial Year ended March 31, 2024 1.41 1 Weighted Average 1.53"}, {"claim": "Listed-peer P/E per the RHP (closing prices on 17 Dec 2026 over Fiscal 2026 diluted EPS): highest 63.80 (Apar Industries), lowest 19.37 (Dynamic Cables), average 36.15. Diamond Power Infrastructure (P/E 140.10) is excluded by the issuer as an outlier, a choice that lowers the peer average. Peers are far larger by reve…", "page": 147, "quote": "Highest 63.80 Apar Industries Limited Lowest 19.37 Dynamic Cables Limited Average 36.15"}, {"claim": "Inference, not a computed figure: if the reported ₹100-106 band (operator-entered from news, not in the RHP) is set against the RHP Fiscal 2026 EPS of ₹ 1.53, the implied trailing P/E would appear to sit above the peer-group average and even above the highest listed-peer P/E; this needs to be confirmed by the valuatio…", "page": 146, "quote": "Financial Year ended March 31, 2026 1.53 3 Financial Year ended March 31, 2025 1.58 2 Financial Year ended March 31, 2024 1.41 1 Weighted Average 1.53"}]}, {"key": "risk_scenarios", "role": "risk_analyst", "role_name": "Risk analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 876.370759, "len": 126.981099, "dur": "2.1 min", "error": null, "summary": "Synthesis should weight scenarios 1-5, all RHP-evidenced and rated high materiality, and state plainly that the code red-flag engine is empty only because inputs were not extracted. Several high-materiality red_flag findings already exist in drhp_business and drhp_risk_factors (receivables 57.21% o…", "n_findings": 11, "findings": [{"claim": "Scenario 1, working-capital and cash-conversion stress (most evidenced). Trigger: slower collections or longer credit/transit on US and other export sales, or a stock build that is not sold through. Transmission: receivables rose from ₹ 1,231.12 mn (Mar 2025) to ₹ 3,700.43 mn (Sep 2026), operating cash flow was ₹ (525…", "page": 37, "quote": "The increase in trade receivables and inventories was on account of higher export sales, including to customers in the USA, with longer credit and transit periods"}, {"claim": "Scenario 2, loss or repricing of a large customer. The ten largest customers were 78.78% of revenue from operations in the six months to 30 Sep 2026 (top customer 21.58%) versus 57.80% in Fiscal 2026, and the issuer states it typically has no continuing agreements and relies on open purchase orders. A cancellation, de…", "page": 399, "quote": "Top ten customers 5,095.78 78.78 3,553.35 57.80 4,291.23 68.07 3,440.45 70.54"}, {"claim": "Scenario 3, US tariff / trade-policy and geopolitical shock. North America was 71.34% of export revenue in the six months to Sep 2026 (45.38% in Fiscal 2026, 2.91% in Fiscal 2025). Fiscal 2026 revenue already fell with management citing weaker Q4 market conditions from geopolitical developments, and auditors flagged a…", "page": 394, "quote": "North America has emerged as our largest export market, accounting for 71.34% of export revenue (₹ 3,088.53 Mn) during the six months ended September 30, 2026"}, {"claim": "Scenario 4, project execution and use-of-proceeds risk. Up to ₹ 1,787.35 mn of Net Proceeds is for the Proposed Project (Jaipur Unit - II), expected to reach commercial operation by end of Fiscal 2027; capacity use depends on securing orders, and vendor agreements are not definitive. The Yes Bank bridge loan used for…", "page": 41, "quote": "Our Company proposes to utilise up to ₹ 1,787.35 million from the Net Proceeds towards setting up a new project to enhance existing manufacturing capacities and manufacture new products."}, {"claim": "Scenario 5, leverage and rate/refinancing stress. Financial indebtedness was ₹ 4,857.71 mn at 30 Nov 2026 (the RHP's fund-based borrowings figure at 30 Sep 2026 was ₹ 3,141.34 mn; the two are on different dates and bases and the RHP does not reconcile them), only up to ₹ 480.00 mn of proceeds will repay debt, finance…", "page": 49, "quote": "As of November 30, 2026 our financial indebtedness was ₹ 4,857.71 million."}]}, {"key": "quant_explanation", "role": "quant_analyst", "role_name": "Quant analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 243.118404, "len": 25.949539, "dur": "26 s", "error": null, "summary": "Present the prediction as base rates only (Stage A, gate failed) with no point forecast; do not state a probability as a forecast for this IPO.", "n_findings": 6, "findings": [{"claim": "Stage A (pre-subscription) only: the platform shows base rates and analogues, not a forecast for this IPO. Its evidence status is 'insufficient' and no point forecast is shown (point_forecast_shown is false), because no model has beaten historical base rates before subscription data exists.", "page": null, "quote": null}, {"claim": "The Stage A model gate failed: CRPS skill CI lower bound -0.057 and Brier skill (gain > 0) CI lower bound -0.177, both required to be above 0. The numbers shown therefore describe how a trailing window of past mainboard IPOs behaved, and should not be read as a prediction for Oswal Cables.", "page": null, "quote": null}, {"claim": "Reference distribution (trailing window of 95 mainboard IPOs listed 2021-12-31 to 2023-12-29): probability of a listing loss 0.2135, gain above 0 of 0.7448, above 10% of 0.474, above 20% of 0.349 and above 30% of 0.276 (fractions as reported). Quantiles of listing gain: q10 -0.059, q25 0.0, q50 0.0957, q75 0.3254, q90…", "page": null, "quote": null}, {"claim": "Long-run base rates (418 mainboard IPOs, 2009-03-02 to 2023-12-29, Ghosh et al. 2024, third-party data): mean listing gain 0.1661, median 0.0493, share opening above issue price 0.6914 and share opening at issue price 0.067 (fractions). The mean sits well above the median, showing that a minority of large listing gain…", "page": null, "quote": null}, {"claim": "The nearest-sector analogues (10 Producer Manufacturing IPOs similar by size and recency) had a median listing gain of 0.052147 and 0.7 of them listed above issue price; individual outcomes ranged from Precision Camshafts at -0.112903 and Garden Reach Shipbuilders & Engineers at -0.131356 to Aeroflex Industries at 0.7…", "page": null, "quote": null}]}, {"key": "verify", "role": "independent_reviewer", "role_name": "Independent reviewer", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1174.722264, "len": 0.128842, "dur": "0 s", "error": null, "summary": "Quote-match every cited passage, recompute calculations and flag numbers that disagree.", "n_findings": 0, "findings": []}, {"key": "synthesis", "role": "orchestrator", "role_name": "Orchestrator", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 1009.594322, "len": 48.764052, "dur": "49 s", "error": null, "summary": "Independent review is warranted: several high-materiality red_flag findings (receivables as a share of revenue, negative Fiscal 2026 operating cash flow) exist while the code red-flag engine and axis table are empty due to missing inputs.", "n_findings": 7, "findings": [{"claim": "Business quality (qualitative, from the RHP): a long-established integrated conductor and cable maker with a diversified energy-sector customer base, but revenue from operations fell 2.48% in Fiscal 2026 after rising 29.25% in Fiscal 2025 (financial_interpretation), and the ten largest customers were 78.78% of revenue…", "page": 421, "quote": "Our revenue from operations decreased by 2.48% from ₹ 6,304.24 million in Fiscal 2025 to ₹ 6,147.69 million in Fiscal 2026, a decrease of ₹ 156.55 million."}, {"claim": "The principal financial tension is cash conversion: Fiscal 2026 operating cash flow was ₹ (525.01) mn and six-month operating cash flow ₹ 70.98 mn, while trade receivables rose to ₹ 3,700.43 mn at 30 Sep 2026; management attributes the build to export sales (including the USA) with longer credit and transit periods, a…", "page": 37, "quote": "The increase in trade receivables and inventories was on account of higher export sales, including to customers in the USA, with longer credit and transit periods"}, {"claim": "Reported profit growth relies partly on currency gains: the six-month other income of ₹ 102.61 mn included ₹ 92.49 mn from exchange rate variation, and the Fiscal 2026 rise in pre-tax profit was attributed to exchange gains (financial_interpretation). Management-defined EBITDA margin rose to 10.42% but PAT CAGR was 4.…", "page": 419, "quote": "income due to exchange rate variation of ₹ 92.49 million"}, {"claim": "Valuation cannot be rated: the platform's valuation engine produced no multiples (no post-issue share count, no PAT or EBITDA inputs, no peers extracted) and the RHP's own price-linked figures are blank pending the final price band (valuation, valuation_narrative). Reference points only: RHP Fiscal 2026 EPS ₹ 1.53 and…", "page": 146, "quote": "Based on Basic/Diluted EPS for Fiscal 2026 [●] [●]"}, {"claim": "Governance/forensics (RHP): auditors' emphasis of matter in all four reporting periods, a pending DRI RoDTEP inquiry, untraceable historical RoC filings and promoter-group renewable-energy entities without a non-compete are disclosed. On 11 Dec 2026 six secondary transfers were made at ₹ 106 and the offer includes an…", "page": 40, "quote": "The Holding Company is in process of getting permission from RBI for writing off such unrealized export bills from the EDPMS list."}]}, {"key": "independent_review", "role": "independent_reviewer", "role_name": "Independent reviewer", "model": "claude-code-session/opus@low", "status": "succeeded", "cls": "ok", "start": 1192.862701, "len": 39.774732, "dur": "40 s", "error": null, "summary": "Keep the high-materiality cash-flow, receivables, concentration and bridge-loan items prominent. Do not let the 'adequate' rating soften them. Re-run the listing view once subscription data and the price notice are available.", "n_findings": 6, "findings": [{"claim": "Operating cash flow is materially negative against positive profit; the synthesis should not treat FY26 earnings as cash-backed. The RHP's US export credit/transit explanation is management's explanation, not a demonstrated temporary effect.", "page": 37, "quote": "Our Company recorded negative cash flows from operating activities of ₹ 525.01 million in Fiscal 2026,"}, {"claim": "Receivables build-up (57.21% of revenue at 30 Sep 2026 per engine) is attributed to longer credit periods on US exports; this links working-capital, concentration and collection risk and should not be understated.", "page": 37, "quote": "with longer credit and transit periods, and higher inventory of raw materials and finished goods to execute"}, {"claim": "₹1,088.80 mn of the project object repays a Yes Bank bridge loan already spent; this part of the fresh issue funds no new capacity.", "page": 124, "quote": "2026, we have already paid ₹ 219.80 million out of our internal accruals and ₹ 1,088.80 million from the Bridge"}, {"claim": "Pre-IPO promoter secondary transfers at ₹106 in cash (the reported band top) give early buyers parity with IPO investors; combined with nil-to-₹0.05-cost OFS sellers, insiders monetise while the fresh issue retires debt. Not verified here: the exact 7% and date.", "page": 153, "quote": "106"}, {"claim": "Any LLM-task statement that the P&L or cash-flow statements were missing is outdated: the recomputed engines now hold them and rate business quality adequate (0.467). Note that 'adequate' sits alongside negative CFO, falling FY26 revenue (₹6,147.69 mn vs ₹6,304.24 mn), top-10 customers >57%, order book 'NA' and tender…", "page": null, "quote": null}]}, {"key": "assemble_report", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1239.697095, "len": 0.527696, "dur": "1 s", "error": null, "summary": "Build the 16-section report from task results; sections without results say why.", "n_findings": 0, "findings": []}]}, "report_ready": true, "state": "Finished (partial). Generated 2026-12-24 14:21 UTC."}</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const h=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const pc=(x,d)=>x==null?'n/a':(x*100).toFixed(d||0)+'%';
+const sp=(x,d)=>x==null?'n/a':(x>=0?'+':'−')+Math.abs(x*100).toFixed(d==null?1:d)+'%';
+const cr=x=>x==null?'n/a':'₹'+Math.round(x).toLocaleString('en-IN')+' cr';
+function empty(txt){return h('p','na',txt)}
+function bar(label,value,lo,hi,cls,valTxt,note){
+  const r=h('div','brow'),l=h('span','blab',label);if(note)l.append(h('span','note',note));r.append(l);
+  if(value==null){r.append(h('span','na','not available'));return r}
+  const span=(hi-lo)||1,z=(0-lo)/span*100,v=(value-lo)/span*100;
+  const a=Math.max(0,Math.min(100,Math.min(z,v))),b=Math.max(0,Math.min(100,Math.max(z,v)));
+  const t=h('span','track'),zr=h('span','zero');zr.style.left=z+'%';
+  const f=h('span','fill '+cls);f.style.left=a+'%';f.style.width=Math.max(b-a,0.8)+'%';
+  t.append(zr,f);r.append(t,h('span','val',valTxt));return r}
+function rows(parent,arr){for(const x of arr)parent.append(x)}
+
+/* ---------- hero ---------- */
+function fillHero(){const p=$('prospect');p.textContent=D.hero.prospect;p.className='chip big '+({positive:'positive',mixed:'mixed',negative:'negative'}[D.hero.prospect]||'mute')}
+
+/* ---------- overview ---------- */
+function overview(){
+  const o=D.overview,root=$('ov');root.replaceChildren();
+  const g=h('div','grid'),c1=h('div','card'),c2=h('div','card');
+  c1.append(h('h2',null,'Top red flags'));
+  if(!o.flags_ran)c1.append(empty('Red-flag rules did not run.'));
+  else if(!o.flags.length)c1.append(empty('No red flags triggered.'));
+  for(const f of o.flags){const d=h('div','flag');d.append(h('span','chip '+(f.severity==='critical'||f.severity==='concern'?'bad':'warn'),f.severity||'n/a'),h('b',null,f.title||'n/a'),h('br'),h('span','small',f.detail||''));c1.append(d)}
+  if(o.flags_ran)c1.append(h('p','small',o.flags_total+' triggered in total.'));
+  c2.append(h('h2',null,'Axis ratings'));
+  if(!o.axes.length)c2.append(empty('Axis assessment did not run.'));
+  for(const a of o.axes)c2.append(bar(a.label,a.value,0,1,{strong:'ok',adequate:'warn',weak:'bad'}[a.tag]||'mute',a.value==null?'n/a':a.value.toFixed(2),a.tag));
+  g.append(c1,c2);
+  const c3=h('div','card'),fg=h('div','figs');c3.append(h('h2',null,'Key figures'));
+  if(!o.figs.length)c3.append(empty('No issue figures stored.'));
+  for(const f of o.figs){const d=h('div','fig');d.append(h('span',null,f[0]),h('b',null,f[1]));fg.append(d)}
+  c3.append(fg);
+  const c4=h('div','card');c4.append(h('h2',null,'Status'));
+  c4.append(h('p',null,(o.open?'In progress':'Finished')+' ('+o.run_status+')'),h('p','small',o.state));
+  root.append(g,c3,c4)}
+
+/* ---------- charts ---------- */
+function hist(root){
+  const C=D.charts,card=h('div','card');card.append(h('h2',null,'Listing-gain distribution'));
+  if(!C.dist.length){card.append(empty('No distribution stored.'));root.append(card);return}
+  const top=Math.max(...C.dist.map(d=>d.prob||0))||1,ro=h('p','readout','Tap or hover a bar to see its value.');ro.setAttribute('aria-live','polite');
+  const wrap=h('div','hist'),n=C.dist.length,step=Math.max(1,Math.ceil(n/6));
+  C.dist.forEach((d,i)=>{
+    const b=h('button','hcol'),m=h('span','hbar '+((d.gain||0)>0?'ok':(d.gain||0)<0?'bad':'mute'));
+    m.style.height=((d.prob||0)/top*100).toFixed(1)+'%';b.append(m);
+    if(i%step===0||i===n-1)b.append(h('span','hx',sp(d.gain,0)));
+    const msg='Opening gain around '+sp(d.gain)+': '+pc(d.prob,1)+' of the distribution';
+    b.setAttribute('aria-label',msg);b.setAttribute('aria-pressed','false');
+    const pick=()=>{ro.textContent=msg;for(const x of wrap.children)x.setAttribute('aria-pressed',x===b?'true':'false')};
+    b.addEventListener('click',pick);b.addEventListener('mouseenter',pick);b.addEventListener('focus',pick);
+    wrap.append(b)});
+  card.append(ro,wrap);
+  const q=Object.entries(C.quant).map(k=>k[0]+' '+sp(k[1],0)).join(' · ');
+  if(q)card.append(h('p','small','Quantiles of listing-day open vs issue price: '+q));
+  if(C.method)card.append(h('p','small','Stage '+C.stage+': '+C.method));
+  root.append(card)}
+function ladder(root){
+  const card=h('div','card');card.append(h('h2',null,'Probability ladder'));
+  if(!D.charts.ladder.length)card.append(empty('No probabilities stored.'));
+  for(const r of D.charts.ladder)card.append(bar(r.label,r.value,0,1,r.cls,pc(r.value)));
+  root.append(card)}
+function fin(root){
+  const card=h('div','card');card.append(h('h2',null,'Financials (₹ crore, offer document)'));
+  const S=D.charts.fin;if(!S.length){card.append(empty('No annual financial lines were extracted.'));root.append(card);return}
+  const seg=h('div','seg'),out=h('div');seg.setAttribute('role','group');seg.setAttribute('aria-label','Financial series');
+  const draw=i=>{
+    out.replaceChildren();const s=S[i],vals=s.points.map(p=>p.value).filter(x=>x!=null);
+    const lo=Math.min(0,...vals),hi=Math.max(0.01,...vals);
+    for(const p of s.points)out.append(bar(p.period,p.value,lo,hi,(p.value||0)>=0?'ok':'bad',cr(p.value),p.page?'RHP p.'+p.page:null));
+    [...seg.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'))};
+  S.forEach((s,i)=>{const b=h('button',null,s.label);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>draw(i));seg.append(b)});
+  card.append(seg,out,h('p','small','One series at a time, each on its own scale. Each bar names the page it was read from.'));draw(0);root.append(card)}
+function val(root){
+  const card=h('div','card');card.append(h('h2',null,'Valuation ranges at the price band'));
+  const V=D.charts.val;if(!V.length)card.append(empty('Valuation task did not produce multiples.'));
+  const mx=Math.max(0.01,...V.map(r=>Math.max(r.lo||0,r.hi||0)))*1.1;
+  for(const r of V){
+    const row=h('div','brow'),l=h('span','blab',r.label);row.append(l);
+    const t=h('span','track'),a=r.lo==null?r.hi:r.lo,b=r.hi==null?r.lo:r.hi,rg=h('span','rng');
+    rg.style.left=(Math.min(a,b)/mx*100)+'%';rg.style.width=Math.max(Math.abs(b-a)/mx*100,1.2)+'%';t.append(rg);
+    row.append(t,h('span','val',(r.lo==null?'n/a':r.lo.toFixed(1))+'× to '+(r.hi==null?'n/a':r.hi.toFixed(1))+'×'));card.append(row)}
+  if(V.length)card.append(h('p','small','Peers with comparable multiples in the database: '+(D.charts.peers==null?'n/a':D.charts.peers)+'.'));
+  root.append(card)}
+function analogs(root){
+  const card=h('div','card');card.append(h('h2',null,'Closest historical analogs'));
+  const A=D.charts.analogs;if(!A.length){card.append(empty('Historical analogs task did not run.'));root.append(card);return}
+  const lo=Math.min(0,...A.map(a=>a.gain||0)),hi=Math.max(0.01,...A.map(a=>a.gain||0)),box=h('div');
+  const draw=all=>{box.replaceChildren();(all?A:A.slice(0,5)).forEach(a=>box.append(bar(a.label,a.gain,lo,hi,(a.gain||0)>0?'ok':'bad',sp(a.gain),'similarity '+(a.sim==null?'n/a':a.sim.toFixed(2)))))};
+  draw(false);card.append(box);
+  if(A.length>5){let all=false;const m=h('button','more','Show all '+A.length);m.setAttribute('aria-expanded','false');
+    m.addEventListener('click',()=>{all=!all;draw(all);m.textContent=all?'Show top 5':'Show all '+A.length;m.setAttribute('aria-expanded',String(all))});card.append(m)}
+  const s=D.charts.analog_summary;if(s)card.append(h('p','small','Median open gain '+sp(s.median)+'; '+pc(s.share_above)+' opened above issue.'));
+  root.append(card)}
+function charts(){const r=$('ch');r.replaceChildren();const g=h('div','grid');hist(g);ladder(g);fin(g);val(g);r.append(g);analogs(r)}
+
+/* ---------- how it works ---------- */
+function pipeline(){
+  const root=$('pipe'),det=$('pdetail');root.replaceChildren();let sel=null;
+  const show=(n,btn)=>{
+    if(sel)sel.setAttribute('aria-pressed','false');sel=btn;btn.setAttribute('aria-pressed','true');
+    det.replaceChildren(h('h3',null,n.title),h('p',null,n.text));
+    const dl=h('dl','kv');for(const kv of n.stats){dl.append(h('dt',null,kv[0]),h('dd',null,kv[1]))}det.append(dl)};
+  D.pipeline.cols.forEach((c,i)=>{
+    if(i)root.append(h('div','arrow'));
+    const col=h('div','pcol');col.append(h('h3',null,c.title));
+    for(const n of c.nodes){const b=h('button','node');b.append(h('b',null,n.title),h('span',null,n.meta));b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>show(n,b));col.append(b)}
+    root.append(col)});
+  det.append(h('p','small','Select a box to see what it does and this run’s numbers.'))}
+
+/* ---------- agents ---------- */
+function agents(){
+  const A=D.agents,root=$('gantt'),det=$('gdetail');root.replaceChildren();let sel=null;
+  const ax=h('div','axis');ax.append(h('span',null,'first task start'),h('span',null,A.span_text));root.append(ax);
+  const show=(t,btn)=>{
+    if(sel)sel.setAttribute('aria-pressed','false');sel=btn;btn.setAttribute('aria-pressed','true');
+    det.replaceChildren(h('h3',null,t.key));
+    const dl=h('dl','kv');
+    for(const kv of [['Role',t.role_name],['Model',t.model],['Status',t.status],['Duration',t.dur],['Findings',t.n_findings]])dl.append(h('dt',null,kv[0]),h('dd',null,String(kv[1])));
+    det.append(dl);
+    if(t.error)det.append(h('p','small','Reason: '+t.error));
+    if(t.summary)det.append(h('p','small',t.summary));
+    for(const f of t.findings){const d=h('div','fl');d.append(h('span','small',f.claim||'n/a'));
+      d.append(h('span','note',f.page!=null?'page '+f.page:'no page'));
+      if(f.quote)d.append(h('q',null,'“'+f.quote+'”'));det.append(d)}
+    if(t.n_findings>t.findings.length)det.append(h('p','small','Showing '+t.findings.length+' of '+t.n_findings+' findings.'))};
+  for(const t of A.tasks){
+    const b=h('button','grow'),l=h('span','gl'),tr=h('span','track');
+    l.append(h('b',null,t.key),h('span','note',t.status+' · '+t.dur));
+    if(t.start!=null){const f=h('span','fill '+t.cls),a=Math.min(t.start/A.span*100,99.2);f.style.left=a+'%';f.style.width=Math.min(Math.max(t.len/A.span*100,0.8),100-a)+'%';tr.append(f)}
+    b.append(l,tr);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t.key+', '+t.status+', '+t.dur);
+    b.addEventListener('click',()=>show(t,b));root.append(b)}
+  det.append(h('p','small','Select a task to see its role, model, duration and findings.'))}
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('.tab')],panels=tabs.map(t=>$(t.getAttribute('aria-controls')));
+function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',ev=>{
+  const k=ev.key,n=tabs.length;let j=null;
+  if(k==='ArrowRight')j=(i+1)%n;else if(k==='ArrowLeft')j=(i+n-1)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;
+  if(j!=null){ev.preventDefault();select(j,true)}})});
+fillHero();overview();charts();pipeline();agents();select(0);
+}</script>
+</body></html>

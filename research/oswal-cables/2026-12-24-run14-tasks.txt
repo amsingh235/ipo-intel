@@ -1,0 +1,34 @@
+run 14 [external] status=partial ipo_id=453 report_id=16
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 74% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +65%).
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #453 (Oswal Cables Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #10 (549 pages)
+offer_terms                code  succeeded  10 offer-term fact(s)
+financial_extract          code  succeeded  72 financial line(s); 72 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 3 triggered, 4 passed, 12 not evaluated (missing inputs)
+valuation                  code  succeeded  0 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  Revenue split by end-use, geography, customer type; top-customer and top-supplier concentration; receivables; 
+drhp_risk_factors          llm   succeeded  Risk factor headings 1-58 reviewed; detailed text read for risks 1,4,5,9,10,14,15,23,24,26,31,32,54,57
+drhp_objects               llm   succeeded  Objects table, project cost split, Bridge Loan terms, repayment object, OFS sellers and WACA
+drhp_rpt                   llm   succeeded  Ind AS 24 RPT summary pp.84-87 reviewed; page 363 note layout garbled
+drhp_litigation            llm   succeeded  RHP litigation chapter pp.437-442 read in full for company, promoters, directors, subsidiary, KMP, tax and cre
+drhp_governance            llm   succeeded  Board composition, KMP changes, auditor change, promoter shareholding build-up, pre-IPO secondary transfers
+financial_interpretation   llm   succeeded  RHP MD&A (pdf pp 393-430): overview, KPIs, factors affecting results, results of operations for six months to 
+industry_analysis          llm   succeeded  RHP industry overview (document 10, page 160): issuer-commissioned F&S report, Dec 16, 2026.; Press coverage o
+news_scan                  llm   succeeded  Search for anchor investors: no confirmed anchor list found for this IPO.; Search for GMP: aggregators show no
+valuation_narrative        llm   succeeded  RHP Basis for Offer Price (pdf pp 146-154): EPS, P/E, RoNW, NAV, peer comparison, KPIs, WACA; RHP Objects of t
+risk_scenarios             llm   succeeded  Findings of drhp_business, drhp_risk_factors, drhp_objects, drhp_rpt, drhp_litigation, drhp_governance, financ
+quant_explanation          llm   succeeded  system://prediction stage A output; system://base_rates
+verify                     code  succeeded  3 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  Verified outputs of all 22 other tasks in run 14 (read from the run record); axis_assessment rule table (ax:v1
+independent_review         llm   succeeded  get_page 10 p37, p124, p153
+assemble_report            code  succeeded  report #16 v1

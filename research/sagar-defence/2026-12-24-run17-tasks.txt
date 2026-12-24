@@ -1,0 +1,34 @@
+run 17 [external] status=partial ipo_id=455 report_id=14
+Verdict: There is not enough verified evidence to rate this IPO's structure; my confidence of it opening positive is 76% (stage A base rate), and comparable IPOs typically gained about +10% on listing (80% range −6% to +60%).
+error: 3 task(s) skipped
+key                        exec  status     detail
+resolve_ipo                code  succeeded  IPO record #455 (Sagar Defence Engineering Limited)
+load_documents             code  succeeded  1 document(s); primary RHP #12 (542 pages)
+offer_terms                code  succeeded  11 offer-term fact(s)
+financial_extract          code  succeeded  56 financial line(s); 56 newly parsed
+ratios                     code  succeeded  22 ratio(s) computed
+red_flags                  code  succeeded  19 rule(s): 2 triggered, 5 passed, 12 not evaluated (missing inputs)
+valuation                  code  succeeded  0 of 12 metric(s) computed; 0 peer(s)
+historical_analogs         code  succeeded  431 candidate(s) scored; top 10 kept
+base_rates                 code  succeeded  historical listing base rates
+subscription_demand        code  skipped    no subscription data recorded for this IPO (post-subscription inputs unavailable)
+prediction                 code  succeeded  prediction stages available: A
+gmp_view                   code  skipped    no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)
+allotment_ev               code  skipped    dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs
+axis_assessment            code  succeeded  6 axis rating(s)
+drhp_business              llm   succeeded  customer concentration FY24-H1FY27; order book Mar-26 and Sep-26
+drhp_risk_factors          llm   succeeded  risk factors 1-99 headings; customer concentration
+drhp_objects               llm   succeeded  offer split; utilisation table and deployment schedule
+drhp_rpt                   llm   succeeded  Summary of Related Party Transactions (p70); Note 43 related party disclosures
+drhp_litigation            llm   succeeded  litigation tables I-VII; creditor dues table
+drhp_governance            llm   succeeded  board composition and committees; promoter shareholding
+financial_interpretation   llm   succeeded  MD&A results of operations, liquidity and cash flow narrative (RHP PDF pages 422-430, 434); KPI table with EBI
+industry_analysis          llm   succeeded  Reported procurement: largest-ever domestic drone buy under preparation (press).; ideaForge: listing premium 9
+news_scan                  llm   succeeded  Anchor book: reported Rs 1,508 crore (multiple outlets; 70 anchors and an allotment price of Rs 98 are reporte
+valuation_narrative        llm   succeeded  Basis for Offer Price: qualitative factors, EPS, RoNW, NAV, peer comparison table, KPI tables and peer KPIs, p
+risk_scenarios             llm   succeeded  Platform red flags and prediction outputs; Verified findings of drhp_business, drhp_risk_factors, drhp_objects
+quant_explanation          llm   succeeded  Prediction service stage A output, quantiles, probabilities, warnings, model gate; Base rates (418 IPOs) and h
+verify                     code  succeeded  2 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
+synthesis                  llm   succeeded  All verified task outputs: ratios, red_flags, valuation, prediction, base_rates, analogs, axis_assessment; drh
+independent_review         llm   succeeded  Re-read RHP pages 32, 425 and 539 (doc 12)
+assemble_report            code  succeeded  report #14 v1
