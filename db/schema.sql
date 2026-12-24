@@ -328,7 +328,7 @@ CREATE TABLE financial_line (
 	period_index INTEGER, 
 	consolidated BOOLEAN, 
 	statement VARCHAR(4), 
-	line_item VARCHAR(60) NOT NULL, 
+	line_item VARCHAR(200) NOT NULL, 
 	value FLOAT, 
 	unit VARCHAR(80) NOT NULL, 
 	page INTEGER, 

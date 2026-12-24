@@ -177,7 +177,7 @@ class FinancialLine(Base):
     period_index: Mapped[int | None] = mapped_column(Integer)         # 0 = latest in the offer document
     consolidated: Mapped[bool | None] = mapped_column(Boolean)
     statement: Mapped[str | None] = mapped_column(String(4))          # pl|bs|cf
-    line_item: Mapped[str] = mapped_column(String(60))                # canonical taxonomy (analytics/taxonomy.py)
+    line_item: Mapped[str] = mapped_column(String(200))               # canonical taxonomy (analytics/taxonomy.py)
     value: Mapped[float | None] = mapped_column(Float)
     unit: Mapped[str] = mapped_column(String(80))                     # 'INR crore' | 'INR lakh' | 'INR million' | 'unknown'
     page: Mapped[int | None] = mapped_column(Integer)
