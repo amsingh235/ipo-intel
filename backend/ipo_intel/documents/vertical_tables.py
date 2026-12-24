@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 _MONTHS = {"three": 3, "six": 6, "nine": 9, "twelve": 12}
 _MON = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
@@ -90,7 +90,31 @@ def _value(tok: str) -> float | None:
     return -v if neg else v
 
 
-def _periods(hdr: str) -> list[tuple[str, date | None, int | None]]:
+_FY_DEF = re.compile(rf"(?:ending\s+on|financial\s+year\s+ends?\s+on|12-month\s+period\s+ended)\s+(?P<m>{_MON})\.?\s+(?P<d>\d{{1,2}})\s+of\s+(?:that\s+particular|every|each|the\s+relevant)", re.I)
+
+
+def fiscal_year_end_from_text(pages: list[str]) -> tuple[int, int] | None:
+    """(month, day) of the fiscal year-end when the document itself defines it ('Fiscal ... ending on March 31 of that
+    particular calendar year'); None if absent or if the definitions disagree."""
+    found: set[tuple[int, int]] = set()
+    for t in pages:
+        for m in _FY_DEF.finditer(re.sub(r"\s+", " ", t)):
+            found.add((_MON_NO[m.group("m")[:3].lower()], int(m.group("d"))))
+    return next(iter(found)) if len(found) == 1 else None
+
+
+def _stub_months(end: date, fy: tuple[int, int] | None) -> int | None:
+    """Months from the latest fiscal year-end before `end` to `end`; only for a month-end `end`, result 1..11."""
+    if fy is None or end is None or (end + timedelta(days=1)).day != 1:
+        return None
+    fm, fd = fy
+    prev_year = end.year if (end.month, end.day) > (fm, fd) else end.year - 1
+    n = (end.year - prev_year) * 12 + end.month - fm
+    return n if 1 <= n <= 11 else None
+
+
+def _periods(hdr: str, fy_end: tuple[int, int] | None = None,
+             infer_stub: bool = True) -> list[tuple[str, date | None, int | None]]:
     """Ordered (label, period_end, months) columns from the header text. A keyword ('Year ended', 'As at', 'Three
     months period ended') applies to every date / bare year that follows until the next keyword, so
     'For the Year Ended 31st March 2026 31st March 2025 31st March 2024' and 'As at 2026 2025 2024' both give 3 columns."""
@@ -120,11 +144,15 @@ def _periods(hdr: str) -> list[tuple[str, date | None, int | None]]:
             k = queue.pop(0) if queue else cur
             out.append((f"{k[0]} {m.group('yr')}", None, k[1], k[2]))
     res = []
+    dated = {(x[1].month, x[1].day) for x in out if x[3] == "yr" and x[1] is not None}
+    fy = next(iter(dated)) if len(dated) == 1 else fy_end      # fiscal year-end shared by the annual columns, else the document's definition
     for i, (lab, d, mo, kind) in enumerate(out):
         if kind == "stub" and d is not None:       # 'Period ended June 30, 2026' next to 'Year ended March 31, 2026'
             nxt = next((x for x in out[i + 1:] if x[3] == "yr" and x[1] is not None), None)
             if nxt is not None and 60 <= (d - nxt[1]).days <= 300:
                 mo = round((d - nxt[1]).days / 30.44)
+            elif mo is None and infer_stub:                        # no dated annual column ('Fiscal 2026'): use the shared / defined year-end
+                mo = _stub_months(d, fy)
         res.append((lab, d, mo))
     return res
 
@@ -149,7 +177,8 @@ def _split_numeric(lines: list[str]) -> list[str]:
     return out
 
 
-def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None, require_restated: bool = False):
+def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None, require_restated: bool = False,
+               fy_end: tuple[int, int] | None = None):
     """canon: label -> canonical item or None; statement_of: item -> 'pl'|'bs'|'cf'|... (items are emitted only
     on their own statement, so cash-flow working-capital *movements* are never read as balances).
     inherited: (statement, unit, periods, consolidated) of the previous page, for continuation pages (a title-less
@@ -173,7 +202,7 @@ def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None
     if title:                                       # '... PROFIT & LOSS FOR THE PERIOD ENDED 30TH JUNE 2026' is not a column
         t_end = next((k + 1 for k in range(min(cut, 12)) if _TITLE.search(" ".join(lines[:k + 1]))), 0)
     hdr = " ".join(lines[t_end:cut])
-    periods = _periods(hdr) if _PERIOD.search(hdr) else []
+    periods = _periods(hdr, fy_end) if _PERIOD.search(hdr) else []
     if title:
         if require_restated and "restated" not in head.lower():
             return [], None
@@ -182,9 +211,13 @@ def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None
         mu = _UNIT.search(head)
         unit = (mu.group(1) or mu.group(2)).lower().rstrip("s") if mu else "unknown"
         consolidated = True if "consolidated" in head.lower() else None
+        if statement == "bs" and periods:           # balance-sheet columns are 'as at' points: no flow length to infer
+            periods = _periods(hdr, fy_end, infer_stub=False)
         fresh = bool(periods)
     elif inherited:
         statement, unit, iperiods, consolidated, ifresh = inherited
+        if statement == "bs" and periods:
+            periods = _periods(hdr, fy_end, infer_stub=False)
         if not periods:
             if not ifresh:
                 return [], None
@@ -251,8 +284,9 @@ def extract(pages: list[str], page_range: tuple[int, int], canon, statement_of=N
     hits: list[VHit] = []
     carry = None
     seen_items: set[tuple[str, str]] = set()
+    fy_end = fiscal_year_end_from_text(pages)
     for pg in range(max(1, a), min(len(pages), b) + 1):
-        hs, carry = parse_page(pages[pg - 1], pg, canon, statement_of, carry, require_restated)
+        hs, carry = parse_page(pages[pg - 1], pg, canon, statement_of, carry, require_restated, fy_end)
         for h in hs:                      # first table wins per (statement, item)
             key = (h.statement, canon(h.line_item))
             if key in seen_items and h.period_index == 0:

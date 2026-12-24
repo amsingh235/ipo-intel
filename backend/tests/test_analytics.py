@@ -473,3 +473,19 @@ def test_balance_sheet_only_stub_period_is_not_latest_annual():
     assert r["pat_margin"].value == pytest.approx(30 / 225)
     assert r["roe"].value is not None          # closing balance of FY26 pairs with FY26 PAT
     assert r["debt_to_equity"].value == pytest.approx(10 / 95)
+
+
+def test_months_unknown_period_off_fiscal_year_end_is_not_annual():
+    def ln(item, val, idx, end, months):
+        return FinLine(line_item=item, value=val, unit="INR Crore", period_index=idx, period_end=end,
+                       period_months=months, consolidated=True)
+    lines = []
+    for idx, (yr, rev, pat) in {3: (2024, 100, 10), 2: (2025, 150, 15), 1: (2026, 225, 30)}.items():
+        lines += [ln("revenue_from_operations", rev, idx, date(yr, 3, 31), 12), ln("pat", pat, idx, date(yr, 3, 31), 12)]
+    lines += [ln("revenue_from_operations", 50, 0, date(2026, 6, 30), None), ln("pat", 5, 0, date(2026, 6, 30), None)]
+    r = compute_ratios(lines)
+    assert r["pat_margin"].value == pytest.approx(30 / 225)
+    # old all-NULL data (no 12-month periods to anchor on) keeps working
+    old = [ln("revenue_from_operations", v, i, date(2026 - i, 3, 31), None) for i, v in enumerate([225, 150, 100])]
+    old += [ln("pat", v, i, date(2026 - i, 3, 31), None) for i, v in enumerate([30, 15, 10])]
+    assert compute_ratios(old)["revenue_cagr"].value == pytest.approx((225 / 100) ** 0.5 - 1)

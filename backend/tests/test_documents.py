@@ -344,3 +344,50 @@ def test_vertical_table_serial_numbers_trailing_title_and_cash_flow_capex():
     assert got[("pl", "pat", 0)].value == 3235.11 and got[("pl", "pat", 1)].value == 4276.11
     assert got[("cf", "cfo", 0)].value == 8868.17 and got[("cf", "capex", 1)].value == -20.12 and got[("cf", "capex", 0)].page == 3
     assert got[("bs", "total_assets", 0)].value == 63725.0
+
+
+def _stub_pages(stub_hdr, fy_def=True):
+    pl = ("RESTATED STATEMENT OF PROFIT AND LOSS\n(Amount in ₹ lakhs, unless otherwise stated)\nParticulars\n"
+          + stub_hdr + "\nFiscal 2026\nFiscal 2025\nFiscal 2024\n"
+          "I. Revenue from Operations\n50,722.35\n1,34,614.73\n1,35,944.79\n66,604.88\n")
+    cf = ("RESTATED STATEMENT OF CASH FLOWS\n(Amount in ₹ lakhs, unless otherwise stated)\nParticulars\n"
+          + stub_hdr + "\nFiscal 2026\nFiscal 2025\nFiscal 2024\n"
+          "Net Cash Flow from Operating Activities\n(120.50)\n80.10\n95.20\n60.00\n")
+    defn = ["“Fiscal” or “Financial Year”\nThe period of 12 months commencing on April 1 of the immediately preceding "
+            "calendar year and ending on March 31 of that particular calendar year\n"] if fy_def else ["Definitions\n"]
+    return defn + [pl, cf]
+
+
+def test_stub_period_ended_months_inferred_from_fiscal_year_end():
+    from ipo_intel.analytics.taxonomy import LINE_ITEMS, canonical_line_item
+    from ipo_intel.documents.vertical_tables import extract
+    stm = lambda it: LINE_ITEMS.get(it, ("?",))[0]
+    for hdr, months in (("For the period ended\nJune 30, 2026", 3), ("For the period ended\nSeptember 30, 2026", 6),
+                        ("For the period ended\nDecember 31, 2026", 9)):
+        hits = extract(_stub_pages(hdr), (1, 3), canonical_line_item, stm)
+        assert {(h.statement, h.period_index): h.period_months for h in hits if h.period_index == 0} == {("pl", 0): months, ("cf", 0): months}
+        assert {h.period_months for h in hits if h.period_index > 0} == {12}
+    # no stated fiscal year-end anywhere: months stay unknown (never guessed)
+    hits = extract(_stub_pages("For the period ended\nJune 30, 2026", fy_def=False), (1, 3), canonical_line_item, stm)
+    assert [h.period_months for h in hits if h.period_index == 0] == [None, None]
+    # stub ending on the fiscal year-end itself (12) or mid-month: not inferred
+    for hdr in ("For the period ended\nMarch 31, 2026", "For the period ended\nJune 15, 2026"):
+        hits = extract(_stub_pages(hdr), (1, 3), canonical_line_item, stm)
+        assert [h.period_months for h in hits if h.period_index == 0] == [None, None]
+
+
+def test_stub_months_inferred_from_dated_annual_columns():
+    from ipo_intel.documents.vertical_tables import _periods
+    cols = _periods("Period ended June 30, 2026 Year ended March 31, 2026 Year ended March 31, 2025")
+    assert [c[2] for c in cols] == [3, 12, 12]
+
+
+def test_stub_months_not_inferred_for_balance_sheet_columns():
+    from ipo_intel.analytics.taxonomy import LINE_ITEMS, canonical_line_item
+    from ipo_intel.documents.vertical_tables import extract
+    stm = lambda it: LINE_ITEMS.get(it, ("?",))[0]
+    bs = ("RESTATED STATEMENT OF ASSETS AND LIABILITIES\n(Amount in ₹ lakhs, unless otherwise stated)\nParticulars\n"
+          "For the period ended\nJune 30, 2026\nFiscal 2026\nFiscal 2025\nFiscal 2024\nTotal Current Liabilities\n59,047.89\n41,498.69\n23,878.90\n3,148.55\n")
+    pages = _stub_pages("For the period ended\nJune 30, 2026") + [bs]
+    hits = [h for h in extract(pages, (1, 4), canonical_line_item, stm) if h.statement == "bs"]
+    assert hits and all(h.period_months in (None, 12) for h in hits) and hits[0].period_months is None

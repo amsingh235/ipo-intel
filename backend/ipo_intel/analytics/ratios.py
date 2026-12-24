@@ -44,6 +44,10 @@ class Table:
         cands: list[tuple[str, str, str, tuple, FinancialLineLike, Amt]] = []
         flow_keys: set[str] = set()
         flow_labelled: set[str] = set()
+        # Fiscal year-end (month, day) shared by the 12-month periods of this set, when they all agree.
+        ye = {(pe.month, pe.day) for ln in lines if getattr(ln, "period_months", None) == 12
+              and (pe := getattr(ln, "period_end", None)) is not None}
+        fy_end = next(iter(ye)) if len(ye) == 1 else None
         for ln in lines:
             item = canonical_line_item(getattr(ln, "line_item", None))
             val = getattr(ln, "value", None)
@@ -52,6 +56,9 @@ class Table:
             months = getattr(ln, "period_months", None)
             if months not in (None, 12):
                 continue
+            pe0 = getattr(ln, "period_end", None)
+            if months is None and fy_end is not None and pe0 is not None and (pe0.month, pe0.day) != fy_end:
+                continue                  # length unknown and not on the fiscal year-end: a stub, never an annual period
             pi, pl, pe = (getattr(ln, a, None) for a in ("period_index", "period_label", "period_end"))
             if pi is not None:
                 key, sk, label = f"p{pi}", (0, pi), (pl or f"p{pi}")
