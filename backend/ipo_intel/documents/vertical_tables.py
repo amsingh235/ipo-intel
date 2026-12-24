@@ -26,7 +26,8 @@ _MON_NO = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "j
 _DATE = (rf"(?:\b(?P<m1>{_MON})\.?\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(?P<y1>\d{{4}})\b"
          rf"|\b(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m2>{_MON})\.?\s*,?\s*(?P<y2>\d{{4}})\b)")
 _KEY = (r"(?:(?:for\s+the\s+)?(?P<cnt>three|six|nine|twelve)\s+months?\s+(?:period\s+)?ended"
-        r"|(?:for\s+the\s+)?(?P<yr12>fiscal\s+year|fiscal|financial\s+year|year)\s+ended"
+        r"|(?:for\s+the\s+)?(?P<yr12>(?:fiscal\s+year|fiscal|financial\s+year|year)\s+ended"
+        r"|(?:fiscal\s+year|fiscal|fy)(?=\s*(?:19|20)\d\d\b))"          # 'Fiscal 2026' / 'FY2026' column headers
         r"|(?:for\s+the\s+)?(?P<stub>period)\s+ended"
         r"|(?P<asat>as\s+(?:at|on)))")
 _TOKEN = re.compile(rf"(?P<key>{_KEY})|(?P<date>{_DATE})|\b(?P<yr>(?:19|20)\d\d)\b", re.I)

@@ -202,11 +202,12 @@ def extract_offer_terms(session, document_id: int) -> list[ExtractedFact]:
     return facts
 
 
-def extract_financial_tables(session, document_id: int) -> list[FinancialLine]:
+def _financial_hits(session, document_id: int):
+    """Pure computation (no DB writes): (hits, method) for a document's financial statements."""
     doc = session.get(Document, document_id)
     pmap = _pages(session, document_id)
     if doc is None or not pmap:
-        return []
+        return [], RULES_VERSION
     pages = [pmap[i] for i in sorted(pmap)]
     secs = _sections(session, document_id)
     hits, _stats = extract_tables(pages, secs)
@@ -229,6 +230,15 @@ def extract_financial_tables(session, document_id: int) -> list[FinancialLine]:
             hits = vextract(pages, (1, len(pages)), canonical_line_item,
                             lambda it: LINE_ITEMS.get(it, ("?",))[0], require_restated=True)
         method = "rules:v1+vertical"
+    return hits, method
+
+
+def extract_financial_tables(session, document_id: int) -> list[FinancialLine]:
+    doc = session.get(Document, document_id)
+    pmap = _pages(session, document_id)
+    if doc is None or not pmap:
+        return []
+    hits, method = _financial_hits(session, document_id)
     for old in session.scalars(select(FinancialLine).where(FinancialLine.document_id == document_id,
                                                            FinancialLine.extraction_method.in_((RULES_VERSION, "rules:v1+vertical")))):
         session.delete(old)

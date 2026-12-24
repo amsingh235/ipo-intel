@@ -287,3 +287,26 @@ def test_vertical_table_note_column_stacked_headers_and_wrapped_labels():
     assert got[("bs", "total_assets", 1)].value == 9803.11 and got[("bs", "total_assets", 1)].period_months is None
     assert got[("bs", "net_worth", 2)].value == 3185.63 and got[("bs", "net_worth", 0)].unit == "million"
     assert not any(k[1] == "total_borrowings" for k in got)                                 # half of the debt is not total debt
+
+
+def test_vertical_table_bare_fiscal_year_headers_pl_and_cashflow():
+    """Summary layout whose column headers say 'Fiscal 2026' (no 'ended') after a 'Six months period ended <date>'
+    column: the P&L and cash-flow statements must be read, not only the balance sheet."""
+    from ipo_intel.analytics.taxonomy import LINE_ITEMS, canonical_line_item
+    from ipo_intel.documents.vertical_tables import extract
+    stm = lambda it: LINE_ITEMS.get(it, ("?",))[0]
+    pl = ("SUMMARY OF RESTATED STATEMENT OF PROFIT AND LOSS\n(₹ in million, except where stated otherwise)\nParticulars\n"
+          "Six months\nperiod ended\nSeptember 30,\n2026\nFiscal 2026\nFiscal 2025\nFiscal 2024\n"
+          "Revenue from Operations\n6,468.44\n6,147.69\n6,304.24\n4,877.51\n"
+          "Profit/(Loss) Before Tax\n593.81\n402.46\n398.37\n323.06\n"
+          "Profit/(Loss) for the Period\n442.30\n289.29\n297.72\n267.40\n")
+    cf = ("SUMMARY OF RESTATED STATEMENT OF CASH FLOW\n(₹ in million, unless otherwise stated)\nParticulars\n"
+          "Six months\nperiod ended\nSeptember 30,\n2026\nFiscal 2026\nFiscal 2025\nFiscal 2024\n"
+          "Net Cash Flow from Operating Activities\n(120.50)\n80.10\n95.20\n60.00\n")
+    hits = extract([pl, cf], (1, 2), canonical_line_item, stm)
+    got = {(h.statement, canonical_line_item(h.line_item), h.period_index): h for h in hits}
+    assert got[("pl", "revenue_from_operations", 0)].period_months == 6
+    assert got[("pl", "revenue_from_operations", 1)].value == 6147.69 and got[("pl", "revenue_from_operations", 1)].period_months == 12
+    assert got[("pl", "pbt", 3)].value == 323.06 and got[("pl", "pat", 2)].value == 297.72
+    assert got[("pl", "pat", 1)].unit == "million" and got[("pl", "pat", 1)].page == 1
+    assert got[("cf", "cfo", 0)].value == -120.50 and got[("cf", "cfo", 3)].page == 2
