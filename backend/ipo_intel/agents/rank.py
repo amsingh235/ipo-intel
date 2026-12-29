@@ -31,15 +31,12 @@ from sqlalchemy import select
 from ..contracts import DISCLAIMER
 from ..db import session_scope
 from ..db.models import IPO, AgentTask, Company, ResearchRun
+from .penalties import penalties
 from .synthesis import SME_NA, verdict
 from .visual import REPO_ROOT, e
 
 SCORED_AXES = (("business_quality", "Business quality"), ("governance_forensics", "Governance & forensics"),
                ("valuation", "Valuation"), ("listing_outlook", "Listing outlook"))
-PENALTY_FLAG = 0.05
-PENALTY_FINDING = 0.02
-PENALTY_FINDING_CAP = 0.20
-VERIFIED = ("quote_matched", "recomputed")
 FORMULA = ("Base = mean of the areas rated for every IPO in this list, among business quality, governance & "
            "forensics, valuation and listing outlook (areas without enough evidence are skipped; with none rated the "
            "IPO is unranked and listed last). Each IPO's own all-areas score is shown as a secondary figure. "
@@ -62,33 +59,19 @@ def _d(x: Any) -> str | None:
     return x.isoformat() if isinstance(x, (date, datetime)) else (str(x) if x else None)
 
 
-def _verified_findings(tasks: dict[str, Any], all_tasks: list[Any] | None = None) -> list[dict]:
-    out = []
-    for t in (all_tasks if all_tasks is not None else tasks.values()):
-        if t is None or t.status != "succeeded" or getattr(t, "executor", "llm") == "code":
-            continue
-        for f in (t.envelope or {}).get("findings") or []:
-            if f.get("type") == "red_flag" and f.get("materiality") == "high" and any(
-                    (ev or {}).get("verification") in VERIFIED for ev in f.get("evidence") or []):
-                out.append(f)
-    return out
-
-
 def score_tasks(tasks: dict[str, Any], all_tasks: list[Any] | None = None) -> dict:
     """The research score and its inputs from one run's tasks (by task_type; `all_tasks` = every task, for findings)."""
     axes = {a.get("axis"): a for a in _out(tasks.get("axis_assessment")).get("axes") or []}
     scored = [(k, axes[k]) for k, _ in SCORED_AXES
               if k in axes and not axes[k].get("insufficient") and axes[k].get("score") is not None]
     base = sum(a["score"] for _, a in scored) / len(scored) if scored else None
-    flags = _out(tasks.get("red_flags")).get("flags") or []
+    pen = penalties(tasks, all_tasks)
+    flags, vf, n_rule = pen["flags"], pen["findings"], pen["n_rule_flags"]
+    pen_rule, pen_find = pen["penalty_rules"], pen["penalty_findings"]
     sev: dict[str, int] = {}
     for f in flags:
         sev[f.get("severity") or "n/a"] = sev.get(f.get("severity") or "n/a", 0) + 1
-    n_rule = sum(1 for f in flags if f.get("severity") in ("concern", "critical"))
-    vf = _verified_findings(tasks, all_tasks)
-    pen_rule = PENALTY_FLAG * n_rule
-    pen_find = min(PENALTY_FINDING * len(vf), PENALTY_FINDING_CAP)
-    score = None if base is None else max(0.0, min(1.0, base - pen_rule - pen_find))
+    score = None if base is None else max(0.0, min(1.0, base - pen["total"]))
     why_up = None
     if scored:
         k, a = max(scored, key=lambda x: x[1]["score"])
@@ -169,7 +152,7 @@ def _track(tasks: dict[str, Any]) -> dict | None:
 
 
 def summarise(run_id: int, company: str, ipo_d: dict, tasks: dict[str, Any], all_tasks: list[Any] | None = None) -> dict:
-    v = verdict(tasks)
+    v = verdict(tasks, all_tasks)
     sc = score_tasks(tasks, all_tasks)
     met = _out(tasks.get("valuation")).get("valuation", {}).get("metrics") or {}
     ra = _out(tasks.get("ratios")).get("ratios") or {}

@@ -539,7 +539,7 @@ def status(run_id: int, *, db_url: str | None = None) -> dict:
                         if t.task_type == "assemble_report" and t.status == "succeeded"), {})
         report = rep_out.get("report_id")
         from .synthesis import verdict as _verdict          # same code-built line the report ends with
-        line = (rep_out.get("verdict") or {}).get("line") or _verdict({t.task_type: t for t in rows})["line"]
+        line = (rep_out.get("verdict") or {}).get("line") or _verdict({t.task_type: t for t in rows}, rows)["line"]
         return {"run_id": run_id, "mode": run.mode, "status": run.status, "ipo_id": run.ipo_id, "error": run.error,
                 "report_id": report, "verdict": line, "tasks": tasks,
                 "terminal": all(t.status in TERMINAL for t in rows) and run.status not in ("awaiting_worker",)}

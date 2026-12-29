@@ -163,7 +163,7 @@ def build_data(run_id: int, db_url: str | None = None) -> dict:
         run_status, run_mode = run.status, run.mode
 
     by_type = {t.task_type: t for t in rows}
-    v = verdict(by_type)
+    v = verdict(by_type, rows)
     open_run = run_status not in TERMINAL_RUN
     snap = now.strftime("%Y-%m-%d %H:%M UTC")
     state = (f"In progress: snapshot at {snap}. This page is republished as tasks finish."

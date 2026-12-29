@@ -1,5 +1,5 @@
-run 21 [external] status=partial ipo_id=457 report_id=52
-Verdict: This is a strong IPO with good structure; my confidence of it opening positive cannot be stated, because this is an SME issue and the platform's models are calibrated on mainboard IPOs only.
+run 21 [external] status=partial ipo_id=457 report_id=53
+Verdict: This is a moderate IPO with mixed structure; my confidence of it opening positive cannot be stated, because this is an SME issue and the platform's models are calibrated on mainboard IPOs only.
 error: 3 task(s) skipped
 key                        exec  status     detail
 resolve_ipo                code  succeeded  IPO record #457 (Conceptia Technologies Limited)
@@ -31,4 +31,4 @@ quant_explanation          llm   succeeded  prediction, historical_analogs, red_
 verify                     code  succeeded  2 finding(s) checked in 23 task(s); 34 calculation(s) recomputed
 synthesis                  llm   succeeded  outputs of all reading and code tasks
 independent_review         llm   succeeded  Spot-checked RHP pp27, 39, 143 via get_page: quotes matched
-assemble_report            code  succeeded  report #52 v1
+assemble_report            code  succeeded  report #53 v2

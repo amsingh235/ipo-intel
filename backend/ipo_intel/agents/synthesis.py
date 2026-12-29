@@ -18,9 +18,11 @@ from typing import Any, Callable
 import markdown as md_lib
 from sqlalchemy import func, select
 
+from ..analytics.assessments import score_label
 from ..contracts import DISCLAIMER, AgentEnvelope, EventType
 from ..db.models import AgentTask, IPO, Report, ResearchRun
 from .catalogue import CATALOGUE, REPORT_SECTIONS, sections_fed_by
+from .penalties import penalties
 from .util import to_plain
 
 log = logging.getLogger(__name__)
@@ -357,9 +359,40 @@ def is_sme(tasks: dict[str, AgentTask]) -> bool:
                for w in (pr or {}).get("warnings") or [])
 
 
-def verdict(tasks: dict[str, AgentTask]) -> dict:
+_LABEL_RANK = {"weak": 0, "adequate": 1, "strong": 2}
+_LABEL_WORD = {"weak": "weak", "adequate": "moderate", "strong": "strong"}
+
+
+def _penalised_summary(tasks: dict[str, AgentTask], all_tasks: list[AgentTask] | None) -> dict:
+    """The summary axis label after red-flag penalties (same ones as the ranking). Never higher than the axis label."""
+    axes: list[dict] = []
+    ax = tasks.get("axis_assessment")
+    if ax is not None and ax.status == "succeeded" and ax.envelope:
+        axes = (ax.envelope.get("output") or {}).get("axes") or []
+    summ = next((a for a in axes if a.get("axis") == "summary"), {})
+    label, score = summ.get("label"), _num(summ.get("score"))
+    pen = penalties(tasks, all_tasks)
+    total = round(pen["total"], 4)
+    adjusted, note = None, None
+    if label in _LABEL_RANK and score is not None:
+        adjusted = round(max(0.0, score - total), 4)
+        lowered = score_label(adjusted)
+        if total > 0 and _LABEL_RANK[lowered] < _LABEL_RANK[label]:
+            areas = [a for a in axes if a.get("axis") != "summary"]
+            rated = sum(a.get("score") is not None for a in areas if a.get("axis") != "post_listing_outlook")
+            n, m = pen["n_rule_flags"], len(pen["findings"])
+            note = (f"Summary rated {_LABEL_WORD[label]} ({score:.2f}) on {rated} of 4 areas; lowered to "
+                    f"{_LABEL_WORD[lowered]} after {total:.2f} of red-flag penalties ({n} rule flag{'' if n == 1 else 's'}, "
+                    f"{m} verified high-materiality finding{'' if m == 1 else 's'}).")
+            label = lowered
+    return {"label": label, "summary_score": score, "penalty": total, "adjusted_score": adjusted, "note": note}
+
+
+def verdict(tasks: dict[str, AgentTask], all_tasks: list[AgentTask] | None = None) -> dict:
     """The report's closing line, in the user's fixed format, built only from code outputs:
-    - structure: the rule-based summary axis label (analytics.assessments), never an LLM opinion;
+    - structure: the rule-based summary axis label (analytics.assessments), never an LLM opinion, lowered when the
+      summary score minus the red-flag penalties (agents.penalties; `all_tasks` = every task, for findings) falls
+      into a lower band;
     - confidence: P(listing-day open > issue price) from the prediction service. The latest stage that passed its
       gate is used (L, then B). Otherwise the Stage A base rate is used, labelled as such: it is not an IPO-specific
       forecast. With no probability the line says so; nothing is filled in.
@@ -367,11 +400,8 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
       forecast; stage A gives what comparable IPOs typically did (base rate), never a forecast for this IPO.
     The direction follows the probability (positive if P >= 50%, else negative with 1 - P).
     SME issues are out of the models' domain: no probability, gain or prospect (`out_of_domain` = "sme")."""
-    label = None
-    ax = tasks.get("axis_assessment")
-    if ax is not None and ax.status == "succeeded" and ax.envelope:
-        label = next((a.get("label") for a in (ax.envelope.get("output") or {}).get("axes") or []
-                      if a.get("axis") == "summary"), None)
+    summ = _penalised_summary(tasks, all_tasks)
+    label = summ["label"]
     structure = STRUCTURE_SENTENCE.get(label or "", "There is not enough verified evidence to rate this IPO's structure")
     stage = p = basis = None
     chosen: dict = {}
@@ -434,7 +464,10 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
         line = (f"Verdict: {structure}; my confidence of it opening negative is {_confidence(1 - p)} "
                 f"({tag}){gain_clause}")
     prospect = (None if p is None else "positive" if p >= 0.6 else "mixed" if p >= 0.4 else "negative")
-    return {"line": line, "basis": basis, "structure_label": label, "stage": stage,
+    if summ["note"]:
+        basis = f"{basis} {summ['note']}" if basis else summ["note"]
+    return {"line": line, "basis": basis, "summary_score": summ["summary_score"], "penalty": summ["penalty"],
+            "adjusted_score": summ["adjusted_score"], "structure_label": label, "stage": stage,
             "p_open_above_issue": None if p is None else round(p, 4),
             "gain_median": median, "gain_lo": lo, "gain_hi": hi, "gain_kind": gain_kind, "prospect": prospect,
             "out_of_domain": "sme" if sme else None}
@@ -505,7 +538,8 @@ def _not_planned_reason(task_type: str, mode: str, rejected: dict[str, str]) -> 
     return "not planned for this run"
 
 
-def _section(key: str, tasks: dict[str, AgentTask], mode: str, rejected: dict[str, str]) -> tuple[str, str]:
+def _section(key: str, tasks: dict[str, AgentTask], mode: str, rejected: dict[str, str],
+             all_tasks: list[AgentTask] | None = None) -> tuple[str, str]:
     feeders = sections_fed_by(key)
     parts, not_run, ok = [], [], 0
     for ttype in feeders:
@@ -531,9 +565,10 @@ def _section(key: str, tasks: dict[str, AgentTask], mode: str, rejected: dict[st
         ax = tasks.get("axis_assessment")
         lab = axes_summary_label(ax.envelope) if ax is not None and ax.status == "succeeded" and ax.envelope else None
         if lab:
-            parts.append(lab)
+            note = _penalised_summary(tasks, all_tasks)["note"]
+            parts.append(lab + (f" **After red-flag penalties:** {esc(note)}" if note else ""))
         parts.append(f"---\n\n**Disclaimer.** {esc(DISCLAIMER)}")
-        v = verdict(tasks)
+        v = verdict(tasks, all_tasks)
         tail = ([esc(v["basis"])] if v["basis"] else []) + [f"**{esc(v['line'])}**"]
         return status, "\n\n".join(parts + not_run + tail)
     return status, "\n\n".join(parts + not_run)
@@ -576,7 +611,7 @@ def build_report(ctx) -> AgentEnvelope:
                                f"Research and education only._"]
     for i, (key, stitle) in enumerate(REPORT_SECTIONS, 1):
         ctx.check_stop()
-        status, body = _section(key, tasks, run.mode, rejected)
+        status, body = _section(key, tasks, run.mode, rejected, rows)
         if key == "review" and untraced:
             body = "Number trace (heuristic): " + "; ".join(
                 f"{esc(c['task_key'])}: {esc(c['detail'])}" for c in untraced) + "\n\n" + body
@@ -598,7 +633,7 @@ def build_report(ctx) -> AgentEnvelope:
                         confidence=1.0, missing=[f"{counts['not_run']} section(s) not run"] if counts["not_run"] else [],
                         output={"report_id": report_id, "version": version, "section_status": counts,
                                 "sections": [{"key": x["key"], "status": x["status"]} for x in sections],
-                                "untraced_numbers": untraced, "verdict": verdict(tasks)})
+                                "untraced_numbers": untraced, "verdict": verdict(tasks, rows)})
 
 
 def section_payload(report: Report) -> list[dict]:

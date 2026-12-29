@@ -112,3 +112,44 @@ def test_sme_issue_gets_no_probability_gain_or_prospect():
         assert all(v[k] is None for k in ("stage", "p_open_above_issue", "gain_median", "gain_lo", "gain_hi",
                                           "gain_kind", "prospect"))
     assert verdict({"prediction": _pred(A=A)})["out_of_domain"] is None
+
+
+def _scored(label, score, n_flags=0, n_findings=0):
+    axes = [{"axis": "business_quality", "label": "insufficient_evidence", "score": None},
+            {"axis": "governance_forensics", "label": "strong", "score": 1.0},
+            {"axis": "valuation", "label": "adequate", "score": 0.5},
+            {"axis": "summary", "label": label, "score": score}]
+    finding = {"type": "red_flag", "materiality": "high", "evidence": [{"verification": "quote_matched"}]}
+    return ({"axis_assessment": NS(status="succeeded", envelope={"output": {"axes": axes}}),
+             "red_flags": NS(status="succeeded", executor="code",
+                             envelope={"output": {"flags": [{"severity": "concern"}] * n_flags}})},
+            [NS(status="succeeded", executor="llm", envelope={"findings": [finding] * n_findings})])
+
+
+def test_penalty_lowers_the_label_and_says_why():
+    tasks, extra = _scored("strong", 0.75, n_flags=1, n_findings=10)
+    v = verdict(tasks, extra)
+    assert v["structure_label"] == "adequate" and "moderate IPO with mixed structure" in v["line"]
+    assert (v["summary_score"], v["penalty"], v["adjusted_score"]) == (0.75, 0.25, 0.5)
+    assert v["basis"] == ("Summary rated strong (0.75) on 2 of 4 areas; lowered to moderate after 0.25 of red-flag "
+                          "penalties (1 rule flag, 10 verified high-materiality findings).")
+
+
+def test_no_penalty_means_no_change():
+    v = verdict(*_scored("strong", 0.75))
+    assert v["structure_label"] == "strong" and v["penalty"] == 0 and v["adjusted_score"] == 0.75
+    assert v["basis"] is None
+    v = verdict(*_scored("strong", 0.75, n_flags=1))      # penalised but still in the strong band
+    assert v["structure_label"] == "strong" and v["adjusted_score"] == 0.7 and v["basis"] is None
+
+
+def test_penalty_never_raises_a_label():
+    # the summary engine caps some high scores at adequate: the adjusted score must not undo that
+    assert verdict(*_scored("adequate", 0.9, n_flags=1))["structure_label"] == "adequate"
+    assert verdict(*_scored("weak", 0.39, n_flags=1))["structure_label"] == "weak"
+
+
+def test_insufficient_evidence_is_unchanged_by_penalties():
+    v = verdict(*_scored("insufficient_evidence", None, n_flags=2, n_findings=3))
+    assert v["structure_label"] == "insufficient_evidence" and "not enough verified evidence" in v["line"]
+    assert v["adjusted_score"] is None and v["penalty"] == 0.16 and v["basis"] is None

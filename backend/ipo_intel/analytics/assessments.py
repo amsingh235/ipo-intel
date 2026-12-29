@@ -20,7 +20,7 @@ INSUFFICIENT = "insufficient_evidence"
 _SEV_PENALTY = {"info": 0.0, "watch": 0.15, "concern": 0.30, "severe": 0.5}
 
 
-def _label(score: float) -> str:
+def score_label(score: float) -> str:
     return "strong" if score >= 0.67 else "adequate" if score >= 0.40 else "weak"
 
 
@@ -37,7 +37,7 @@ def _finish(axis: str, checks: list[tuple[str, float, str]], missing: list[str],
                               rationale=f"Only {len(checks)} of the minimum {need} required checks could be computed. Missing: "
                                         + "; ".join(missing), evidence=ev)
     score = max(0.0, sum(c[1] for c in checks) / len(checks) - extra_pen)
-    lab = _label(score)
+    lab = score_label(score)
     notes = []
     if cap_adequate and lab == "strong":
         lab, notes = "adequate", [cap_adequate]
@@ -160,7 +160,7 @@ def summary(axes: list[AxisAssessment], flags: list[RedFlag], ctx: IssueContext)
         return AxisAssessment(axis="summary", label=INSUFFICIENT, score=None, rule_version=RULE_VERSION, insufficient=True,
                               rationale=f"Only {len(scored)} axis/axes could be scored; at least 2 needed.", evidence=_ev(ctx, "summary"))
     sc = sum(a.score for a in scored if a.score is not None) / len(scored)
-    lab = _label(sc)
+    lab = score_label(sc)
     if n_sev >= 2 and lab == "strong":
         lab = "adequate"
     rat = "; ".join(f"{a.axis}={a.label}" for a in axes) + f". Concern/severe red flags: {n_sev}."
