@@ -1,0 +1,9 @@
+rank  company                            score_common  score_all  axes  P(open+)                        gain                            apply by  
+1     Supreet Chemicals Limited          0.66          0.66       1/4   76%                             +10%                            2026-12-24
+2     Sagar Defence Engineering Limited  0.64          0.64       1/4   76%                             +10%                            2026-12-24
+3     Krishna Buildspace Limited         0.50          0.50       1/4   76%                             +10%                            2026-12-24
+4     Conceptia Technologies Limited     0.42          0.50       2/4   n/a (SME: out of model domain)  n/a (SME: out of model domain)  2026-12-30
+5     Shriram Food Industry Limited      0.35          0.35       1/4   74%                             +10%                            2026-12-30
+6     Oswal Cables Limited               0.23          0.23       1/4   74%                             +10%                            2026-12-30
+common areas used for the order: business quality
+research/rankings/2026-12-29-conceptia-vs-24dec.html

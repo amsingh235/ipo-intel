@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conceptia Technologies Limited: IPO research (run 21)</title>
+<meta name="claude:search" content="A compact interactive IPO research page: the verdict with the chance of opening above issue price, the expected listing gain and prospect, tabs for overview, charts, how the research works, the agent timeline and the 16-section report. Dark plum report page. Also called an IPO research dashboard or IPO report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d9cfe0;--dusk:#8f7aa8;--rose:#ff8fa3;--mint:#7ee0b5;--amber:#f0c36d;--line:#3a2742;--field:#24162b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,36px) clamp(14px,4vw,40px) 48px}
+h1{font:300 clamp(28px,6vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
+h2{font:500 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+h3{margin:16px 0 6px;font-size:15px;color:var(--soft);font-weight:600}
+a{color:var(--rose)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.state{color:var(--dusk);margin:0 0 14px;font-size:13.5px}
+.vline{font:300 clamp(21px,3.6vw,34px)/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 12px}
+.tile{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.tile .k{display:block;font-size:13px;color:var(--dusk)}
+.tile .big{display:block;font:500 clamp(30px,5vw,42px)/1.1 "Inter Tight",Inter,sans-serif;margin:2px 0}
+.tile .sub{display:block;font-size:13.5px;color:var(--soft)}
+.prospect{margin:0 0 18px;font-size:14px;color:var(--soft)}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
+.chip.big{font-size:15px;padding:3px 14px}
+.positive{background:var(--mint);color:#0d2a1f}.negative{background:var(--rose);color:#2a0d16}.mixed{background:var(--amber);color:#2a1d05}
+.ok{background:var(--mint);color:#0d2a1f}.bad{background:var(--rose);color:#2a0d16}.warn{background:var(--amber);color:#2a1d05}
+.run{background:#9fb4ff;color:#101a3a}.mute{background:var(--dusk);color:#1a0f1f}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--rose);border-color:var(--rose);color:#2a0d16}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(14px,3vw,28px)}
+.card{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.fig{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.fig span{display:block;font-size:13px;color:var(--dusk)}.fig b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.brow{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.blab{font-size:14px;overflow-wrap:anywhere}
+.note{display:block;font-size:12.5px;color:var(--dusk)}
+.track{position:relative;height:14px;background:#2a1b31;border-radius:7px}
+.zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--dusk)}
+.fill{position:absolute;top:0;bottom:0;border-radius:7px}
+.val{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:13.5px;color:var(--soft)}.na{color:var(--dusk);font-size:14px}
+.flag{margin:8px 0}
+.hist{display:flex;align-items:flex-end;gap:2px;height:150px;margin:8px 0 26px;position:relative}
+.hcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;background:none;border:0;padding:0;cursor:pointer;border-radius:4px}
+.hbar{width:100%;border-radius:3px 3px 0 0;display:block;min-height:2px}
+.hcol[aria-pressed=true] .hbar,.hcol:hover .hbar{outline:2px solid var(--ink)}
+.hx{position:absolute;bottom:-20px;font-size:10.5px;color:var(--dusk);white-space:nowrap}
+.readout{min-height:1.5em;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button,.more{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d2a1f}
+.rng{position:absolute;top:0;bottom:0;border-radius:7px;background:#9fb4ff}
+.pipe{display:flex;gap:6px;align-items:stretch}
+.pcol{flex:1;display:flex;flex-direction:column;gap:6px}
+.pcol h3{margin:0 0 2px;font-size:13px;color:var(--dusk);text-transform:uppercase;letter-spacing:.04em}
+.arrow{align-self:flex-start;margin-top:36px;color:var(--dusk);font-size:22px;flex:0 0 auto}
+.arrow::before{content:"\2192"}
+.node{display:block;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.node b{display:block;font-size:14px}.node span{display:block;font-size:12.5px;color:var(--dusk);overflow-wrap:anywhere}
+.node[aria-pressed=true]{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.detail{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+.detail p{margin:0 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--dusk)}.kv dd{margin:0;overflow-wrap:anywhere}
+.gantt{margin-top:8px}
+.grow{display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);gap:10px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:3px 4px;text-align:left;cursor:pointer}
+.grow[aria-pressed=true]{background:var(--field);box-shadow:inset 0 0 0 1px var(--rose)}
+.grow .gl{font-size:13px;overflow-wrap:anywhere}
+.grow .track{height:12px}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dusk);padding-left:calc(28% + 14px)}
+.fl{margin:8px 0;padding-left:10px;border-left:2px solid var(--line)}
+.fl q{display:block;color:var(--soft);font-size:13px;margin-top:2px;quotes:none}
+details.sec{border-top:1px solid var(--line)}
+details.sec>summary{cursor:pointer;padding:12px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style-position:inside}
+.stitle{font-weight:500;overflow-wrap:anywhere}
+.report{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px);margin-bottom:10px;overflow-wrap:break-word}
+.report table{border-collapse:collapse;font-size:13.5px;display:block;overflow-x:auto;max-width:100%}
+.report td,.report th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.report img{max-width:100%}
+.disc{font-size:12px;color:var(--dusk);margin:28px 0 8px}
+.last{margin:0;font:500 clamp(17px,2.4vw,22px)/1.35 "Inter Tight",Inter,sans-serif}
+@media(max-width:700px){
+.pipe{flex-direction:column}.arrow{margin-top:0;padding-left:14px}.arrow::before{content:"\2193"}
+.brow{grid-template-columns:1fr auto}.brow .track{grid-column:1/-1;grid-row:2}
+.grow{grid-template-columns:1fr}.axis{padding-left:0}}
+@media(prefers-reduced-motion:no-preference){.fill,.rng,.hbar{transition:width .25s,height .25s}.tab,.node,.seg button{transition:background .15s}}
+</style></head><body><main>
+<h1>Conceptia Technologies Limited</h1>
+<p class="state">IPO research · run 21 · mode external · Finished (partial). Generated 2026-12-29 05:18 UTC.</p>
+<p class="vline">Verdict: This is a strong IPO with good structure; my confidence of it opening positive cannot be stated, because this is an SME issue and the platform&#x27;s models are calibrated on mainboard IPOs only.</p>
+<div class="tiles">
+<div class="tile"><span class="k">Chance of opening above issue price</span><span class="big">n/a (SME: out of model domain)</span><span class="sub">n/a</span></div>
+<div class="tile"><span class="k">Listing gain</span><span class="big">n/a (SME: out of model domain)</span><span class="sub">n/a (SME: out of model domain)</span><span class="sub">n/a</span></div>
+<div class="tile"><span class="k">Structure</span><span class="big">strong</span><span class="sub">rule-based summary rating</span></div>
+</div>
+<p class="prospect">Listing-day prospect: <span id="prospect" class="chip big mute">n/a (SME: out of model domain)</span></p>
+<div class="tabs" role="tablist" aria-label="Sections">
+<button class="tab" role="tab" id="tab-ov" aria-controls="p-ov" aria-selected="true">Overview</button>
+<button class="tab" role="tab" id="tab-ch" aria-controls="p-ch" aria-selected="false" tabindex="-1">Charts</button>
+<button class="tab" role="tab" id="tab-hw" aria-controls="p-hw" aria-selected="false" tabindex="-1">How it works</button>
+<button class="tab" role="tab" id="tab-ag" aria-controls="p-ag" aria-selected="false" tabindex="-1">Agents</button>
+<button class="tab" role="tab" id="tab-rp" aria-controls="p-rp" aria-selected="false" tabindex="-1">Report</button>
+</div>
+<section class="panel" role="tabpanel" id="p-ov" aria-labelledby="tab-ov"><div id="ov"></div></section>
+<section class="panel" role="tabpanel" id="p-ch" aria-labelledby="tab-ch" hidden><div id="ch"></div></section>
+<section class="panel" role="tabpanel" id="p-hw" aria-labelledby="tab-hw" hidden>
+<p class="small">Left to right: where the data comes from, who works on it, the code that produces every number, the quote check, the verdict.</p>
+<div class="pipe" id="pipe"></div><div class="detail" id="pdetail" aria-live="polite"></div></section>
+<section class="panel" role="tabpanel" id="p-ag" aria-labelledby="tab-ag" hidden>
+<div class="gantt" id="gantt"></div><div class="detail" id="gdetail" aria-live="polite"></div></section>
+<section class="panel" role="tabpanel" id="p-rp" aria-labelledby="tab-rp" hidden><details class="sec"><summary><span class="stitle">1. Executive summary</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Business.</strong> Conceptia resells engineering software (56.34% of FY26 revenue), supplies skilled manpower and has a smaller ship-design division. One supplier was 76.73% of FY26 purchases.</p>
+<p><strong>Financials.</strong> FY26 revenue was ₹9,178.14 lakh after a FY25 fall that the MD&amp;A ties to completed manpower projects. One strong year sits on a low base.</p>
+<p><strong>Main concerns.</strong>
+- Cash: operating cash flow was negative in FY25 and in the June 2026 quarter; three-year CFO/EBITDA is 0.288 (ratios).
+- Tax: contingent liabilities of ₹1,078.96 lakh are about 48.18% of net worth; a 2021 service-tax demand was not disclosed in the FY21 accounts.
+- Governance history: director pay above approved limits or without approvals, and late or missing statutory and overseas filings.</p>
+<p><strong>Valuation.</strong> P/E about 12.3 to 13.0 times at the news-reported band (valuation). The two RHP peers are far larger, so no peer judgement is possible.</p>
+<p><strong>Listing outlook.</strong> Not assessed. This is an SME issue and the platform's models cover mainboard IPOs only.</p>
+<p>Missing information: Subscription figures are not recorded in the platform; only unverified intraday news snapshots exist.; No SME-calibrated model.; No comparable peer set.; Interest and penalty exposure on tax demands.</p>
+</div></details><details class="sec"><summary><span class="stitle">2. Issue snapshot</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Resolve the IPO</strong> (<code>resolve_ipo</code>, code)</p>
+<p>Source: Manual entry (operator) (data class <strong>unverified</strong>, reliability D). Missing values are shown as not available.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>company_name</td>
+<td>Conceptia Technologies Limited</td>
+</tr>
+<tr>
+<td>status</td>
+<td>open</td>
+</tr>
+<tr>
+<td>board</td>
+<td>sme</td>
+</tr>
+<tr>
+<td>exchanges</td>
+<td>NSE</td>
+</tr>
+<tr>
+<td>open_date</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td>close_date</td>
+<td>2026-12-30</td>
+</tr>
+<tr>
+<td>listing_date</td>
+<td>2027-01-04</td>
+</tr>
+<tr>
+<td>price_band_low</td>
+<td>77</td>
+</tr>
+<tr>
+<td>price_band_high</td>
+<td>81</td>
+</tr>
+<tr>
+<td>issue_price</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>lot_size</td>
+<td>not available</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>10</td>
+</tr>
+<tr>
+<td>issue_size_cr</td>
+<td>21.07</td>
+</tr>
+<tr>
+<td>fresh_issue_cr</td>
+<td>21.07</td>
+</tr>
+<tr>
+<td>ofs_cr</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ofs_fraction</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>promoter_holding_pre</td>
+<td>0.525</td>
+</tr>
+<tr>
+<td>promoter_holding_post</td>
+<td>0.3833</td>
+</tr>
+<tr>
+<td>lead_managers</td>
+<td>["GYR Capital Advisors Private Limited"]</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>Integrated Registry Management Services Private Limited</td>
+</tr>
+<tr>
+<td>sector</td>
+<td>Technology Services</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>RHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>10</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>fresh_issue_shares</td>
+<td>2601600</td>
+<td>87</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>Integrated Registry Management Services Private Limited</td>
+<td>66</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>object_of_issue</td>
+<td>{"purpose": "The incremental and proposed working capital requirements, as approved by the Board pursuant to a resolution dated December", "amount_cr": 0.17, "amounts_as_printed": [17.0]}</td>
+<td>89</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>object_of_issue</td>
+<td>{"purpose": "Details of the Company\u2019s working capital as of and for financial years/periods ended June 30, 2026, March 31, 2026, March", "amount_cr": 0.31, "amounts_as_printed": [31.0]}</td>
+<td>89</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>promoter_holding_pre_pct</td>
+<td>54.5</td>
+<td>48</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="sec"><summary><span class="stitle">3. Business overview</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Business overview (RHP)</strong> (<code>drhp_business</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Conceptia is mainly an engineering-software reseller (C-Konnect, Dassault SolidWorks and related) plus a skilled-manpower supplier (C-MPower), with a smaller ship-design division and a small solar subsidiary. It depends heavily on one supplier relationship, on employees, and on defence/shipbuilding customers.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Revenue mix in FY26: C-Konnect (software resale/implementation) ₹5,171.15 lakh (56.34%), C-MPower (manpower) ₹2,656.18 lakh (28.94%), C-Marine (ship design) ₹1,052.30 lakh (11.47%). The naval-architecture identity is the smaller part of revenue. — doc 14 p.128 “C-Konnect” <em>(quote_matched)</em>; doc 14 p.128 “56.34%” <em>(quote_matched)</em>; doc 14 p.128 “11.47%” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Purchases are very concentrated: the top supplier was 76.73% of total purchases in FY26, 86.43% in FY25 and 87.92% in FY24. The RHP says C-Konnect resells third-party software including Dassault Systèmes' SolidWorks. — doc 14 p.143 “2,805.00” <em>(quote_matched)</em>; doc 14 p.143 “76.73%” <em>(quote_matched)</em>; doc 14 p.143 “87.92%” <em>(quote_matched)</em>; doc 14 p.128 “serves as a value-added reseller and implementation partner for Dassault” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Customer concentration is moderate: top 10 customers were 43.00% of FY26 revenue (50.37% in the June 2026 quarter); the largest was 15.69% in FY26. — doc 14 p.253 “Our top 10 customers contributed 50.37%, 43.00%, 37.22% and 41.45% of revenue from” <em>(quote_matched)</em>; doc 14 p.253 “our largest customer accounted for 13.91%, 15.69%, 11.58% and 16.26%” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Government business was 32.59% of FY26 revenue (44.27% in FY24); Aerospace &amp; Defence was the largest sector at 40.20%. — doc 14 p.145 “32.59%” <em>(quote_matched)</em>; doc 14 p.140 “Aerospace &amp; Defence is our largest sector, contributing 18.51 %, 40.20%, 36.83% and 50.88%” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Geography: Karnataka was 41.41% of FY26 revenue and exports 3.63%. — doc 14 p.32 “41.41%” <em>(quote_matched)</em>; doc 14 p.137 “3.63%” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> Unexecuted order book was ₹4,373.12 lakh at 27 November 2026, of which C-MPower ₹2,849.48 lakh, C-Marine ₹1,230.67 lakh and C-Konnect ₹288.46 lakh. It is certified by a chartered accountant, not by customers. — doc 14 p.137 “leaving an unexecuted order book of ₹4,373.12 lakhs” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Employee-heavy model: employee benefit expense was ₹4,114.96 lakh in FY26, the largest cost. At 30 November 2026 the RHP reports 230 on-roll employees and 499 personnel supplied to customers during that month. — doc 14 p.233 “Employee benefit expenses are our largest cost (₹ 4,114.96 lakhs, or 44.56% of total income, in the Financial Year 2026” <em>(quote_matched)</em>; doc 14 p.146 “we supplied 499 personnel to support our customers' project and operational needs” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Manpower revenue is project-bound: FY25 revenue fell 8.79% mainly because manpower projects completed in FY24 were not available for the full year. — doc 14 p.247 “The decrease in Revenue from Operations was primarily attributable to the” <em>(quote_matched)</em>; doc 14 p.247 “completion of certain manpower supply projects during Fiscal 2024, which were not available for the full year during Fiscal 2025.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> The government tender bid-to-win ratio fell from 64.29% in FY24 to 27.50% in FY26 and 23.08% in the June 2026 quarter. — doc 14 p.43 “Our bid-to-win ratio has declined from 64.29% in Fiscal 2024 to 56.52% in Fiscal 2025 and from 27.50% in Fiscal 2026 to 23.08%” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Names of the largest customers and suppliers without consent are not disclosed.; Gross margin and profit by division are not disclosed in the pages read.</p>
+</div></details><details class="sec"><summary><span class="stitle">4. Industry &amp; competition</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Industry &amp; competition</strong> (<code>industry_analysis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/haiku); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Web search snippets (no full pages fetched; the ABG Shipyard caution was dropped because no retrieved page supports it) on Indian shipbuilding policy and marine design services. Government policy is pushing shipbuilding capacity, including design, and a consultancy roadmap (EY, Nov 2026 per URL path) says India still imports design engineering and related services. A state policy (Tamil Nadu, March 2026) is reported to target design firms. Listed peers in Indian shipbuilding that also offer design services are named in search results, but peer-level detail was not verified against filings. No market-sizing or revenue data for Indian marine design-only firms was found, and no direct listed pure-play ship-design company was identified.</p>
+<ul>
+<li><strong>[ai_interpretation · reported_claim · high]</strong> A consultancy roadmap (EY) describes India as still dependent on imports for several capabilities, including design engineering. Reported third-party view; not a government statistic. — “India still depends on imports for marine-grade steel sections, propulsion, navigation, specialised equipment, design engineering, and lifecycle services” <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/newsroom/2026/11/ey-optimising-india-shipbuilding-and-ship-repair-capacity-roadmap-for-industrial-scaleup.pdf">https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/newsroom/2026/11/ey-optimising-india-shipbuilding-and-ship-repair-capacity-roadmap-for-industrial-scaleup.pdf</a> <em>(unverified)</em> (confidence 0.6)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> A state-level policy, the Tamil Nadu Shipbuilding Policy 2026, was unveiled in March 2026 and is reported to include incentives for ship design firms and research centres. The incentive details are from a search summary and were not confirmed on the cited page. — “Tamil Nadu unveils Shipbuilding Policy 2026 to boost green vessels, recycling, maritime tech” <a href="https://theprint.in/india/tamil-nadu-unveils-shipbuilding-policy-2026-to-boost-green-vessels-recycling-maritime-tech/2869860/">https://theprint.in/india/tamil-nadu-unveils-shipbuilding-policy-2026-to-boost-green-vessels-recycling-maritime-tech/2869860/</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> National policy framework: search results describe Maritime India Vision 2030, Maritime Amrit Kaal Vision 2047, and a Shipbuilding Development Scheme (about ₹19,989 crore) with a proposed India Ship Technology Centre focused on ship design, R&amp;D and testing. This is a policy push that could create demand for domestic design services; it is not a guaranteed order flow. — “Shipbuilding Strategies: Government initiatives to increase India’s share in global maritime trade” <a href="https://indianinfrastructure.com/2026/07/03/shipbuilding-strategies-government-initiatives-to-increase-indias-share-in-global-maritime-trade/">https://indianinfrastructure.com/2026/07/03/shipbuilding-strategies-government-initiatives-to-increase-indias-share-in-global-maritime-trade/</a> <em>(unverified)</em> (confidence 0.35)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Inference: the import dependence the EY roadmap cites for design engineering suggests design services are a recognised gap; whether a small SME design-services firm such as the issuer can capture that demand is not evidenced by anything in this scan. — “India still depends on imports for marine-grade steel sections, propulsion, navigation, specialised equipment, design engineering, and lifecycle services” <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/newsroom/2026/11/ey-optimising-india-shipbuilding-and-ship-repair-capacity-roadmap-for-industrial-scaleup.pdf">https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/newsroom/2026/11/ey-optimising-india-shipbuilding-and-ship-repair-capacity-roadmap-for-industrial-scaleup.pdf</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[ai_interpretation · reported_claim · low]</strong> Listed peers: search results name NSE-listed shipbuilders whose listed services include ship design (Cochin Shipyard, Garden Reach Shipbuilders, Bharati Defence and Infrastructure, ABG Shipyard). These are shipbuilders that include design, not pure-play design firms. Peer descriptions and tickers come from search summaries; financials were not checked. — “Ship Building Sector Stocks List on NSE &amp; BSE” <a href="https://www.bajajbroking.in/stock/sectors/ship-building">https://www.bajajbroking.in/stock/sectors/ship-building</a> <em>(unverified)</em> (confidence 0.35)</li>
+</ul>
+<p>Missing information: No retrieved full text of the government shipbuilding policy or the Maritime Development Fund notification; figures above are from search summaries.; No market-size, revenue pool or growth data for Indian marine or ship design services was found.; No listed pure-play ship-design or marine-engineering-services company was identified on NSE; peers are shipbuilders.; No peer valuation or financial comparison was retrieved; valuation peers should be computed by the platform's code tasks, not inferred here.; Conceptia's own business overlap with the policy push is not established by this scan; see the drhp_business and industry_overview sections of the RHP (document 14).</p>
+<p>Contradiction (n/a): Search summaries give inconsistent dates for some policy items (for example, the Indian Infrastructure article is dated 2026/07/03 in its URL, while one summary cites a January 2026 briefing and another a March 2026 state policy). Not reconciled.</p>
+</div></details><details class="sec"><summary><span class="stitle">5. Financial analysis</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Extract restated financials</strong> (<code>financial_extract</code>, code)</p>
+<p>72 financial line(s); periods: As at 30.06.2026, As at 31.03.2024, As at 31.03.2025, As at 31.03.2026, Period ended 30.06.2026, Year ended 31.03.2024, Year ended 31.03.2025, Year ended 31.03.2026; units: lakh.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Line item</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As at 30.06.2026</td>
+<td>Inventories</td>
+<td>434.5</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 30.06.2026</td>
+<td>Trade Receivables</td>
+<td>923.6</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 30.06.2026</td>
+<td>Cash and cash equivalents</td>
+<td>256.9</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 30.06.2026</td>
+<td>Total Assets</td>
+<td>4,290</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 30.06.2026</td>
+<td>Other Equity</td>
+<td>2,195</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 30.06.2026</td>
+<td>Equity attributable to owners of the Company</td>
+<td>2,239</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 30.06.2026</td>
+<td>Total Current Liabilities</td>
+<td>1,571</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Revenue from operations (net)</td>
+<td>1,605</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Other income</td>
+<td>26.06</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Total revenue</td>
+<td>1,631</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Employee benefit expenses</td>
+<td>909.9</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Finance costs</td>
+<td>27.7</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Depreciation and amortization expense</td>
+<td>38.16</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Profit/(loss) before tax (I-II)</td>
+<td>143</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Total Tax Expense</td>
+<td>33.95</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Profit/(loss) for the period/year (III-IV)</td>
+<td>109.1</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Net cash flows from/(used in) operating activities</td>
+<td>-222.2</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Period ended 30.06.2026</td>
+<td>Purchase of property, plant and equipment and intangible assets</td>
+<td>-38.97</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 31.03.2026</td>
+<td>Inventories</td>
+<td>255.1</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 31.03.2026</td>
+<td>Trade Receivables</td>
+<td>741.6</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 31.03.2026</td>
+<td>Cash and cash equivalents</td>
+<td>292.8</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 31.03.2026</td>
+<td>Total Assets</td>
+<td>3,958</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 31.03.2026</td>
+<td>Other Equity</td>
+<td>2,080</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 31.03.2026</td>
+<td>Equity attributable to owners of the Company</td>
+<td>2,124</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>As at 31.03.2026</td>
+<td>Total Current Liabilities</td>
+<td>1,394</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Year ended 31.03.2026</td>
+<td>Revenue from operations (net)</td>
+<td>9,178</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Year ended 31.03.2026</td>
+<td>Other income</td>
+<td>56.15</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Year ended 31.03.2026</td>
+<td>Total revenue</td>
+<td>9,234</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Year ended 31.03.2026</td>
+<td>Employee benefit expenses</td>
+<td>4,115</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+<tr>
+<td>Year ended 31.03.2026</td>
+<td>Finance costs</td>
+<td>100.5</td>
+<td>lakh</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p>… 42 more line(s) in the task output.</p>
+<p><strong>Compute financial ratios</strong> (<code>ratios</code>, code)</p>
+<p>Ratios computed by <code>analytics.ratios</code> (data class derived):</p>
+<table>
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Period</th>
+<th>Missing inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>roe</td>
+<td>32.9%</td>
+<td>fraction</td>
+<td>pat / average(net_worth[latest], net_worth[prior])  (closing net worth if prior unavailable)</td>
+<td>Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>roce</td>
+<td>35.5%</td>
+<td>fraction</td>
+<td>(pbt + finance_costs) / capital_employed; capital_employed = total_assets - current_liabilities, else net_worth + total_borrowings</td>
+<td>Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_cagr</td>
+<td>38.8%</td>
+<td>fraction</td>
+<td>(pat[latest]/pat[oldest])^(1/n_years) - 1</td>
+<td>Year ended 31.03.2024-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_pat</td>
+<td>0.6108</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 1 annual period(s)</td>
+<td>Year ended 31.03.2026-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pat_margin</td>
+<td>6.6%</td>
+<td>fraction</td>
+<td>pat / revenue</td>
+<td>Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>pbt_margin</td>
+<td>8.8%</td>
+<td>fraction</td>
+<td>pbt / revenue</td>
+<td>Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>payable_days</td>
+<td>not available</td>
+<td>days</td>
+<td>trade_payables / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>Year ended 31.03.2026</td>
+<td>trade_payables, cost_of_materials</td>
+</tr>
+<tr>
+<td>revenue_cagr</td>
+<td>16.0%</td>
+<td>fraction</td>
+<td>(revenue[latest]/revenue[oldest])^(1/n_years) - 1</td>
+<td>Year ended 31.03.2024-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_ebitda</td>
+<td>0.3616</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 1 annual period(s)</td>
+<td>Year ended 31.03.2026-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_pat_3y</td>
+<td>0.5353</td>
+<td>x</td>
+<td>sum(cfo) / sum(pat) over latest 3 annual period(s)</td>
+<td>Year ended 31.03.2024-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>ebitda_margin</td>
+<td>11.1%</td>
+<td>fraction</td>
+<td>ebitda / revenue</td>
+<td>Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>asset_turnover</td>
+<td>2.446</td>
+<td>x</td>
+<td>revenue / average(total_assets[latest], total_assets[prior])  (closing if prior unavailable)</td>
+<td>Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>debt_to_equity</td>
+<td>not available</td>
+<td>x</td>
+<td>total_borrowings / net_worth</td>
+<td>Year ended 31.03.2026</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>interest_cover</td>
+<td>9.057</td>
+<td>x</td>
+<td>(pbt + finance_costs) / finance_costs</td>
+<td>Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>inventory_days</td>
+<td>not available</td>
+<td>days</td>
+<td>inventories / cost_of_materials * 365  (closing balance, annual periods)</td>
+<td>Year ended 31.03.2026</td>
+<td>cost_of_materials</td>
+</tr>
+<tr>
+<td>pat_growth_yoy</td>
+<td>236.8%</td>
+<td>fraction</td>
+<td>pat[latest]/pat[prior] - 1</td>
+<td>Year ended 31.03.2025-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>receivable_days</td>
+<td>29.49</td>
+<td>days</td>
+<td>trade_receivables / revenue * 365  (closing balance, annual periods)</td>
+<td>Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>cfo_to_ebitda_3y</td>
+<td>0.2876</td>
+<td>x</td>
+<td>sum(cfo) / sum(ebitda) over latest 3 annual period(s)</td>
+<td>Year ended 31.03.2024-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>ebitda_growth_yoy</td>
+<td>140.1%</td>
+<td>fraction</td>
+<td>ebitda[latest]/ebitda[prior] - 1</td>
+<td>Year ended 31.03.2025-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>revenue_growth_yoy</td>
+<td>47.6%</td>
+<td>fraction</td>
+<td>revenue[latest]/revenue[prior] - 1</td>
+<td>Year ended 31.03.2025-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+<tr>
+<td>working_capital_trend</td>
+<td>not available</td>
+<td>days</td>
+<td>cash_conversion_cycle[latest] - cash_conversion_cycle[oldest]; ccc = receivable_days + inventory_days - payable_days</td>
+<td>Year ended 31.03.2026</td>
+<td>trade_receivables, inventories, trade_payables, cost_of_materials over &gt;=2 periods</td>
+</tr>
+<tr>
+<td>receivable_days_change</td>
+<td>45.7%</td>
+<td>fraction</td>
+<td>(receivable_days[latest] - receivable_days[oldest]) / receivable_days[oldest]</td>
+<td>Year ended 31.03.2024-&gt;Year ended 31.03.2026</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Financial interpretation</strong> (<code>financial_interpretation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Revenue.</strong> FY25 fell because manpower supply projects ended or ran only part of the year; FY26 recovered on more and larger deals in manpower services and software (MD&amp;A, pages 245-247).</p>
+<p><strong>Margins.</strong> FY26 margin is the best of three years; the RHP table shows a lower share of software/material purchases, and the MD&amp;A cites operating leverage without a quantified bridge.</p>
+<p><strong>Cash.</strong> Operating cash flow was negative in FY25 and in the quarter to June 2026, absorbed by receivables, unbilled revenue and (in the quarter) inventory and supplier payments. Cash conversion over three years is weak.</p>
+<ul>
+<li><strong>[unverified · reported_claim · high]</strong> The MD&amp;A attributes the FY25 revenue fall (₹ 6,819.25 lakh in FY24 to ₹ 6,219.53 lakh in FY25, down 8.79%) to manpower supply projects that were completed or did not run for the full year. — doc 14 p.247 “The decrease in Revenue from Operations was primarily attributable to the 
+completion of certain manpower supply projects during Fiscal 2024, which were not available for the full year during Fiscal 2025.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> The MD&amp;A says 50 staff separated early in FY25 after two Andhra Pradesh manpower supply projects for the Ministry of Defence ended, with 70 recruited later in the year on new contracts. — doc 14 p.247 “During Fiscal 2025, there were 50 separations, which occurred primarily during the earlier part of the financial year following the” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · high]</strong> The MD&amp;A attributes the FY26 revenue rise to ₹ 9,178.14 lakh (47.57%) to more and larger deals, particularly in the Manpower Services and Software divisions, plus new projects and customers. It does not quantify how much is recurring. — doc 14 p.245 “The growth in revenue was primarily driven by an increase in the number 
+and value of deals closed with customers, particularly in the Manpower Services and Software divisions.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Revenue from sale of services moved from ₹ 3,108.28 lakh (FY24) to ₹ 2,013.70 lakh (FY25) and ₹ 3,812.20 lakh (FY26), so most of the dip and much of the rebound sit in services, which the company says depend on renewal of engagements. — doc 14 p.242 “Sale of Services 
+569.51 
+3,812.20 
+2,013.70 
+3,108.28” <em>(quote_matched)</em>; doc 14 p.233 “and depends on the continuation and renewal of customer engagements.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[derived · opinion · high]</strong> The platform computes revenue growth of 47.6% and PAT growth of 236.8% in the latest year, against a two-year revenue CAGR of 16.0%: the latest-year jump overstates the multi-year trend because FY25 was a low base. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · opinion · medium]</strong> The platform's EBITDA margin on revenue from operations was 8.73% in FY24, 6.82% in FY25 and 11.10% in FY26, so the FY26 level has one year of history behind it. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> On the RHP's own income statement, purchases of software, hardware and material fell from 43.02% of total income in FY25 to 36.89% in FY26, while employee benefit expense stayed near 44%. The change in purchases share is the larger part of the margin shift. — doc 14 p.241 “Purchase of Software, 
+Hardware Components 
+and other material 
+519.42 
+31.85% 
+3,406.37 
+36.89% 
+2,729.19 
+43.02%” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · medium]</strong> The MD&amp;A explains the FY26 profit rise through higher revenue, operating leverage and expense control; it gives no quantified margin bridge. — doc 14 p.246 “The increase in PBT was also supported by improved operating leverage and effective management of operating expenses” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> FY25 other income included write-backs of creditors and excess provisions, which the company ties to earlier-year provisions and an advance for a sale that was not completed. These are non-recurring in nature and support FY25 profit, the low base year. — doc 14 p.247 “This increase was due to the write-back of excess provisions and advance received in earlier years.” <em>(quote_matched)</em>; doc 14 p.242 “Creditors Written Back </li>
+<li></li>
+<li>41.51” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Operating cash flow was negative in FY25 (₹ -186.32 lakh): the MD&amp;A's reconciliation shows cash absorbed mainly by higher trade receivables (₹ 343.56 lakh) and other current financial assets (₹ 279.66 lakh), with no separate narrative reason. — doc 14 p.251 “3. For the year ended March 31, 2025, net cash used in operating activities was ₹ 186.32 Lakhs.” <em>(quote_matched)</em>; doc 14 p.251 “trade receivables of ₹ 343.56 Lakhs, other current” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · high]</strong> The MD&amp;A links the FY25 receivables build to high billing in March 2025 and the rise in other current financial assets to unbilled revenue on projects whose milestones were not yet met. — doc 14 p.249 “The increase was primarily attributable to the higher revenue generated during March 2025, resulting in higher outstanding” <em>(quote_matched)</em>; doc 14 p.249 “attributable to the increase in unbilled revenue relating to projects under execution” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> In the quarter to 30 June 2026 operating cash flow was again negative (₹ -222.15 lakh): the reconciliation shows higher inventories (₹ 179.46 lakh) and receivables (₹ 183.20 lakh) and lower trade payables (₹ 125.32 lakh). Financing cash flow of ₹ 220.42 lakh, mainly short-term borrowing, covered it. — doc 14 p.250 “increase in inventories of ₹ 179.46 Lakhs, trade receivables of ₹ 183.20 Lakhs” <em>(quote_matched)</em>; doc 14 p.251 “net cash flow from financing activities was ₹ 220.42 Lakhs, which primarily comprised of net 
+proceeds from short-term borrowings of ₹ 275.91 Lakhs” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Unbilled revenue was ₹ 1,032.62 lakh at 31 March 2026 against trade receivables of ₹ 741.57 lakh, so receivable days computed on billed receivables alone leave out a larger uncollected balance. — doc 14 p.233 “unbilled revenue (₹ 1,032.62 lakhs as at 
+March 31, 2026 and ₹ 802.70 lakhs as at June 30, 2026)” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[derived · red_flag · high]</strong> The platform's three-year cumulative CFO/EBITDA is 0.288 and CFO/PAT is 0.535: reported profit has converted weakly into operating cash. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · opinion · medium]</strong> The platform computes receivable days of 20.2 in FY24, 40.5 in FY25 and 29.5 in FY26: up on the first year but down on FY25, so the rising-receivables flag reflects the two-year comparison rather than a steady rise. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[derived · opinion · low]</strong> The platform's FY26 return on equity of 32.9% and return on capital employed of 35.5% rest on the peak year and on equity before the issue proceeds. — <a href="#">system://ratios</a> <em>(recomputed)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> The top 10 customers contributed 50.37% of revenue in the June 2026 quarter against 43.00% in FY26, and the company describes its business as dependent on a few clients. — doc 14 p.253 “Our business is dependent on few clients. Our top 10 customers contributed 50.37%, 43.00%, 37.22% and 41.45% of revenue from” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: No comparative June 2025 quarter, so the stub period cannot be compared year on year.; No ageing-based explanation or post-June collection figure for unbilled revenue was found in the MD&amp;A.; Trade payables, borrowings and cost-of-materials inputs are missing from the platform extract, so payable days, inventory days and debt/equity were not computed.</p>
+</div></details><details class="sec"><summary><span class="stitle">6. DRHP/RHP forensic findings</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Risk factors (RHP)</strong> (<code>drhp_risk_factors</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>The material issuer-specific risks are a large disputed tax demand relative to net worth, weak cash conversion with rising unbilled revenue, software-principal dependence, pay above approved limits, and many historical statutory and FEMA lapses.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Contingent liabilities were ₹1,078.96 lakh at 30 June 2026, about 48.18% of net worth, and are not provided for. — doc 14 p.27 “were ₹ 1,078.96 lakhs, being” <em>(quote_matched)</em>; doc 14 p.27 “This was about 48.18% of our net worth of ₹ 2,239.32 lakhs” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> A ₹722.68 lakh service-tax demand (order of November 2021) was not disclosed in the FY21 financial statements, Board's Report or CARO report, nor as a contingent liability in FY22. A further ₹331.27 lakh demand was raised in September 2025. — doc 14 p.28 “The aforesaid demand was not disclosed in the financial statements for the Financial Year 2020-21” <em>(quote_matched)</em>; doc 14 p.29 “was not disclosed as a contingent liability in the” <em>(quote_matched)</em>; doc 14 p.29 “a service tax demand of ₹ 331.27 lakhs” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Operating cash flow was negative in FY25 (₹-186.32 lakh) and in the June 2026 quarter (₹-222.15 lakh). — doc 14 p.28 “We have incurred negative cash flows from operating activities in the period ended June 30, 2026 and Fiscal 2025.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Government contracts were moved to terms with slower invoicing and payment and carry lower markups; unbilled revenue rose from ₹166.45 lakh (FY24) to ₹1,032.62 lakh (FY26). — doc 14 p.33 “with government entities are subject to revised commercial terms involving extended timelines for invoice generation and elongated” <em>(quote_matched)</em>; doc 14 p.33 “government contracts also carry lower markups” <em>(quote_matched)</em>; doc 14 p.34 “1032.62” <em>(quote_matched)</em>; doc 14 p.34 “166.45” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> The Managing Director and Whole-time Director were paid above Board-approved limits or without the needed approvals in several years, including FY26. — doc 14 p.39 “In Financial Year 2025-26, our Whole-time Director was paid ₹100.65 lakhs against” <em>(quote_matched)</em>; doc 14 p.39 “the remuneration of our Managing Director increased by 36% from ₹101.60 lakhs to ₹138.29 lakhs” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> The RHP says the Singapore subsidiary's overseas investment reporting cannot be evidenced and no Annual Performance Report has been filed since FY 2008-09; a compounding application is mentioned for historical subsidiary non-compliances. — doc 14 p.40 “No APR has been filed for any year” <em>(quote_matched)</em>; doc 14 p.40 “The Company has initiated remedial measures and has filed a compounding application” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> The RHP lists many late or untraceable statutory filings and says earlier Board's Reports held incorrect or incomplete information, including on related party transactions. — doc 14 p.38 “Certain Board’s Reports and other statutory disclosures for earlier financial years also contained incorrect, incomplete or inconsistent” <em>(quote_matched)</em>; doc 14 p.41 “The physical records of our Company for Financial Years 2004-05 and 2005-06 were not available” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Restated financials include rectification of prior-period errors, including unbilled revenue recognition, lease accounting and goodwill. — doc 14 p.33 “have been prepared after incorporating certain restatement” <em>(quote_matched)</em>; doc 14 p.33 “Recognition of unbilled revenue in respect of services rendered” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> A large part of the business depends on software principals, mainly Dassault Systèmes products, on terms that may not assure continuation. — doc 14 p.29 “Our arrangements with software principals may be subject to contractual terms relating to authorisation, territory, pricing, sales” <em>(quote_matched)</em>; doc 14 p.29 “may not provide assurance of continuation for an indefinite period” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Terms, tenure and renewal dates of the Dassault reseller arrangement were not found in the pages read.</p>
+<p>Contradiction (n/a): Contingent liabilities of ₹1,078.96 lakh (p27) differ slightly from litigation tax total ₹1,076.95 lakh (p255), which also includes direct-tax items; no reconciliation was found.</p>
+<p><strong>Related-party transactions (RHP)</strong> (<code>drhp_rpt</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Related-party flows are mainly executive pay, incentives, reimbursements and promoter guarantees. Sales to significant shareholders are small relative to revenue of ₹9,178.14 lakh in FY26. Pay is the material item.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Director and KMP remuneration was ₹166.94 lakh in FY26 and incentives ₹76.92 lakh, against restated profit after tax of ₹602.99 lakh and revenue of ₹9,178.14 lakh. — doc 14 p.218 “166.94” <em>(quote_matched)</em>; doc 14 p.218 “76.92” <em>(quote_matched)</em>; doc 14 p.188 “602.99” <em>(quote_matched)</em>; doc 14 p.188 “9,178.14” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> The Managing Director received ₹138.29 lakh and the Whole-time Director ₹100.65 lakh in FY26, each also having a PBT-linked incentive (5% and 2%). — doc 14 p.165 “138.29” <em>(quote_matched)</em>; doc 14 p.166 “received 5% incentive on PBT” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> Sales to entities with significant influence (Swan Defence and Krishna Defence) were ₹15.92 lakh in FY26 and ₹1.89 lakh in the June 2026 quarter, small against revenue. — doc 14 p.219 “15.92” <em>(quote_matched)</em>; doc 14 p.218 “Krishna Defence and Allied Industries Limited” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Promoter-directors' personal guarantees for company borrowings stood at ₹694.64 lakh on 30 June 2026. — doc 14 p.219 “694.64” <em>(quote_matched)</em>; doc 14 p.219 “Personal guarantees given by directors for borrowings of the” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> Consultancy fees of ₹5.90 lakh (FY26) to KMP and ₹2.65 lakh (FY25) to a relative, reimbursements and an unpaid incentive balance of ₹48.99 lakh also appear. — doc 14 p.218 “5.90” <em>(quote_matched)</em>; doc 14 p.218 “2.65” <em>(quote_matched)</em>; doc 14 p.219 “48.99” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> The restated related-party figures should be read with the RHP's own statement that earlier statutory disclosures on related party transactions were incorrect or incomplete. — doc 14 p.38 “related party transactions, loans and investments and consolidated financial statements” <em>(quote_matched)</em> (confidence 0.7)</li>
+</ul>
+<p>Missing information: Balances and past transactions with the Singapore subsidiary are mentioned in risk factors but were not quantified in the note read.</p>
+<p><strong>Outstanding litigation (RHP)</strong> (<code>drhp_litigation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>No criminal, regulatory or material civil cases are disclosed. The exposure is tax: seven company tax matters totalling ₹1,076.95 lakh, almost all indirect tax.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Company tax proceedings: 3 direct-tax items of ₹6.49 lakh and 4 indirect-tax items of ₹1,070.46 lakh, total ₹1,076.95 lakh. — doc 14 p.255 “Direct Tax” <em>(quote_matched)</em>; doc 14 p.255 “1,070.46” <em>(quote_matched)</em>; doc 14 p.255 “1,076.95” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Order 17/2021-22 demands ₹7,22,68,366 in service tax; the appeal is pending before CESTAT Bengaluru. — doc 14 p.255 “demand totalling to ₹7,22,68,366” <em>(quote_matched)</em>; doc 14 p.255 “The” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> Order 91/2025-26 of September 2025 demands ₹3,31,26,826; the company has appealed to the Commissioner (Appeals). — doc 14 p.255 “demand totalling to ₹3,31,26,826” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · low]</strong> Promoters have one negligible TDS demand (₹870); no criminal or material civil cases against company, promoters or directors are disclosed. — doc 14 p.257 “Includes TDS TRACES demand amounting to ₹870” <em>(quote_matched)</em>; doc 14 p.34 “Material civil litigation against our Company” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: The service-tax issue in dispute, any pre-deposit, and interest or penalty exposure beyond the demand totals were not stated in the litigation section.</p>
+</div></details><details class="sec"><summary><span class="stitle">7. Promoters, management &amp; governance</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Promoters, management &amp; governance (RHP)</strong> (<code>drhp_governance</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>A long-standing founder-led company with relevant naval and engineering experience. Listing-style governance is new: independent directors, CFO and company secretary were appointed in August-September 2026. Pay approval lapses and filing lapses are the main concerns. A bonus issue created most shares; no pre-IPO cash allotment is disclosed.</p>
+<ul>
+<li><strong>[unverified · fact · medium]</strong> Founder Anildas Thulasidas (CMD) has over 37 years in the maritime industry including Indian Navy service; Jithesh Pillai (Whole-time Director) over 23 years; Geetha Das (Non-Executive Director) is the CMD's spouse. — doc 14 p.140 “has over 37 years of experience in Mari-time industry” <em>(quote_matched)</em>; doc 14 p.164 “He holds experience of over 23 years in engineering technology” <em>(quote_matched)</em>; doc 14 p.164 “Spouse of Geetha Das” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> The board has five directors, two of them independent, both appointed on 27 August 2026; CFO and company secretary were appointed in August and September 2026. — doc 14 p.162 “two (2) Independent Directors” <em>(quote_matched)</em>; doc 14 p.174 “August 27, 2026” <em>(quote_matched)</em>; doc 14 p.174 “September 11, 2026” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> The Audit Committee includes the Managing Director alongside the two independent directors, despite pay-approval lapses concerning that director. — doc 14 p.168 “Anildas Narayanapillai Thulasidas” <em>(quote_matched)</em>; doc 14 p.39 “Each of these payments” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[unverified · fact · medium]</strong> No shares were issued for cash in the two years before the RHP; 66,00,000 bonus shares (15:1) were allotted on 25 August 2026. — doc 14 p.77 “Except as mentioned in point no 2, the Company has not issued any Equity Shares in the last two years” <em>(quote_matched)</em>; doc 14 p.77 “Bonus Issue in the ratio of 15:1” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · high]</strong> On 30 April 2025 two promoters acquired shares by transfer at ₹200 per pre-bonus share. The certified average acquisition cost per current share is ₹2.12 (Anildas), ₹0.04 (Geetha Das) and ₹12.5 (Jithesh), against a reported price band of ₹77-81. — doc 14 p.81 “Transfer” <em>(quote_matched)</em>; doc 14 p.81 “April 30, 2025” <em>(quote_matched)</em>; doc 14 p.48 “2111984” <em>(quote_matched)</em>; doc 14 p.48 “2.12” <em>(quote_matched)</em>; doc 14 p.48 “0.04” <em>(quote_matched)</em>; doc 14 p.48 “12.5” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Two corporate shareholders, Swan Defence (25.50%) and Krishna Defence (20.00%), together hold 45.50% before the issue, a large non-promoter block with its own interests. — doc 14 p.46 “Swan and Krishna Defence collectively hold 45.50% of our Equity Share Capital.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Significant beneficial ownership declarations and returns required for the corporate shareholders are not available. — doc 14 p.44 “Significant Beneficial Owners) Rules, 2018 are not available.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> The auditor's examination report says the restated statements contain no qualifications requiring adjustment, but consolidation relies partly on unaudited, management-certified subsidiary financials that the auditor treats as not material. — doc 14 p.186 “do not contain any qualifications requiring adjustments” <em>(quote_matched)</em>; doc 14 p.185 “unaudited financial statements / financial information of these subsidiaries are not material to the” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Price paid by Krishna Defence for shares acquired in the year before filing was not found.; CARO annexure remarks were not reproduced in the pages read.</p>
+</div></details><details class="sec"><summary><span class="stitle">8. Objects of the issue &amp; offer structure</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Extract offer terms</strong> (<code>offer_terms</code>, code)</p>
+<p>Offer terms extracted deterministically from the offer document:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Page</th>
+<th>Verification</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document_kind</td>
+<td>RHP</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>face_value</td>
+<td>10</td>
+<td>1</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>fresh_issue_shares</td>
+<td>2601600</td>
+<td>87</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>Integrated Registry Management Services Private Limited</td>
+<td>66</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>object_of_issue</td>
+<td>{"purpose": "The incremental and proposed working capital requirements, as approved by the Board pursuant to a resolution dated December", "amount_cr": 0.17, "amounts_as_printed": [17.0]}</td>
+<td>89</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>object_of_issue</td>
+<td>{"purpose": "Details of the Company\u2019s working capital as of and for financial years/periods ended June 30, 2026, March 31, 2026, March", "amount_cr": 0.31, "amounts_as_printed": [31.0]}</td>
+<td>89</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+<tr>
+<td>promoter_holding_pre_pct</td>
+<td>54.5</td>
+<td>48</td>
+<td>quote_matched</td>
+<td>official</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Objects of the issue (RHP)</strong> (<code>drhp_objects</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>An all-fresh SME issue. The named uses are working capital (up to ₹990.00 lakh) and debt repayment (up to ₹650.00 lakh), with the rest for general corporate purposes. There is no capital expenditure object and no independent appraisal.</p>
+<ul>
+<li><strong>[unverified · fact · high]</strong> Named uses: working capital up to ₹990.00 lakh (₹500 lakh in FY27, ₹490 lakh in FY28) and repayment of borrowings up to ₹650.00 lakh; general corporate purposes not yet quantified, capped at 15% of the amount raised or ₹10 crore, whichever is less. — doc 14 p.88 “Upto 990.00” <em>(quote_matched)</em>; doc 14 p.88 “Upto 650.00” <em>(quote_matched)</em>; doc 14 p.88 “will not exceed fifteen percent of the amount being raised by our Company” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> Borrowings earmarked for repayment are HDFC facilities: a 13.00% business loan (₹65.64 lakh), a property loan (₹98.17 lakh) and ₹486.19 lakh of a ₹629.46 lakh overdraft, out of ₹793.27 lakh outstanding on 16 December 2026. — doc 14 p.92 “proposed for repayment or prepayment, in full or in part from the Net Proceeds are ₹ 793.27 Lakhs” <em>(quote_matched)</em>; doc 14 p.93 “486.19” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Much of the debt repayment is an overdraft, a revolving line that can be drawn again, so lasting debt reduction is not assured. — doc 14 p.93 “OD” <em>(quote_matched)</em>; doc 14 p.91 “the Company intends to repay its cash credit facility from” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Promoters have an indirect interest in the repayment: the borrowings carry their personal guarantees and a loan against property of two promoters. — doc 14 p.92 “Loan against property of our promoters Anildas Narayanapillai Thulasidas and” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> The working-capital plan assumes billed receivable days of 28 and unbilled revenue days of 34 in FY27, against 47 and 53 in the June 2026 quarter. If collections do not improve, the need could be larger. — doc 14 p.90 “The Company” <em>(quote_matched)</em>; doc 14 p.91 “has projected unbilled revenue at 34 days for FY 2026-27 and FY 2027-28.” <em>(quote_matched)</em>; doc 14 p.90 “47 days for the three-month period ended June 30, 2026” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> The stated working-capital amount required (₹4,679.76 lakh) appears to add the FY27 year-end (₹2,070.06 lakh) and FY28 year-end (₹2,609.70 lakh) balances, which are stock levels rather than additive requirements. — doc 14 p.87 “4679.76” <em>(quote_matched)</em>; doc 14 p.90 “2,070.06” <em>(quote_matched)</em>; doc 14 p.90 “2,609.70” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[unverified · fact · low]</strong> The objects have not been appraised by any agency. — doc 14 p.94 “None of the Objects of the Issue for which the Net Proceeds will be utilized have been appraised by any agency.” <em>(quote_matched)</em> (confidence 0.85)</li>
+</ul>
+<p>Missing information: Net proceeds, issue expenses and the general corporate purposes amount are blank in the RHP.; No monitoring agency appointment was found in the pages read.</p>
+</div></details><details class="sec"><summary><span class="stitle">9. Valuation &amp; peers</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Valuation at the price band</strong> (<code>valuation</code>, code)</p>
+<p>Valuation at the price band by <code>analytics.valuation</code> (val:v1); financial period Year ended 31.03.2026.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Formula</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pb_low</td>
+<td>3.495</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td></td>
+</tr>
+<tr>
+<td>pe_low</td>
+<td>12.31</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td></td>
+</tr>
+<tr>
+<td>pb_high</td>
+<td>3.676</td>
+<td>x</td>
+<td>market_cap / net_worth(pre-issue)</td>
+<td></td>
+</tr>
+<tr>
+<td>pe_high</td>
+<td>12.95</td>
+<td>x</td>
+<td>market_cap / pat</td>
+<td></td>
+</tr>
+<tr>
+<td>peg_low</td>
+<td>0.317</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td></td>
+</tr>
+<tr>
+<td>peg_high</td>
+<td>0.3335</td>
+<td>x</td>
+<td>pe / (pat_cagr x 100)</td>
+<td></td>
+</tr>
+<tr>
+<td>ev_sales_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>ev_ebitda_low</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>ev_sales_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / revenue</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>ev_ebitda_high</td>
+<td>not available</td>
+<td>x</td>
+<td>(market_cap + total_borrowings - cash) / ebitda</td>
+<td>total_borrowings</td>
+</tr>
+<tr>
+<td>market_cap_low_cr</td>
+<td>74.24</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td></td>
+</tr>
+<tr>
+<td>market_cap_high_cr</td>
+<td>78.1</td>
+<td>inr_cr</td>
+<td>post_issue_shares x price / 1e7</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Why some values are missing: ev_ebitda_low: EV needs borrowings and cash with known units; ev_sales_low: EV needs borrowings and cash with known units; ev_ebitda_high: EV needs borrowings and cash with known units; ev_sales_high: EV needs borrowings and cash with known units</p>
+<p><strong>Valuation narrative &amp; peer critique</strong> (<code>valuation_narrative</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>At the news-reported band the platform's P/E is about 12.3 to 13.0 times FY26 profit. The RHP's two peers trade above 100 times but are far larger and differ in business, so they do not show this issue is cheap. The result rests heavily on one strong year (FY26) after a weak FY25, with weak cash conversion. No valuation verdict is given: the peer evidence is insufficient.</p>
+<ul>
+<li><strong>[derived · fact · medium]</strong> At the price band the platform computes a market capitalisation of ₹74.24 crore to ₹78.10 crore. — <a href="#">system://valuation</a> <em>(recomputed)</em> (confidence 0.8)</li>
+<li><strong>[derived · fact · high]</strong> The platform computes a P/E of 12.31 to 12.95 times on the latest restated full-year profit across the band. — <a href="#">system://valuation</a> <em>(recomputed)</em> (confidence 0.8)</li>
+<li><strong>[derived · inference · medium]</strong> The platform computes a price-to-book of 3.49 to 3.68 times across the band; book value here is before the fresh issue proceeds are added. — <a href="#">system://valuation</a> <em>(recomputed)</em> (confidence 0.6)</li>
+<li><strong>[unverified · fact · medium]</strong> The price band used here comes from the platform's IPO record (manual entry), while the RHP leaves the band blank and its own P/E lines unfilled. — doc 14 p.97 “*To be computed after finalisation of the Price Band.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · reported_claim · high]</strong> The RHP names two listed peers, ASM Technologies (P/E 132.56) and AXISCADES Technologies (P/E 107.16), giving an industry average P/E of 119.86 at 15 December 2026. — doc 14 p.97 “Highest 
+132.56 
+Lowest 
+107.16 
+Average 
+119.86” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> The two named peers are much larger: FY26 total income of ₹ 53,650.90 lakh and ₹ 1,18,173.35 lakh against ₹ 9,234.29 lakh for Conceptia. Their multiples are not a sound yardstick for this company, and the platform recorded no peer set of its own. — doc 14 p.98 “53,650.90” <em>(quote_matched)</em>; doc 14 p.98 “1,18,173.35” <em>(quote_matched)</em>; doc 14 p.98 “9,234.29” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> A P/E far below the named peers should not be read as a discount: the company's earnings rest on one strong year and include software resale at large purchase cost, a business mix the peer multiples need not reflect. — doc 14 p.99 “602.99 
+179.04” <em>(quote_matched)</em>; doc 14 p.241 “Purchase of Software, 
+Hardware Components 
+and other material” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[unverified · fact · high]</strong> The multiple is sensitive to the earnings year chosen: basic EPS was ₹8.57 in FY26 against ₹2.55 in FY25 and ₹4.46 in FY24, and the RHP's three-year weighted average is ₹5.88. — doc 14 p.96 “8.57 
+3 
+March 31, 2025 
+2.55 
+2 
+March 31, 2024 
+4.46” <em>(quote_matched)</em>; doc 14 p.96 “5.88” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[derived · opinion · low]</strong> The PEG values of 0.317 to 0.334 rest on a two-year profit CAGR that starts from FY24 and ends on the peak year, so they are a weak valuation signal. — <a href="#">system://valuation</a> <em>(recomputed)</em> (confidence 0.6)</li>
+<li><strong>[unverified · fact · medium]</strong> The RHP's weighted average cost of acquisition for recent transfers is ₹12.5 per share (bonus adjusted), far below the band. These were small 2025-2026 secondary transfers, not a market price. — doc 14 p.104 “February 
+16, 2026” <em>(quote_matched)</em>; doc 14 p.105 “transactions.<br />
+12.5” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[unverified · fact · medium]</strong> The RHP reports return on net worth of 28.40% for FY26 against 11.65% in FY25, showing how much the latest year lifts the return figures used to support the price. — doc 14 p.97 “28.40% 
+3 
+Financial Year ended on March 31, 2025 
+11.65%” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[derived · fact · medium]</strong> EV/EBITDA and EV/Sales were not computed because borrowings and cash were not available to the platform with known units. — <a href="#">system://valuation</a> <em>(recomputed)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: No usable comparable peer set of similar size and business mix.; EV-based multiples not computed.; Price band is not stated in the RHP; it is a manual entry in the platform record.</p>
+</div></details><details class="sec"><summary><span class="stitle">10. Historical comparables &amp; base rates</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Find historical analogues</strong> (<code>historical_analogs</code>, code)</p>
+<p>Top 10 analogues: median listing gain 0.5%, share listed above issue 50.0%. Method: similarity = same sector (1) + exp(-|log size ratio|) + 0.25*exp(-years/5); only IPOs listed before the target's open date (point-in-time); listing gain = listing price / issue price - 1. Descriptive only; not a forecast.</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Year</th>
+<th>Listing gain</th>
+<th>Similarity</th>
+<th>Sector</th>
+<th>Issue ₹ cr</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antala Industries</td>
+<td>2026</td>
+<td>-20.0%</td>
+<td>0.2436</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Vedant Poly Fabs</td>
+<td>2026</td>
+<td>0.0%</td>
+<td>0.2434</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Maxwell Engineering Solutions</td>
+<td>2026</td>
+<td>90.0%</td>
+<td>0.243</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>HGS (India)</td>
+<td>2026</td>
+<td>33.3%</td>
+<td>0.243</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Johnsoncab Electricals</td>
+<td>2026</td>
+<td>19.2%</td>
+<td>0.243</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Vectras Enprocon</td>
+<td>2026</td>
+<td>1.0%</td>
+<td>0.243</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Carver Roboweld</td>
+<td>2026</td>
+<td>12.5%</td>
+<td>0.2427</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Ajwa Projects</td>
+<td>2026</td>
+<td>0.0%</td>
+<td>0.2427</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Wiscon Industries</td>
+<td>2026</td>
+<td>0.0%</td>
+<td>0.2426</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+<tr>
+<td>Core4 Engineers</td>
+<td>2026</td>
+<td>-20.0%</td>
+<td>0.2421</td>
+<td></td>
+<td>not available</td>
+<td>third_party</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Listing base rates</strong> (<code>base_rates</code>, code)</p>
+<p>Historical listing-day base rates (prediction service):</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n</td>
+<td>418</td>
+</tr>
+<tr>
+<td>period</td>
+<td>2009-03-02..2023-12-29</td>
+</tr>
+<tr>
+<td>source</td>
+<td>Ghosh et al. 2024 (third_party)</td>
+</tr>
+<tr>
+<td>mean_listing_gain</td>
+<td>16.6%</td>
+</tr>
+<tr>
+<td>median_listing_gain</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>share_open_at_issue</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>share_open_above_issue</td>
+<td>69.1%</td>
+</tr>
+</tbody>
+</table>
+</div></details><details class="sec"><summary><span class="stitle">11. Market regime &amp; demand (subscription)</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>News scan &amp; claim classification</strong> (<code>news_scan</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/haiku); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Search snippets (no full pages fetched) show the Conceptia Technologies issue open 28-30 Dec 2026 with only Day 1 (28 Dec) subscription readings available. The Day 1 overall figures conflict across trackers, ranging from 10.86x (about 12:18 pm, 28 Dec) to 37.55x (17:55, 28 Dec), depending on snapshot time. No Day 2 or Day 3 figure was found. Anchor allocation dated 24 Dec 2026 is reported by IPO Watch with five named investors. Grey-market premium reports are unofficial and range from about ₹42 to ₹50 across trackers, with one stale ₹20 reading. Coverage of disputed claims (contingent liabilities and indirect-tax demands) comes from one aggregator's RHP write-up. No SEBI action against the issuer was found in search results.</p>
+<ul>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Day 1 (28 Dec 2026) subscription snapshot, InvestorGain live report: about 37.55x overall at 17:55 on 28 Dec, retail 50.42x, non-institutional 57.12x. Reported, intraday; not an official exchange figure. — “shows 37.55 at 28th Dec 17:55, with retail at 50.42x and non-institutional at 57.12x” <a href="https://www.investorgain.com/report/ipo-subscription-live/333/">https://www.investorgain.com/report/ipo-subscription-live/333/</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Day 1 subscription snapshot, Alphave: 34.46x overall at 11:37 pm on Mon 28 Dec 2026. Reported; differs from other Day 1 readings because of snapshot time. — “Alphave reports a later reading of 34.46× overall at Mon 28 Dec, 11:37 pm” <a href="https://www.alphave.in/ipo/conceptia-technologies">https://www.alphave.in/ipo/conceptia-technologies</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Day 1 subscription snapshot, IPO Platform: 35.46x as on 28 Dec 2026, retail 51.53x. Reported. — “IPO Platform gives 35.46 times as on December 28, 2026, with retail at 51.53x.” <a href="https://www.ipoplatform.com/ipo/review/conceptia-technologies-ipo/4853">https://www.ipoplatform.com/ipo/review/conceptia-technologies-ipo/4853</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · reported_claim · low]</strong> Day 1 subscription, Univest: the first session closed near 37.55x, led by retail and non-institutional bids. Univest's Day 2 row was empty in the cached page, so no Day 2 figure is available from it. — “the first session closed near 37.55 times, led by retail and non-institutional bids” <a href="https://univest.in/blogs/conceptia-technologies-initial-public-offering-day-2-subscription-29-december-2026">https://univest.in/blogs/conceptia-technologies-initial-public-offering-day-2-subscription-29-december-2026</a> <em>(unverified)</em> (confidence 0.45)</li>
+<li><strong>[ai_interpretation · reported_claim · low]</strong> Early Day 1 snapshot, IPO Guide: 10.86x, around 12:18 pm on 28 Dec. Stale relative to the later Day 1 readings above; shown only to document the range of snapshots. — “an early-session figure of 10.86x from around 12:18 pm on 28 December” <a href="https://ipoguide.in/conceptia-technologies-sme-ipo-review-dec-2026">https://ipoguide.in/conceptia-technologies-sme-ipo-review-dec-2026</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Anchor investors reported by IPO Watch (anchor allocation dated 24 Dec 2026): Vikasa India EIF I Fund (236,800 shares, about ₹1.92 crore); SB Opportunities Fund II, Tiger Strategies Fund-I, KRS Growth Opportunities Fund and Shine Star Build Cap Pvt Ltd (124,800 shares each, about ₹1.01 crore each). Reported by a third party; the allocation has not been checked against an exchange filing in this scan. — “Vikasa India EIF I Fund (236,800 shares, ₹1.92 crore), SB Opportunities Fund II, Tiger Strategies Fund-I, KRS Growth Opportunities Fund, and Shine Star Build Cap Pvt Ltd (each 124,800 shares, ₹1.01 crore)” <a href="https://ipowatch.in/conceptia-technologies-ipo-details/">https://ipowatch.in/conceptia-technologies-ipo-details/</a> <em>(unverified)</em> (confidence 0.55)</li>
+<li><strong>[ai_interpretation · reported_claim · medium]</strong> Grey-market premium (unofficial, unregulated) reported at ₹42 on 28 Dec by IPOWiz, and ₹46 at 10:55 am on 28 Dec by Alphave; a ₹50 premium is reported by Multibagg in a 27-28 Dec article. Trackers disagree; these are not prices. — “Conceptia Technologies IPO GMP Today ₹42 (28 Dec)” <a href="https://www.ipowiz.in/ipo/gmp/conceptia-technologies-ipo">https://www.ipowiz.in/ipo/gmp/conceptia-technologies-ipo</a> <em>(unverified)</em>; “Alphave's last recorded premium was ₹46 at 10:55 am on 28 December” <a href="https://www.alphave.in/ipo/conceptia-technologies">https://www.alphave.in/ipo/conceptia-technologies</a> <em>(unverified)</em>; “Indian IPO GMP Updates Put Conceptia at ₹50 Premium Today” <a href="https://www.multibagg.ai/market-pulse/articles/indian-ipo-gmp-december-updates">https://www.multibagg.ai/market-pulse/articles/indian-ipo-gmp-december-updates</a> <em>(unverified)</em> (confidence 0.35)</li>
+<li><strong>[ai_interpretation · warning · low]</strong> A GMP tracker reports ₹20 (+25%) as of 22 Dec and says GMP publication stopped on 22 Dec 2026 after a SEBI advisory of 16 Dec 2026. This reading is older than the 28 Dec figures and conflicts with them; treat as stale. — “Conceptia Technologies SME IPO GMP Today ₹20 (+25%)” <a href="https://www.ipoguru.in/ipo-gmp/conceptia-technologies-sme-ipo">https://www.ipoguru.in/ipo-gmp/conceptia-technologies-sme-ipo</a> <em>(unverified)</em> (confidence 0.4)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Disputed claims: the offer document reports Rs 10.79 crore of claims against the company not acknowledged as debt at 30 June 2026. Reported by Multibagg's RHP write-up; the figure has not been checked against the RHP text in this scan. — “Conceptia Technologies reports Rs 10.79 crore contested claims” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/conceptia-technologies-contested-claims-rise-rhp">https://www.multibagg.ai/market-pulse/articles/ipo/conceptia-technologies-contested-claims-rise-rhp</a> <em>(unverified)</em>; “Conceptia Technologies disclosed Rs 10.79 crore of claims against the company not acknowledged as debt at June 30, 2026” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/conceptia-technologies-contested-claims-rise-rhp">https://www.multibagg.ai/market-pulse/articles/ipo/conceptia-technologies-contested-claims-rise-rhp</a> <em>(unverified)</em> (confidence 0.5)</li>
+<li><strong>[ai_interpretation · warning · medium]</strong> Indirect-tax demands: Multibagg reports Rs 10.70 crore of indirect-tax claims that the company is appealing; its largest item is reported as a Rs 3.31 crore GST order. Reported third-party summary; not verified against the RHP. — “Conceptia faces Rs 10.70 crore indirect-tax claims, appeals orders” <a href="https://www.multibagg.ai/market-pulse/articles/ipo/conceptia-indirect-tax-demands-rhp">https://www.multibagg.ai/market-pulse/articles/ipo/conceptia-indirect-tax-demands-rhp</a> <em>(unverified)</em> (confidence 0.5)</li>
+</ul>
+<p>Missing information: Day 2 (29 Dec) and Day 3 (30 Dec) subscription figures: not found in search results at the time of this scan (UTC 29 Dec).; Official NSE/registrar subscription data: not fetched; all subscription figures are third-party snapshots.; A 6.44x overall reading at 11:32 am on 28 Dec (NII 6.95x, individuals 9.8x) appears in search results without a clear source URL; not cited.; A grey-market premium of ₹47.5 (+58.6%) as of 9:20 pm IST on 29 Dec appears in search results without a clear source URL; not cited.; SEBI advisories on GMP figures (23 Nov and 16 Dec 2026) are referenced in search results but no primary SEBI document was retrieved; they concern GMP publication generally, not this issuer.; No SEBI complaint, enforcement action or litigation against the issuer was found in search results. Not exhaustive: SEBI SCORES and business-news searches were not run.; Past delays in Employees' Provident Fund payments are mentioned in a search summary of an IPO risk write-up; no URL was retrieved, so not cited.; Anchor allocation totals (about 736,000 shares, about ₹5.96 crore, dated 24 Dec) appear in search results without a clear source URL; not cited.; Nothing found on management changes, business developments or regulatory filings beyond the offer document; not searched in depth.</p>
+<p>Contradiction (n/a): Day 1 overall subscription conflicts across trackers: 10.86x (12:18 pm), 34.46x (11:37 pm), 35.46x (IPO Platform), 37.55x (InvestorGain 17:55); they reflect different snapshot times, not a settled figure.</p>
+<p>Contradiction (n/a): Grey-market premium conflicts: ₹42 (IPOWiz, 28 Dec), ₹46 (Alphave, 10:55 am 28 Dec), ₹50 (Multibagg, 27-28 Dec), ₹47.5 (unsourced, 9:20 pm 29 Dec), ₹20 (stale, 22 Dec).</p>
+<p>Contradiction (n/a): Allotment date differs: 31 Dec 2026 in most sources; 01 Jan 2027 in one source.</p>
+<blockquote>
+<p><strong>Not run:</strong> Subscription demand (<code>subscription_demand</code>) — skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">12. Grey-market view (unofficial, grade D)</span><span class="chip mute">not_run</span></summary><div class="report">
+<blockquote>
+<p><strong>Not run:</strong> Grey-market view (grade D) (<code>gmp_view</code>) — skipped: no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">13. Prediction &amp; probabilities</span><span class="chip warn">partial</span></summary><div class="report">
+<p><strong>Stage-appropriate prediction</strong> (<code>prediction</code>, code)</p>
+<p><strong>Stage A</strong> — model <code>listing_gain_A_baserates_v2</code>; evidence status <strong>insufficient</strong>.</p>
+<p>Method: Base rates: empirical listing-gain distribution of 95 mainboard IPOs listed 2021-12-31..2023-12-29 (trailing 5-year window, chosen because it beat all-history base rates out of sample). Not a forecast for this IPO.</p>
+<p>No point forecast is shown at this stage (no out-of-sample skill); see base rates.</p>
+<p>Probabilities: loss 21.3%, gain_gt_0 74.5%, gain_gt_10 47.4%, gain_gt_20 34.9%, gain_gt_30 27.6%</p>
+<p>Insufficient: No model has beaten historical base rates before subscription data exists (walk-forward 2015-2023, CRPS and Brier CIs); base rates and analogues are shown instead.</p>
+<p>Warning: SME issue: all models are calibrated on mainboard IPOs only; treat as out of domain.</p>
+<p>Warning: Final issue price not yet set; the upper end of the price band is used as the reference.</p>
+<p>Warning: Base-rate history ends 2023-12-29; listings after that are not in the licensed historical dataset yet.</p>
+<p><strong>Stage B:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Stage L:</strong> not produced for this IPO (inputs for this stage are not available).</p>
+<p><strong>Prediction explained</strong> (<code>quant_explanation</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>What the numbers say.</strong> Business quality adequate, governance strong on a narrow set of checks, valuation and listing outlook not assessable. Two red flags: weak cash conversion and higher receivable days than the oldest year.</p>
+<p><strong>What they do not say.</strong> No listing probability: this is an SME issue and the models are mainboard-only. Several risk rules, including contingent liabilities and litigation, were not evaluated, so the reading tasks must cover them.</p>
+<ul>
+<li><strong>[derived · fact · high]</strong> The platform gives no listing probability or expected gain for this issue: it is an SME issue and the models and base rates are built on mainboard IPOs only, so the stored mainboard distribution is out of domain. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.95)</li>
+<li><strong>[derived · fact · medium]</strong> The platform's own walk-forward gate for its stage A model did not pass, so only reference distributions exist before subscription data; no subscription or grey-market input was recorded in this run. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · opinion · medium]</strong> The historical analogues are recent SME listings from third-party data, matched with low similarity and no sector tags; their listing gains range from -20% to +90% with a median near 0.5%. This describes past issues and is not a forecast for this one. — <a href="#">system://historical_analogs</a> <em>(recomputed)</em> (confidence 0.6)</li>
+<li><strong>[derived · fact · high]</strong> Business quality is rated adequate (0.667): revenue CAGR, PAT margin, ROCE and interest cover score positively, while three-year cash conversion scores zero; leverage was not evaluated. — <a href="#">system://axis_assessment</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · warning · high]</strong> Governance is rated strong (0.833) on only two checks, post-issue promoter holding of 38% and no offer for sale; auditor facts, litigation count and use of proceeds were not evaluated, so the rating does not cover them. — <a href="#">system://axis_assessment</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · warning · high]</strong> The summary label of strong averages only the two scored axes; valuation, listing outlook and post-listing outlook are all insufficient evidence. — <a href="#">system://axis_assessment</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · red_flag · high]</strong> Two red-flag rules fired: receivable days up versus the oldest year, and weak three-year cash conversion (CFO/EBITDA 0.288). — <a href="#">system://red_flags</a> <em>(recomputed)</em> (confidence 0.9)</li>
+<li><strong>[derived · warning · high]</strong> Nine red-flag rules were not evaluated for lack of inputs, including contingent liabilities, litigation, auditor issues, related-party revenue, customer concentration and leverage, so the absence of a flag on these points is not a pass. — <a href="#">system://red_flags</a> <em>(recomputed)</em> (confidence 0.9)</li>
+</ul>
+<p>Missing information: No SME-calibrated model or base rate.; No subscription or grey-market data recorded in the platform.; Contingent-liability, litigation, auditor, related-party, concentration and borrowing inputs were not extracted.</p>
+<blockquote>
+<p><strong>Not run:</strong> Allotment-adjusted expected value (<code>allotment_ev</code>) — skipped: dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)</p>
+</blockquote>
+</div></details><details class="sec"><summary><span class="stitle">14. Risks &amp; red flags</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Evaluate red-flag rules</strong> (<code>red_flags</code>, code)</p>
+<p>Rule set rf:v1: 2 triggered, 8 passed, 9 not evaluated.</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Rule</th>
+<th>Detail</th>
+<th>Value</th>
+<th>Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>watch</td>
+<td>Receivable days rising sharply</td>
+<td>Receivable days rose 46% over the period (series: {'Year ended 31.03.2026': 29.491057011551366, 'Year ended 31.03.2025': 40.4857842955979, 'Year ended 31.03.2024': 20.239923745279906}).</td>
+<td>0.4571</td>
+<td>receivable days up &gt; 30% from oldest to latest annual period</td>
+</tr>
+<tr>
+<td>concern</td>
+<td>Weak cash conversion over three years</td>
+<td>Three-year cumulative CFO/EBITDA is 0.29: profits convert poorly into cash.</td>
+<td>0.2876</td>
+<td>sum(CFO)/sum(EBITDA) over 3 latest years &lt; 0.5</td>
+</tr>
+</tbody>
+</table>
+<p>Not evaluated (inputs missing): High related-party revenue (related_party_revenue); Contingent liabilities large vs net worth (contingent_liabilities); Pre-IPO allotment at deep discount (pre_ipo_placements); Customer concentration (top_customer_share or top5_customer_share); Large share of fresh issue repays debt (use_of_proceeds_cr); Auditor change or qualification (auditor_changed, auditor_qualification); High number of litigations (litigation_count); Litigation exposure large vs net worth (litigation_amount_cr); High debt/equity (non-financials) (total_borrowings)</p>
+<p><strong>Downside scenarios</strong> (<code>risk_scenarios</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Main downside routes: slower collections from government work (cash already negative in FY25 and Q1 FY27), tax demands equal to about 48% of net worth, dependence on one software principal, and project roll-off as in FY25. Governance and use-of-proceeds risks are secondary. No probabilities are assigned.</p>
+<ul>
+<li><strong>[ai_interpretation · opinion · high]</strong> Scenario: collections stall (business, months to years). Trigger: government invoicing and payment terms lengthen. Mechanism: unbilled revenue and receivables absorb cash and raise borrowing. Sign to watch: unbilled revenue days staying near the June 2026 level instead of falling as the objects plan assumes. — doc 14 p.33 “with government entities are subject to revised commercial terms involving extended timelines for invoice generation and elongated” <em>(quote_matched)</em>; doc 14 p.34 “1032.62” <em>(quote_matched)</em>; doc 14 p.91 “has projected unbilled revenue at 34 days for FY 2026-27 and FY 2027-28.” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Cash from operations was already negative in FY25 and the June 2026 quarter, which makes the collections scenario plausible rather than remote. — doc 14 p.28 “We have incurred negative cash flows from operating activities in the period ended June 30, 2026 and Fiscal 2025.” <em>(quote_matched)</em> (confidence 0.85)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Scenario: tax demands crystallise (business, years). Trigger: an adverse appellate order. Mechanism: an unprovided outflow against equity equal to a large share of net worth, with possible interest and penalty not quantified in the pages read. Sign to watch: CESTAT or Commissioner (Appeals) orders and any pre-deposit. — doc 14 p.27 “This was about 48.18% of our net worth of ₹ 2,239.32 lakhs” <em>(quote_matched)</em>; doc 14 p.255 “demand totalling to ₹7,22,68,366” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · inference · high]</strong> Scenario: the software principal relationship changes (business). Trigger: Dassault Systèmes alters authorisation, territory or pricing terms. Mechanism: the largest revenue line, software resale, and its margin would fall. Sign to watch: changes to reseller authorisation or a falling software revenue line. — doc 14 p.29 “may not provide assurance of continuation for an indefinite period” <em>(quote_matched)</em>; doc 14 p.128 “serves as a value-added reseller and implementation partner for Dassault” <em>(quote_matched)</em>; doc 14 p.128 “56.34%” <em>(quote_matched)</em>; doc 14 p.143 “76.73%” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> Scenario: project roll-off repeats FY25 (business). Trigger: manpower projects end without replacement and tender win rates stay low. Mechanism: revenue falls while staff costs lag. Sign to watch: order book and bid-to-win ratio; FY25 revenue already fell this way. — doc 14 p.247 “completion of certain manpower supply projects during Fiscal 2024, which were not available for the full year during Fiscal 2025.” <em>(quote_matched)</em>; doc 14 p.43 “from 27.50% in Fiscal 2026 to 23.08%” <em>(quote_matched)</em> (confidence 0.7)</li>
+<li><strong>[ai_interpretation · opinion · medium]</strong> Scenario: compliance history leads to regulatory action or recovery (governance). Trigger: action on director pay paid without approvals, the unevidenced overseas investment filings, or late statutory filings. Mechanism: penalties, compounding cost or recovery of pay. No amount is estimated. — doc 14 p.39 “and without the requisite approvals and filings. Any regulatory action or requirement to recover such remuneration may” <em>(quote_matched)</em>; doc 14 p.40 “No APR has been filed for any year” <em>(quote_matched)</em> (confidence 0.65)</li>
+<li><strong>[ai_interpretation · inference · medium]</strong> Scenario: issue proceeds do not cut lasting debt. The overdraft portion can be drawn again and working-capital needs could exceed the plan if receivable and unbilled days stay above the assumed levels. — doc 14 p.93 “486.19” <em>(quote_matched)</em>; doc 14 p.91 “has projected unbilled revenue at 34 days for FY 2026-27 and FY 2027-28.” <em>(quote_matched)</em> (confidence 0.55)</li>
+<li><strong>[derived · inference · medium]</strong> Listing-day outcome (days) is separate from these business risks. The run has no subscription or grey-market input in the platform and no SME-calibrated model, so no listing outcome scenario is quantified. — <a href="#">system://prediction</a> <em>(recomputed)</em> (confidence 0.8)</li>
+</ul>
+<p>Missing information: Interest and penalty exposure on tax demands.; Dassault reseller agreement tenure and renewal dates.; Post-June collections of unbilled revenue.</p>
+</div></details><details class="sec"><summary><span class="stitle">15. Independent review: unresolved challenges &amp; data gaps</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Verify quotes, recompute numbers</strong> (<code>verify</code>, code)</p>
+<p>Code verification: 2 finding(s) checked; 2 quote(s) matched; 0 mismatched; 0 without evidence (0 dropped); 34 calculation(s) recomputed; 0 cross-task number conflict(s).</p>
+<p><strong>Independent review (Opus, adversarial)</strong> (<code>independent_review</code>, llm)</p>
+<p>Reviewer challenges (unresolved unless stated):</p>
+<ul>
+<li>[high] (synthesis) Label 'strong' (0.75) based on only 2 rated areas; governance 'strong' from two structural checks ignores p39 remuneration paid above approved caps without approvals.</li>
+<li>[high] (red_flags) Contingent liabilities ₹1,078.96 lakh = 48.18% of net worth (p27) plus an older undisclosed demand should weigh on the overall label.</li>
+<li>[medium] (business_quality) 76.73% top-supplier concentration (p143) and Dassault reseller dependence (p29), with negative CFO in FY25 and Q1 and 3y CFO/EBITDA 0.288, make 'adequate' generous.</li>
+<li>[medium] (resolve_ipo) Price band and lot from manual entry/news only (unverified); SME outside model domain; subscription snapshots conflict.</li>
+</ul>
+<p><em>AI interpretation (claude-code-session/opus@low); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p>Independent review: the code's summary label "strong" (0.75) is not supported by the verified record. It rests on only two rated areas, and governance is scored strong from two structural checks (post-issue promoter holding and zero OFS) while the RHP itself discloses director remuneration paid above board-approved caps and without requisite approvals (p39). Contingent liabilities equal about 48.18% of net worth (p27), and purchases are concentrated in one supplier at 76.73% (p143). Working-capital-led objects with negative operating cash flow in some periods add to the uncertainty. Price band and lot come from an unverified manual entry, and this SME issue is outside the listing model's domain. On this evidence the label overstates quality; a mixed or weak reading is better supported.</p>
+<ul>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Governance cannot be read as strong: the RHP discloses MD/WTD remuneration in excess of board-approved limits and without requisite approvals and filings. — doc 14 p.39 “Remuneration has been paid to our Managing Director and Whole-time Director in excess of the limits approved by our Board” <em>(quote_matched)</em>; doc 14 p.39 “Under the terms approved by our Board on April 1, 2019, the remuneration of our Managing Director was capped at ₹60.00 lakhs.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · red_flag · high]</strong> Contingent liabilities are large relative to the equity base (about 48.18% of net worth), which the summary label does not reflect. — doc 14 p.27 “Our contingent liabilities were ₹ 1,078.96 lakhs as on June 30, 2026, approximately 48.18% of our net worth.” <em>(quote_matched)</em> (confidence 0.9)</li>
+<li><strong>[ai_interpretation · warning · high]</strong> Supplier concentration: the top supplier share of purchases is 76.73% (p143), implying dependence on a single reseller relationship. — doc 14 p.143 “76.73%” <em>(quote_matched)</em> (confidence 0.75)</li>
+<li><strong>[ai_interpretation · opinion · high]</strong> The 'strong / good structure' summary label is not supported: it rests on 2 rated areas, and the governance score of 0.833 uses only promoter post-issue holding and 0% OFS, ignoring disclosed approval breaches, contingent liabilities and weak cash conversion. — doc 14 p.39 “and without the requisite approvals and filings.” <em>(quote_matched)</em> (confidence 0.8)</li>
+</ul>
+<p>Missing information: Price band and lot size come from an operator manual entry / news (data_class unverified), not the RHP or exchange notice; SME issue: outside the listing model's domain, no listing probability; Subscription snapshots conflict across sources; no single authoritative exchange figure; Status of the older undisclosed demand (pp27-29) is not resolved</p>
+<p>Contradiction (synthesis): Summary label 'strong' conflicts with verified red flags on remuneration approvals (p39) and contingent liabilities (p27).</p>
+</div></details><details class="sec"><summary><span class="stitle">16. Research verdict &amp; disclaimer</span><span class="chip ok">complete</span></summary><div class="report">
+<p><strong>Axis ratings (rule table)</strong> (<code>axis_assessment</code>, code)</p>
+<p>Axis ratings (rule table ax:v1):</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Rating</th>
+<th>Score</th>
+<th>Insufficient</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>business_quality</td>
+<td>adequate</td>
+<td>0.667</td>
+<td>no</td>
+<td>revenue growth (CAGR): 16.0% -&gt; 0.67; PAT margin: 6.6% -&gt; 0.67; ROCE: 35.5% -&gt; 1.00; cash conversion (3y CFO/EBITDA): 0.29x -&gt; 0.00; interest cover: 9.1x -&gt; 1.00. Not evaluated: leverage (D/E) (total_borrowings)</td>
+</tr>
+<tr>
+<td>valuation</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 1 required checks could be computed. Missing: pe vs peers (no peer values); ev_ebitda vs peers (issuer multiple unavailable); pb vs peers (no peer values); ev_sales vs peers (issuer multiple unavailable)</td>
+</tr>
+<tr>
+<td>governance_forensics</td>
+<td>strong</td>
+<td>0.833</td>
+<td>no</td>
+<td>promoter holding post-issue: 38% -&gt; 0.67; OFS share of issue: 0% -&gt; 1.00. Not evaluated: auditor facts; litigation_count; use of proceeds</td>
+</tr>
+<tr>
+<td>listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>Only 0 of the minimum 2 required checks could be computed. Missing: QIB subscription; NII subscription; retail subscription; total subscription</td>
+</tr>
+<tr>
+<td>post_listing_outlook</td>
+<td>insufficient_evidence</td>
+<td>not available</td>
+<td>yes</td>
+<td>No post-listing data (price history, results, lock-in expiries) is evaluated by this rule set.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Synthesis (Opus)</strong> (<code>synthesis</code>, llm)</p>
+<p><em>AI interpretation (claude-code-session/sonnet); numbers are attributed to code tasks; verification status shown per finding.</em></p>
+<p><strong>Rule-table axis ratings (axis_assessment):</strong>
+- Business quality: adequate (0.667)
+- Valuation: insufficient evidence
+- Governance / forensics: strong (0.833)
+- Listing outlook: insufficient evidence
+- Post-listing outlook: insufficient evidence</p>
+<p><strong>Derived summary label: strong.</strong> This is a rule-derived research label, not advice. It averages only the two scored axes.</p>
+<p><strong>Tensions.</strong>
+- The governance rating checks post-issue promoter holding and the absence of an offer for sale. It did not evaluate auditor facts, litigation or use of proceeds. The reading tasks found a large disputed tax demand, pay approval lapses and filing lapses, so "strong" overstates what was checked.
+- Profit rose sharply in FY26, but cash conversion is weak and unbilled revenue has grown.
+- A low P/E against the RHP peers is not evidence of cheapness.</p>
+<p><strong>Key unknowns.</strong> Outcome and interest or penalty exposure of the tax appeals; collection of unbilled revenue; terms of the software reseller arrangement; a comparable peer set; final subscription figures.</p>
+<p>Missing information: Subscription figures are not recorded in the platform; only unverified intraday news snapshots exist.; No SME-calibrated model.; No comparable peer set.; Interest and penalty exposure on tax demands.</p>
+<p><strong>Derived summary label (rule-based research label, not advice): strong</strong> (score 0.75). Unweighted mean of scored axes (business_quality=adequate; valuation=insufficient_evidence; governance_forensics=strong; listing_outlook=insufficient_evidence; post_listing_outlook=insufficient_evidence. Concern/severe red flags: 1.) A research label, not advice.</p>
+<hr />
+<p><strong>Disclaimer.</strong> Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p>Basis: this is an SME issue and the platform's models are calibrated on mainboard IPOs only, so no probability or listing gain is given for this issue. Mainboard base rates do not describe SME listings.</p>
+<p><strong>Verdict: This is a strong IPO with good structure; my confidence of it opening positive cannot be stated, because this is an SME issue and the platform's models are calibrated on mainboard IPOs only.</strong></p></div></details></section>
+<p class="disc">Research and education only. Not investment advice, not a recommendation to subscribe, buy or sell, and not a solicitation. Forecasts are probabilistic, can be wrong, and past performance does not guarantee future results. Grey-market premium (GMP) figures are unofficial, unregulated quotes. The platform does not execute trades. Consult a SEBI-registered adviser before investing.</p>
+<p class="last">Verdict: This is a strong IPO with good structure; my confidence of it opening positive cannot be stated, because this is an SME issue and the platform&#x27;s models are calibrated on mainboard IPOs only.</p>
+</main>
+<script type="application/json" id="data">{"company": "Conceptia Technologies Limited", "run_id": 21, "mode": "external", "hero": {"line": "Verdict: This is a strong IPO with good structure; my confidence of it opening positive cannot be stated, because this is an SME issue and the platform's models are calibrated on mainboard IPOs only.", "prospect": "n/a (SME: out of model domain)", "stage": null, "basis": "Basis: this is an SME issue and the platform's models are calibrated on mainboard IPOs only, so no probability or listing gain is given for this issue. Mainboard base rates do not describe SME listings.", "p": "n/a (SME: out of model domain)", "p_raw": null, "gain": "n/a (SME: out of model domain)", "range": "n/a (SME: out of model domain)", "gain_note": "n/a", "structure": "strong"}, "overview": {"flags": [{"severity": "watch", "title": "Receivable days rising sharply", "detail": "Receivable days rose 46% over the period (series: {'Year ended 31.03.2026': 29.491057011551366, 'Year ended 31.03.2025': 40.4857842955979, 'Year ended 31.03.20…"}, {"severity": "concern", "title": "Weak cash conversion over three years", "detail": "Three-year cumulative CFO/EBITDA is 0.29: profits convert poorly into cash."}], "flags_total": 2, "flags_ran": true, "axes": [{"label": "Business quality", "value": 0.667, "tag": "adequate"}, {"label": "Valuation", "value": null, "tag": "insufficient_evidence"}, {"label": "Governance & forensics", "value": 0.833, "tag": "strong"}, {"label": "Listing outlook", "value": null, "tag": "insufficient_evidence"}, {"label": "Post-listing outlook", "value": null, "tag": "insufficient_evidence"}, {"label": "Summary", "value": 0.75, "tag": "strong"}], "figs": [["Price band", "₹77–81"], ["Issue size", "₹21 cr"], ["Offer for sale", "0%"], ["P/E (high)", "13.0×"], ["P/B (high)", "3.7×"], ["ROE", "32.9%"]], "state": "Finished (partial). Generated 2026-12-29 05:18 UTC.", "open": false, "run_status": "partial"}, "charts": {"stage": null, "method": null, "dist": [], "quant": {}, "ladder": [], "fin": [{"key": "revenue_from_operations", "label": "Revenue", "points": [{"period": "FY 2024", "value": 68.1925, "page": 59}, {"period": "FY 2025", "value": 62.195299999999996, "page": 59}, {"period": "FY 2026", "value": 91.78139999999999, "page": 59}]}, {"key": "pbt", "label": "PBT", "points": [{"period": "FY 2024", "value": 4.4827, "page": 59}, {"period": "FY 2025", "value": 2.4115, "page": 59}, {"period": "FY 2026", "value": 8.0982, "page": 59}]}, {"key": "pat", "label": "PAT", "points": [{"period": "FY 2024", "value": 3.1283999999999996, "page": 59}, {"period": "FY 2025", "value": 1.7904, "page": 59}, {"period": "FY 2026", "value": 6.0299000000000005, "page": 59}]}, {"key": "cfo", "label": "CFO", "points": [{"period": "FY 2024", "value": 4.0411, "page": 60}, {"period": "FY 2025", "value": -1.8632, "page": 60}, {"period": "FY 2026", "value": 3.6828, "page": 60}]}], "val": [{"label": "P/E", "lo": 12.312031708651883, "hi": 12.951617771438993}, {"label": "P/B", "lo": 3.4945501445073095, "hi": 3.676085216949248}, {"label": "PEG", "lo": 0.3170475954260475, "hi": 0.33351760038324474}], "peers": 0, "analogs": [{"label": "Antala Industries (2026)", "gain": -0.2, "sim": 0.2436}, {"label": "Vedant Poly Fabs (2026)", "gain": 0.0, "sim": 0.2434}, {"label": "Maxwell Engineering Solutions (2026)", "gain": 0.9, "sim": 0.243}, {"label": "HGS (India) (2026)", "gain": 0.333333, "sim": 0.243}, {"label": "Johnsoncab Electricals (2026)", "gain": 0.1925, "sim": 0.243}, {"label": "Vectras Enprocon (2026)", "gain": 0.009524, "sim": 0.243}, {"label": "Carver Roboweld (2026)", "gain": 0.125, "sim": 0.2427}, {"label": "Ajwa Projects (2026)", "gain": 0.0, "sim": 0.2427}, {"label": "Wiscon Industries (2026)", "gain": 0.0, "sim": 0.2426}, {"label": "Core4 Engineers (2026)", "gain": -0.2, "sim": 0.2421}], "analog_summary": {"median": 0.004762, "share_above": 0.5}}, "pipeline": {"cols": [{"title": "Sources", "nodes": [{"id": "src_doc", "title": "SEBI offer document", "meta": "doc 14, 360 pages", "text": "The official offer document (DRHP/RHP) filed with SEBI is downloaded, split into pages and sections, and stored. Every claim taken from it must carry a page number and a verbatim quote.", "stats": [["Document id", "14"], ["Pages", "360"], ["Type", "RHP"], ["Quotes verified", "150"]]}, {"id": "src_hist", "title": "Historical IPO dataset", "meta": "n=418, 2009-03-02..2023-12-29", "text": "A licensed open dataset of past mainboard listings gives the base rates and the closest analogs. It is third-party data and describes what comparable IPOs did, not this IPO.", "stats": [["Listings (n)", "418"], ["Period", "2009-03-02..2023-12-29"], ["Source", "Ghosh et al. 2024 (third_party)"], ["Median gain", "+4.9%"]]}, {"id": "src_gmp", "title": "GMP (unofficial)", "meta": "not present", "text": "Grey-market premium quotes are unofficial, always graded D and shown separately. They are only entered by hand and never blended into the forecast.", "stats": [["Present", "not present"]]}, {"id": "src_sub", "title": "Subscription", "meta": "not present", "text": "Live subscription multiples by investor category exist only after bidding opens. Until then the run is limited to the stage A base rate.", "stats": [["Present", "not present"]]}, {"id": "src_web", "title": "Web and news", "meta": "16 distinct URL(s)", "text": "Public news and industry pages cited by the research agents. The text is treated as untrusted data, never as instructions.", "stats": [["Distinct URLs", "16"]]}]}, {"title": "Agents", "nodes": [{"id": "role_orchestrator", "title": "Orchestrator", "meta": "4 task(s): 4 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: resolve_ipo, axis_assessment, synthesis, assemble_report. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "4"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "5"]]}, {"id": "role_drhp_forensic_analyst", "title": "Offer-document analyst", "meta": "8 task(s): 8 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: load_documents, offer_terms, drhp_business, drhp_risk_factors, drhp_objects, drhp_rpt, drhp_litigation, drhp_governance. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "8"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "43"]]}, {"id": "role_financial_analyst", "title": "Financial analyst", "meta": "3 task(s): 3 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: financial_extract, ratios, financial_interpretation. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "3"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "17"]]}, {"id": "role_risk_analyst", "title": "Risk analyst", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: red_flags, risk_scenarios. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "10"]]}, {"id": "role_valuation_analyst", "title": "Valuation analyst", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: valuation, valuation_narrative. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "12"]]}, {"id": "role_historical_researcher", "title": "Historical researcher", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: historical_analogs, base_rates. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "0"]]}, {"id": "role_quant_analyst", "title": "Quant analyst", "meta": "5 task(s): 2 ok, 3 skipped, 0 blocked", "text": "Tasks in this role: subscription_demand, prediction, gmp_view, allotment_ev, quant_explanation. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "3"], ["Blocked", "0"], ["Other", "0"], ["Findings", "8"]]}, {"id": "role_industry_analyst", "title": "Industry analyst", "meta": "1 task(s): 1 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: industry_analysis. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "5"]]}, {"id": "role_news_analyst", "title": "News analyst", "meta": "1 task(s): 1 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: news_scan. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "1"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "10"]]}, {"id": "role_independent_reviewer", "title": "Independent reviewer", "meta": "2 task(s): 2 ok, 0 skipped, 0 blocked", "text": "Tasks in this role: verify, independent_review. Code tasks run instantly; language-model tasks are worked by a Claude Code session that reads the stored pages and returns findings with page-cited quotes.", "stats": [["Succeeded", "2"], ["Skipped", "0"], ["Blocked", "0"], ["Other", "0"], ["Findings", "4"]]}]}, {"title": "Code engines", "nodes": [{"id": "eng_ratios", "title": "Ratios", "meta": "succeeded", "text": "Growth, margins, ROE, ROCE and cash conversion are computed in code from the extracted financial lines. No language model produces a final number.", "stats": [["Status", "succeeded"], ["Ratios computed", "22"]]}, {"id": "eng_val", "title": "Valuation", "meta": "succeeded", "text": "Multiples at the price band are computed in code and compared with peers in the database.", "stats": [["Status", "succeeded"], ["Multiples", "3"], ["Peers", "0"]]}, {"id": "eng_flags", "title": "Red flags", "meta": "succeeded", "text": "A fixed rule set checks the offer structure and the financials; each triggered rule shows its threshold and value.", "stats": [["Status", "succeeded"], ["Triggered", "2"], ["Passed", "8"], ["Not evaluated", "9"]]}, {"id": "eng_pred", "title": "Prediction stage", "meta": "succeeded", "text": "The prediction service uses the latest stage whose gate passed. Stage A (before subscription) gives base rates only, never a forecast for this IPO; stages B and L need subscription and GMP data.", "stats": [["Status", "succeeded"], ["Stage used", "n/a"], ["Method", "n/a"]]}]}, {"title": "Verifier", "nodes": [{"id": "verifier", "title": "Verifier", "meta": "150 matched, 0 mismatched", "text": "An independent code check string-matches every quoted passage against the stored page text and recomputes key ratios. A failed match is downgraded to unverified.", "stats": [["Quotes matched", "150"], ["Quotes mismatched", "0"], ["Recomputed", "34"], ["Number conflicts", "0"]]}]}, {"title": "Verdict", "nodes": [{"id": "verdict", "title": "Verdict", "meta": "n/a (SME: out of model domain) open above issue", "text": "A single sentence built by code from the structure rating and the prediction stage: the chance of opening above the issue price and the median gain with its 80% range. Basis: this is an SME issue and the platform's models are calibrated on mainboard IPOs only, so no probability or listing gain is given for this issue. Mainboard base rates do not describe SME listings.", "stats": [["Chance above issue", "n/a (SME: out of model domain)"], ["Median gain", "n/a (SME: out of model domain)"], ["Range", "n/a (SME: out of model domain)"], ["Listing-day prospect", "n/a (SME: out of model domain)"]]}]}]}, "agents": {"span": 547.042069, "span_text": "9.1 min", "tasks": [{"key": "resolve_ipo", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.0, "len": 0.011806, "dur": "0 s", "error": null, "summary": "Resolve the query to one IPO row and load its issue facts with provenance.", "n_findings": 0, "findings": []}, {"key": "load_documents", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.021629, "len": 0.07887, "dur": "0 s", "error": null, "summary": "List the ingested DRHP/RHP documents and their segmented sections.", "n_findings": 0, "findings": []}, {"key": "offer_terms", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.121676, "len": 1.656131, "dur": "2 s", "error": null, "summary": "Deterministically extract offer terms (price band, lot, sizes, dates, managers) with page quotes.", "n_findings": 0, "findings": []}, {"key": "financial_extract", "role": "financial_analyst", "role_name": "Financial analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 216.78495, "len": 0.240011, "dur": "0 s", "error": null, "summary": "Parse the restated financial summary into canonical lines (unit and period recorded).", "n_findings": 0, "findings": []}, {"key": "ratios", "role": "financial_analyst", "role_name": "Financial analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 217.032375, "len": 0.012376, "dur": "0 s", "error": null, "summary": "Compute ratios with formulas and inputs via the analytics engine.", "n_findings": 0, "findings": []}, {"key": "red_flags", "role": "risk_analyst", "role_name": "Risk analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 217.07195, "len": 0.017424, "dur": "0 s", "error": null, "summary": "Run the versioned red-flag rule set over the issue context.", "n_findings": 2, "findings": [{"claim": "Receivable days rising sharply: Receivable days rose 46% over the period (series: {'Year ended 31.03.2026': 29.491057011551366, 'Year ended 31.03.2025': 40.4857842955979, 'Year ended 31.03.2024': 20.239923745279906}).", "page": null, "quote": "computed value 0.4571"}, {"claim": "Weak cash conversion over three years: Three-year cumulative CFO/EBITDA is 0.29: profits convert poorly into cash.", "page": null, "quote": "computed value 0.2876"}]}, {"key": "valuation", "role": "valuation_analyst", "role_name": "Valuation analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 217.050667, "len": 0.016497, "dur": "0 s", "error": null, "summary": "Compute market cap and multiples at the band and compare with the RHP peer set.", "n_findings": 0, "findings": []}, {"key": "historical_analogs", "role": "historical_researcher", "role_name": "Historical researcher", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.02401, "len": 0.054052, "dur": "0 s", "error": null, "summary": "Find comparable past mainboard IPOs (sector, size, era) and their listing outcomes.", "n_findings": 0, "findings": []}, {"key": "base_rates", "role": "historical_researcher", "role_name": "Historical researcher", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 0.032028, "len": 1.056833, "dur": "1 s", "error": null, "summary": "Load historical listing-day base rates from the prediction service.", "n_findings": 0, "findings": []}, {"key": "subscription_demand", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": 0.042563, "len": 1.052654, "dur": "1 s", "error": "no subscription data recorded for this IPO (post-subscription inputs unavailable)", "summary": null, "n_findings": 0, "findings": []}, {"key": "prediction", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 1.11351, "len": 0.490349, "dur": "0 s", "error": null, "summary": "Run the prediction service (stages A/B/L) for this IPO.", "n_findings": 0, "findings": []}, {"key": "gmp_view", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": 1.744645, "len": 0.020997, "dur": "0 s", "error": "no grey-market quotes recorded (GMP is only entered manually or from permissively licensed trackers)", "summary": null, "n_findings": 0, "findings": []}, {"key": "allotment_ev", "role": "quant_analyst", "role_name": "Quant analyst", "model": "code engine", "status": "skipped", "cls": "warn", "start": null, "len": null, "dur": "not started", "error": "dependency 'subscription_demand' skipped: no subscription data recorded for this IPO (post-subscription inputs unavailable)", "summary": null, "n_findings": 0, "findings": []}, {"key": "axis_assessment", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 217.094103, "len": 0.019003, "dur": "0 s", "error": null, "summary": "Rate business quality, valuation, governance and listing outlook with the versioned rule table.", "n_findings": 0, "findings": []}, {"key": "drhp_business", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 58.628887, "len": 227.856294, "dur": "3.8 min", "error": null, "summary": "Present the business as software resale plus manpower supply first, ship design second.", "n_findings": 9, "findings": [{"claim": "Revenue mix in FY26: C-Konnect (software resale/implementation) ₹5,171.15 lakh (56.34%), C-MPower (manpower) ₹2,656.18 lakh (28.94%), C-Marine (ship design) ₹1,052.30 lakh (11.47%). The naval-architecture identity is the smaller part of revenue.", "page": 128, "quote": "C-Konnect"}, {"claim": "Purchases are very concentrated: the top supplier was 76.73% of total purchases in FY26, 86.43% in FY25 and 87.92% in FY24. The RHP says C-Konnect resells third-party software including Dassault Systèmes' SolidWorks.", "page": 143, "quote": "2,805.00"}, {"claim": "Customer concentration is moderate: top 10 customers were 43.00% of FY26 revenue (50.37% in the June 2026 quarter); the largest was 15.69% in FY26.", "page": 253, "quote": "Our top 10 customers contributed 50.37%, 43.00%, 37.22% and 41.45% of revenue from"}, {"claim": "Government business was 32.59% of FY26 revenue (44.27% in FY24); Aerospace & Defence was the largest sector at 40.20%.", "page": 145, "quote": "32.59%"}, {"claim": "Geography: Karnataka was 41.41% of FY26 revenue and exports 3.63%.", "page": 32, "quote": "41.41%"}]}, {"key": "drhp_risk_factors", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 287.065945, "len": 8.456939, "dur": "8 s", "error": null, "summary": "Weigh contingent liabilities, cash conversion and compliance history in the governance and forensic axis.", "n_findings": 9, "findings": [{"claim": "Contingent liabilities were ₹1,078.96 lakh at 30 June 2026, about 48.18% of net worth, and are not provided for.", "page": 27, "quote": "were ₹ 1,078.96 lakhs, being"}, {"claim": "A ₹722.68 lakh service-tax demand (order of November 2021) was not disclosed in the FY21 financial statements, Board's Report or CARO report, nor as a contingent liability in FY22. A further ₹331.27 lakh demand was raised in September 2025.", "page": 28, "quote": "The aforesaid demand was not disclosed in the financial statements for the Financial Year 2020-21"}, {"claim": "Operating cash flow was negative in FY25 (₹-186.32 lakh) and in the June 2026 quarter (₹-222.15 lakh).", "page": 28, "quote": "We have incurred negative cash flows from operating activities in the period ended June 30, 2026 and Fiscal 2025."}, {"claim": "Government contracts were moved to terms with slower invoicing and payment and carry lower markups; unbilled revenue rose from ₹166.45 lakh (FY24) to ₹1,032.62 lakh (FY26).", "page": 33, "quote": "with government entities are subject to revised commercial terms involving extended timelines for invoice generation and elongated"}, {"claim": "The Managing Director and Whole-time Director were paid above Board-approved limits or without the needed approvals in several years, including FY26.", "page": 39, "quote": "In Financial Year 2025-26, our Whole-time Director was paid ₹100.65 lakhs against"}]}, {"key": "drhp_objects", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 288.256884, "len": 8.022402, "dur": "8 s", "error": null, "summary": "Note that proceeds mainly fund receivable-driven working capital and bank debt, with no capex and no offer for sale.", "n_findings": 7, "findings": [{"claim": "Named uses: working capital up to ₹990.00 lakh (₹500 lakh in FY27, ₹490 lakh in FY28) and repayment of borrowings up to ₹650.00 lakh; general corporate purposes not yet quantified, capped at 15% of the amount raised or ₹10 crore, whichever is less.", "page": 88, "quote": "Upto 990.00"}, {"claim": "Borrowings earmarked for repayment are HDFC facilities: a 13.00% business loan (₹65.64 lakh), a property loan (₹98.17 lakh) and ₹486.19 lakh of a ₹629.46 lakh overdraft, out of ₹793.27 lakh outstanding on 16 December 2026.", "page": 92, "quote": "proposed for repayment or prepayment, in full or in part from the Net Proceeds are ₹ 793.27 Lakhs"}, {"claim": "Much of the debt repayment is an overdraft, a revolving line that can be drawn again, so lasting debt reduction is not assured.", "page": 93, "quote": "OD"}, {"claim": "Promoters have an indirect interest in the repayment: the borrowings carry their personal guarantees and a loan against property of two promoters.", "page": 92, "quote": "Loan against property of our promoters Anildas Narayanapillai Thulasidas and"}, {"claim": "The working-capital plan assumes billed receivable days of 28 and unbilled revenue days of 34 in FY27, against 47 and 53 in the June 2026 quarter. If collections do not improve, the need could be larger.", "page": 90, "quote": "The Company"}]}, {"key": "drhp_rpt", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 289.47754, "len": 7.549536, "dur": "8 s", "error": null, "summary": "Treat remuneration and its approval lapses as the main related-party point.", "n_findings": 6, "findings": [{"claim": "Director and KMP remuneration was ₹166.94 lakh in FY26 and incentives ₹76.92 lakh, against restated profit after tax of ₹602.99 lakh and revenue of ₹9,178.14 lakh.", "page": 218, "quote": "166.94"}, {"claim": "The Managing Director received ₹138.29 lakh and the Whole-time Director ₹100.65 lakh in FY26, each also having a PBT-linked incentive (5% and 2%).", "page": 165, "quote": "138.29"}, {"claim": "Sales to entities with significant influence (Swan Defence and Krishna Defence) were ₹15.92 lakh in FY26 and ₹1.89 lakh in the June 2026 quarter, small against revenue.", "page": 219, "quote": "15.92"}, {"claim": "Promoter-directors' personal guarantees for company borrowings stood at ₹694.64 lakh on 30 June 2026.", "page": 219, "quote": "694.64"}, {"claim": "Consultancy fees of ₹5.90 lakh (FY26) to KMP and ₹2.65 lakh (FY25) to a relative, reimbursements and an unpaid incentive balance of ₹48.99 lakh also appear.", "page": 218, "quote": "5.90"}]}, {"key": "drhp_litigation", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 290.695748, "len": 7.005696, "dur": "7 s", "error": null, "summary": "Flag the tax demands as large relative to net worth of ₹2,239.32 lakh (p27).", "n_findings": 4, "findings": [{"claim": "Company tax proceedings: 3 direct-tax items of ₹6.49 lakh and 4 indirect-tax items of ₹1,070.46 lakh, total ₹1,076.95 lakh.", "page": 255, "quote": "Direct Tax"}, {"claim": "Order 17/2021-22 demands ₹7,22,68,366 in service tax; the appeal is pending before CESTAT Bengaluru.", "page": 255, "quote": "demand totalling to ₹7,22,68,366"}, {"claim": "Order 91/2025-26 of September 2025 demands ₹3,31,26,826; the company has appealed to the Commissioner (Appeals).", "page": 255, "quote": "demand totalling to ₹3,31,26,826"}, {"claim": "Promoters have one negligible TDS demand (₹870); no criminal or material civil cases against company, promoters or directors are disclosed.", "page": 257, "quote": "Includes TDS TRACES demand amounting to ₹870"}]}, {"key": "drhp_governance", "role": "drhp_forensic_analyst", "role_name": "Offer-document analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 291.936987, "len": 6.585548, "dur": "7 s", "error": null, "summary": "Score governance cautiously: compliance history is weak and the listed-company set-up is recent.", "n_findings": 8, "findings": [{"claim": "Founder Anildas Thulasidas (CMD) has over 37 years in the maritime industry including Indian Navy service; Jithesh Pillai (Whole-time Director) over 23 years; Geetha Das (Non-Executive Director) is the CMD's spouse.", "page": 140, "quote": "has over 37 years of experience in Mari-time industry"}, {"claim": "The board has five directors, two of them independent, both appointed on 27 August 2026; CFO and company secretary were appointed in August and September 2026.", "page": 162, "quote": "two (2) Independent Directors"}, {"claim": "The Audit Committee includes the Managing Director alongside the two independent directors, despite pay-approval lapses concerning that director.", "page": 168, "quote": "Anildas Narayanapillai Thulasidas"}, {"claim": "No shares were issued for cash in the two years before the RHP; 66,00,000 bonus shares (15:1) were allotted on 25 August 2026.", "page": 77, "quote": "Except as mentioned in point no 2, the Company has not issued any Equity Shares in the last two years"}, {"claim": "On 30 April 2025 two promoters acquired shares by transfer at ₹200 per pre-bonus share. The certified average acquisition cost per current share is ₹2.12 (Anildas), ₹0.04 (Geetha Das) and ₹12.5 (Jithesh), against a reported price band of ₹77-81.", "page": 81, "quote": "Transfer"}]}, {"key": "financial_interpretation", "role": "financial_analyst", "role_name": "Financial analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 348.133594, "len": 0.82061, "dur": "1 s", "error": null, "summary": "Treat weak cash conversion and unbilled revenue as the main financial concern.", "n_findings": 17, "findings": [{"claim": "The MD&A attributes the FY25 revenue fall (₹ 6,819.25 lakh in FY24 to ₹ 6,219.53 lakh in FY25, down 8.79%) to manpower supply projects that were completed or did not run for the full year.", "page": 247, "quote": "The decrease in Revenue from Operations was primarily attributable to the completion of certain manpower supply projects during Fiscal 2024, which were not available for the full year during Fiscal 2025."}, {"claim": "The MD&A says 50 staff separated early in FY25 after two Andhra Pradesh manpower supply projects for the Ministry of Defence ended, with 70 recruited later in the year on new contracts.", "page": 247, "quote": "During Fiscal 2025, there were 50 separations, which occurred primarily during the earlier part of the financial year following the"}, {"claim": "The MD&A attributes the FY26 revenue rise to ₹ 9,178.14 lakh (47.57%) to more and larger deals, particularly in the Manpower Services and Software divisions, plus new projects and customers. It does not quantify how much is recurring.", "page": 245, "quote": "The growth in revenue was primarily driven by an increase in the number and value of deals closed with customers, particularly in the Manpower Services and Software divisions."}, {"claim": "Revenue from sale of services moved from ₹ 3,108.28 lakh (FY24) to ₹ 2,013.70 lakh (FY25) and ₹ 3,812.20 lakh (FY26), so most of the dip and much of the rebound sit in services, which the company says depend on renewal of engagements.", "page": 242, "quote": "Sale of Services 569.51 3,812.20 2,013.70 3,108.28"}, {"claim": "The platform computes revenue growth of 47.6% and PAT growth of 236.8% in the latest year, against a two-year revenue CAGR of 16.0%: the latest-year jump overstates the multi-year trend because FY25 was a low base.", "page": null, "quote": null}]}, {"key": "industry_analysis", "role": "industry_analyst", "role_name": "Industry analyst", "model": "claude-code-session/haiku", "status": "succeeded", "cls": "ok", "start": 64.711149, "len": 124.063841, "dur": "2.1 min", "error": null, "summary": "Use the policy and import-dependence points as context only. Verify policy figures against the Ministry of Ports, Shipping and Waterways notifications before relying on them. Look for a direct comparison of Conceptia's business to the listed peers in the RHP business and peer sections.", "n_findings": 5, "findings": [{"claim": "A consultancy roadmap (EY) describes India as still dependent on imports for several capabilities, including design engineering. Reported third-party view; not a government statistic.", "page": null, "quote": "India still depends on imports for marine-grade steel sections, propulsion, navigation, specialised equipment, design engineering, and lifecycle services"}, {"claim": "A state-level policy, the Tamil Nadu Shipbuilding Policy 2026, was unveiled in March 2026 and is reported to include incentives for ship design firms and research centres. The incentive details are from a search summary and were not confirmed on the cited page.", "page": null, "quote": "Tamil Nadu unveils Shipbuilding Policy 2026 to boost green vessels, recycling, maritime tech"}, {"claim": "National policy framework: search results describe Maritime India Vision 2030, Maritime Amrit Kaal Vision 2047, and a Shipbuilding Development Scheme (about ₹19,989 crore) with a proposed India Ship Technology Centre focused on ship design, R&D and testing. This is a policy push that could create demand for domestic d…", "page": null, "quote": "Shipbuilding Strategies: Government initiatives to increase India’s share in global maritime trade"}, {"claim": "Inference: the import dependence the EY roadmap cites for design engineering suggests design services are a recognised gap; whether a small SME design-services firm such as the issuer can capture that demand is not evidenced by anything in this scan.", "page": null, "quote": "India still depends on imports for marine-grade steel sections, propulsion, navigation, specialised equipment, design engineering, and lifecycle services"}, {"claim": "Listed peers: search results name NSE-listed shipbuilders whose listed services include ship design (Cochin Shipyard, Garden Reach Shipbuilders, Bharati Defence and Infrastructure, ABG Shipyard). These are shipbuilders that include design, not pure-play design firms. Peer descriptions and tickers come from search summ…", "page": null, "quote": "Ship Building Sector Stocks List on NSE & BSE"}]}, {"key": "news_scan", "role": "news_analyst", "role_name": "News analyst", "model": "claude-code-session/haiku", "status": "succeeded", "cls": "ok", "start": 57.010031, "len": 113.196197, "dur": "1.9 min", "error": null, "summary": "Recheck subscription figures from NSE Emerge or the registrar on 30 Dec for a settled Day 3 figure. Treat grey-market figures as unofficial. Verify the anchor list and contingent-liability and tax figures against the RHP text (document 14) before relying on them.", "n_findings": 10, "findings": [{"claim": "Day 1 (28 Dec 2026) subscription snapshot, InvestorGain live report: about 37.55x overall at 17:55 on 28 Dec, retail 50.42x, non-institutional 57.12x. Reported, intraday; not an official exchange figure.", "page": null, "quote": "shows 37.55 at 28th Dec 17:55, with retail at 50.42x and non-institutional at 57.12x"}, {"claim": "Day 1 subscription snapshot, Alphave: 34.46x overall at 11:37 pm on Mon 28 Dec 2026. Reported; differs from other Day 1 readings because of snapshot time.", "page": null, "quote": "Alphave reports a later reading of 34.46× overall at Mon 28 Dec, 11:37 pm"}, {"claim": "Day 1 subscription snapshot, IPO Platform: 35.46x as on 28 Dec 2026, retail 51.53x. Reported.", "page": null, "quote": "IPO Platform gives 35.46 times as on December 28, 2026, with retail at 51.53x."}, {"claim": "Day 1 subscription, Univest: the first session closed near 37.55x, led by retail and non-institutional bids. Univest's Day 2 row was empty in the cached page, so no Day 2 figure is available from it.", "page": null, "quote": "the first session closed near 37.55 times, led by retail and non-institutional bids"}, {"claim": "Early Day 1 snapshot, IPO Guide: 10.86x, around 12:18 pm on 28 Dec. Stale relative to the later Day 1 readings above; shown only to document the range of snapshots.", "page": null, "quote": "an early-session figure of 10.86x from around 12:18 pm on 28 December"}]}, {"key": "valuation_narrative", "role": "valuation_analyst", "role_name": "Valuation analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 333.503745, "len": 40.127604, "dur": "40 s", "error": null, "summary": "Do not treat the P/E gap to RHP peers as evidence of cheapness.", "n_findings": 12, "findings": [{"claim": "At the price band the platform computes a market capitalisation of ₹74.24 crore to ₹78.10 crore.", "page": null, "quote": null}, {"claim": "The platform computes a P/E of 12.31 to 12.95 times on the latest restated full-year profit across the band.", "page": null, "quote": null}, {"claim": "The platform computes a price-to-book of 3.49 to 3.68 times across the band; book value here is before the fresh issue proceeds are added.", "page": null, "quote": null}, {"claim": "The price band used here comes from the platform's IPO record (manual entry), while the RHP leaves the band blank and its own P/E lines unfilled.", "page": 97, "quote": "*To be computed after finalisation of the Price Band."}, {"claim": "The RHP names two listed peers, ASM Technologies (P/E 132.56) and AXISCADES Technologies (P/E 107.16), giving an industry average P/E of 119.86 at 15 December 2026.", "page": 97, "quote": "Highest 132.56 Lowest 107.16 Average 119.86"}]}, {"key": "risk_scenarios", "role": "risk_analyst", "role_name": "Risk analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 393.118871, "len": 31.874704, "dur": "32 s", "error": null, "summary": "Treat contingent tax demands and cash conversion as the two material concerns.", "n_findings": 8, "findings": [{"claim": "Scenario: collections stall (business, months to years). Trigger: government invoicing and payment terms lengthen. Mechanism: unbilled revenue and receivables absorb cash and raise borrowing. Sign to watch: unbilled revenue days staying near the June 2026 level instead of falling as the objects plan assumes.", "page": 33, "quote": "with government entities are subject to revised commercial terms involving extended timelines for invoice generation and elongated"}, {"claim": "Cash from operations was already negative in FY25 and the June 2026 quarter, which makes the collections scenario plausible rather than remote.", "page": 28, "quote": "We have incurred negative cash flows from operating activities in the period ended June 30, 2026 and Fiscal 2025."}, {"claim": "Scenario: tax demands crystallise (business, years). Trigger: an adverse appellate order. Mechanism: an unprovided outflow against equity equal to a large share of net worth, with possible interest and penalty not quantified in the pages read. Sign to watch: CESTAT or Commissioner (Appeals) orders and any pre-deposit.", "page": 27, "quote": "This was about 48.18% of our net worth of ₹ 2,239.32 lakhs"}, {"claim": "Scenario: the software principal relationship changes (business). Trigger: Dassault Systèmes alters authorisation, territory or pricing terms. Mechanism: the largest revenue line, software resale, and its margin would fall. Sign to watch: changes to reseller authorisation or a falling software revenue line.", "page": 29, "quote": "may not provide assurance of continuation for an indefinite period"}, {"claim": "Scenario: project roll-off repeats FY25 (business). Trigger: manpower projects end without replacement and tender win rates stay low. Mechanism: revenue falls while staff costs lag. Sign to watch: order book and bid-to-win ratio; FY25 revenue already fell this way.", "page": 247, "quote": "completion of certain manpower supply projects during Fiscal 2024, which were not available for the full year during Fiscal 2025."}]}, {"key": "quant_explanation", "role": "quant_analyst", "role_name": "Quant analyst", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 374.246543, "len": 12.535945, "dur": "13 s", "error": null, "summary": "Read the 'strong' labels as partial coverage; check contingent liabilities against net worth from the RHP.", "n_findings": 8, "findings": [{"claim": "The platform gives no listing probability or expected gain for this issue: it is an SME issue and the models and base rates are built on mainboard IPOs only, so the stored mainboard distribution is out of domain.", "page": null, "quote": null}, {"claim": "The platform's own walk-forward gate for its stage A model did not pass, so only reference distributions exist before subscription data; no subscription or grey-market input was recorded in this run.", "page": null, "quote": null}, {"claim": "The historical analogues are recent SME listings from third-party data, matched with low similarity and no sector tags; their listing gains range from -20% to +90% with a median near 0.5%. This describes past issues and is not a forecast for this one.", "page": null, "quote": null}, {"claim": "Business quality is rated adequate (0.667): revenue CAGR, PAT margin, ROCE and interest cover score positively, while three-year cash conversion scores zero; leverage was not evaluated.", "page": null, "quote": null}, {"claim": "Governance is rated strong (0.833) on only two checks, post-issue promoter holding of 38% and no offer for sale; auditor facts, litigation count and use of proceeds were not evaluated, so the rating does not cover them.", "page": null, "quote": null}]}, {"key": "verify", "role": "independent_reviewer", "role_name": "Independent reviewer", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 425.011102, "len": 0.071123, "dur": "0 s", "error": null, "summary": "Quote-match every cited passage, recompute calculations and flag numbers that disagree.", "n_findings": 0, "findings": []}, {"key": "synthesis", "role": "orchestrator", "role_name": "Orchestrator", "model": "claude-code-session/sonnet", "status": "succeeded", "cls": "ok", "start": 449.69128, "len": 18.049979, "dur": "18 s", "error": null, "summary": "Run has high-materiality red flags; independent review should be done under the escalation rule.", "n_findings": 5, "findings": [{"claim": "Contingent liabilities were about 48.18% of net worth at 30 June 2026 and are not provided for.", "page": 27, "quote": "This was about 48.18% of our net worth of ₹ 2,239.32 lakhs"}, {"claim": "Three-year cumulative CFO/EBITDA is 0.288: profit has converted weakly into cash.", "page": null, "quote": null}, {"claim": "The strong governance rating (0.833) and strong summary label rest on partial checks and do not cover the tax demands or approval lapses found by reading.", "page": null, "quote": null}, {"claim": "No listing probability or outcome is given because this is an SME issue outside the models' domain.", "page": null, "quote": null}, {"claim": "The valuation axis is insufficient evidence: no usable peer set.", "page": null, "quote": null}]}, {"key": "independent_review", "role": "independent_reviewer", "role_name": "Independent reviewer", "model": "claude-code-session/opus@low", "status": "succeeded", "cls": "ok", "start": 493.638845, "len": 52.531981, "dur": "53 s", "error": null, "summary": "Downgrade or caveat the summary label; present governance as mixed; state the SME model-domain and data-source gaps prominently.", "n_findings": 4, "findings": [{"claim": "Governance cannot be read as strong: the RHP discloses MD/WTD remuneration in excess of board-approved limits and without requisite approvals and filings.", "page": 39, "quote": "Remuneration has been paid to our Managing Director and Whole-time Director in excess of the limits approved by our Board"}, {"claim": "Contingent liabilities are large relative to the equity base (about 48.18% of net worth), which the summary label does not reflect.", "page": 27, "quote": "Our contingent liabilities were ₹ 1,078.96 lakhs as on June 30, 2026, approximately 48.18% of our net worth."}, {"claim": "Supplier concentration: the top supplier share of purchases is 76.73% (p143), implying dependence on a single reseller relationship.", "page": 143, "quote": "76.73%"}, {"claim": "The 'strong / good structure' summary label is not supported: it rests on 2 rated areas, and the governance score of 0.833 uses only promoter post-issue holding and 0% OFS, ignoring disclosed approval breaches, contingent liabilities and weak cash conversion.", "page": 39, "quote": "and without the requisite approvals and filings."}]}, {"key": "assemble_report", "role": "orchestrator", "role_name": "Orchestrator", "model": "code engine", "status": "succeeded", "cls": "ok", "start": 546.799525, "len": 0.242544, "dur": "0 s", "error": null, "summary": "Build the 16-section report from task results; sections without results say why.", "n_findings": 0, "findings": []}]}, "report_ready": true, "state": "Finished (partial). Generated 2026-12-29 05:18 UTC."}</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const h=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const pc=(x,d)=>x==null?'n/a':(x*100).toFixed(d||0)+'%';
+const sp=(x,d)=>x==null?'n/a':(x>=0?'+':'−')+Math.abs(x*100).toFixed(d==null?1:d)+'%';
+const cr=x=>x==null?'n/a':'₹'+Math.round(x).toLocaleString('en-IN')+' cr';
+function empty(txt){return h('p','na',txt)}
+function bar(label,value,lo,hi,cls,valTxt,note){
+  const r=h('div','brow'),l=h('span','blab',label);if(note)l.append(h('span','note',note));r.append(l);
+  if(value==null){r.append(h('span','na','not available'));return r}
+  const span=(hi-lo)||1,z=(0-lo)/span*100,v=(value-lo)/span*100;
+  const a=Math.max(0,Math.min(100,Math.min(z,v))),b=Math.max(0,Math.min(100,Math.max(z,v)));
+  const t=h('span','track'),zr=h('span','zero');zr.style.left=z+'%';
+  const f=h('span','fill '+cls);f.style.left=a+'%';f.style.width=Math.max(b-a,0.8)+'%';
+  t.append(zr,f);r.append(t,h('span','val',valTxt));return r}
+function rows(parent,arr){for(const x of arr)parent.append(x)}
+
+/* ---------- hero ---------- */
+function fillHero(){const p=$('prospect');p.textContent=D.hero.prospect;p.className='chip big '+({positive:'positive',mixed:'mixed',negative:'negative'}[D.hero.prospect]||'mute')}
+
+/* ---------- overview ---------- */
+function overview(){
+  const o=D.overview,root=$('ov');root.replaceChildren();
+  const g=h('div','grid'),c1=h('div','card'),c2=h('div','card');
+  c1.append(h('h2',null,'Top red flags'));
+  if(!o.flags_ran)c1.append(empty('Red-flag rules did not run.'));
+  else if(!o.flags.length)c1.append(empty('No red flags triggered.'));
+  for(const f of o.flags){const d=h('div','flag');d.append(h('span','chip '+(f.severity==='critical'||f.severity==='concern'?'bad':'warn'),f.severity||'n/a'),h('b',null,f.title||'n/a'),h('br'),h('span','small',f.detail||''));c1.append(d)}
+  if(o.flags_ran)c1.append(h('p','small',o.flags_total+' triggered in total.'));
+  c2.append(h('h2',null,'Axis ratings'));
+  if(!o.axes.length)c2.append(empty('Axis assessment did not run.'));
+  for(const a of o.axes)c2.append(bar(a.label,a.value,0,1,{strong:'ok',adequate:'warn',weak:'bad'}[a.tag]||'mute',a.value==null?'n/a':a.value.toFixed(2),a.tag));
+  g.append(c1,c2);
+  const c3=h('div','card'),fg=h('div','figs');c3.append(h('h2',null,'Key figures'));
+  if(!o.figs.length)c3.append(empty('No issue figures stored.'));
+  for(const f of o.figs){const d=h('div','fig');d.append(h('span',null,f[0]),h('b',null,f[1]));fg.append(d)}
+  c3.append(fg);
+  const c4=h('div','card');c4.append(h('h2',null,'Status'));
+  c4.append(h('p',null,(o.open?'In progress':'Finished')+' ('+o.run_status+')'),h('p','small',o.state));
+  root.append(g,c3,c4)}
+
+/* ---------- charts ---------- */
+function hist(root){
+  const C=D.charts,card=h('div','card');card.append(h('h2',null,'Listing-gain distribution'));
+  if(!C.dist.length){card.append(empty('No distribution stored.'));root.append(card);return}
+  const top=Math.max(...C.dist.map(d=>d.prob||0))||1,ro=h('p','readout','Tap or hover a bar to see its value.');ro.setAttribute('aria-live','polite');
+  const wrap=h('div','hist'),n=C.dist.length,step=Math.max(1,Math.ceil(n/6));
+  C.dist.forEach((d,i)=>{
+    const b=h('button','hcol'),m=h('span','hbar '+((d.gain||0)>0?'ok':(d.gain||0)<0?'bad':'mute'));
+    m.style.height=((d.prob||0)/top*100).toFixed(1)+'%';b.append(m);
+    if(i%step===0||i===n-1)b.append(h('span','hx',sp(d.gain,0)));
+    const msg='Opening gain around '+sp(d.gain)+': '+pc(d.prob,1)+' of the distribution';
+    b.setAttribute('aria-label',msg);b.setAttribute('aria-pressed','false');
+    const pick=()=>{ro.textContent=msg;for(const x of wrap.children)x.setAttribute('aria-pressed',x===b?'true':'false')};
+    b.addEventListener('click',pick);b.addEventListener('mouseenter',pick);b.addEventListener('focus',pick);
+    wrap.append(b)});
+  card.append(ro,wrap);
+  const q=Object.entries(C.quant).map(k=>k[0]+' '+sp(k[1],0)).join(' · ');
+  if(q)card.append(h('p','small','Quantiles of listing-day open vs issue price: '+q));
+  if(C.method)card.append(h('p','small','Stage '+C.stage+': '+C.method));
+  root.append(card)}
+function ladder(root){
+  const card=h('div','card');card.append(h('h2',null,'Probability ladder'));
+  if(!D.charts.ladder.length)card.append(empty('No probabilities stored.'));
+  for(const r of D.charts.ladder)card.append(bar(r.label,r.value,0,1,r.cls,pc(r.value)));
+  root.append(card)}
+function fin(root){
+  const card=h('div','card');card.append(h('h2',null,'Financials (₹ crore, offer document)'));
+  const S=D.charts.fin;if(!S.length){card.append(empty('No annual financial lines were extracted.'));root.append(card);return}
+  const seg=h('div','seg'),out=h('div');seg.setAttribute('role','group');seg.setAttribute('aria-label','Financial series');
+  const draw=i=>{
+    out.replaceChildren();const s=S[i],vals=s.points.map(p=>p.value).filter(x=>x!=null);
+    const lo=Math.min(0,...vals),hi=Math.max(0.01,...vals);
+    for(const p of s.points)out.append(bar(p.period,p.value,lo,hi,(p.value||0)>=0?'ok':'bad',cr(p.value),p.page?'RHP p.'+p.page:null));
+    [...seg.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'))};
+  S.forEach((s,i)=>{const b=h('button',null,s.label);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>draw(i));seg.append(b)});
+  card.append(seg,out,h('p','small','One series at a time, each on its own scale. Each bar names the page it was read from.'));draw(0);root.append(card)}
+function val(root){
+  const card=h('div','card');card.append(h('h2',null,'Valuation ranges at the price band'));
+  const V=D.charts.val;if(!V.length)card.append(empty('Valuation task did not produce multiples.'));
+  const mx=Math.max(0.01,...V.map(r=>Math.max(r.lo||0,r.hi||0)))*1.1;
+  for(const r of V){
+    const row=h('div','brow'),l=h('span','blab',r.label);row.append(l);
+    const t=h('span','track'),a=r.lo==null?r.hi:r.lo,b=r.hi==null?r.lo:r.hi,rg=h('span','rng');
+    rg.style.left=(Math.min(a,b)/mx*100)+'%';rg.style.width=Math.max(Math.abs(b-a)/mx*100,1.2)+'%';t.append(rg);
+    row.append(t,h('span','val',(r.lo==null?'n/a':r.lo.toFixed(1))+'× to '+(r.hi==null?'n/a':r.hi.toFixed(1))+'×'));card.append(row)}
+  if(V.length)card.append(h('p','small','Peers with comparable multiples in the database: '+(D.charts.peers==null?'n/a':D.charts.peers)+'.'));
+  root.append(card)}
+function analogs(root){
+  const card=h('div','card');card.append(h('h2',null,'Closest historical analogs'));
+  const A=D.charts.analogs;if(!A.length){card.append(empty('Historical analogs task did not run.'));root.append(card);return}
+  const lo=Math.min(0,...A.map(a=>a.gain||0)),hi=Math.max(0.01,...A.map(a=>a.gain||0)),box=h('div');
+  const draw=all=>{box.replaceChildren();(all?A:A.slice(0,5)).forEach(a=>box.append(bar(a.label,a.gain,lo,hi,(a.gain||0)>0?'ok':'bad',sp(a.gain),'similarity '+(a.sim==null?'n/a':a.sim.toFixed(2)))))};
+  draw(false);card.append(box);
+  if(A.length>5){let all=false;const m=h('button','more','Show all '+A.length);m.setAttribute('aria-expanded','false');
+    m.addEventListener('click',()=>{all=!all;draw(all);m.textContent=all?'Show top 5':'Show all '+A.length;m.setAttribute('aria-expanded',String(all))});card.append(m)}
+  const s=D.charts.analog_summary;if(s)card.append(h('p','small','Median open gain '+sp(s.median)+'; '+pc(s.share_above)+' opened above issue.'));
+  root.append(card)}
+function charts(){const r=$('ch');r.replaceChildren();const g=h('div','grid');hist(g);ladder(g);fin(g);val(g);r.append(g);analogs(r)}
+
+/* ---------- how it works ---------- */
+function pipeline(){
+  const root=$('pipe'),det=$('pdetail');root.replaceChildren();let sel=null;
+  const show=(n,btn)=>{
+    if(sel)sel.setAttribute('aria-pressed','false');sel=btn;btn.setAttribute('aria-pressed','true');
+    det.replaceChildren(h('h3',null,n.title),h('p',null,n.text));
+    const dl=h('dl','kv');for(const kv of n.stats){dl.append(h('dt',null,kv[0]),h('dd',null,kv[1]))}det.append(dl)};
+  D.pipeline.cols.forEach((c,i)=>{
+    if(i)root.append(h('div','arrow'));
+    const col=h('div','pcol');col.append(h('h3',null,c.title));
+    for(const n of c.nodes){const b=h('button','node');b.append(h('b',null,n.title),h('span',null,n.meta));b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>show(n,b));col.append(b)}
+    root.append(col)});
+  det.append(h('p','small','Select a box to see what it does and this run’s numbers.'))}
+
+/* ---------- agents ---------- */
+function agents(){
+  const A=D.agents,root=$('gantt'),det=$('gdetail');root.replaceChildren();let sel=null;
+  const ax=h('div','axis');ax.append(h('span',null,'first task start'),h('span',null,A.span_text));root.append(ax);
+  const show=(t,btn)=>{
+    if(sel)sel.setAttribute('aria-pressed','false');sel=btn;btn.setAttribute('aria-pressed','true');
+    det.replaceChildren(h('h3',null,t.key));
+    const dl=h('dl','kv');
+    for(const kv of [['Role',t.role_name],['Model',t.model],['Status',t.status],['Duration',t.dur],['Findings',t.n_findings]])dl.append(h('dt',null,kv[0]),h('dd',null,String(kv[1])));
+    det.append(dl);
+    if(t.error)det.append(h('p','small','Reason: '+t.error));
+    if(t.summary)det.append(h('p','small',t.summary));
+    for(const f of t.findings){const d=h('div','fl');d.append(h('span','small',f.claim||'n/a'));
+      d.append(h('span','note',f.page!=null?'page '+f.page:'no page'));
+      if(f.quote)d.append(h('q',null,'“'+f.quote+'”'));det.append(d)}
+    if(t.n_findings>t.findings.length)det.append(h('p','small','Showing '+t.findings.length+' of '+t.n_findings+' findings.'))};
+  for(const t of A.tasks){
+    const b=h('button','grow'),l=h('span','gl'),tr=h('span','track');
+    l.append(h('b',null,t.key),h('span','note',t.status+' · '+t.dur));
+    if(t.start!=null){const f=h('span','fill '+t.cls),a=Math.min(t.start/A.span*100,99.2);f.style.left=a+'%';f.style.width=Math.min(Math.max(t.len/A.span*100,0.8),100-a)+'%';tr.append(f)}
+    b.append(l,tr);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t.key+', '+t.status+', '+t.dur);
+    b.addEventListener('click',()=>show(t,b));root.append(b)}
+  det.append(h('p','small','Select a task to see its role, model, duration and findings.'))}
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('.tab')],panels=tabs.map(t=>$(t.getAttribute('aria-controls')));
+function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',ev=>{
+  const k=ev.key,n=tabs.length;let j=null;
+  if(k==='ArrowRight')j=(i+1)%n;else if(k==='ArrowLeft')j=(i+n-1)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;
+  if(j!=null){ev.preventDefault();select(j,true)}})});
+fillHero();overview();charts();pipeline();agents();select(0);
+}</script>
+</body></html>
