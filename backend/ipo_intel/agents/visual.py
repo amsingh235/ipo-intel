@@ -28,7 +28,7 @@ from ..analytics.taxonomy import canonical_line_item, to_crore
 from ..contracts import DISCLAIMER
 from ..db import session_scope
 from ..db.models import IPO, AgentTask, Company, Report, ResearchRun
-from .synthesis import verdict
+from .synthesis import SME_NA, verdict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TERMINAL_RUN = ("succeeded", "partial", "failed", "cancelled", "blocked")
@@ -180,6 +180,9 @@ def build_data(run_id: int, db_url: str | None = None) -> dict:
         "gain_note": {"base_rate": "typical for comparable IPOs", "forecast": "expected"}.get(gk, "n/a"),
         "structure": v["structure_label"] or "n/a",
     }
+    sme = v["out_of_domain"] == "sme"
+    if sme:
+        hero.update(p=SME_NA, gain=SME_NA, range=SME_NA, prospect=SME_NA)
 
     # ------------------------------------------------------------ overview
     vo = _out(by_type.get("valuation")).get("valuation") or {}
@@ -211,7 +214,8 @@ def build_data(run_id: int, db_url: str | None = None) -> dict:
                 "run_status": run_status}
 
     # ------------------------------------------------------------ charts
-    preds = _out(by_type.get("prediction")).get("predictions") or {}
+    # SME: the stored mainboard-calibrated figures are not charted
+    preds = {} if sme else _out(by_type.get("prediction")).get("predictions") or {}
     st = v["stage"] or next((x for x in ("L", "B", "A") if preds.get(x)), None)
     pr = preds.get(st) or {}
     probs = pr.get("probabilities") or {}

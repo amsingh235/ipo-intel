@@ -156,3 +156,18 @@ def test_page_with_compare_has_no_raw_close_tag(monkeypatch):
     blob = page.split('id="data">')[1].split("</script>")[0]
     assert "</" not in blob and '"compare"' in blob
     assert "Scores compare only the areas rated for every IPO here (business quality)" in page
+
+
+def test_sme_shows_out_of_domain_and_still_ranks_on_score():
+    w = "SME issue: all models are calibrated on mainboard IPOs only; treat as out of domain."
+    pred = NS(status="succeeded", executor="code", envelope={"output": {"predictions": {"A": {
+        "probabilities": {"gain_gt_0": 0.74}, "warnings": [w], "track_record": {"n_history": 102}}}}})
+    x = rank.summarise(1, "Sme Co", {}, {"axis_assessment": _axes(business_quality=0.5), "prediction": pred})
+    rank.apply_common([x])
+    rank.order([x])
+    assert x["rank"] == 1 and x["score"] == 0.5 and x["p_open_above_issue"] is None and x["track"] is None
+    na = "n/a (SME: out of model domain)"
+    rows = {r["label"]: r["values"] for r in rank.compare_table([x], [1])["rows"]}
+    assert rows["P(opens above issue)"] == [na]
+    text = rank.table({"items": [x]})
+    assert text.count(na) == 2 and "74%" not in text

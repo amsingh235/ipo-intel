@@ -31,7 +31,7 @@ from sqlalchemy import select
 from ..contracts import DISCLAIMER
 from ..db import session_scope
 from ..db.models import IPO, AgentTask, Company, ResearchRun
-from .synthesis import verdict
+from .synthesis import SME_NA, verdict
 from .visual import REPO_ROOT, e
 
 SCORED_AXES = (("business_quality", "Business quality"), ("governance_forensics", "Governance & forensics"),
@@ -180,11 +180,11 @@ def summarise(run_id: int, company: str, ipo_d: dict, tasks: dict[str, Any], all
         "price_band_low": ipo_d.get("price_band_low"), "price_band_high": ipo_d.get("price_band_high"),
         "line": v["line"], "p_open_above_issue": v["p_open_above_issue"], "gain_median": v["gain_median"],
         "gain_lo": v["gain_lo"], "gain_hi": v["gain_hi"], "gain_kind": v["gain_kind"], "prospect": v["prospect"],
-        "structure_label": v["structure_label"], "stage": v["stage"],
+        "structure_label": v["structure_label"], "stage": v["stage"], "out_of_domain": v["out_of_domain"],
         **sc,
         "business_quality_label": (axes.get("business_quality") or {}).get("label"),
         "summary_label": (axes.get("summary") or {}).get("label"),
-        "analogs": _analogs(tasks), "track": _track(tasks),
+        "analogs": _analogs(tasks), "track": None if v["out_of_domain"] else _track(tasks),
         "issue_size_cr": ipo_d.get("issue_size_cr"), "ofs_fraction": ipo_d.get("ofs_fraction"),
         "roe": _val(ra, "roe"), "roce": _val(ra, "roce"),
         "governance_label": (axes.get("governance_forensics") or {}).get("label"),
@@ -238,6 +238,8 @@ def compare_table(items: list[dict], ids: list[int]) -> dict:
         return t if t else "n/a"
 
     def pr(x):
+        if x.get("out_of_domain") == "sme":
+            return SME_NA
         return "n/a" if x.get("p_open_above_issue") is None else f"{x['p_open_above_issue']:.0%} (stage {x.get('stage') or '?'}" + (
             ", base rate)" if x.get("stage") == "A" else ")")
 
@@ -324,6 +326,7 @@ const h=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=nul
 const pc=x=>x==null?'n/a':(x*100).toFixed(0)+'%';
 const sp=x=>x==null?'n/a':(x>=0?'+':'−')+Math.abs(x*100).toFixed(0)+'%';
 const sc=x=>x==null?'n/a':x.toFixed(2);
+const na=(x,v)=>x.out_of_domain==='sme'?'n/a (SME: out of model domain)':v;
 const bar=(w,cls)=>{const t=h('span','track'),f=h('span','fill '+(cls||''));f.style.width=Math.max(0,Math.min(100,w*100)).toFixed(1)+'%';t.append(f);return t};
 const tile=(k,b,s)=>{const d=h('div','tile');d.append(h('span','k',k),h('span','b',b),h('span','s',s||''));return d};
 const band=x=>(x.price_band_low==null&&x.price_band_high==null)?'price band n/a':'₹'+(x.price_band_low==null?'?':Math.round(x.price_band_low))+'–'+(x.price_band_high==null?'?':Math.round(x.price_band_high));
@@ -338,8 +341,8 @@ D.items.forEach((x,i)=>{
   sb.append(bar(x.score||0,x.score==null?'bad':''),h('span','val',x.score==null?'unranked':'score '+sc(x.score)));
   head.append(sb,h('div','note',x.score==null?'No rated area has enough evidence yet.':'compared on '+(D.common_labels.length?D.common_labels.join(', '):'all rated areas')+(x.score_all!=null?' · all-areas score '+sc(x.score_all)+' from '+x.axes_scored+' of 4 areas':'')));
   const t=h('div','tiles');
-  t.append(tile('Opens above issue',pc(x.p_open_above_issue),x.stage?'stage '+x.stage+(x.stage==='A'?' base rate':' model'):''),
-    tile('Listing gain',sp(x.gain_median),x.gain_kind==='base_rate'?'typical for comparable IPOs':x.gain_kind==='forecast'?'expected':''),
+  t.append(tile('Opens above issue',na(x,pc(x.p_open_above_issue)),x.stage?'stage '+x.stage+(x.stage==='A'?' base rate':' model'):''),
+    tile('Listing gain',na(x,sp(x.gain_median)),x.gain_kind==='base_rate'?'typical for comparable IPOs':x.gain_kind==='forecast'?'expected':''),
     tile('Business quality',x.business_quality_label||'n/a',''));
   const an=x.analogs||{};
   t.append(tile('10 closest past IPOs',an.available?pc(an.share_above)+' above issue':'not available',an.available?'median gain '+sp(an.median_gain)+' · n='+an.n:(an.reason||'')));
@@ -378,7 +381,7 @@ const ch=$('chart');
 for(const x of D.items){
   const g=h('div');g.append(h('div','blab',x.company));
   const r1=h('div','brow');r1.append(h('span','note','Research score'),bar(x.score||0,x.score==null?'bad':''),h('span','val',x.score==null?'unranked':sc(x.score)+(x.score_all!=null&&x.score_all!==x.score?' (all-areas '+sc(x.score_all)+')':'')));
-  const r2=h('div','brow');r2.append(h('span','note','Opens above issue'),bar(x.p_open_above_issue||0,'p'),h('span','val',pc(x.p_open_above_issue)));
+  const r2=h('div','brow');r2.append(h('span','note','Opens above issue'),bar(x.p_open_above_issue||0,'p'),h('span','val',na(x,pc(x.p_open_above_issue))));
   g.append(r1,r2);ch.append(g)}
 }"""
 
@@ -442,11 +445,12 @@ def table(res: dict) -> str:
     rows = [("rank", "company", "score_common", "score_all", "axes", "P(open+)", "gain", "apply by")]
     for x in res["items"]:
         g = x["gain_median"]
+        na = SME_NA if x.get("out_of_domain") == "sme" else "n/a"
         sa = x.get("score_all")
         rows.append((str(x["rank"] or "-"), x["company"], "unranked" if x["score"] is None else f"{x['score']:.2f}",
                      "n/a" if sa is None else f"{sa:.2f}", f"{x['axes_scored']}/4",
-                     "n/a" if x["p_open_above_issue"] is None else f"{x['p_open_above_issue']:.0%}",
-                     "n/a" if g is None else f"{g:+.0%}", x["close_date"] or "n/a"))
+                     na if x["p_open_above_issue"] is None else f"{x['p_open_above_issue']:.0%}",
+                     na if g is None else f"{g:+.0%}", x["close_date"] or "n/a"))
     w = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
     out = "\n".join("  ".join(c.ljust(w[i]) for i, c in enumerate(r)) for r in rows)
     return out + "\ncommon areas used for the order: " + (", ".join(res.get("common_labels") or []) or "none")

@@ -341,6 +341,22 @@ def _num(x) -> float | None:
         return None
 
 
+SME_NA = "n/a (SME: out of model domain)"
+SME_REASON = "this is an SME issue and the platform's models are calibrated on mainboard IPOs only"
+
+
+def is_sme(tasks: dict[str, AgentTask]) -> bool:
+    """True if the resolved IPO's board is SME, or any prediction stage carries the service's SME warning."""
+    def out(key: str) -> dict:
+        t = tasks.get(key)
+        return (t.envelope.get("output") or {}) if t is not None and t.status == "succeeded" and t.envelope else {}
+
+    if str((out("resolve_ipo").get("ipo") or {}).get("board") or "").lower() == "sme":
+        return True
+    return any(str(w).startswith("SME issue") for pr in (out("prediction").get("predictions") or {}).values()
+               for w in (pr or {}).get("warnings") or [])
+
+
 def verdict(tasks: dict[str, AgentTask]) -> dict:
     """The report's closing line, in the user's fixed format, built only from code outputs:
     - structure: the rule-based summary axis label (analytics.assessments), never an LLM opinion;
@@ -349,7 +365,8 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
       forecast. With no probability the line says so; nothing is filled in.
     - gain: the median listing gain and 80% range from the same stage as the probability. Stages B and L give a
       forecast; stage A gives what comparable IPOs typically did (base rate), never a forecast for this IPO.
-    The direction follows the probability (positive if P >= 50%, else negative with 1 - P)."""
+    The direction follows the probability (positive if P >= 50%, else negative with 1 - P).
+    SME issues are out of the models' domain: no probability, gain or prospect (`out_of_domain` = "sme")."""
     label = None
     ax = tasks.get("axis_assessment")
     if ax is not None and ax.status == "succeeded" and ax.envelope:
@@ -359,8 +376,13 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
     stage = p = basis = None
     chosen: dict = {}
     reason = "the prediction task did not run"
+    sme = is_sme(tasks)
     pt = tasks.get("prediction")
-    if pt is not None and pt.status == "succeeded" and pt.envelope:
+    if sme:
+        reason = SME_REASON
+        basis = (f"Basis: {SME_REASON}, so no probability or listing gain is given for this issue. Mainboard base "
+                 f"rates do not describe SME listings.")
+    elif pt is not None and pt.status == "succeeded" and pt.envelope:
         preds = (pt.envelope.get("output") or {}).get("predictions") or {}
         reason = "no prediction stage produced a probability"
         for st in ("L", "B"):
@@ -414,7 +436,8 @@ def verdict(tasks: dict[str, AgentTask]) -> dict:
     prospect = (None if p is None else "positive" if p >= 0.6 else "mixed" if p >= 0.4 else "negative")
     return {"line": line, "basis": basis, "structure_label": label, "stage": stage,
             "p_open_above_issue": None if p is None else round(p, 4),
-            "gain_median": median, "gain_lo": lo, "gain_hi": hi, "gain_kind": gain_kind, "prospect": prospect}
+            "gain_median": median, "gain_lo": lo, "gain_hi": hi, "gain_kind": gain_kind, "prospect": prospect,
+            "out_of_domain": "sme" if sme else None}
 
 
 RENDER: dict[tuple[str, str], Callable[[dict], str]] = {

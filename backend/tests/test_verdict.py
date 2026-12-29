@@ -95,3 +95,20 @@ def test_prospect_bands():
         return verdict({"prediction": _pred(A={**A, "probabilities": {"gain_gt_0": p}})})["prospect"]
     assert [pr(0.6), pr(0.85), pr(0.5999), pr(0.4), pr(0.3999), pr(0.1)] == [
         "positive", "positive", "mixed", "mixed", "negative", "negative"]
+
+
+SME_W = "SME issue: all models are calibrated on mainboard IPOs only; treat as out of domain."
+
+
+def test_sme_issue_gets_no_probability_gain_or_prospect():
+    resolved = NS(status="succeeded", envelope={"output": {"ipo": {"board": "sme"}}})
+    for tasks in ({"prediction": _pred(A={**A, "warnings": [SME_W]})}, {"resolve_ipo": resolved, "prediction": _pred(A=A)},
+                  {"resolve_ipo": resolved}):
+        v = verdict({"axis_assessment": _axis("weak"), **tasks})
+        assert v["line"] == ("Verdict: This is a weak IPO with poor structure; my confidence of it opening positive "
+                             "cannot be stated, because this is an SME issue and the platform's models are calibrated "
+                             "on mainboard IPOs only.")
+        assert v["out_of_domain"] == "sme" and "SME" in v["basis"]
+        assert all(v[k] is None for k in ("stage", "p_open_above_issue", "gain_median", "gain_lo", "gain_hi",
+                                          "gain_kind", "prospect"))
+    assert verdict({"prediction": _pred(A=A)})["out_of_domain"] is None
