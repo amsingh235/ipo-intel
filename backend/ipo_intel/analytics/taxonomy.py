@@ -58,6 +58,7 @@ _ALIASES: dict[str, list[str]] = {
             "net cash generated from/(used in) operating activities"],
     "capex": ["purchase of property, plant and equipment", "capital expenditure", "capex",
               "purchase of property plant and equipment and intangible assets",
+              "purchase of property, plant and equipment and intangible assets",
               "payments for property, plant and equipment", "purchase of fixed assets"],
     "contingent_liabilities": ["contingent liabilities", "contingent liabilities and commitments",
                                "claims against the company not acknowledged as debt"],

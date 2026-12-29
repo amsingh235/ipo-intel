@@ -391,3 +391,31 @@ def test_stub_months_not_inferred_for_balance_sheet_columns():
     pages = _stub_pages("For the period ended\nJune 30, 2026") + [bs]
     hits = [h for h in extract(pages, (1, 4), canonical_line_item, stm) if h.statement == "bs"]
     assert hits and all(h.period_months in (None, 12) for h in hits) and hits[0].period_months is None
+
+
+def test_vertical_table_bare_numeric_date_headers_and_note_mention():
+    """SME layout: 'ANNEXURE' statements headed by dd.mm.yyyy alone, 'As At' / 'For the period/year ended' printed
+    after the rows; a later note whose row label mentions a statement is not a statement."""
+    from ipo_intel.analytics.taxonomy import LINE_ITEMS, canonical_line_item
+    from ipo_intel.documents.vertical_tables import extract
+    stm = lambda it: LINE_ITEMS.get(it, ("?",))[0]
+    dates = "30.06.2026\n31.03.2026\n31.03.2025\n"
+    bs = ("ANNEXURE – I: RESTATED CONSOLIDATED STATEMENT OF ASSETS AND LIABILITIES\n(Rs. in Lakhs)\n" + dates +
+          "Total Assets\n4,289.62\n3,957.55\n3,546.19\nTotal Equity\n2,234.11\n2,119.26\n1,537.03\nParticulars\nAs At\n")
+    pl = ("ANNEXURE – II: RESTATED CONSOLIDATED STATEMENT OF PROFIT AND LOSS\n(Rs. in Lakhs)\n" + dates +
+          "Revenue from operations (net)\n27\n1,604.73\n9,178.14\n6,219.53\nFor the period/year ended\n")
+    cf = ("ANNEXURE - III: RESTATED CONSOLIDATED STATEMENT OF CASH FLOWS\n(Rs. in Lakhs)\n" + dates +
+          "Net cash flows from/(used in) operating activities (A)\n(222.15)\n368.28\n(186.32)\n"
+          "Purchase of property, plant and equipment and intangible assets\n(38.97)\n(67.41)\n(366.77)\n"
+          "For the period/year ended\n")
+    note = ("Income Tax\n(Rs. In Lakhs)\nTax liabilities recognized in Statement of Profit and Loss\n" + dates +
+            "Income tax expense\n33.81\n202.70\n63.89\n")
+    hits = extract([bs, pl, cf, note], (1, 4), canonical_line_item, stm)
+    assert {h.page for h in hits} == {1, 2, 3} and {h.unit for h in hits} == {"lakh"}
+    got = {(canonical_line_item(h.line_item), h.period_index): (h.value, h.period_months) for h in hits}
+    assert got[("revenue_from_operations", 0)] == (1604.73, 3) and got[("revenue_from_operations", 1)] == (9178.14, 12)
+    assert got[("cfo", 0)] == (-222.15, 3) and got[("capex", 2)] == (-366.77, 12)
+    assert got[("total_assets", 0)] == (4289.62, None) and got[("net_worth", 2)] == (1537.03, None)
+    # no 'period/year ended' anywhere on the page: dates are kept, lengths are not guessed
+    hits = extract([pl.replace("For the period/year ended\n", "")], (1, 1), canonical_line_item, stm)
+    assert [h.period_months for h in hits] == [None, None, None]

@@ -23,8 +23,11 @@ _MONTHS = {"three": 3, "six": 6, "nine": 9, "twelve": 12}
 _MON = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
 _MON_NO = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 # 'June 30, 2026', 'March 31,2026', '31st March 2026', '31 March 2026'
+# '31.03.2026', '30-06-2026', '31/03/2026' (day first, as printed in Indian filings)
+_NUMDATE = r"\b(?P<d3>\d{1,2})(?P<sep>[./-])(?P<m3>0?[1-9]|1[0-2])(?P=sep)(?P<y3>(?:19|20)\d\d)\b"
 _DATE = (rf"(?:\b(?P<m1>{_MON})\.?\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(?P<y1>\d{{4}})\b"
-         rf"|\b(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m2>{_MON})\.?\s*,?\s*(?P<y2>\d{{4}})\b)")
+         rf"|\b(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m2>{_MON})\.?\s*,?\s*(?P<y2>\d{{4}})\b"
+         rf"|{_NUMDATE})")
 _KEY = (r"(?:(?:for\s+the\s+)?(?P<cnt>three|six|nine|twelve)\s+months?\s+(?:period\s+)?ended"
         r"|(?:for\s+the\s+)?(?P<yr12>(?:fiscal\s+year|fiscal|financial\s+year|year)\s+ended"
         r"|(?:fiscal\s+year|fiscal|fy)(?=\s*(?:19|20)\d\d\b))"          # 'Fiscal 2026' / 'FY2026' column headers
@@ -38,6 +41,10 @@ _AMOUNT = re.compile(r"^\(?-?\d{1,3}(?:,\d{2,3})+(?:\.\d+)?\)?$|^\(?-?\d+\.\d+\)
 _UNIT_WORD = r"(million|lakhs?|lacs?|crores?|billion|thousands?)"
 # '(₹ in Lakhs)', '(in ₹ million, ...)', '(Amount in ₹ million, unless ...)', '(Rs. in lakhs)'
 _UNIT = re.compile(rf"in\s+(?:₹|rs\.?|inr)\s*{_UNIT_WORD}|(?:₹|rs\.?|inr)\s*in\s+{_UNIT_WORD}", re.I)
+# 'recognised in Statement of Profit and Loss' in a note's row label is a mention, not the table's heading
+_MENTION = re.compile(r"\b(?:in|to|under|from)\s+(?:the\s+)?(?:restated\s+)?(?:consolidated\s+|standalone\s+)?$", re.I)
+# the page says its columns are periods ('For the period/year ended'), even if printed away from the dates
+_ENDED = re.compile(r"\b(?:year|period)(?:\s*/\s*(?:year|period))?\s+ended\b", re.I)
 _TITLE = re.compile(r"statement\s+of\s+(profit\s*(?:and|&)\s*loss|assets\s*(?:and|&)\s*liabilities|cash\s*flows?)|(balance\s+sheet)", re.I)
 # printed table markers that are not part of the label: '(C)', '(A)+(B)', '(G)=(E)-(F)', '(C = A+B)'
 _MARK = re.compile(r"(?:\s*[=+\-]?\s*\((?:[A-Za-z](?:\s*[-+=]\s*[A-Za-z])*)\))+\s*$")
@@ -71,8 +78,10 @@ class VHit:
 
 def _mk_date(m: re.Match) -> date | None:
     try:
-        if m.group("m1"):
+        if m.groupdict().get("m1"):
             return date(int(m.group("y1")), _MON_NO[m.group("m1")[:3].lower()], int(m.group("d1")))
+        if m.group("d3"):
+            return date(int(m.group("y3")), int(m.group("m3")), int(m.group("d3")))
         return date(int(m.group("y2")), _MON_NO[m.group("m2")[:3].lower()], int(m.group("d2")))
     except (ValueError, KeyError):
         return None
@@ -157,6 +166,32 @@ def _periods(hdr: str, fy_end: tuple[int, int] | None = None,
     return res
 
 
+def _bare_date_periods(hdr: str, stock: bool, page: str,
+                       fy_end: tuple[int, int] | None) -> list[tuple[str, date | None, int | None]]:
+    """Columns headed by numeric dates alone ('30.06.2026  31.03.2026  31.03.2025'), with 'As at' / 'For the
+    period/year ended' printed elsewhere on the page. A flow column gets a length only if the page says 'ended':
+    12 months for the fiscal year-end shared by the columns (or defined by the document), else the stub length."""
+    runs: list[list[re.Match]] = []
+    for m in re.finditer(_NUMDATE, hdr):
+        if runs and not hdr[runs[-1][-1].end():m.start()].strip():
+            runs[-1].append(m)
+        else:
+            runs.append([m])
+    run = max(runs, key=len, default=[])
+    ds = [_mk_date(m) for m in run]
+    if len(run) < 2 or None in ds or ds not in (sorted(set(ds)), sorted(set(ds), reverse=True)):
+        return []
+    if stock:
+        return [(f"As at {m.group(0)}", d, None) for m, d in zip(run, ds)]
+    if not _ENDED.search(page):
+        return [(m.group(0), d, None) for m, d in zip(run, ds)]
+    md = [(d.month, d.day) for d in ds]
+    shared = {x for x in md if md.count(x) > 1}
+    fy = next(iter(shared)) if len(shared) == 1 else fy_end
+    return [(f"Year ended {m.group(0)}", d, 12) if (d.month, d.day) == fy
+            else (f"Period ended {m.group(0)}", d, _stub_months(d, fy)) for m, d in zip(run, ds)]
+
+
 def _clean(label: str) -> str:
     s = re.sub(r"\s+", " ", label).strip()
     s = _SERIAL.sub("", _ENUM.sub("", s))
@@ -188,13 +223,14 @@ def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None
     lines = [x for x in lines if x]
     head = " ".join(lines[:80])
     cut = next((k for k, x in enumerate(lines[:80]) if _AMOUNT.match(x)), 80)
-    title = _TITLE.search(head)
+    title = next((m for m in _TITLE.finditer(head) if not _MENTION.search(head[:m.start()])), None)
     if not title:
         # PDF text order can put the statement's heading AFTER its rows (the heading is a separate text block laid out
         # last): accept a short heading-like line anywhere on the page, so the page is not read as a continuation of the
         # previous statement (e.g. a P&L page that follows the balance sheet)
         for x in lines[80:]:
-            if len(x.split()) <= 16 and not any(_NUM.match(t) for t in x.split()) and _TITLE.search(x):
+            if len(x.split()) <= 16 and not any(_NUM.match(t) for t in x.split()) and _TITLE.search(x) \
+                    and not _MENTION.search(x[:_TITLE.search(x).start()]):
                 title = _TITLE.search(x)
                 head = head + " " + x
                 break
@@ -203,6 +239,13 @@ def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None
         t_end = next((k + 1 for k in range(min(cut, 12)) if _TITLE.search(" ".join(lines[:k + 1]))), 0)
     hdr = " ".join(lines[t_end:cut])
     periods = _periods(hdr, fy_end) if _PERIOD.search(hdr) else []
+    page = " ".join(lines)
+
+    def columns(stock: bool):
+        if stock:                              # balance-sheet columns are 'as at' points: no flow length to infer
+            return _periods(hdr, fy_end, infer_stub=False) or _bare_date_periods(hdr, True, page, fy_end)
+        return periods or _bare_date_periods(hdr, False, page, fy_end)
+
     if title:
         if require_restated and "restated" not in head.lower():
             return [], None
@@ -211,13 +254,11 @@ def parse_page(text: str, page_no: int, canon, statement_of=None, inherited=None
         mu = _UNIT.search(head)
         unit = (mu.group(1) or mu.group(2)).lower().rstrip("s") if mu else "unknown"
         consolidated = True if "consolidated" in head.lower() else None
-        if statement == "bs" and periods:           # balance-sheet columns are 'as at' points: no flow length to infer
-            periods = _periods(hdr, fy_end, infer_stub=False)
+        periods = columns(statement == "bs")
         fresh = bool(periods)
     elif inherited:
         statement, unit, iperiods, consolidated, ifresh = inherited
-        if statement == "bs" and periods:
-            periods = _periods(hdr, fy_end, infer_stub=False)
+        periods = columns(statement == "bs")
         if not periods:
             if not ifresh:
                 return [], None
